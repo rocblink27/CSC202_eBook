@@ -1,0 +1,133 @@
+# LaunchPad Development Kit
+
+## Introduction
+
+Texas Instruments (TI) provides LaunchPad Development Kits featuring TI
+microcontrollers and open-source hardware. Since the hardware is open
+source, all the LaunchPad board information is freely available to
+anyone. The LaunchPad Development Kits are cost-effective development
+boards offering a seamless platform for microcontroller development. The
+integrated XDS110 USB debug probe is essential to the device\'s
+functionality, as it enables hassle-free programming and debugging of
+the microcontroller. Additionally, it includes a serial port (UART) for
+data transfer to a PC.
+
+The LaunchPad board includes a 40-pin expansion header to support
+expansion boards (or BoosterPacks) that can be plugged into the
+LaunchPad. This lets you quickly add features like wireless
+connectivity, graphical displays, environmental sensing, and more. You
+can design your own BoosterPack plug-in module or choose from the many
+available from TI and third-party developers.
+
+This course will use the MSPM0G3507 LaunchPad Development Kit (part
+number LP-MSPM0G3507).
+
+![A picture of the LP-MSPM0G3507 LaunchPad Development
+Board](conversion/media/media/image27.jpeg){width="2.445007655293088in"
+height="4.394221347331584in"}
+
+: LP-MSPM0G3507 LaunchPad Development Board
+
+This board features the MSPM0G3507 microcontroller and several onboard
+components, including two buttons, one RGB LED, a single red LED, a
+light sensor, and a temperature sensor. The LP-MSPM0G3507 LaunchPad
+features numerous jumpers that let you configure the system for various
+applications.
+
+Do not remove or change the jumpers unless specifically required for
+your application. When removing the jumper, place the shunt over a
+single pin, as shown below.
+
+![: Disconnected Jumper over a Single
+Pin](conversion/media/media/image28.png){alt="A close up of a Disconnected Jumper over a Single Pin"
+width="2.8240004374453194in" height="2.4885662729658793in"}
+
+Additionally, the LP-MSPM0G3507 has four 10-pin header connectors
+labeled J1 through J4. These connectors are located on the top and
+bottom of the board, allowing for stacking or connecting additional
+interface boards to the LaunchPad. These features provide a versatile
+environment for experimentation and project development.
+
+The figure provides an overview of the LP-MSPM0G3507 board.
+
+![: Location and Layout of Components on the LP-MSPM0G3507
+LaunchPad](conversion/media/media/image29.png){alt="A block diagram showing the layout of components on the L_MSPOM0G3507 LaunchPad."
+width="5.236111111111111in" height="3.240363079615048in"}
+
+For the latest information on the development board, please refer to the
+User\'s Guide for the MSPM0G3507 LaunchPad Development Kit (Document ID:
+SLAU873).
+
+## Unbricking the LaunchPad
+
+When developing and experimenting with the MSPM0G3507 LaunchPad, you may
+encounter situations where the board becomes \"bricked,\" meaning the
+microcontroller becomes unresponsive to standard programming and
+debugging operations. This issue can arise from incorrect firmware
+uploads, crashes, or configuration errors, and may be indicated by error
+messages in Code Composer Studio, as shown below.
+
+![Figure 14: XDS110 USB Debug Probe/CS_DAP_0 Error
+Message](conversion/media/media/image30.png){alt="A screenshot of a computer error message: XDS110 USB Debug Probe/CS_DAP_0 Error Message"
+width="4.583333333333333in" height="1.4439359142607173in"}
+
+![Figure 14: XDS110 USB Debug Probe/CortexM0P Error
+Message](conversion/media/media/image31.png){alt="A screenshot of a computer error: XDS110 USB Debug Probe/CortexM0P Error Message"
+width="4.514925634295713in" height="1.1492541557305336in"}
+
+When the LaunchPad is bricked, the microcontroller\'s main firmware
+fails to execute properly, rendering the device non-functional and
+unresponsive to commands or inputs. Fortunately, the MSPM0G3507
+microcontroller includes a Bootstrap Loader (BSL) that facilitates
+recovery and reprogramming. The BSL is stored in a separate, dedicated
+section of non-volatile memory, ensuring it remains intact even if the
+main firmware is corrupted.
+
+To invoke the BSL and recover the LaunchPad, you can perform a physical
+reset using the following steps:
+
+**Press and Hold the BSL Invoke Button (S1)**
+
+- This button is located near the LaunchPad\'s LED. Holding it down
+  signals the microcontroller to prepare for BSL mode.
+
+**Press and Release the Reset Button (S3)**
+
+- While holding the BSL Invoke button (S1), press and release the Reset
+  button (S3) on the LaunchPad. This action resets the microcontroller,
+  clearing any current operations and reinitializing its state.
+  Normally, this would reboot the device and attempt to run the main
+  firmware. However, when combined with the BSL Invoke button, it
+  triggers the BSL mode.
+
+**Release the BSL Invoke Button (S1)**
+
+- After releasing the Reset button (S3), hold the BSL Invoke button (S1)
+  for another \~10 Seconds, then release it.
+
+This sequence forces the microcontroller into BSL (Bootstrap Loader)
+mode, bypassing the potentially faulty firmware. After completing these
+steps, the LaunchPad should be "unbricked," and communication with the
+microcontroller should be restored. At this point, you should rebuild
+your program and attempt to re-download it (e.g., run it) to the board.
+
+## BoosterPack Connectors
+
+The LP-MSPM0G3507 LaunchPad development kit includes two 2x10-pin header
+connectors known as BoosterPack Connectors, providing 80 pins. These
+connectors allow add-on modules to access signals such as GPIOs, SPI,
+I2C, and UART on the LaunchPad, thereby facilitating expanded
+functionality. Standardized pinouts and signal assignments streamline
+integration, enabling designers to easily incorporate additional
+modules. Detailed pin numbers and corresponding signals are shown in the
+figure below.
+
+![: BoosterPack
+Connectors](conversion/media/media/image32.png){alt="BoosterPack Connectors pin numbers and corresponding signals "
+width="7.0in" height="1.6076388888888888in"}
+
+In this course, we use the BoosterPack connectors to add hardware
+modules to build more extensive microcontroller projects without
+extensive circuit redesign. This modularity facilitates rapid
+prototyping and experimentation with a range of hardware peripherals.
+

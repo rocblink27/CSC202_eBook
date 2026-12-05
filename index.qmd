@@ -1,5 +1,1284 @@
-# Preface {.unnumbered}
+![](conversion/media/media/image1.png){width="3.6245034995625547in"
+height="0.7842782152230972in"}ingND
 
-Welcome. These notes accompany the course labs.
++------------------------------------------------------------------------+
+| ![Image of CSC202 Expansion                                            |
+| Board](conversion/media/media/image2.jpeg){width="5.019444444444445in" |
+| height="2.5076388888888888in"}                                         |
++:======================================================================:+
+| **Programming Embedded Microcontroller in C and Assembly**             |
++------------------------------------------------------------------------+
+| CSC202                                                                 |
++------------------------------------------------------------------------+
+|                                                                        |
++------------------------------------------------------------------------+
+| **Revision 4.1**                                                       |
+|                                                                        |
+| ***Date/Time last saved: 11/18/2026 5:18:00 PM***                      |
++------------------------------------------------------------------------+
+|                                                                        |
++------------------------------------------------------------------------+
 
-How to use this book: read the chapter, then work the lab.
+  ---------------------------------------------------------------------
+
+  ---------------------------------------------------------------------
+
+TABLE OF CONTENTS:
+
+[1 Course Overview and Transition
+[11](#course-overview-and-transition)](#course-overview-and-transition)
+
+[1.1 Course Evolution and Improvements
+[11](#course-evolution-and-improvements)](#course-evolution-and-improvements)
+
+[1.2 Transition to Modern Tools
+[11](#transition-to-modern-tools)](#transition-to-modern-tools)
+
+[1.3 Advantages of Texas Instruments Launchpad
+[11](#advantages-of-texas-instruments-launchpad)](#advantages-of-texas-instruments-launchpad)
+
+[1.4 Acknowledgements and Contributions
+[11](#acknowledgements-and-contributions)](#acknowledgements-and-contributions)
+
+[1.5 Purpose and Use of this eBook
+[12](#purpose-and-use-of-this-ebook)](#purpose-and-use-of-this-ebook)
+
+[1.5.1 Source Acknowledgment
+[12](#source-acknowledgment)](#source-acknowledgment)
+
+[1.6 eBook Scope and Limitations
+[12](#ebook-scope-and-limitations)](#ebook-scope-and-limitations)
+
+[1.7 References [12](#references)](#references)
+
+[2 Introduction to Number Systems
+[14](#introduction-to-number-systems)](#introduction-to-number-systems)
+
+[2.1 Introduction [14](#introduction)](#introduction)
+
+[2.2 Decimal (Base 10) [14](#decimal-base-10)](#decimal-base-10)
+
+[2.3 Binary (Base 2) [14](#binary-base-2)](#binary-base-2)
+
+[2.4 Octal (Base 8) [15](#octal-base-8)](#octal-base-8)
+
+[2.5 Hexadecimal (Base 16)
+[16](#hexadecimal-base-16)](#hexadecimal-base-16)
+
+[2.6 Keeping Track of the Number of Systems
+[16](#keeping-track-of-the-number-of-systems)](#keeping-track-of-the-number-of-systems)
+
+[2.7 Decimal to Binary Conversion
+[16](#decimal-to-binary-conversion)](#decimal-to-binary-conversion)
+
+[2.8 Decimal to Base N conversion
+[17](#decimal-to-base-n-conversion)](#decimal-to-base-n-conversion)
+
+[2.9 Using Prefix Notation
+[18](#using-prefix-notation)](#using-prefix-notation)
+
+[3 Unsigned and Signed Numbers
+[19](#unsigned-and-signed-numbers)](#unsigned-and-signed-numbers)
+
+[3.1 Range of Unsigned Numbers
+[19](#range-of-unsigned-numbers)](#range-of-unsigned-numbers)
+
+[3.2 Range of Signed Numbers
+[19](#range-of-signed-numbers)](#range-of-signed-numbers)
+
+[3.3 Convert a Signed Decimal to Binary
+[20](#convert-a-signed-decimal-to-binary)](#convert-a-signed-decimal-to-binary)
+
+[4 Understanding Processor Architecture
+[22](#understanding-processor-architecture)](#understanding-processor-architecture)
+
+[4.1 Essential Terms [22](#essential-terms)](#essential-terms)
+
+[4.2 Components of the CPU
+[23](#components-of-the-cpu)](#components-of-the-cpu)
+
+[4.3 Introduction to Busses
+[25](#introduction-to-busses)](#introduction-to-busses)
+
+[4.4 Understanding Memory
+[25](#understanding-memory)](#understanding-memory)
+
+[4.5 Memory Architecture Models
+[26](#memory-architecture-models)](#memory-architecture-models)
+
+[4.5.1 Von Neumann Architecture
+[26](#von-neumann-architecture)](#von-neumann-architecture)
+
+[4.5.2 Harvard Architecture
+[27](#harvard-architecture)](#harvard-architecture)
+
+[4.6 CISC vs. RISC Architecture
+[27](#cisc-vs.-risc-architecture)](#cisc-vs.-risc-architecture)
+
+[4.6.1 Overview [27](#overview)](#overview)
+
+[4.6.2 CISC (Complex Instruction Set Computer)
+[27](#cisc-complex-instruction-set-computer)](#cisc-complex-instruction-set-computer)
+
+[4.6.3 RISC (Reduced Instruction Set Computer):
+[28](#risc-reduced-instruction-set-computer)](#risc-reduced-instruction-set-computer)
+
+[4.7 Endianness [29](#endianness)](#endianness)
+
+[4.8 Sign Extension [30](#sign-extension)](#sign-extension)
+
+[5 Embedded Systems [32](#embedded-systems)](#embedded-systems)
+
+[5.1 What are Embedded Systems?
+[32](#what-are-embedded-systems)](#what-are-embedded-systems)
+
+[5.2 Why is Programming Embedded Systems Unique?
+[32](#why-is-programming-embedded-systems-unique)](#why-is-programming-embedded-systems-unique)
+
+[6 Arm® Cortex® M0+ Microcontroller
+[34](#arm-cortex-m0-microcontroller)](#arm-cortex-m0-microcontroller)
+
+[6.1 Introduction to ARM Ltd
+[34](#introduction-to-arm-ltd)](#introduction-to-arm-ltd)
+
+[6.2 ARM Cortex Series [34](#arm-cortex-series)](#arm-cortex-series)
+
+[6.3 ARM Cortex M0+ Series
+[35](#arm-cortex-m0-series)](#arm-cortex-m0-series)
+
+[6.4 ARM M0+ Programming Model
+[36](#arm-m0-programming-model)](#arm-m0-programming-model)
+
+[7 Texas Instruments MSPM0+
+[39](#texas-instruments-mspm0)](#texas-instruments-mspm0)
+
+[7.1 MSPM0 Device Families and Selection
+[39](#mspm0-device-families-and-selection)](#mspm0-device-families-and-selection)
+
+[7.1.1 M0+ Portfolio [39](#m0-portfolio)](#m0-portfolio)
+
+[7.1.2 MSPM0 Device Naming Convention
+[40](#mspm0-device-naming-convention)](#mspm0-device-naming-convention)
+
+[7.2 MSPM0G350x Device Family
+[42](#mspm0g350x-device-family)](#mspm0g350x-device-family)
+
+[7.3 MSPM0G3507 Memory Map
+[43](#mspm0g3507-memory-map)](#mspm0g3507-memory-map)
+
+[7.4 Interfacing with the external world
+[43](#interfacing-with-the-external-world)](#interfacing-with-the-external-world)
+
+[7.5 MSPM0G3507 GPIO Details
+[44](#mspm0g3507-gpio-details)](#mspm0g3507-gpio-details)
+
+[7.6 Alternative Pin Functions
+[45](#alternative-pin-functions)](#alternative-pin-functions)
+
+[7.7 Clock Module [45](#clock-module)](#clock-module)
+
+[8 MSPM0+ Software Development Kit (SDK)
+[48](#mspm0-software-development-kit-sdk)](#mspm0-software-development-kit-sdk)
+
+[8.1 Overview [48](#overview-1)](#overview-1)
+
+[8.2 MSPM0+ SDK [48](#mspm0-sdk)](#mspm0-sdk)
+
+[9 LaunchPad Development Kit
+[50](#launchpad-development-kit)](#launchpad-development-kit)
+
+[9.1 Introduction [50](#introduction-1)](#introduction-1)
+
+[9.2 Unbricking the LaunchPad
+[51](#unbricking-the-launchpad)](#unbricking-the-launchpad)
+
+[9.3 BoosterPack Connectors
+[52](#boosterpack-connectors)](#boosterpack-connectors)
+
+[10 CSC202 Expansion Board
+[54](#csc202-expansion-board)](#csc202-expansion-board)
+
+[10.1 Introduction [54](#introduction-2)](#introduction-2)
+
+[10.2 Layout [55](#layout)](#layout)
+
+[10.3 BoosterPack Header Connectors
+[56](#boosterpack-header-connectors)](#boosterpack-header-connectors)
+
+[10.4 Keypad Connector header
+[57](#keypad-connector-header)](#keypad-connector-header)
+
+[10.5 IIC Connector header
+[57](#iic-connector-header)](#iic-connector-header)
+
+[10.6 SPI Connector header
+[58](#spi-connector-header)](#spi-connector-header)
+
+[10.7 Notes on Handling [59](#notes-on-handling)](#notes-on-handling)
+
+[11 Fundamentals of Software Development
+[60](#fundamentals-of-software-development)](#fundamentals-of-software-development)
+
+[11.1 Overview [60](#overview-2)](#overview-2)
+
+[11.2 Abstraction [60](#abstraction)](#abstraction)
+
+[11.3 Modularity [60](#modularity)](#modularity)
+
+[11.4 Hierarchy [61](#hierarchy)](#hierarchy)
+
+[11.5 Software Development Life Cycle (SDLC)
+[61](#software-development-life-cycle-sdlc)](#software-development-life-cycle-sdlc)
+
+[11.6 Version Control Systems
+[62](#version-control-systems)](#version-control-systems)
+
+[11.6.1 Overview [62](#overview-3)](#overview-3)
+
+[11.6.2 Git [62](#git)](#git)
+
+[11.6.3 Subversion (SVN) [62](#subversion-svn)](#subversion-svn)
+
+[11.6.4 Perforce (Helix Core)
+[63](#perforce-helix-core)](#perforce-helix-core)
+
+[12 Assembly Language Programming
+[64](#assembly-language-programming)](#assembly-language-programming)
+
+[12.1 Programming Language Levels
+[64](#programming-language-levels)](#programming-language-levels)
+
+[12.1.1 Machine Language [64](#machine-language)](#machine-language)
+
+[12.1.2 Assembly Language [64](#assembly-language)](#assembly-language)
+
+[12.1.3 High-Level Programming Languages
+[64](#high-level-programming-languages)](#high-level-programming-languages)
+
+[12.2 ARM Thumb Instruction Set
+[64](#arm-thumb-instruction-set)](#arm-thumb-instruction-set)
+
+[12.2.1 Instruction Encoding: 16-bit vs 32-bit
+[65](#instruction-encoding-16-bit-vs-32-bit)](#instruction-encoding-16-bit-vs-32-bit)
+
+[12.2.2 Thumb Mode [65](#thumb-mode)](#thumb-mode)
+
+[12.2.3 ARM Cortex-M0+ [65](#arm-cortex-m0)](#arm-cortex-m0)
+
+[12.3 ARM Architecture Procedure Call Standard (AAPCS)
+[67](#arm-architecture-procedure-call-standard-aapcs)](#arm-architecture-procedure-call-standard-aapcs)
+
+[12.4 Sample Assembly Program Overview
+[68](#sample-assembly-program-overview)](#sample-assembly-program-overview)
+
+[12.5 ARM Assembler Directives
+[69](#arm-assembler-directives)](#arm-assembler-directives)
+
+[12.5.1 ORG [69](#org)](#org)
+
+[12.5.2 END [69](#end)](#end)
+
+[12.5.3 EQU [69](#equ)](#equ)
+
+[12.5.4 GLOBALS [70](#globals)](#globals)
+
+[12.5.5 SECTION [70](#section)](#section)
+
+[12.5.6 BYTE, SHORT, LONG [70](#byte-short-long)](#byte-short-long)
+
+[12.5.7 SPACE [71](#space)](#space)
+
+[12.5.8 ALIGN x [71](#align-x)](#align-x)
+
+[12.6 ARM M0+ Address Modes
+[71](#arm-m0-address-modes)](#arm-m0-address-modes)
+
+[12.6.1 Overview [71](#overview-4)](#overview-4)
+
+[12.6.2 Immediate Address Mode
+[72](#immediate-address-mode)](#immediate-address-mode)
+
+[12.6.3 Registers Address Mode
+[72](#registers-address-mode)](#registers-address-mode)
+
+[12.6.4 Registers Indirect Address Mode
+[73](#registers-indirect-address-mode)](#registers-indirect-address-mode)
+
+[12.6.5 Registers Indirect with Offset Address Mode
+[73](#registers-indirect-with-offset-address-mode)](#registers-indirect-with-offset-address-mode)
+
+[12.6.6 Registers Indirect with Pre-Indexing Address Mode
+[74](#registers-indirect-with-pre-indexing-address-mode)](#registers-indirect-with-pre-indexing-address-mode)
+
+[12.6.7 Registers Indirect with Post-Indexing Address Mode
+[74](#registers-indirect-with-post-indexing-address-mode)](#registers-indirect-with-post-indexing-address-mode)
+
+[12.6.8 PC Relative Address Mode
+[74](#pc-relative-address-mode)](#pc-relative-address-mode)
+
+[12.7 Sample Applications (Assembly code)
+[75](#sample-applications-assembly-code)](#sample-applications-assembly-code)
+
+[12.7.1 Addition Function [75](#addition-function)](#addition-function)
+
+[12.7.2 Bit Set Function [76](#bit-set-function)](#bit-set-function)
+
+[12.7.3 Comparison Function
+[78](#comparison-function)](#comparison-function)
+
+[13 C Language Programming Basics
+[81](#c-language-programming-basics)](#c-language-programming-basics)
+
+[13.1 Overview [81](#overview-5)](#overview-5)
+
+[13.2 Compilers, Assemblers, Linkers, and Loaders
+[81](#compilers-assemblers-linkers-and-loaders)](#compilers-assemblers-linkers-and-loaders)
+
+[13.2.1 Compiler [81](#compiler)](#compiler)
+
+[13.2.2 Assembler [81](#assembler)](#assembler)
+
+[13.2.3 Linker [81](#linker)](#linker)
+
+[13.2.4 Loader [81](#loader)](#loader)
+
+[13.3 Data Types [82](#data-types)](#data-types)
+
+[13.3.1 Compiler Dependency of Signedness
+[82](#compiler-dependency-of-signedness)](#compiler-dependency-of-signedness)
+
+[13.4 Typedef [82](#typedef)](#typedef)
+
+[13.5 Boolean Expressions or Comparisons
+[83](#boolean-expressions-or-comparisons)](#boolean-expressions-or-comparisons)
+
+[13.6 Conditional Structures
+[83](#conditional-structures)](#conditional-structures)
+
+[13.6.1 IF Statements [83](#if-statements)](#if-statements)
+
+[13.6.2 IF-ELSE Statements
+[84](#if-else-statements)](#if-else-statements)
+
+[13.6.3 IF-ELSE IF-ELSE Statements
+[85](#if-else-if-else-statements)](#if-else-if-else-statements)
+
+[13.6.4 Switch Statements (Case Structure)
+[86](#switch-statements-case-structure)](#switch-statements-case-structure)
+
+[13.6.5 Boolean Comparison: TRUE and FALSE
+[89](#boolean-comparison-true-and-false)](#boolean-comparison-true-and-false)
+
+[13.7 Loop Structures [89](#loop-structures)](#loop-structures)
+
+[13.7.1 WHILE Loops [89](#while-loops)](#while-loops)
+
+[13.7.2 do-while Loops [90](#do-while-loops)](#do-while-loops)
+
+[13.7.3 FOR Loops [91](#for-loops)](#for-loops)
+
+[13.8 Array [91](#array)](#array)
+
+[13.8.1 Overview [91](#overview-6)](#overview-6)
+
+[13.8.2 Declaring an Array
+[92](#declaring-an-array)](#declaring-an-array)
+
+[13.8.3 Accessing Array Elements
+[92](#accessing-array-elements)](#accessing-array-elements)
+
+[13.8.4 Array Size and Memory Considerations
+[92](#array-size-and-memory-considerations)](#array-size-and-memory-considerations)
+
+[13.8.5 Example Program [93](#example-program)](#example-program)
+
+[13.9 Pointers [94](#pointers)](#pointers)
+
+[13.9.1 Overview [94](#overview-7)](#overview-7)
+
+[13.9.2 Declaring a Pointer
+[94](#declaring-a-pointer)](#declaring-a-pointer)
+
+[13.9.3 Accessing Values through Pointers
+[95](#accessing-values-through-pointers)](#accessing-values-through-pointers)
+
+[13.9.4 Comparing Pointers and Arrays
+[95](#comparing-pointers-and-arrays)](#comparing-pointers-and-arrays)
+
+[13.10 Structures [96](#structures)](#structures)
+
+[13.10.1 Overview [96](#overview-8)](#overview-8)
+
+[13.10.2 Defining Structures
+[96](#defining-structures)](#defining-structures)
+
+[13.10.3 Declaring and Initializing Structure Variables
+[97](#declaring-and-initializing-structure-variables)](#declaring-and-initializing-structure-variables)
+
+[13.10.4 Using Pointers with Structures
+[97](#using-pointers-with-structures)](#using-pointers-with-structures)
+
+[13.11 Unions [97](#unions)](#unions)
+
+[13.11.1 Overview [97](#overview-9)](#overview-9)
+
+[13.11.2 Defining Unions [98](#defining-unions)](#defining-unions)
+
+[13.11.3 Union vs. Structures
+[98](#union-vs.-structures)](#union-vs.-structures)
+
+[13.11.4 Declaring and Using Union Variables
+[98](#declaring-and-using-union-variables)](#declaring-and-using-union-variables)
+
+[13.11.5 Important Considerations
+[99](#important-considerations)](#important-considerations)
+
+[13.12 Enums [99](#enums)](#enums)
+
+[13.13 C Preprocessor [100](#c-preprocessor)](#c-preprocessor)
+
+[13.13.1 Overview [100](#overview-10)](#overview-10)
+
+[13.13.2 File Inclusion: #include
+[101](#file-inclusion-include)](#file-inclusion-include)
+
+[13.14 Sample Application (C Code)
+[101](#sample-application-c-code)](#sample-application-c-code)
+
+[13.14.1 Overview of Requirements
+[101](#overview-of-requirements-4)](#overview-of-requirements-4)
+
+[13.14.2 Program Listing [101](#program-listing-1)](#program-listing-1)
+
+[13.14.3 Explanation of the Program
+[102](#explanation-of-the-program)](#explanation-of-the-program)
+
+[14 Applied C Programming
+[105](#applied-c-programming)](#applied-c-programming)
+
+[14.1 Overview [105](#overview-11)](#overview-11)
+
+[14.2 Bitwise Manipulations
+[105](#bitwise-manipulations)](#bitwise-manipulations)
+
+[14.2.1 Overview [105](#overview-12)](#overview-12)
+
+[14.2.2 Bit Numbering [105](#bit-numbering)](#bit-numbering)
+
+[14.2.3 Creating Masks [106](#creating-masks)](#creating-masks)
+
+[14.2.4 Setting a Bit [106](#setting-a-bit)](#setting-a-bit)
+
+[14.2.5 Clearing a Bit [107](#clearing-a-bit)](#clearing-a-bit)
+
+[14.2.6 Toggling a Bit [108](#toggling-a-bit)](#toggling-a-bit)
+
+[14.2.7 Testing if a Bit is Set
+[109](#testing-if-a-bit-is-set)](#testing-if-a-bit-is-set)
+
+[14.2.8 Creating Masks with #define
+[110](#creating-masks-with-define)](#creating-masks-with-define)
+
+[14.2.9 Bit Manipulation Practices
+[110](#bit-manipulation-practices)](#bit-manipulation-practices)
+
+[14.3 String Manipulation
+[111](#string-manipulation)](#string-manipulation)
+
+[14.3.1 Overview [111](#overview-13)](#overview-13)
+
+[14.3.2 Accessing String Elements
+[111](#accessing-string-elements)](#accessing-string-elements)
+
+[14.3.3 Converting a String to uint16
+[112](#converting-a-string-to-uint16)](#converting-a-string-to-uint16)
+
+[14.3.4 Converting uint to String
+[114](#converting-uint-to-string)](#converting-uint-to-string)
+
+[15 Understanding the Stack
+[117](#understanding-the-stack)](#understanding-the-stack)
+
+[15.1 Overview [117](#overview-15)](#overview-15)
+
+[15.2 Basic Operation and Structure
+[117](#basic-operation-and-structure)](#basic-operation-and-structure)
+
+[15.3 Stack Growth and Addressing
+[117](#stack-growth-and-addressing)](#stack-growth-and-addressing)
+
+[15.4 Assembly Language Instructions
+[118](#assembly-language-instructions)](#assembly-language-instructions)
+
+[15.5 Stack Management Rules
+[118](#stack-management-rules)](#stack-management-rules)
+
+[15.6 Function Calls & Stack Operations
+[118](#function-calls-stack-operations)](#function-calls-stack-operations)
+
+[15.6.1 Overview [118](#overview-16)](#overview-16)
+
+[15.6.2 ARM Architecture Procedure Call Standard (AAPCS)
+[118](#arm-architecture-procedure-call-standard-aapcs-1)](#arm-architecture-procedure-call-standard-aapcs-1)
+
+[15.6.3 Parameter Passing in Practice
+[119](#parameter-passing-in-practice)](#parameter-passing-in-practice)
+
+[15.7 Function Prologue and Epilogue
+[120](#function-prologue-and-epilogue)](#function-prologue-and-epilogue)
+
+[15.7.1 Overview [120](#overview-17)](#overview-17)
+
+[15.7.2 Function Prologue [120](#function-prologue)](#function-prologue)
+
+[15.7.3 Function Epilogue [121](#function-epilogue)](#function-epilogue)
+
+[15.7.4 Register Preservation Example
+[121](#register-preservation-example)](#register-preservation-example)
+
+[15.8 Practical Considerations
+[123](#practical-considerations)](#practical-considerations)
+
+[16 Interfacing with Output Devices
+[124](#interfacing-with-output-devices)](#interfacing-with-output-devices)
+
+[16.1 Overview [124](#overview-18)](#overview-18)
+
+[16.2 LEDs [124](#leds)](#leds)
+
+[16.3 Seven-Segment Displays
+[125](#seven-segment-displays)](#seven-segment-displays)
+
+[16.4 Launchpad MSPM0G3507
+[128](#launchpad-mspm0g3507)](#launchpad-mspm0g3507)
+
+[16.5 CS202 Expansion Board
+[129](#cs202-expansion-board)](#cs202-expansion-board)
+
+[16.5.1 Overview [129](#overview-19)](#overview-19)
+
+[16.5.2 LED Bar Graph Connection
+[129](#led-bar-graph-connection)](#led-bar-graph-connection)
+
+[16.5.3 Seven-Segment Display Connection
+[130](#seven-segment-display-connection)](#seven-segment-display-connection)
+
+[16.6 Introduction to the IOMUX
+[131](#introduction-to-the-iomux)](#introduction-to-the-iomux)
+
+[16.7 Introduction of the GPIO
+[133](#introduction-of-the-gpio)](#introduction-of-the-gpio)
+
+[16.8 Exploring the TI SDK
+[134](#exploring-the-ti-sdk)](#exploring-the-ti-sdk)
+
+[16.9 Exploring the CSC202 SDK
+[138](#exploring-the-csc202-sdk)](#exploring-the-csc202-sdk)
+
+[16.9.1 Overview [138](#overview-20)](#overview-20)
+
+[16.9.2 Overview of Key Functions
+[139](#overview-of-key-functions)](#overview-of-key-functions)
+
+[16.10 Sample Application (C code)
+[139](#sample-application-c-code-1)](#sample-application-c-code-1)
+
+[17 Interfacing with Input Devices
+[141](#interfacing-with-input-devices)](#interfacing-with-input-devices)
+
+[17.1 Overview [141](#overview-21)](#overview-21)
+
+[17.2 Switches and Pushbuttons
+[141](#switches-and-pushbuttons)](#switches-and-pushbuttons)
+
+[17.3 Pull-Up and Pull-Down Resistors
+[141](#pull-up-and-pull-down-resistors)](#pull-up-and-pull-down-resistors)
+
+[17.4 DIP Switch [142](#dip-switch)](#dip-switch)
+
+[17.5 Interfacing a Microcontroller with Switches & Pushbuttons
+[142](#interfacing-a-microcontroller-with-switches-pushbuttons)](#interfacing-a-microcontroller-with-switches-pushbuttons)
+
+[17.6 CSC202 Expansion Board Switches & Pushbuttons
+[143](#csc202-expansion-board-switches-pushbuttons)](#csc202-expansion-board-switches-pushbuttons)
+
+[17.7 Switches Bouncing and Debouncing
+[144](#switches-bouncing-and-debouncing)](#switches-bouncing-and-debouncing)
+
+[17.8 GPIO Glitch Filter
+[145](#gpio-glitch-filter)](#gpio-glitch-filter)
+
+[17.9 Exploring the TI LaunchPad Board
+[147](#exploring-the-ti-launchpad-board)](#exploring-the-ti-launchpad-board)
+
+[17.10 Exploring the CSC202 SDK
+[152](#exploring-the-csc202-sdk-1)](#exploring-the-csc202-sdk-1)
+
+[17.10.1 Overview [152](#overview-22)](#overview-22)
+
+[17.10.2 Overview of Key Functions
+[153](#overview-of-key-functions-1)](#overview-of-key-functions-1)
+
+[17.11 Sample Application (C code)
+[153](#sample-application-c-code-2)](#sample-application-c-code-2)
+
+[17.11.1 Overview [153](#overview-23)](#overview-23)
+
+[17.11.2 Design [154](#design)](#design)
+
+[17.11.3 Design Explanation
+[155](#design-explanation)](#design-explanation)
+
+[18 Introduction to State Machines
+[157](#introduction-to-state-machines)](#introduction-to-state-machines)
+
+[18.1 Overview [157](#overview-24)](#overview-24)
+
+[18.2 Understanding States and Transitions
+[157](#understanding-states-and-transitions)](#understanding-states-and-transitions)
+
+[18.2.1 What Is a State? [158](#what-is-a-state)](#what-is-a-state)
+
+[18.2.2 What Triggers a Change?
+[158](#what-triggers-a-change)](#what-triggers-a-change)
+
+[18.2.3 What Is a Transition?
+[158](#what-is-a-transition)](#what-is-a-transition)
+
+[18.2.4 What About Actions?
+[159](#what-about-actions)](#what-about-actions)
+
+[18.2.5 Pulling together? [159](#pulling-together)](#pulling-together)
+
+[18.3 Visualizing with State Diagrams
+[159](#visualizing-with-state-diagrams)](#visualizing-with-state-diagrams)
+
+[18.3.1 Flowcharts with a Twist
+[159](#flowcharts-with-a-twist)](#flowcharts-with-a-twist)
+
+[18.3.2 LED Example [160](#led-example)](#led-example)
+
+[18.4 Enum Refresher [160](#enum-refresher)](#enum-refresher)
+
+[18.4.1 Overview [160](#overview-25)](#overview-25)
+
+[18.4.2 Using Enums [160](#using-enums)](#using-enums)
+
+[18.4.3 Enum vs #define [161](#enum-vs-define)](#enum-vs-define)
+
+[18.5 Flashing LED Application (C code)
+[161](#flashing-led-application-c-code)](#flashing-led-application-c-code)
+
+[18.6 Traffic Light Application (C code)
+[163](#traffic-light-application-c-code)](#traffic-light-application-c-code)
+
+[19 Interfacing a 1602 LCD Module (I2C Interface)
+[166](#interfacing-a-1602-lcd-module-i2c-interface)](#interfacing-a-1602-lcd-module-i2c-interface)
+
+[19.1 Overview [166](#overview-26)](#overview-26)
+
+[19.2 Types of 1602 LCD Modules
+[166](#types-of-1602-lcd-modules)](#types-of-1602-lcd-modules)
+
+[19.3 HD44780 Controller/Driver
+[166](#hd44780-controllerdriver)](#hd44780-controllerdriver)
+
+[19.4 PCF8574 8-bit IO Expander for I2C
+[168](#pcf8574-8-bit-io-expander-for-i2c)](#pcf8574-8-bit-io-expander-for-i2c)
+
+[19.5 LCD Module Configuration
+[169](#lcd-module-configuration)](#lcd-module-configuration)
+
+[19.6 Programming Considerations
+[171](#programming-considerations)](#programming-considerations)
+
+[19.7 Sample Application (C code)
+[174](#sample-application-c-code-3)](#sample-application-c-code-3)
+
+[19.8 Exploring the CSC202 SDK
+[175](#exploring-the-csc202-sdk-2)](#exploring-the-csc202-sdk-2)
+
+[19.8.1 Overview [175](#overview-27)](#overview-27)
+
+[19.8.2 Overview of Key Functions
+[176](#overview-of-key-functions-2)](#overview-of-key-functions-2)
+
+[19.9 Write a String to the LCD Module (C code)
+[177](#write-a-string-to-the-lcd-module-c-code)](#write-a-string-to-the-lcd-module-c-code)
+
+[19.10 Displaying Integers to the LCD Module (C code)
+[179](#displaying-integers-to-the-lcd-module-c-code)](#displaying-integers-to-the-lcd-module-c-code)
+
+[20 Working with Interrupts
+[181](#working-with-interrupts)](#working-with-interrupts)
+
+[20.1 Overview [181](#overview-28)](#overview-28)
+
+[20.2 Polling vs. Interrupts
+[181](#polling-vs.-interrupts)](#polling-vs.-interrupts)
+
+[20.3 Interrupt Service Routine
+[181](#interrupt-service-routine)](#interrupt-service-routine)
+
+[20.4 Enabling and Masking Interrupts
+[181](#enabling-and-masking-interrupts)](#enabling-and-masking-interrupts)
+
+[20.4.1 Enabling Interrupts
+[182](#enabling-interrupts)](#enabling-interrupts)
+
+[20.4.2 Disabling Interrupts
+[182](#disabling-interrupts)](#disabling-interrupts)
+
+[20.4.3 Masking Interrupts
+[182](#masking-interrupts)](#masking-interrupts)
+
+[20.4.4 Unmasking Interrupts
+[182](#unmasking-interrupts)](#unmasking-interrupts)
+
+[20.5 Introduction to Exception Vector Table
+[182](#introduction-to-exception-vector-table)](#introduction-to-exception-vector-table)
+
+[20.6 Interrupt Service Routine (ISR)
+[185](#interrupt-service-routine-isr)](#interrupt-service-routine-isr)
+
+[20.7 Understanding the Interrupt Context Switch
+[186](#understanding-the-interrupt-context-switch)](#understanding-the-interrupt-context-switch)
+
+[20.8 Overview Threads [188](#overview-threads)](#overview-threads)
+
+[20.9 Interrupt on GPIO [189](#interrupt-on-gpio)](#interrupt-on-gpio)
+
+[20.10 GPIO Sample Application (C code)
+[190](#gpio-sample-application-c-code)](#gpio-sample-application-c-code)
+
+[20.11 SysTick [193](#systick)](#systick)
+
+[20.12 Sample Application (C code)
+[195](#sample-application-c-code-4)](#sample-application-c-code-4)
+
+[21 Analog-to-Digital Converter (ADC)
+[198](#analog-to-digital-converter-adc)](#analog-to-digital-converter-adc)
+
+[21.1 Overview [198](#overview-29)](#overview-29)
+
+[21.2 ADC Fundamentals [198](#adc-fundamentals)](#adc-fundamentals)
+
+[21.2.1 Sampling [198](#sampling)](#sampling)
+
+[21.2.2 Quantization [199](#quantization)](#quantization)
+
+[21.2.3 Encoding [199](#encoding)](#encoding)
+
+[21.2.4 Simple Example of ADC
+[200](#simple-example-of-adc)](#simple-example-of-adc)
+
+[21.2.5 Using ADCs in Microcontroller Applications
+[201](#using-adcs-in-microcontroller-applications)](#using-adcs-in-microcontroller-applications)
+
+[21.3 Successive Approximation Method
+[202](#successive-approximation-method)](#successive-approximation-method)
+
+[21.4 Section Checkpoint Questions
+[203](#section-checkpoint-questions)](#section-checkpoint-questions)
+
+[21.5 MSPM0G3507 ADC [203](#mspm0g3507-adc)](#mspm0g3507-adc)
+
+[21.6 Exploring the CSC202 SDK
+[205](#exploring-the-csc202-sdk-3)](#exploring-the-csc202-sdk-3)
+
+[21.6.1 Overview [205](#overview-30)](#overview-30)
+
+[21.6.2 Overview of Key Functions
+[205](#overview-of-key-functions-3)](#overview-of-key-functions-3)
+
+[21.7 Thermistor Sample Application (C code)
+[206](#thermistor-sample-application-c-code)](#thermistor-sample-application-c-code)
+
+[21.8 Photodiode Sample Application (C code)
+[217](#photodiode-sample-application-c-code)](#photodiode-sample-application-c-code)
+
+[22 Pulse-Width Modulation (PWM)
+[223](#pulse-width-modulation-pwm)](#pulse-width-modulation-pwm)
+
+[22.1 Overview [223](#overview-31)](#overview-31)
+
+[22.2 Understanding PWM [223](#understanding-pwm)](#understanding-pwm)
+
+[22.2.1 Frequency and Period
+[223](#frequency-and-period)](#frequency-and-period)
+
+[22.2.2 Duty Cycle [224](#duty-cycle)](#duty-cycle)
+
+[22.3 PWM Application [224](#pwm-application)](#pwm-application)
+
+[22.3.1 Overview [224](#overview-32)](#overview-32)
+
+[22.3.2 Pin Sourcing Current
+[225](#pin-sourcing-current)](#pin-sourcing-current)
+
+[22.3.3 Pin Sinking Current
+[226](#pin-sinking-current)](#pin-sinking-current)
+
+[22.3.4 Sourcing vs. Sinking Configuration
+[227](#sourcing-vs.-sinking-configuration)](#sourcing-vs.-sinking-configuration)
+
+[22.4 How PWM Is Generated
+[227](#how-pwm-is-generated)](#how-pwm-is-generated)
+
+[22.4.1 Counters [227](#counters)](#counters)
+
+[22.4.2 Counting to PWM [228](#counting-to-pwm)](#counting-to-pwm)
+
+[22.4.3 Timers [228](#timers)](#timers)
+
+[22.4.4 Concept to Configuration
+[229](#concept-to-configuration)](#concept-to-configuration)
+
+[23 PWM Controlled DC Motors
+[230](#pwm-controlled-dc-motors)](#pwm-controlled-dc-motors)
+
+[23.1.1 Operation Basics [230](#operation-basics)](#operation-basics)
+
+[23.1.2 H-Bridge [230](#h-bridge)](#h-bridge)
+
+[23.1.3 L293D Motor Driver IC
+[232](#l293d-motor-driver-ic)](#l293d-motor-driver-ic)
+
+[23.2 Exploring the CSC202 SDK
+[233](#exploring-the-csc202-sdk-4)](#exploring-the-csc202-sdk-4)
+
+[23.2.1 Overview [233](#overview-33)](#overview-33)
+
+[23.2.2 motor0_init() [234](#motor0_init)](#motor0_init)
+
+[23.2.3 motor0_pwm_init() [234](#motor0_pwm_init)](#motor0_pwm_init)
+
+[23.2.4 MOTOR0_SET_PWM_DC()
+[234](#motor0_set_pwm_dc)](#motor0_set_pwm_dc)
+
+[23.2.5 MOTOR0_SET_PWM_COUNT()
+[235](#motor0_set_pwm_count)](#motor0_set_pwm_count)
+
+[23.2.6 MOTOR0_PWM_ENABLE()
+[235](#motor0_pwm_enable)](#motor0_pwm_enable)
+
+[23.2.7 MOTOR0_PWM_DISABLE()
+[235](#motor0_pwm_disable)](#motor0_pwm_disable)
+
+[23.3 DC Motor Application (C code)
+[236](#dc-motor-application-c-code)](#dc-motor-application-c-code)
+
+[24 PWM Controlled Servomotors
+[238](#pwm-controlled-servomotors)](#pwm-controlled-servomotors)
+
+[24.1 Overview [238](#overview-34)](#overview-34)
+
+[24.2 How Servo PWM Differs from DC Motor PWM
+[238](#how-servo-pwm-differs-from-dc-motor-pwm)](#how-servo-pwm-differs-from-dc-motor-pwm)
+
+[24.2.1 DC Motor PWM [238](#dc-motor-pwm)](#dc-motor-pwm)
+
+[24.2.2 Servomotor PWM [238](#servomotor-pwm)](#servomotor-pwm)
+
+[24.2.3 Why This Matters [239](#why-this-matters)](#why-this-matters)
+
+[24.3 Understanding Pulse Width and Position
+[239](#understanding-pulse-width-and-position)](#understanding-pulse-width-and-position)
+
+[24.4 Why Servos Require a Fixed PWM Period
+[240](#why-servos-require-a-fixed-pwm-period)](#why-servos-require-a-fixed-pwm-period)
+
+[24.5 Power and Signals Considerations
+[242](#power-and-signals-considerations)](#power-and-signals-considerations)
+
+[24.6 Servomotor Application (C code)
+[243](#servomotor-application-c-code)](#servomotor-application-c-code)
+
+[24.6.1 Overview [243](#overview-35)](#overview-35)
+
+[24.6.2 Understanding the #defines
+[243](#understanding-the-defines)](#understanding-the-defines)
+
+[24.6.3 Servo Demo Code [244](#servo-demo-code)](#servo-demo-code)
+
+[25 Audio Buzzers [247](#audio-buzzers)](#audio-buzzers)
+
+[25.1 Overview [247](#overview-36)](#overview-36)
+
+[25.2 Active Buzzer [247](#active-buzzer)](#active-buzzer)
+
+[25.2.1 Overview [247](#overview-37)](#overview-37)
+
+[25.2.2 TMB12A05 Specifications
+[247](#tmb12a05-specifications)](#tmb12a05-specifications)
+
+[25.2.3 Using a Transistor for Low-Side Switching
+[248](#using-a-transistor-for-low-side-switching)](#using-a-transistor-for-low-side-switching)
+
+[25.2.4 Using PWM to Control an Active Buzzer
+[249](#using-pwm-to-control-an-active-buzzer)](#using-pwm-to-control-an-active-buzzer)
+
+[25.3 Passive Buzzers [250](#passive-buzzers)](#passive-buzzers)
+
+[25.3.1 Overview [250](#overview-38)](#overview-38)
+
+[25.3.2 Using a Transistor for Low-Side Switching
+[250](#using-a-transistor-for-low-side-switching-1)](#using-a-transistor-for-low-side-switching-1)
+
+[25.3.3 Understanding Musical Notes
+[250](#understanding-musical-notes)](#understanding-musical-notes)
+
+[25.3.4 Setting Up a Timer and Melody
+[251](#setting-up-a-timer-and-melody)](#setting-up-a-timer-and-melody)
+
+[25.3.5 Creating a Function to Play a Note
+[253](#creating-a-function-to-play-a-note)](#creating-a-function-to-play-a-note)
+
+[26 Timers [255](#timers-1)](#timers-1)
+
+[26.1 Overview [255](#overview-39)](#overview-39)
+
+[26.2 Understanding the Basics
+[255](#understanding-the-basics)](#understanding-the-basics)
+
+[26.3 TIMG Modules [255](#timg-modules)](#timg-modules)
+
+[26.4 TIMA Modules [257](#tima-modules)](#tima-modules)
+
+[26.5 Timer Module Reset and Power Control
+[259](#timer-module-reset-and-power-control)](#timer-module-reset-and-power-control)
+
+[26.5.1 TI SDK [259](#ti-sdk)](#ti-sdk)
+
+[26.5.2 Timer Module Reset
+[259](#timer-module-reset)](#timer-module-reset)
+
+[26.5.3 Timer Module Enable
+[260](#timer-module-enable)](#timer-module-enable)
+
+[26.6 Input Capture Mode
+[260](#input-capture-mode)](#input-capture-mode)
+
+[26.6.1 Overview: Capture/Compare Block
+[260](#overview-capturecompare-block)](#overview-capturecompare-block)
+
+[26.6.2 Capture Mode Analogy
+[260](#capture-mode-analogy)](#capture-mode-analogy)
+
+[26.6.3 How the Capture Mode Works
+[261](#how-the-capture-mode-works)](#how-the-capture-mode-works)
+
+[26.7 Output Compare Mode
+[261](#output-compare-mode)](#output-compare-mode)
+
+[26.7.1 Overview [261](#overview-40)](#overview-40)
+
+[26.7.2 Theory of Operation
+[261](#theory-of-operation)](#theory-of-operation)
+
+[26.8 Timer Interrupts [262](#timer-interrupts)](#timer-interrupts)
+
+[26.8.1 Overview [262](#overview-41)](#overview-41)
+
+[26.8.2 Interrupt Types in the Timer
+[262](#interrupt-types-in-the-timer)](#interrupt-types-in-the-timer)
+
+[26.8.3 Interrupt Configuration
+[263](#interrupt-configuration)](#interrupt-configuration)
+
+[26.9 Revisiting PWM Using the Timer Module
+[264](#revisiting-pwm-using-the-timer-module)](#revisiting-pwm-using-the-timer-module)
+
+[26.9.1 Overview [264](#overview-42)](#overview-42)
+
+[26.9.2 Review motor0_init Function
+[264](#review-motor0_init-function)](#review-motor0_init-function)
+
+[26.9.3 Review motor0_pwm_init Function
+[265](#review-motor0_pwm_init-function)](#review-motor0_pwm_init-function)
+
+[26.9.4 Review motor0_set_pwm_dc Function
+[269](#review-motor0_set_pwm_dc-function)](#review-motor0_set_pwm_dc-function)
+
+[26.9.5 Review motor0_set_pwm_count Function
+[270](#review-motor0_set_pwm_count-function)](#review-motor0_set_pwm_count-function)
+
+[26.9.6 Review motor0_set_pwm_count Function
+[271](#review-motor0_set_pwm_count-function-1)](#review-motor0_set_pwm_count-function-1)
+
+[26.10 Sample Applications (Periodic Interrupt)
+[272](#sample-applications-periodic-interrupt)](#sample-applications-periodic-interrupt)
+
+[26.10.1 Overview of Requirements
+[272](#overview-of-requirements-6)](#overview-of-requirements-6)
+
+[26.10.2 Configuring the Timer
+[272](#configuring-the-timer)](#configuring-the-timer)
+
+[26.10.3 Interrupt Configuration
+[275](#interrupt-configuration-1)](#interrupt-configuration-1)
+
+[26.10.4 Processing Timer Interrupts
+[276](#processing-timer-interrupts)](#processing-timer-interrupts)
+
+[27 Serial Communication
+[278](#serial-communication)](#serial-communication)
+
+[27.1 Overview [278](#overview-43)](#overview-43)
+
+[27.2 Parallel Communication Review
+[278](#parallel-communication-review)](#parallel-communication-review)
+
+[27.3 Synchronization and Communication Modes
+[279](#synchronization-and-communication-modes)](#synchronization-and-communication-modes)
+
+[27.3.1 Overview [279](#overview-44)](#overview-44)
+
+[27.3.2 Simplex Communication
+[279](#simplex-communication)](#simplex-communication)
+
+[27.3.3 Half-Duplex Communication
+[280](#half-duplex-communication)](#half-duplex-communication)
+
+[27.3.4 Full-Duplex Communication
+[280](#full-duplex-communication)](#full-duplex-communication)
+
+[27.4 Universal Asynchronous Receiver Transmitter (UART)
+[280](#universal-asynchronous-receiver-transmitter-uart)](#universal-asynchronous-receiver-transmitter-uart)
+
+[27.5 RS-232 [281](#rs-232)](#rs-232)
+
+[27.6 MSPM0G3507 [282](#mspm0g3507)](#mspm0g3507)
+
+[27.6.1 Overview [282](#overview-45)](#overview-45)
+
+[27.6.2 Transmitter Operation
+[282](#transmitter-operation)](#transmitter-operation)
+
+[27.6.3 Receiver Operation
+[284](#receiver-operation)](#receiver-operation)
+
+[27.7 Exploring the CSC202 SDK
+[285](#exploring-the-csc202-sdk-5)](#exploring-the-csc202-sdk-5)
+
+[27.7.1 Overview [285](#overview-46)](#overview-46)
+
+[27.7.2 Overview of Key Functions
+[286](#overview-of-key-functions-4)](#overview-of-key-functions-4)
+
+[27.8 Sample Application (C code)
+[286](#sample-application-c-code-5)](#sample-application-c-code-5)
+
+[28 Serial Peripheral Interface (SPI)
+[288](#serial-peripheral-interface-spi)](#serial-peripheral-interface-spi)
+
+[28.1 Overview [288](#overview-47)](#overview-47)
+
+[28.2 Physical layer [288](#physical-layer)](#physical-layer)
+
+[28.2.1 Signal Names [288](#signal-names)](#signal-names)
+
+[28.2.2 Evolution of SPI Terminology
+[288](#evolution-of-spi-terminology)](#evolution-of-spi-terminology)
+
+[28.3 SPI Architecture [289](#spi-architecture)](#spi-architecture)
+
+[28.3.1 Additional Considerations
+[290](#additional-considerations)](#additional-considerations)
+
+[28.4 SPI Modes [290](#spi-modes)](#spi-modes)
+
+[28.5 SPI Protocol [292](#spi-protocol)](#spi-protocol)
+
+[28.6 MSPM0G3507 [292](#mspm0g3507-1)](#mspm0g3507-1)
+
+[28.7 Sample Application (C code)
+[294](#sample-application-c-code-6)](#sample-application-c-code-6)
+
+[29 Digital-to-Analog Converter (DAC)
+[297](#digital-to-analog-converter-dac)](#digital-to-analog-converter-dac)
+
+[29.1 Overview [297](#overview-48)](#overview-48)
+
+[29.2 DAC Fundamentals [297](#dac-fundamentals)](#dac-fundamentals)
+
+[29.3 MSPM0G3507 DAC [298](#mspm0g3507-dac)](#mspm0g3507-dac)
+
+[29.4 Exploring the CSC202 SDK
+[299](#exploring-the-csc202-sdk-6)](#exploring-the-csc202-sdk-6)
+
+[29.4.1 Overview [299](#overview-49)](#overview-49)
+
+[29.4.2 TBD [299](#tbd)](#tbd)
+
+[29.5 Sample Application (C code)
+[299](#sample-application-c-code-7)](#sample-application-c-code-7)
+
+[30 Ultrasonic Sensor (HC-SR04)
+[300](#ultrasonic-sensor-hc-sr04)](#ultrasonic-sensor-hc-sr04)
+
+[30.1 Overview [300](#overview-50)](#overview-50)
+
+[30.1.1 Key Features and Advantages
+[300](#key-features-and-advantages)](#key-features-and-advantages)
+
+[30.2 Module Specifications and Pins
+[300](#module-specifications-and-pins)](#module-specifications-and-pins)
+
+[30.3 Theory of Operation
+[301](#theory-of-operation-1)](#theory-of-operation-1)
+
+[30.4 Interfacing with the HC-SR04
+[302](#interfacing-with-the-hc-sr04)](#interfacing-with-the-hc-sr04)
+
+[30.4.1 Connecting the Sensor
+[303](#connecting-the-sensor)](#connecting-the-sensor)
+
+[30.4.2 Polling-Based Measurement
+[303](#polling-based-measurement)](#polling-based-measurement)
+
+[30.4.3 Using Edge Detection
+[307](#using-edge-detection)](#using-edge-detection)
+
+[30.5 Improving Measurement Accuracy with Hardware Timers
+[308](#improving-measurement-accuracy-with-hardware-timers)](#improving-measurement-accuracy-with-hardware-timers)
+
+[30.6 MSPM0G3507 Timer Review
+[309](#mspm0g3507-timer-review)](#mspm0g3507-timer-review)
+
+[30.7 Sample Application (C code)
+[310](#sample-application-c-code-8)](#sample-application-c-code-8)
+
+[30.7.1 Overview [310](#overview-51)](#overview-51)
+
+[30.7.2 Measurement Strategy
+[310](#measurement-strategy)](#measurement-strategy)
+
+[30.7.3 Initializing Timer A0 and the IOMUX
+[311](#initializing-timer-a0-and-the-iomux)](#initializing-timer-a0-and-the-iomux)
+
+[30.7.4 Configuring the Timer
+[312](#configuring-the-timer-1)](#configuring-the-timer-1)
+
+[30.7.5 Trigger Generation
+[315](#trigger-generation)](#trigger-generation)
+
+[30.7.6 Configuring Timer Interrupts
+[317](#configuring-timer-interrupts)](#configuring-timer-interrupts)
+
+[30.7.7 Processing Timer Interrupts
+[318](#processing-timer-interrupts-1)](#processing-timer-interrupts-1)
+
+[30.7.8 Main Application Loop
+[320](#main-application-loop)](#main-application-loop)
+
+[31 Appendix A: MSPM0G3507 Pin Function
+[322](#appendix-a-mspm0g3507-pin-function)](#appendix-a-mspm0g3507-pin-function)
+
+[32 Appendix B: Coding Best Practices
+[323](#appendix-b-coding-best-practices)](#appendix-b-coding-best-practices)
+
+[32.1 Overview [323](#overview-53)](#overview-53)
+
+[32.2 Project Organization
+[323](#project-organization)](#project-organization)
+
+[32.3 Design Partitioning & Abstraction
+[324](#design-partitioning-abstraction)](#design-partitioning-abstraction)
+
+[32.4 Naming Conventions
+[325](#naming-conventions)](#naming-conventions)
+
+[32.4.1 Capitalization Styles
+[325](#capitalization-styles)](#capitalization-styles)
+
+[32.4.2 Additional Naming Guidelines
+[325](#additional-naming-guidelines)](#additional-naming-guidelines)
+
+[32.5 Documentation [326](#documentation)](#documentation)
+
+[32.5.1 File Comment Block Headers
+[326](#file-comment-block-headers)](#file-comment-block-headers)
+
+[32.5.2 Function Comment Block Headers
+[327](#function-comment-block-headers)](#function-comment-block-headers)
+
+[32.5.3 General Comments [327](#general-comments)](#general-comments)
+
+[32.6 Importing/Including Libraries
+[328](#importingincluding-libraries)](#importingincluding-libraries)
+
+[32.6.1 Circular Dependencies
+[328](#circular-dependencies)](#circular-dependencies)
+
+[32.7 Indentation and Bracket Usage
+[329](#indentation-and-bracket-usage)](#indentation-and-bracket-usage)
+
+[32.8 Whitespace [330](#whitespace)](#whitespace)
+
+[32.9 Maximum Line Length
+[331](#maximum-line-length)](#maximum-line-length)
+
+[32.10 Global variables [332](#global-variables)](#global-variables)
+
+[32.11 Using Constants and Magic Numbers
+[333](#using-constants-and-magic-numbers)](#using-constants-and-magic-numbers)
+
+[33 Appendix C: Git and GitHub
+[334](#appendix-c-git-and-github)](#appendix-c-git-and-github)
+
+[33.1 Software Configuration Management (SCM)
+[334](#software-configuration-management-scm)](#software-configuration-management-scm)
+
+[33.2 Git Introduction [334](#git-introduction)](#git-introduction)
+
+[33.3 Setting Up Git in CCS Theia
+[335](#setting-up-git-in-ccs-theia)](#setting-up-git-in-ccs-theia)
+
+[33.4 Creating a Repository on GitHub
+[338](#creating-a-repository-on-github)](#creating-a-repository-on-github)
+
+[33.5 Connect CCS to Repository on GitHub
+[338](#connect-ccs-to-repository-on-github)](#connect-ccs-to-repository-on-github)
+
+[33.6 Danger of Improper Synchronization
+[340](#danger-of-improper-synchronization)](#danger-of-improper-synchronization)
+
+[33.6.1 Key Configuration Files for CCS Theia Projects
+[340](#key-configuration-files-for-ccs-theia-projects)](#key-configuration-files-for-ccs-theia-projects)
+
+[33.6.2 Be Rigorous About Syncing
+[340](#be-rigorous-about-syncing)](#be-rigorous-about-syncing)
+
+[33.6.3 Never Use Clone [340](#never-use-clone)](#never-use-clone)
+
+[34 Appendix D: Inter-Integrated Circuit (I2C)
+[342](#appendix-d-inter-integrated-circuit-i2c)](#appendix-d-inter-integrated-circuit-i2c)
+
+[34.1 Overview [342](#overview-54)](#overview-54)
+
+[34.2 IIC Modes [342](#iic-modes)](#iic-modes)
+
+[34.3 Physical Layer [343](#physical-layer-1)](#physical-layer-1)
+
+[34.4 I2C Protocol [343](#i2c-protocol)](#i2c-protocol)
+
+[34.5 Sample Application (C code)
+[345](#sample-application-c-code-9)](#sample-application-c-code-9)
+
+[35 Appendix E: Using Transistors
+[346](#appendix-e-using-transistors)](#appendix-e-using-transistors)
+
+[35.1 Overview [346](#overview-55)](#overview-55)
+
+[35.2 Low-Side Switch with NPN Transistor
+[346](#low-side-switch-with-npn-transistor)](#low-side-switch-with-npn-transistor)
+
+[35.3 High-Side Switch with PNP Transistor
+[348](#high-side-switch-with-pnp-transistor)](#high-side-switch-with-pnp-transistor)
+
+[35.4 N-Channel MOSFET [349](#n-channel-mosfet)](#n-channel-mosfet)
+
+[36 Appendix F: Glossary of Terminology
+[351](#appendix-f-glossary-of-terminology)](#appendix-f-glossary-of-terminology)
+

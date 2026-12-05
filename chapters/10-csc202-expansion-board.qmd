@@ -1,0 +1,297 @@
+# CSC202 Expansion Board
+
+## Introduction
+
+This course integrates additional hardware modules using the BoosterPack
+connectors on the MSPM0G3507 LaunchPad. Specifically, we created the
+CSC202 Expansion board for several labs. This board enables rapid
+prototyping and experimentation with I/O peripherals, including LEDs,
+switches, LCD modules, keypads, and communication modules, as shown
+below.
+
+![: CSC202 Expansion
+Protoboard](conversion/media/media/image33.png){alt="A picture of the CSC202 Expansion Protoboard."
+width="5.147238626421697in" height="1.6886570428696412in"}
+
+![: CSC202 Expansion
+Breadboard](conversion/media/media/image34.png){alt="A picture of the CSC202 Expansion Breadboard."
+width="5.502047244094488in" height="3.6068974190726157in"}
+
+Using this expansion board eliminates much of the tedious breadboarding
+usually required, allowing us to concentrate on software development.
+The CSC202 expansion board allows quick connection to the LaunchPad
+through two ribbon cables, effectively linking the expansion board to
+the microcontroller. This setup reduces setup time and minimizes wiring
+errors, making it easier to focus on writing and debugging code. It also
+gives students the foundation to create their own expansion boards,
+enhancing their hardware design skills and understanding.
+
+In addition, the expansion board has low-level functions for setting up
+the microcontroller and streamlining the hardware configuration process.
+These low-level functions are introduced later as we build larger
+software projects.
+
+## Layout
+
+The figure below illustrates the component arrangement on the CSC202
+expansion board.
+
+![: CSC202 Expansion Protoboard
+Layout](conversion/media/media/image35.png){alt="Component Layout for the CSC202 Expansion Protoboard"
+width="5.699386482939633in" height="1.5735509623797026in"}
+
+![: CSC202 Expansion Breadboard
+Layout](conversion/media/media/image36.png){alt="Component Layout for the CSC202 Expansion Breadboard"
+width="5.758620953630796in" height="2.3388681102362203in"}
+
+The components on the CSC202 expansion board are clearly labeled. Note
+the following details:
+
+- The seven-segment displays are labeled DIG0 to DIG3 from left to
+  right.
+
+- The switches are labeled SW1, switch 1 to 4 in the same left-to-right
+  order.
+
+- The LED bar labels each LED from 7 down to 0, left to right. The two
+  right-most LEDs are not used.
+
+- The pushbuttons are labeled PB1 to PB2, left to right.
+
+On the left side of the board, headers labeled J1 to J4 replicate the
+BoosterPack header connectors, allowing the LaunchPad to connect.
+
+NOTE: Pin one on the headers is identified with a square.
+
+On the protoboard, the connectors are reversed relative to the
+breadboard because of the use of ribbon cables. When connecting the
+ribbon cable, ensure that headers with matching Reference Designators
+(REF DES) are connected. For instance, J1 on the LaunchPad should
+connect to J1 on the CSC202 expansion protoboard. Ensure there is no
+twist in the cable.
+
+On the breadboard, the BoosterPack connectors are arranged to allow the
+LaunchPad to sit directly on the breadboard header. Again, ensure that
+J1 on the LaunchPad connects to J1 on the CSC202 expansion board.
+
+## BoosterPack Header Connectors
+
+The figure below shows the detailed pinout and corresponding signals for
+the CSC202 expansion BoosterPack headers.
+
+![: CSC202 Expansion Board
+Connectors](conversion/media/media/image37.png){alt="Pin number and signal assignment for the CSC202 Expansion Board Connectors."
+width="6.544828302712161in" height="2.1640791776027997in"}
+
+The CSC202 expansion BoosterPack header signals are grouped and
+summarized by function in the table below.
+
++-----------------+-----------------+----------------+---------------+
+| Function        | Description     | BoosterPack    | Cortex M0+    |
+|                 |                 | Header-Pin     | Function      |
++=================+=================+================+===============+
+| LED /           | LED-0 / Seg7-A  | J4-38          | PA28          |
+|                 |                 |                |               |
+| Seven-Segment   |                 |                |               |
+| Display         |                 |                |               |
+|                 +-----------------+----------------+---------------+
+|                 | LED1 / Seg7-B   | J4-37          | PA31          |
+|                 +-----------------+----------------+---------------+
+|                 | LED2 / Seg7-C   | J4-36          | PB20          |
+|                 +-----------------+----------------+---------------+
+|                 | LED3 / Seg7-D   | J4-35          | PB13          |
+|                 +-----------------+----------------+---------------+
+|                 | LED4 / Seg7-E   | J4-32          | PA12          |
+|                 +-----------------+----------------+---------------+
+|                 | LED5 / Seg7-F   | J4-31          | PA13          |
+|                 +-----------------+----------------+---------------+
+|                 | LED6 / Seg7-G   | J3-29          | PA16          |
+|                 +-----------------+----------------+---------------+
+|                 | LED7 / Seg7-H   | J3-28          | PA17          |
++-----------------+-----------------+----------------+---------------+
+| Enables         | LED Enable      | J3-26          | PA18          |
+|                 +-----------------+----------------+---------------+
+|                 | DIG3 Enable     | J1-8           | PA27          |
+|                 +-----------------+----------------+---------------+
+|                 | DIG2 Enable     | J1-5           | PA26^\*^      |
+|                 +-----------------+----------------+---------------+
+|                 | DIG1 Enable     | J1-2           | PA25          |
+|                 +-----------------+----------------+---------------+
+|                 | DIG0 Enable     | J1-6           | PB24          |
++-----------------+-----------------+----------------+---------------+
+| Switches /\     | SW1-1           | J3-23          | PB-19         |
+| Pushbuttons     |                 |                |               |
+|                 +-----------------+----------------+---------------+
+|                 | SW1-2           | J3-24          | PA-22         |
+|                 +-----------------+----------------+---------------+
+|                 | SW1-3/PB1       | J3-25          | PB18          |
+|                 +-----------------+----------------+---------------+
+|                 | SW1-4/PB2       | J3-30          | PA15          |
++-----------------+-----------------+----------------+---------------+
+| IIC             | I2C_SCL         | J1-9           | I2C1-SCL      |
+| Communication / |                 |                |               |
+|                 |                 |                |               |
+| LCD Module      |                 |                |               |
+|                 +-----------------+----------------+---------------+
+|                 | I2C_SDA         | J1-10          | I2C1-SDA      |
++-----------------+-----------------+----------------+---------------+
+| Matrix Keypad   | KeyPad-Col0     | J2-19          | PB12          |
+|                 |                 |                |               |
+| 16 Keys, 4x4    |                 |                |               |
+| Matrix          |                 |                |               |
+|                 +-----------------+----------------+---------------+
+|                 | KeyPad-Col1     | J2-18          | PB17          |
+|                 +-----------------+----------------+---------------+
+|                 | KeyPad-Col2     | J2-17          | PB15          |
+|                 +-----------------+----------------+---------------+
+|                 | KeyPad-Col3     | J2-11          | PB16          |
+|                 +-----------------+----------------+---------------+
+|                 | KeyPad-Row0     | J1-3           | PB23          |
+|                 +-----------------+----------------+---------------+
+|                 | KeyPad-Row1     | J1-4           | PA8           |
+|                 +-----------------+----------------+---------------+
+|                 | KeyPad-Row2     | J4-40          | PB4           |
+|                 +-----------------+----------------+---------------+
+|                 | KeyPad-Row3     | J4-39          | PB1           |
++-----------------+-----------------+----------------+---------------+
+| SPI             | SPI_SCLK        | J1-7           | PB9           |
+| Communication   |                 |                |               |
+|                 +-----------------+----------------+---------------+
+|                 | SPI_MOSI        | J2-15          | PB8           |
+|                 +-----------------+----------------+---------------+
+|                 | SPI_MISO        | J2-14          | PB7           |
+|                 +-----------------+----------------+---------------+
+|                 | SPI_CS0         | J2-13          | PB6           |
+|                 +-----------------+----------------+---------------+
+|                 | SPI_CS2         | J2-12          | PB0           |
++-----------------+-----------------+----------------+---------------+
+
+: Table 10.1: CSC202 BoosterPack Connector Assignments
+
+^\*^By default, J18 is installed, routing OPA0_IN0+ for the light sensor
+circuit to the BoosterPack connector. Therefore, to use PA26 for DIG2
+Enable, jumper J18 must be removed.
+
+## Keypad Connector header
+
+The Expansion board features an 8-pin header specifically designed for
+interfacing with a 4x4 matrix keypad. This configuration allows users to
+easily integrate a keypad into their projects, providing a user-friendly
+interface that facilitates straightforward data entry and navigation
+through predefined options.
+
+The 4x4 matrix keypad consists of 16 individual keys arranged in a grid,
+effectively minimizing the number of pins required to connect to the
+microcontroller. Each key press is registered through a combination of
+row and column signals using a matrix design. The 8-pin header on the
+Expansion board is strategically configured to connect these rows and
+columns, enabling efficient communication between the keypad and the
+MSPM0G3507 microcontroller.
+
+For more details on interfacing external devices, please refer to the
+sections \"Interfacing to Output Devices\" and \"Interfacing to Input
+Devices.\"
+
+The figure below illustrates the pin definitions associated with this
+8-pin header, which follows the standard pin configuration commonly used
+in commercially available 4x4 matrix keypads. This design allows the
+keypad to be connected directly to the header.
+
+![: Header/Connector Signal Assignment for 4x4 Matrix
+Keypad](conversion/media/media/image38.png){alt="A picture of the Header/Connector Signal Assignment for 4x4 Matrix Keypad "
+width="3.667178477690289in" height="2.2190594925634297in"}
+
+While this 8-pin header is intended for interfacing with a 4x4 matrix
+keypad, note that these pins can be reconfigured in software to enable
+additional functionality.
+
+## IIC Connector header
+
+The Expansion board is also equipped with a 4-pin I2C header designed
+for interfacing with I2C devices, such as the popular 1602 LCD I2C
+module. This header enables users to easily connect I2C-compatible
+components to their microcontroller projects, facilitating communication
+and control.
+
+The I2C (Inter-Integrated Circuit) protocol allows multiple devices to
+be connected on the same bus using just two data lines---SDA (Serial
+Data Line) and SCL (Serial Clock Line). The 4-pin I2C header on the
+Expansion board provides the necessary connections for these signals and
+a power pin (VCC) to supply the connected device. This streamlined setup
+simplifies adding peripherals, enabling users to enhance their
+applications with displays, sensors, and other I2C-compatible devices.
+
+Refer to Appendix D for additional information on the I2C serial
+interface for interfacing with I2C devices.
+
+The figure below shows the pin definitions for the 4-pin I2C header.
+This header adheres to the standard I2C device pin configuration,
+ensuring compatibility and ease of use across various applications.
+
+The figure below shows the pin definitions for this 4-pin header. This
+design allows the I2C bus to be connected directly to external devices.
+
+![: I2C Header Signal
+Assignment](conversion/media/media/image39.png){alt="I2C Header pinout Pin 1 is GND Pin 2 is 5 VDC Pin 3 is SDA PIn 4 is SCL"
+width="2.7399660979877516in" height="1.6564807524059493in"}
+
+While this 4-pin header is intended for interfacing with any I2C device,
+note that these pins can be reconfigured in software to enable
+additional functionality.
+
+## SPI Connector header
+
+The Expansion board also has a 4-pin SPI header for interfacing with SPI
+devices, such as flash memory modules and sensors. This header lets
+users easily connect SPI-compatible components to their microcontroller
+projects, facilitating high-speed communication and control.
+
+The SPI (Serial Peripheral Interface) protocol allows multiple devices
+to be connected using four key signals: MOSI (Master Out, Slave In),
+MISO (Master In, Slave Out), SCK (Serial Clock), and a chip select (CS)
+line. The 4-pin SPI header on the Expansion board provides the necessary
+connections for these signals, allowing for efficient data transfer
+between the microcontroller and connected devices. This streamlined
+setup simplifies adding peripherals, enabling users to enhance their
+applications with high-speed data interfaces.
+
+For additional information on interfacing SPI devices, you can refer to
+Appendix D for more details on the SPI serial interface.
+
+The figure below illustrates the pin definitions associated with the
+4-pin SPI header. This header adheres to the standard pin configuration
+commonly used for SPI devices, ensuring compatibility and ease of use in
+various applications. This design allows the SPI bus to be connected
+directly to external devices.
+
+![Figure 34: SPI Header Signal
+Assignment](conversion/media/media/image40.png){alt="SPI Header pinout Pin 1 is SCLK Pin 2 is MOSI Pin 3 is MISO PIn 4 is CS"
+width="2.656715879265092in" height="1.3735400262467192in"}
+
+While this 4-pin header is intended for interfacing with any SPI device,
+note that these pins can be reconfigured in software to enable
+additional functionality.
+
+## Notes on Handling
+
+The boards provide a more robust design than a breadboard. However, the
+circuits were not designed for excessive use or abuse. Therefore, to
+prevent damage to the hardware:
+
+- Always disconnect the USB cable from the LaunchPad before connecting
+  or disconnecting the expansion board.
+
+- When attaching the ribbon cables, ensure they are properly oriented
+  and that the connectors are securely seated on both boards.
+
+- After applying the power, ensure the power LED is illuminated. If it
+  does not illuminate, recheck the ribbon cable connection.
+
+- When disconnecting the ribbon cables, do not pull them on. Instead,
+  rock one connector at a time until the connector slides off.
+
+- Do not pull or push on the exposed wires.
+
+Please ask for assistance if you are unsure how to connect the ribbon
+cables between the LaunchPad and the CSC202 Expansion Board.
+

@@ -1,0 +1,1567 @@
+# Timers
+
+## Overview
+
+Hardware timers are crucial in executing time-sensitive operations
+within embedded systems and microcontroller programming. A hardware
+timer, also called a counter, is a specialized module in a
+microcontroller that counts clock pulses, measures time intervals, and
+generates precise timing signals. These timers are fundamental
+components for tasks that require accurate timing, such as generating
+delays, producing PWM signals, and measuring event duration.
+
+A hardware timer consists of a counter register that increments or
+decrements based on the system clock or an external clock source. The
+way the hardware timer uses that counter depends on its operating mode.
+
+The first mode, known as Capture Mode, is used to measure an event. When
+an event occurs, the current value of the counter is captured. This is
+analogous to using a stopwatch to time a runner in a race. When the race
+starts, the stopwatch starts. When the runner passes the finish line,
+the stopwatch is stopped, and the time is recorded, thereby measuring
+the time elapsed.
+
+The second mode, known as Compare Mode, involves comparing the counter's
+value with a predefined value and toggling an output pin or generating
+an interrupt when a match occurs. It\'s commonly used for generating PWM
+signals, which are essential for controlling motors, LEDs, and other
+actuators. This is analogous to using a timer. You set the timer to some
+future time. When it becomes that time, the alarm goes off.
+
+Understanding and leveraging hardware timers in one of these two modes
+enables you to perform time-critical tasks with precision and
+reliability. In the next sections, we will explore these modes in
+greater detail, exploring their configurations and practical
+applications.
+
+## Understanding the Basics
+
+We have already seen a simplified timer in the SysTick module. This
+module is tightly coupled to the ARM core that comes with it. Since
+timers are critical to embedded systems, Texas Instruments has added
+more complex timing modules to the MSPM0+ microcontroller. The TI MSPM0+
+microcontroller includes two types of timers: general-purpose timers
+(TIMG) and advanced control timers (TIMA). Both types of timers include
+many common features that can be used for a variety of functions, such
+as measuring the input signal edge and period (capture mode) or
+generating output waveforms (compare mode output) like PWMs. It is
+important to consult the device-specific data sheet to check which TIMx
+instances are available on your device.
+
+In this course, we use the MSPM0G3507 microcontroller, which has two
+advanced control timers named TIMA0 and TIMA1. Additionally, the
+MSPM0G3507 has five general-purpose timers named TIMG0, TIMG6, TIMG7,
+TIMG8, and TIMG12.
+
+When referring to the timers, it is important to note that TI uses
+"TIMx" to refer to both the TIMG and TIMA modules, \"TIMA\" to refer
+specifically to TIMA modules, and \"TIMG\" to refer specifically to TIMG
+modules. For this course, we will maintain this nomenclature.
+
+## TIMG Modules
+
+The TIMG modules in the MSPM0G3507 offer flexible timing capabilities.
+Below is a block diagram of a typical TIMG module to help visualize its
+architecture and components.
+
+![: TIMG Functional Block
+Diagram](conversion/media/media/image178.png){alt="A Functional Block Diagram of TIMG timer."
+width="6.269937664041994in" height="3.8773873578302713in"}
+
+While the block diagram may initially look complex, we can use it to
+identify key features and note distinctions between the different TIMG
+modules.
+
+Load Register and Counter
+
+Similar to the SysTick module, each TIMG module includes a load register
+and a counter. The load register sets the counter\'s initial value,
+which can be used to generate precise timing intervals.
+
+Counter Size
+
+All TIMG counters, except TIMG12, are 16-bit counters. This means that
+the load register and counter are both 16-bit.
+
+TIMG12 is a 32-bit counter with a 32-bit load register, allowing for
+longer timing intervals and greater precision.
+
+Counting Modes
+
+Unlike the SysTick module, which only counts down, the TIMG modules
+support multiple modes: Up Counting, Down Counting, and Up-Down
+Counting.
+
+Clock Sources and Prescaler
+
+TIMG modules offer more clock flexibility than the SysTick module. They
+can select from multiple clock sources: BUSCLK, MFCLK, or LFCLK. An
+8-bit programmable prescaler also divides the selected clock frequency,
+providing precise control over the timing intervals.
+
+All TIMG counters, except TIMG12, support the prescaler feature.
+
+The BUSCLK clock sources depend on the timer\'s power domain. Therefore,
+verify the power domain and clock routed into the timer module as
+BUSCLK.
+
+Output Compare and Input Capture
+
+TIMG modules support both output compare and input capture
+functionalities. As mentioned earlier, the Output Compare mode involves
+comparing the counter's value with a predefined value, toggling an
+output pin, or generating an interrupt when a match occurs. This is
+useful for generating PWM signals or triggering periodic events.
+
+On the other hand, the Input Capture mode captures the counter's value
+when an external event occurs, like using a stopwatch to measure the
+duration of an event. This is useful for measuring an input signal\'s
+pulse width or frequency.
+
+Multiple Channels
+
+All the TIMG modules offer two independent channels named TIMGx_C0 and
+TIMGx_C1. Here, the \"x\" in the name refers to the TIMG number. Each
+channel has its Capture/Compare register, meaning each TIMG can support
+timing two different events. However, both Capture/Compare registers and
+outputs share the same counter.
+
+When using a capture/compare pin (CCP) as an input or output, configure
+the pin control management register (PINCMx) for the appropriate TIMx
+CCP function.
+
+Trigger and Event Control
+
+All the TIMG modules offer a wide range of event-generation processes to
+handle complex timing applications and generate an interrupt to the CPU
+core.
+
+## TIMA Modules
+
+The TIMA modules in the MSPM0G3507 offer flexible timing capabilities
+similar to the TIMG modules but with a few additional features. Below is
+a block diagram of a typical TIMA module to help visualize its
+architecture and components.
+
+![: TIMA Functional Block
+Diagram](conversion/media/media/image179.png){alt="A Functional Block Diagram of TIMA timer."
+width="6.2962959317585305in" height="5.871165791776028in"}
+
+At first glance, the TIMA block diagram resembles the TIMG block diagram
+but includes a few additional features. We will not repeat the similar
+observations made in the TIMG block diagram, but instead focus on the
+differences.
+
+Counter Size
+
+All TIMA counters are 16-bit counters. This means that both the load
+register and the counter are 16-bit. Unlike TIMG, there is no 32-bit
+timer option.
+
+Multiple Channels
+
+All the TIMA modules offer multiple independent channels. TIMA0 offers
+four independent channels. In addition, TIMA0 supports complementary PWM
+output for a total of 8 PWMs. Complementary PWM output is primarily used
+in motor control and power conversion applications. It involves
+generating two PWM signals that are inverses of each other, meaning when
+one signal is high, the other is low, and vice versa. TIMA1, on the
+other hand, offers two independent channels with complementary PWM
+output for a total of 4 PWMs.
+
+Fault and Debug Handling Mechanisms
+
+Exclusive to TIMA, internal and external fault inputs can be used to
+control the generation of PWM signals. These inputs indicate a fault in
+the system to internal or external circuitry. This allows the hardware
+to respond quickly to an external fault, optionally signaling an
+interrupt for software correction while keeping the output signals safe.
+
+## Timer Module Reset and Power Control
+
+### TI SDK
+
+Before working directly with the Timer registers, it is important to
+understand that all register definitions, bit fields, and symbolic
+constants used in this section are provided by the TI MSPM0 Software
+Development Kit (SDK). The SDK includes the device header files and
+hardware abstraction structures that map directly onto the peripheral
+memory space.
+
+In particular, the Timer module registers are accessed through the
+hardware structure defined in:
+
+SDK ./source/ti/devices/msp/peripheral/hw_gtimer.h
+
+This file contains the register overlays, bit masks, and definitions
+used throughout the Timer configuration process. You should familiarize
+yourself with this file, as it defines the interface between the C code
+and the physical Timer hardware.
+
+### Timer Module Reset
+
+Like all other modules with the MSPM0G3507, we must reset and activate
+the timer using the RSTCTL and PWREN registers. The MSPM0G3507 has
+several Timer Modules, each with its own RSTCTL and PWREN registers, so
+it is important that you access the correct module's register.
+
+The first step is to reset and activate the Timer modules at the start
+of our project. The reset should only be done once. We refer to the
+RSTCTL register shown below.
+
+![: RSTCTL Register within the TIMx
+Module](conversion/media/media/image72.png){alt="The bit definition for the MSPM)G3507 RSTCTL register."
+width="5.297001312335958in" height="2.0552154418197723in"}
+
+For the reset operation, bits 31-24 of the RSTCLR are the unlock key and
+must be 0xB1. The RESETSTKYCLR bit (bit 1) clears the RESETSTKY bit in
+the STAT register, indicating whether the port has been reset. Setting
+bit 0 will perform the reset operation. The code to reset the two ports
+is shown below.
+
+![Listing 26.1: Code Example to Reset the TIMx
+Module](conversion/media/media/image73.png){alt="A screen shot of a computer program Description automatically generated"
+width="4.019263998250219in" height="1.257668416447944in"}
+
+### Timer Module Enable
+
+The next step is to activate the module using the PWREN register (shown
+below) in the specified Timer module.
+
+![: PWEN Register within the TIMx
+Module](conversion/media/media/image74.png){alt="The bit definition for the MSPM)G3507 PWEN register."
+width="5.24747375328084in" height="1.9386504811898513in"}
+
+To activate the ports, bits 31-24 of the PWREN are the unlock key and
+must be 0x26. Setting bit 0 applies power to the port, and then we wait
+about 24 bus cycles.
+
+![Listing 26.2: Code Example to Activate the TIMA0
+Module](conversion/media/media/image180.png){width="3.9392213473315834in"
+height="1.0079997812773402in"}
+
+At this point, we are ready to start configuring the TIMx Module. The
+next step is to configure the timer clock source, counting mode, and
+capture/compare functionality, which together define how the timer will
+generate time bases, PWM signals, or measurement events.
+
+## Input Capture Mode
+
+### **Overview: Capture/Compare Block**
+
+The MSPM0G3507\'s Capture/Compare (CC) block is a versatile component
+that can handle both capture and compare events. This block is found in
+the TIMG and TIMA modules, with TIMG supporting up to 2 capture/compare
+blocks and TIMA supporting up to 4. Additionally, TIMA provides 2 extra
+blocks for comparing events from internal signals. This configuration
+allows the microcontroller to simultaneously handle multiple capture and
+compare tasks, using external or internal signals.
+
+In this section, we'll focus specifically on Capture Mode. Capture mode
+allows you to measure and record time intervals between external
+events---this is especially useful when you need to track the timing of
+an event or measure something like the frequency of an input signal.
+
+### **Capture Mode Analogy**
+
+To understand how Capture Mode works, imagine you\'re timing a race with
+a stopwatch. The race starts, and you start the stopwatch when the first
+runner crosses the starting line. You stop the stopwatch when the same
+runner crosses the finish line. The stopwatch now shows you two times:
+
+- The time at the start of the race (when you started the stopwatch).
+
+- The time at the finish line (when you stopped the stopwatch).
+
+The difference between these two times is the total duration of the
+race.
+
+The timer\'s Capture Mode works similarly. It continuously counts time,
+and when a specified event (like a rising or falling edge) occurs, the
+current time (or timer value) is captured and stored. This captured
+value represents the exact time at which the event took place. By
+comparing two captured times, you can calculate the time interval
+between them---just like calculating the difference between the start
+and stop times on a stopwatch.
+
+### **How the Capture Mode Works**
+
+In Input Capture Mode, the timer on the MSPM0G3507 is first configured.
+This includes selecting and configuring the clock divider and prescaler
+to generate the timer module clock (TIMCLK). The TIMCLK period
+determines the timer\'s resolution, which means how accurately time
+intervals can be measured.
+
+Input Capture Mode is selected when the TIMx.CCCTL_xy\[0/1\].COC bit is
+set to 1. In this mode, the timer\'s counter may count up (CCU), down
+(CCD), or both.
+
+The counter's range is between 0 (minimum value) and TIMx.LOAD (maximum
+value). The TIMx.LOAD register is used to load a value into the counter,
+and it can also trigger an event that loads the current counter value
+into the capture register.
+
+The Capture/Compare Control registers (TIMx.CCCTL_xy\[0/1\]) are used to
+configure the behavior of the Capture/Compare block. These registers
+define which type of event will trigger the capture, such as a rising
+edge, falling edge, or both. They also control the conditions under
+which the capture event occurs, such as whether the counter can continue
+running or reset after capturing the value.
+
+In addition, the Counter Control register (TIMx.CTRCTL) manages the
+timer\'s behavior during capture events. It determines whether the
+counter should be stopped, started, or reset and ensures the capture
+event is triggered under the correct conditions.
+
+When a specific event, such as a rising or falling edge, occurs on an
+input pin, the current value of the timer's counter is \"captured\" and
+stored in one of the capture registers (TIMx.CC_xy\[0/1\]). While the
+timer continues to operate normally, it pauses to record the counter
+value at the moment of the specified event. This captured value serves
+as an accurate timestamp for the event. You can then use this value to
+calculate time intervals between multiple events.
+
+The MSPM0G3507 timers also have input filtering options on the input
+signals. The Input Filter Control register (TIMx.IFCTL_xy\[0/1\])
+controls the input filter and signal inversion. This ensures that the
+signal triggering the capture event is clean and noise-free. Filtering
+may be necessary in noisy environments to avoid false triggers and
+capture only valid events.
+
+## Output Compare Mode
+
+### Overview
+
+In Compare Mode, the MSPM0G3507 timer generates events or outputs
+signals based on the timer\'s current counter value and a predefined
+comparison value. This mode generates events or PWM (Pulse Width
+Modulation) output signals at specific intervals, like setting an alarm
+clock. The timer continually tracks time, comparing the current time
+with a preset time. When the two times match, an event occurs---like the
+alarm going off when the set time is reached.
+
+In this analogy, the timer\'s counter is like the ticking clock,
+continuously running. The comparison value is set to a specific time
+(like the alarm time on a clock), and the timer compares the current
+time to this value. When they match, the alarm (or, in this case, an
+event or PWM signal) is triggered.
+
+### **Theory of Operation**
+
+In Output Compare Mode, the timer on the MSPM0G3507 is first configured
+by selecting the clock divider and prescaler to generate the timer
+module clock (TIMCLK). The period of TIMCLK determines the timer\'s
+resolution, defining how precisely time intervals can be measured. After
+configuration, the timer's counter operates in one of three modes:
+counting up, counting down, or bidirectional (up and down). The
+counter\'s range is from 0 (minimum value) to the value specified in the
+TIMx.LOAD register, which sets the maximum count.
+
+The TIMx.LOAD register serves multiple purposes. It defines the
+counter\'s upper limit and can trigger an event to load the current
+counter value into a capture register.
+
+To enable Compare Mode, the TIMx.CCCTL_xy\[0/1\].COC bit is set to 0. In
+this mode, the timer continuously compares its counter value with a
+preset value stored in the TIMx.CC_xy\[0/1\] register. When the counter
+value matches this preset value, a compare event occurs. The CCACT_xy
+determines the behavior during this event \[0/1\] register, which allows
+the user to define specific actions such as:
+
+- Toggling the output signal
+
+- Setting the output signal high
+
+- Setting the output signal low
+
+The OCTL register further controls the output behavior of the
+Compare/Compare block. It enables users to define the initial value of
+the output signal, select its source, and apply inversion if necessary.
+This flexibility is crucial for applications like PWM signal generation,
+where precise control over the signal\'s timing and shape is required.
+
+In addition to primary compare events, the MSPM0G3507 supports secondary
+compare events. These events, such as CC2U (compare up) and CC2D
+(compare down), can be triggered by another Capture/Compare block within
+the same timer instance. This feature enables the generation of more
+complex signals, such as PWM outputs with higher frequencies and
+adjustable resolutions. For example, in bidirectional counting mode,
+secondary compare events can generate PWM signals with twice the
+frequency but half the resolution. This can benefit applications
+requiring fine-grained control over timing.
+
+## Timer Interrupts
+
+### **Overview**
+
+The timer modules in the MSPM0G3507 microcontroller provide robust
+interrupt support, enabling efficient responses to various timer-related
+events. Timer interrupts are crucial for real-time control and ensure
+precise timing in embedded applications. This section focuses on the
+TIMx module\'s CPU interrupts and associated interrupt sources.
+
+The timer interrupts indicate to the microcontroller when specific
+events occur within the timer module. These interrupts facilitate tasks
+such as measuring elapsed time, generating precise output signals, and
+reacting to input changes without constant polling. This event-driven
+approach improves system efficiency and reduces processor load, making
+it fundamental to real-time embedded systems.
+
+In the MSPM0G3507, the TIMx module is an event publisher, generating
+events that trigger actions or notify other system parts, such as the
+CPU subsystem.
+
+### **Interrupt Types in the Timer**
+
+The TIMx module supports multiple interrupt sources, each corresponding
+to specific events within the timer. These include:
+
+Zero Event Interrupt (Z)
+
+- Triggered when the timer counter reaches zero.
+
+- In countdown mode, this interrupt indicates the end of a counting
+  cycle.
+
+- In count-up mode, it marks the beginning of a counting cycle.
+
+Load Event Interrupt (L)
+
+- Occurs when the timer counter is reloaded with a predefined value.
+
+- In count-up mode, this typically indicates the end of a counting
+  cycle.
+
+- In countdown mode, it signifies the start of a new counting cycle.
+
+Capture or Compare Down Event (CCD)
+
+- Triggered when the counter matches a predefined value while counting
+  down.
+
+- Specific to capture/compare channels (e.g., CCD0, CCD1, etc.).
+
+- Often used in input capture mode for measuring pulse widths or
+  external signal timing.
+
+Capture or Compare Up Event (CCU)
+
+- Like CCD events, it occurs when the counter matches a predefined value
+  while counting up.
+
+- Also linked to capture/compare channels (e.g., CCU0, CCU1, etc.).
+
+- Used in generating precise output signals or monitoring signal
+  thresholds.
+
+Trigger Overflow Interrupt (TOV)
+
+- Set when a trigger event is generated while the associated trigger
+  channel is already active.
+
+- Useful for detecting overflows in applications requiring precise
+  synchronization or trigger-based actions.
+
+### **Interrupt Configuration**
+
+Like other modules in the device, the timer module in the MSPM0G3507
+uses a standardized interrupt format register structure, as shown below.
+
+![: Illustration of Timer Interrupt
+Registers](conversion/media/media/image181.png){alt="A diagram of a mask Description automatically generated"
+width="4.056943350831146in" height="1.7012992125984252in"}
+
+This structure ensures consistency and simplifies interrupt management
+across different modules.
+
+[Interrupt Mask (IMASK) Register]{.underline}
+
+The IMASK register allows each interrupt source to be individually
+unmasked. When unmasked, an interrupt source can pass its event to
+subsequent stages.
+
+[Raw Interrupt Status (RIS) Register]{.underline}
+
+Raw interrupt events are captured in the RIS (Raw Interrupt Status)
+register, regardless of whether they are masked. This allows developers
+to monitor all event sources.
+
+[Masked Interrupt Status (MIS) Register]{.underline}
+
+Unmasked events in the IMASK register are passed to the MIS (Masked
+Interrupt Status) register, which provides the final filtered view of
+the CPU\'s active interrupts.
+
+In the Interrupt Service Routine (ISR), the specific interrupt source
+can be identified by reading the Interrupt Index (IIDX) register, which
+provides a unique identifier for the active interrupt. Alternatively,
+the ISR can read the MIS register, which allows developers to configure,
+prioritize, and handle interrupt events effectively.
+
+## Revisiting PWM Using the Timer Module
+
+### Overview
+
+In the previous sections, we used Pulse-Width Modulation (PWM) to
+control several different devices, including DC motors, servomotors, and
+audio buzzers. During those chapters, the focus was on understanding PWM
+applications and how changes in duty cycle or frequency affected the
+external device\'s behavior. To keep the examples simple and focused on
+the application, the timer configuration details were intentionally
+hidden behind a set of helper functions.
+
+For example, when controlling a DC motor, we used functions such as
+motor0_pwm_init(), motor0_set_pwm_dc(), and motor0_pwm_enable() without
+examining how those functions generated the PWM waveform. At the time,
+this allowed us to focus on motor control concepts rather than the
+details of the Timer module.
+
+Now that we have completed our study of the Timer module, we can revisit
+those same functions and examine how they were implemented. This
+provides an opportunity to connect the PWM concepts introduced earlier
+with the timer hardware that ultimately generates the waveform.
+
+One of the most important lessons of embedded systems development is
+that high-level functions are often built from lower-level peripheral
+configurations. A function such as motor0_set_pwm_dc() may appear simple
+from the application\'s perspective, but internally it must manipulate
+timer registers, configure output compare functionality, and route timer
+outputs through the IOMUX to the appropriate device pin.
+
+In this section, we will perform a detailed review of the PWM helper
+functions introduced earlier. Rather than treating them as black boxes,
+we will examine how each function interacts with the Timer A0 peripheral
+and how those interactions produce a PWM signal.
+
+As we examine each function, pay particular attention to how the timer
+clock, counter, load register, compare register, and output compare
+actions work together. More importantly, you should be able to create
+your own helper functions using the Timer module rather than relying
+solely on pre-written library functions.
+
+### Review motor0_init Function
+
+Before generating a PWM signal, we must first establish the electrical
+interface between the MSPM0G3507 and the L293D motor driver. Recall from
+the DC motor section that the L293D uses three control inputs when
+operating a DC motor:
+
+- An Enable input that determines whether the motor driver is active.
+
+- Two Direction inputs that determine the direction of motor rotation.
+
+The motor0_init() function is designed with the assumption that a L293D
+motor driver IC is used. Therefore, this function configures the
+microcontroller pins used to drive these three control signals and is
+shown below.
+
+void motor0_init(void)
+
+{
+
+  // Set PA28 (LD0) for TIMA0_C3
+
+  IOMUX-\>SECCFG.PINCM\[LED0_IOMUX\] = IOMUX_PINCM3_PF_TIMA0_CCP3 \|
+
+                                    IOMUX_PINCM_PC_CONNECTED;
+
+  // Set PA31 (LD1) for output
+
+  IOMUX-\>SECCFG.PINCM\[LED1_IOMUX\] = PINCM_GPIO_PIN_FUNC \|
+
+                                    IOMUX_PINCM_PC_CONNECTED;
+
+  GPIOA-\>DOESET31_0 = LED1_MASK;
+
+  // Set PB20 (LD2) for output
+
+  IOMUX-\>SECCFG.PINCM\[LED2_IOMUX\] = PINCM_GPIO_PIN_FUNC \|
+
+                                    IOMUX_PINCM_PC_CONNECTED;
+
+  GPIOA-\>DOESET31_0 = LED2_MASK;
+
+} /\* motor0_init \*/
+
+Listing 26.3: Code for the motor0_init Function from the CSC202 SDK
+
+The first configuration repurposes LED0 (PA28) to be driven by Timer A0
+Channel 3, as shown below in the IOMUX mode.
+
+![](conversion/media/media/image182.png){width="7.0in"
+height="0.34652777777777777in"}
+
+Rather than functioning as a GPIO output, PA28 now becomes a
+timer-controlled output. This signal is connected to the Enable input of
+the L293D motor driver. As a result, the PWM waveform generated by Timer
+A0 directly controls the percentage of time that the motor driver is
+enabled, which in turn controls the average voltage applied to the
+motor.
+
+The remaining two pins are configured as ordinary GPIO outputs to
+control the L293D\'s direction pins. These pins are connected to the two
+direction inputs of the L293D. Unlike the Enable input, the direction
+inputs do not require PWM operation. They simply determine the polarity
+applied to the motor and therefore the direction of rotation.
+Consequently, GPIO outputs are sufficient.
+
+If the motor driver IC were not used, then these two pins would not need
+to be configured.
+
+### Review motor0_pwm_init Function
+
+The motor0_pwm_init() function performs the complete configuration of
+Timer A0 for PWM generation. Recall from Chapter 22 that this function
+was used to initialize the PWM signal that controlled the speed of the
+DC motor. At that time, the timer details were hidden to focus on the
+motor-control concepts. Now that we have completed a detailed study of
+the Timer module, we can examine exactly how the PWM signal was created.
+
+This function can be understood by decomposing into five logical parts:
+
+1\. Timer Module Reset & Enable
+
+2\. Clock configuration
+
+3\. Timer operating mode
+
+4\. Channel configuration
+
+5\. Output Compare behavior (PWM)
+
+The complete configuration of Timer A0 is shown in the listing below.
+However, each part is discussed in the subsections that follow.
+
+void motor0_pwm_init(uint32_t load_value, uint32_t compare_value)
+
+{
+
+  // \-\-\-\-\-\-\-\-\-\-\-\-\-\-\-- MODULE RESET AND ENABLE
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+
+  // Reset TIMA0
+
+  TIMA0-\>GPRCM.RSTCTL = (GPTIMER_RSTCTL_KEY_UNLOCK_W \|
+
+        GPTIMER_RSTCTL_RESETSTKYCLR_CLR \|
+GPTIMER_RSTCTL_RESETASSERT_ASSERT);
+
+  // Enable power to TIMA0
+
+  TIMA0-\>GPRCM.PWREN = (GPTIMER_PWREN_KEY_UNLOCK_W \|
+
+        GPTIMER_PWREN_ENABLE_ENABLE);
+
+  clock_delay(24);
+
+  // \-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-- CLOCK CONFIGURATION
+ \-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+
+  TIMA0-\>CLKSEL = (GPTIMER_CLKSEL_BUSCLK_SEL_ENABLE \|
+
+        GPTIMER_CLKSEL_MFCLK_SEL_DISABLE \|
+GPTIMER_CLKSEL_LFCLK_SEL_DISABLE);
+
+  TIMA0-\>CLKDIV = GPTIMER_CLKDIV_RATIO_DIV_BY_8;
+
+  // Set the pre-scale count value that divides selected clock by PCNT+1
+
+  // TimerClock = BusCock / (DIVIDER \* (PRESCALER))
+
+  // 200,000 Hz = 40,000,000 Hz / (8 \* (24 + 1))
+
+  TIMA0-\>COMMONREGS.CPS = GPTIMER_CPS_PCNT_MASK & 0x18;
+
+  // Enable the clock
+
+  TIMA0-\>COMMONREGS.CCLKCTL = GPTIMER_CCLKCTL_CLKEN_ENABLED;
+
+  // \-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-- TIMER OPERATING MODE
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+
+  // When enabled, the counter is 0, the counter counts up, and repeats
+
+  TIMA0-\>COUNTERREGS.CTRCTL = (GPTIMER_CTRCTL_CVAE_ZEROVAL \|
+
+        GPTIMER_CTRCTL_PLEN_DISABLED \|
+GPTIMER_CTRCTL_SLZERCNEZ_DISABLED \|
+
+        GPTIMER_CTRCTL_CM_UP \| GPTIMER_CTRCTL_REPEAT_REPEAT_1);        
+         
+
+  // Set timer reload value
+
+  TIMA0-\>COUNTERREGS.LOAD = GPTIMER_LOAD_LD_MASK & (load_value - 1);
+
+  // Set timer compare value
+
+  TIMA0-\>COUNTERREGS.CC_23\[1\] = GPTIMER_CC_23_CCVAL_MASK &
+compare_value;
+
+  // \-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-- CHANNEL CONFIGURATION
+ \-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+
+  // Set TIMA0_C3 as output
+
+  TIMA0-\>COMMONREGS.CCPD =(GPTIMER_CCPD_C0CCP3_OUTPUT \|
+
+         GPTIMER_CCPD_C0CCP2_INPUT \| GPTIMER_CCPD_C0CCP1_INPUT \|  
+
+         GPTIMER_CCPD_C0CCP0_INPUT);
+
+  // No interrupt is required
+
+  TIMA0-\>CPU_INT.IMASK = (GPTIMER_CPU_INT_IMASK_Z_CLR \|
+
+        GPTIMER_CPU_INT_IMASK_L_CLR \| GPTIMER_CPU_INT_IMASK_CCD0_CLR \|
+
+        GPTIMER_CPU_INT_IMASK_CCD1_CLR \| GPTIMER_CPU_INT_IMASK_CCU0_CLR
+\|
+
+        GPTIMER_CPU_INT_IMASK_CCU1_CLR \| GPTIMER_CPU_INT_IMASK_F_CLR \|
+
+        GPTIMER_CPU_INT_IMASK_TOV_CLR \| GPTIMER_CPU_INT_IMASK_DC_CLR \|
+
+        GPTIMER_CPU_INT_IMASK_QEIERR_CLR \|
+GPTIMER_CPU_INT_IMASK_CCD2_CLR \|
+
+        GPTIMER_CPU_INT_IMASK_CCD3_CLR \| GPTIMER_CPU_INT_IMASK_CCU2_CLR
+\|
+
+        GPTIMER_CPU_INT_IMASK_CCU3_CLR \| GPTIMER_CPU_INT_IMASK_CCD4_CLR
+\|
+
+        GPTIMER_CPU_INT_IMASK_CCD5_CLR \| GPTIMER_CPU_INT_IMASK_CCU4_CLR
+\|
+
+        GPTIMER_CPU_INT_IMASK_CCU5_CLR \|
+GPTIMER_CPU_INT_IMASK_REPC_CLR);
+
+  // \-\-\-\-\-\-\-\-\-\-\-\-- OUTPUT COMPARE BEHAVIOR (PWM)
+\-\-\-\-\-\-\-\-\-\-\-\--
+
+  // Set C3 action for compare
+
+  // On Zero, set output HIGH; On Compares up, set output LOW
+
+  TIMA0-\>COUNTERREGS.CCACT_23\[1\] = (GPTIMER_CCACT_23_FENACT_DISABLED
+\|
+
+        GPTIMER_CCACT_23_CC2UACT_DISABLED \|
+GPTIMER_CCACT_23_CC2DACT_DISABLED \|
+
+        GPTIMER_CCACT_23_CUACT_CCP_LOW \|
+GPTIMER_CCACT_23_CDACT_DISABLED \|
+
+        GPTIMER_CCACT_23_LACT_DISABLED \|
+GPTIMER_CCACT_23_ZACT_CCP_HIGH);
+
+  // Set compare control for PWM func with output initially low
+
+  TIMA0-\>COUNTERREGS.OCTL_23\[1\] = (GPTIMER_OCTL_23_CCPIV_LOW \|
+
+        GPTIMER_OCTL_23_CCPOINV_NOINV \| GPTIMER_OCTL_23_CCPO_FUNCVAL);
+
+ 
+
+  // Set to capture mode with writes to CC register has immediate effect
+
+  TIMA0-\>COUNTERREGS.CCCTL_23\[1\] =
+(GPTIMER_CCCTL_23_CCUPD_IMMEDIATELY \|
+
+        GPTIMER_CCCTL_23_COC_COMPARE \|
+
+        GPTIMER_CCCTL_23_ZCOND_CC_TRIG_NO_EFFECT \|
+
+        GPTIMER_CCCTL_23_LCOND_CC_TRIG_NO_EFFECT \|
+
+        GPTIMER_CCCTL_23_ACOND_TIMCLK \|
+GPTIMER_CCCTL_23_CCOND_NOCAPTURE);
+
+} /\* motor0_pwm_init \*/
+
+Listing 26.4: Code for the motor0_pwm_init Function from the CSC202 SDK
+
+#### Function Parameters
+
+Before examining the timer configuration itself, it is helpful to
+understand the two parameters passed into the function.
+
+The load_value parameter determines the number of timer counts that make
+up one complete PWM period. Since the timer is configured as a repeating
+up-counter, the counter increments from 0 to (load_value - 1) and then
+automatically restarts at 0.
+
+The compare_value parameter determines when the PWM output changes state
+during each counting cycle. As we will see later, the output is driven
+HIGH when the counter is zero and driven LOW when the counter reaches
+the compare value. Therefore, the compare value directly controls the
+duty cycle of the PWM waveform.
+
+By separating the PWM period (load_value) from the duty cycle
+(compare_value), the same timer configuration can be reused for many
+different PWM applications simply by changing these two values.
+
+#### Timer Module Reset and Enable
+
+As with most peripherals on the MSPM0G3507, the timer must first be
+reset and powered before it can be used.
+
+The reset operation places the timer into a known state by clearing any
+previous configuration. After the reset completes, power is applied to
+the module via the PWREN register. A short delay is then inserted to
+allow the peripheral to become fully operational before additional
+configuration is performed.
+
+This initialization step is identical to the process used for many other
+MSPM0G3507 peripherals.
+
+#### Clock Configuration
+
+The next step is to select and configure the timer clock. We have three
+options: BUSCLK, MFCLK, or LFCLK. For this example, the timer uses
+BUSCLK as its clock source. Assuming BUSCLK operates at 40 MHz, the
+clock divider is configured to divide it by 8.
+
+A prescaler value of 24 is then selected, resulting in an additional
+division by 25. Therefore,
+
+$$TIMCLK = \frac{40,000,000}{8 \times 25} = 200,000\ Hz
+$$
+
+This means the timer increments once every 5 microseconds.
+
+The timer clock establishes the fundamental timing resolution of the PWM
+signal. Every timing event generated by the timer, including the PWM
+period and duty cycle, is ultimately based on this clock.
+
+#### Timer Operating Mode
+
+PWM generation requires the counter to repeatedly cycle through a fixed
+range, creating a periodic time base. Therefore, the timer is configured
+to repeatedly count from zero to the value stored in the LOAD register.
+
+When the counter reaches the load value, it automatically returns to
+zero and begins counting again. This repeating action creates the
+periodic nature of the PWM signal.
+
+The load_value parameter determines the PWM period.
+
+For example, if the timer clock is 200 kHz and the load value is 4000:
+
+$${Period = 4000 \times 5\mu s = \ 20\ ms
+}
+$$which corresponds to a PWM frequency of 50 Hz.
+
+#### Channel Configuration
+
+PWM generation requires one of the timer channels to operate as an
+output. As stated earlier, we are using channel 3, so it is configured
+as an output because LED0 was previously mapped to the TIMA0_C3 timer
+output through the IOMUX configuration.
+
+The remaining channels are left configured as inputs because they are
+not required for this application.
+
+At this point, the timer is physically connected to the output pin, but
+no PWM waveform is being generated yet. The waveform behavior is defined
+in the next section.
+
+#### Output Compare Behavior (PWM)
+
+The PWM waveform is generated using Output Compare mode. The compare
+value determines when the output changes state during the counting
+cycle.
+
+Next, the output actions are configured. This configuration specifies
+two important actions:
+
+- When the counter returns to zero, the output is driven HIGH.
+
+- When the counter reaches the compare value, the output is driven LOW.
+
+As a result, the output remains high for a portion of the counting cycle
+and low for the remainder. This creates the PWM waveform.
+
+For example, if the LOAD = 4000 and COMPARE = 1000, then the output
+remains high for 1000 timer counts and low for 3000 timer counts.
+
+The duty cycle is therefore:
+
+$$DutyCycle = \frac{1000}{4000} \times 100 = 25\%
+$$
+
+By changing only the compare value, the duty cycle can be adjusted
+without affecting the PWM frequency.
+
+The figure below illustrates the timer configuration process. The
+counter continually increases from 0 to 3,999 and resets to 0. When the
+counter resets to 0, the output is set high. As the counter increments,
+the current count is compared to the value stored in the CC register.
+When the counter matches the value in the CC register, the output is set
+low.
+
+![A diagram of a wiring diagram Description automatically
+generated](conversion/media/media/image183.png){width="7.0in"
+height="1.26875in"}
+
+: Illustration of the Relation between Output and Counter
+
+As shown in the figure, the output waveform is entirely determined by
+the interaction between the counter, the LOAD value, and the COMPARE
+value. The counter continuously cycles between 0 and 3999. When the
+counter equals zero, the output is driven high. When the counter reaches
+the compare value, the output is driven low. This behavior repeats
+continuously to form the PWM signal
+
+This is precisely the technique used in the previous section to control
+the DC motor\'s speed. The motor speed was changed by updating the
+compare value while leaving the load value unchanged.
+
+### Review motor0_set_pwm_dc Function
+
+The PWM signal generated by Timer A0 provides a fixed frequency
+waveform, where the duty cycle determines the effective power delivered
+to the load. Once the timer has been configured, adjusting the duty
+cycle does not require reinitializing the peripheral. Instead, we only
+need to update the compare value that defines when the output
+transitions from HIGH to LOW within each PWM cycle.
+
+This is the role of the motor0_set_pwm_dc() function, as shown below.
+
+void motor0_set_pwm_dc(uint8_t duty_cycle)
+
+{
+
+  uint32_t threshold = (TIMA0-\>COUNTERREGS.LOAD \* duty_cycle) / 100;
+
+  TIMA0-\>COUNTERREGS.CC_23\[1\] = GPTIMER_CC_23_CCVAL_MASK & threshold;
+
+} /\* motor_set_pwm \*/
+
+Listing 26.5: Code for the motor0_pwm_init Function from the CSC202 SDK
+
+The function accepts a duty cycle expressed as a percentage (0--100%).
+Internally, this percentage is converted into a timer compare value
+called threshold.
+
+To understand this conversion, recall that the PWM period is defined by
+the timer LOAD register. Since the counter counts from 0 to (LOAD − 1),
+the LOAD value represents the full 100% time base of the waveform.
+
+The expression: threshold = (LOAD × duty_cycle) / 100
+
+simply scales this full range into a proportional compare point. For
+example, if the LOAD value is 20 ms and the duty cycle is 25%, then the
+compare threshold is set at 5 mSeconds into the cycle.
+
+Once calculated, this threshold is written directly into the timer's
+compare register (CC_23\[1\]). As explained in the PWM configuration
+section, the timer hardware automatically drives the output HIGH at the
+start of the cycle and LOW when the counter reaches this compare value.
+Therefore, updating this single register is sufficient to adjust the
+output duty cycle in real time.
+
+**[Important Implementation Detail]{.underline}**
+
+Recall that the MSPM0 timer module exposes four logical channels, but
+the SDK groups them into two register arrays:
+
+- CC_01\[\] → channels 0 and 1
+
+- CC_23\[\] → channels 2 and 3
+
+Since this PWM implementation uses channel 3, the compare value is
+stored in CC_23\[1\].
+
+This abstraction is important because it highlights that the software
+interface does not directly map one-to-one with physical hardware
+registers. Instead, the SDK provides grouped access to simplify register
+management while still allowing fine-grained hardware control.
+
+### Review motor0_set_pwm_count Function
+
+While the previous function converts a percentage-based duty cycle into
+a normalized PWM control value, there are situations where direct
+control of the timer compare register is desirable.
+
+The motor0_set_pwm_count() function provides this lower-level access, as
+shown below.
+
+void motor0_set_pwm_count(uint32_t count)
+
+{
+
+  TIMA0-\>COUNTERREGS.CC_23\[1\] = GPTIMER_CC_23_CCVAL_MASK & count;
+
+} /\* motor0_set_pwm_count \*/
+
+Listing 26.6: Code for the motor0_pwm_init Function from the CSC202 SDK
+
+In this case, the function bypasses any percentage-based calculation and
+directly writes a raw timer count value into the compare register.
+
+This means the caller is responsible for ensuring that the provided
+count value is within the valid timer range (i.e., between 0 and the
+LOAD value). Unlike the previous function, the software layer performs
+no scaling or interpretation.
+
+From the perspective of the timer hardware, this function achieves the
+same result as motor0_set_pwm_dc(): it sets the point in the counting
+cycle at which the output transitions from HIGH to LOW.
+
+However, the difference lies in the abstraction level
+
+- motor0_set_pwm_dc() → high-level control (percentage-based duty cycle)
+
+- motor0_set_pwm_count() → low-level control (direct timer register
+  access)
+
+This separation is intentional. The percentage-based interface is more
+suitable for application-level control (such as motor speed adjustment),
+while the count-based interface is useful when precise timing behavior
+or advanced control strategies are required.
+
+These two different interfaces demonstrate an important embedded systems
+design principle: hardware abstraction layers should offer both
+convenience and control. High-level functions simplify application
+development, while low-level access preserves flexibility for
+specialized use cases.
+
+### Review motor0_set_pwm_count Function
+
+Up to this point, we have focused on configuring the Timer A0 peripheral
+and updating its compare value to control the PWM duty cycle. However,
+there is one important missing piece: when does the timer actually begin
+generating the waveform, and how do we stop it safely when needed?
+
+This is handled through two simple control functions:
+
+- motor0_pwm_enable()
+
+- motor0_pwm_disable()
+
+#### motor0_pwm_enable function 
+
+When the motor0_pwm_enable function is called, the enable bit in the
+timer control register is set. This allows the counter to begin
+incrementing according to the configuration established in
+motor0_pwm_init().
+
+From the perspective of the timer module, enabling the counter means:
+
+- The timer begins counting from its reset or current value
+
+- The LOAD register defines the maximum count value
+
+- The output compare logic becomes active
+
+- The PWM waveform appears on the configured output pin (TIMA0_C3 in
+  this case)
+
+It is important to note that the motor0_pwm_enable function does not
+reconfigure any timer settings. It simply starts executing an
+already-configured peripheral.
+
+The motor0_pwm_enable() function is shown below.
+
+void motor0_pwm_enable(void)
+
+{
+
+    TIMA0-\>COUNTERREGS.CTRCTL \|= (GPTIMER_CTRCTL_EN_ENABLED);
+
+} /\* motor_pwm_enable \*/
+
+Listing 26.7: Code for the motor0_pwm_enable Function from the CSC202
+SDK
+
+#### motor0_pwm_disable function 
+
+Disabling the PWM works in the opposite way. Clearing the enable bit
+halts the timer counter, which immediately stops PWM generation.
+
+At this point:
+
+- The counter stops incrementing
+
+- Output compare events no longer occur
+
+- The PWM signal on the output pin becomes static (holding its last
+  state, depending on hardware configuration)
+
+This behavior is especially important in motor control applications. For
+example, disabling the PWM output is equivalent to removing the enable
+signal from the motor driver, effectively turning the motor off
+regardless of the direction pins.
+
+The motor0_pwm_disable() function is shown below.
+
+void motor0_pwm_disable(void)
+
+{
+
+    TIMA0-\>COUNTERREGS.CTRCTL &= \~(GPTIMER_CTRCTL_EN_MASK);
+
+} /\* motor_pwm_disable \*/
+
+Listing 26.8: Code for the motor0_pwm_disable Function from the CSC202
+SDK
+
+## Sample Applications (Periodic Interrupt)
+
+### Overview of Requirements
+
+This example demonstrates how to use a Timer module to generate a
+periodic interrupt that occurs once every second. Each time the
+interrupt occurs, LED0 changes state, causing it to blink.
+
+While the interrupt executes in the background, the main application
+continues to run normally. This illustrates one of the primary
+advantages of interrupts: time-based events can occur independently of
+the main program flow.
+
+It is important to note that the SysTick timer introduced earlier in
+this course could also be used to generate a one-second interrupt.
+However, the Timer module provides substantially more flexibility than
+SysTick. The Timer module supports multiple clock sources, programmable
+prescalers, multiple interrupt sources, and additional features not
+found in the SysTick module. This example uses only a small subset of
+those capabilities and serves primarily as an introduction to
+timer-generated interrupts.
+
+The system shall satisfy the following requirements:
+
+- Configure a Timer to generate a periodic interrupt every one second.
+
+- Toggle LED0 each time the interrupt occurs.
+
+- Allow the main program to execute continuously while the timer
+  interrupt operates in the background.
+
+- Use the Timer Zero Event Interrupt as the interrupt source.
+
+To satisfy these requirements, Timer A0 is configured as a free-running
+up-counter that generates a Zero Event interrupt every 20 mSecond. The
+ISR counts fifty such events to create a one-second software time base
+used to toggle the LED.
+
+### Configuring the Timer
+
+The timerA0_config function performs the complete configuration of Timer
+A0 for interrupt generation.
+
+This function can be understood by decomposing into four logical parts:
+
+1\. Timer Module Reset & Enable
+
+2\. Clock configuration
+
+3\. Timer operating mode
+
+4\. Channel configuration
+
+The complete configuration of Timer A0 is shown in the listing below.
+However, each part is discussed in the subsections that follow.
+
+void timerA0_config(uint32_t load_value)
+
+{
+
+  // \-\-\-\-\-\-\-\-\-\-\-\-\-\-\-- MODULE RESET AND ENABLE
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+
+  // Reset TIMA0
+
+  TIMA0-\>GPRCM.RSTCTL = (GPTIMER_RSTCTL_KEY_UNLOCK_W \|
+
+        GPTIMER_RSTCTL_RESETSTKYCLR_CLR \|
+GPTIMER_RSTCTL_RESETASSERT_ASSERT);
+
+  // Enable power to TIMA0
+
+  TIMA0-\>GPRCM.PWREN = (GPTIMER_PWREN_KEY_UNLOCK_W \|
+
+        GPTIMER_PWREN_ENABLE_ENABLE);
+
+  clock_delay(24);
+
+  // \-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-- CLOCK CONFIGURATION
+ \-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+
+  // Select BUSCLK as the timer clock source
+
+  TIMA0-\>CLKSEL = (GPTIMER_CLKSEL_BUSCLK_SEL_ENABLE \|
+
+                   GPTIMER_CLKSEL_MFCLK_SEL_DISABLE \|
+
+                   GPTIMER_CLKSEL_LFCLK_SEL_DISABLE);
+
+  // Divide BUSCLK by 8
+
+  TIMA0-\>CLKDIV = GPTIMER_CLKDIV_RATIO_DIV_BY_8;
+
+  // Additional divide-by-25 prescaler
+
+  TIMA0-\>COMMONREGS.CPS = 24;
+
+  // Enable the timer clock
+
+  TIMA0-\>COMMONREGS.CCLKCTL =
+
+      GPTIMER_CCLKCTL_CLKEN_ENABLED;
+
+  // \-\-\-\-\-\-\-\-\-- TIMER OPERATING MODE \-\-\-\-\-\-\-\-\--
+
+  // Start counting from zero and continuously count upward
+
+  TIMA0-\>COUNTERREGS.CTRCTL =
+
+      GPTIMER_CTRCTL_CVAE_ZEROVAL \|
+
+      GPTIMER_CTRCTL_CM_UP \|
+
+      GPTIMER_CTRCTL_REPEAT_REPEAT_1;
+
+  // Set timer reload value
+
+  TIMA0-\>COUNTERREGS.LOAD =
+
+      GPTIMER_LOAD_LD_MASK & (load_value - 1);
+
+  // Disable all interrupt sources during configuration
+
+  TIMA0-\>CPU_INT.IMASK = 0x00000000;
+
+  // \-\-\-\-\-\-\-\-\-- CHANNEL CONFIGURATION \-\-\-\-\-\-\-\-\--
+
+  // No timer channels are required for this application
+
+  TIMA0-\>COMMONREGS.CCPD =
+
+      (GPTIMER_CCPD_C0CCP3_INPUT \|
+
+       GPTIMER_CCPD_C0CCP2_INPUT \|
+
+       GPTIMER_CCPD_C0CCP1_INPUT \|
+
+       GPTIMER_CCPD_C0CCP0_INPUT);
+
+}
+
+Listing 26.9: Code to Configure Timer A0 for Periodic Interrupt
+
+#### Function Parameters
+
+Before examining the timer configuration itself, it is helpful to
+understand the parameter passed into the function.
+
+The load_value parameter determines the number of timer counts that make
+up one complete timing cycle. Since the timer is configured as a
+repeating up-counter, the counter increments from 0 to (load_value - 1)
+before automatically returning to zero and beginning a new cycle.
+
+Unlike the PWM example presented earlier, this application does not
+require a compare value because no output waveform is being generated.
+Instead, the timer is used solely as a periodic time base for interrupt
+generation.
+
+#### Timer Module Reset and Enable
+
+As with most peripherals on the MSPM0G3507, the timer must first be
+reset and powered before it can be used.
+
+The reset operation places the timer into a known state by clearing any
+previous configuration. After the reset completes, power is applied to
+the module via the PWREN register. A short delay is then inserted to
+allow the peripheral to become fully operational before additional
+configuration is performed.
+
+This initialization step is identical to the process used for many other
+MSPM0G3507 peripherals.
+
+#### Clock Configuration
+
+The next step is to select and configure the timer clock. We have three
+options: BUSCLK, MFCLK, or LFCLK. For this example, the timer uses
+BUSCLK as its clock source. Assuming BUSCLK operates at 40 MHz, the
+clock divider is configured to divide it by 8.
+
+A prescaler value of 24 is then selected, resulting in an additional
+division by 25. Therefore,
+
+$$TIMCLK = \frac{40,000,000}{8 \times 25} = 200,000\ Hz
+$$
+
+This means the timer increments once every 5 microseconds.
+
+The timer clock establishes the fundamental timing resolution of the
+timer. Every timing event generated by the timer, including the
+interrupt period, is ultimately based on this clock.
+
+#### Timer Operating Mode
+
+In this example, we require the counter to repeatedly go through a fixed
+range to create a periodic interrupt. Therefore, the timer is configured
+to repeatedly count from zero to the value stored in the LOAD register.
+
+When the counter reaches the load value, it automatically returns to
+zero and begins counting again. This repeating action creates the
+periodic nature of the interrupt.
+
+The load_value parameter determines the interrupt period. The interrupt
+used in this application occurs each time the counter returns to zero,
+creating a periodic interrupt source.
+
+For example, if the timer clock is 200 kHz and the load value is 4000:
+
+$${Period = 4000 \times 5\mu s = \ 20\ ms
+}
+$$which corresponds to an interrupt frequency of 50 Hz.
+
+Since each interrupt occurs every 20 ms, fifty interrupts occur every
+second:
+
+$$\text{Interrupts~Per~Second} = \frac{1\text{~second}}{20\text{~ms}} = 50
+$$
+
+Rather than configuring the timer to generate a one-second interrupt
+directly, this example generates a 20 ms periodic interrupt and uses
+software to count the number of interrupt occurrences. Therefore, the
+constant MAX_ISR_COUNT_DELAY is configured to 50. Each time a Zero Event
+interrupt occurs, the ISR increments a software counter. After fifty
+interrupts have occurred, approximately one second has elapsed, and the
+LED state is updated.
+
+This approach is commonly used in embedded systems because a single
+high-frequency periodic interrupt can support multiple software timers
+with different periods.
+
+#### Channel Configuration
+
+Unlike the PWM and Input Capture examples presented earlier, this
+application does not require any timer-generated output signals or
+external signal measurements.
+
+Therefore, all capture/compare channels are configured as inputs and
+remain unused. The timer operates solely as an internal time base for
+generating periodic interrupts.
+
+This demonstrates that a Timer module can still be useful even when none
+of its capture/compare channels are actively used.
+
+### Interrupt Configuration
+
+The interrupt configuration is performed by the
+timerA0_enable_interrupt() function shown below.
+
+void timerA0_enable_interrupt(void)
+
+{
+
+  // Clear all pre-existing interrupts that might be set
+
+  TIMA0-\>CPU_INT.ICLR = GPTIMER_CPU_INT_ICLR_DC_CLR \|
+
+                        GPTIMER_CPU_INT_ICLR_REPC_CLR \|
+
+                        GPTIMER_CPU_INT_ICLR_TOV_CLR \|
+
+                        GPTIMER_CPU_INT_ICLR_F_CLR \|
+
+                        GPTIMER_CPU_INT_ICLR_CCD0_CLR \|
+
+                        GPTIMER_CPU_INT_ICLR_CCD1_CLR \|
+
+                        GPTIMER_CPU_INT_ICLR_CCD2_CLR \|
+
+                        GPTIMER_CPU_INT_ICLR_CCD3_CLR \|
+
+                        GPTIMER_CPU_INT_ICLR_CCD4_CLR \|
+
+                        GPTIMER_CPU_INT_ICLR_CCD5_CLR \|
+
+                        GPTIMER_CPU_INT_ICLR_CCU0_CLR \|
+
+                        GPTIMER_CPU_INT_ICLR_CCU1_CLR \|
+
+                        GPTIMER_CPU_INT_ICLR_CCU2_CLR \|
+
+                        GPTIMER_CPU_INT_ICLR_CCU3_CLR \|
+
+                        GPTIMER_CPU_INT_ICLR_CCU4_CLR \|
+
+                        GPTIMER_CPU_INT_ICLR_CCU5_CLR \|
+
+                        GPTIMER_CPU_INT_ICLR_Z_CLR \|
+
+                        GPTIMER_CPU_INT_ICLR_L_CLR;
+
+  // Unmask conditions to allow interrupt
+
+  TIMA0-\>CPU_INT.IMASK =  GPTIMER_CPU_INT_IMASK_Z_SET;
+
+  // Set priority and enable
+
+  NVIC_SetPriority(TIMA0_INT_IRQn, 2);
+
+  NVIC_EnableIRQ(TIMA0_INT_IRQn);
+
+} /\* timerA0_enable_interrupt \*/
+
+Listing 26.10: Code to Configure Timer A0 for Interupt
+
+The first step is to clear any pending interrupt conditions that may
+already exist within the timer module. This ensures that a stale
+interrupt does not immediately trigger upon enabling the interrupt.
+
+Next, the Zero Event Interrupt is unmasked by setting the corresponding
+bit within the IMASK register. Recall from the Timer Interrupts section
+that a Zero Event occurs whenever the timer counter reaches zero.
+
+Finally, the Timer A0 interrupt is enabled within the NVIC and assigned
+a priority level. Once enabled, the processor will automatically invoke
+the Timer A0 Interrupt Service Routine whenever a Zero Event occurs.
+
+### Processing Timer Interrupts
+
+The interrupt service routine (ISR) is responsible for implementing the
+periodic behavior required by this application. Each time the timer
+generates an interrupt, program execution temporarily transfers from the
+main application to the ISR. This allows the main program to continue
+executing normally while the LED flashing operation is handled
+periodically by the timer interrupt.
+
+Because the timer operates as dedicated hardware, it continues counting
+independently of the software currently executing on the CPU.
+
+Now that the interrupt has been enabled, we need to write the Interrupt
+Service Routine (ISR) for TIMA0. The ISR must be named
+TIMA0_IRQHandler(), as required by the interrupt vector table.
+
+Recall from the Timer Interrupts section that a Zero Event occurs
+whenever the timer counter returns to zero and begins a new counting
+cycle.
+
+Since multiple interrupt sources can share the same ISR, the software
+must determine which event caused the interrupt. One common approach is
+to read the Interrupt Identification Register (IIDX). Each time IIDX is
+read, it returns the highest-priority pending interrupt source. When no
+interrupts remain pending, the register returns 0.
+
+For this reason, the ISR reads the IIDX register in a loop and processes
+interrupt events until no further events remain pending.
+
+The ISR is implemented by TIMA0_IRQHandler, as shown below.
+
+void TIMA0_IRQHandler(void)
+
+{
+
+static uint16_t count_value = MAX_COUNT_VALUE;  
+
+  static uint16_t isr_call_count = MAX_ISR_COUNT_DELAY;
+
+  uint32_t timer_iidx;
+
+  do
+
+  {
+
+    timer_iidx = TIMA0-\>CPU_INT.IIDX;
+
+    switch (timer_iidx)
+
+    {
+
+      // Check if overflow event
+
+      case (GPTIMER_CPU_INT_IIDX_STAT_TOV):
+
+        break;
+
+     
+
+      // Check if load event
+
+      case (GPTIMER_CPU_INT_IIDX_STAT_L):
+
+        break;
+
+      // Check if zero event
+
+      case (GPTIMER_CPU_INT_IIDX_STAT_Z):
+
+        isr_call_count++;
+
+        if (isr_call_count \>= MAX_ISR_COUNT_DELAY)
+
+        {
+
+          isr_call_count = 0;
+
+          count_value\--;
+
+          // Toggle LED state
+
+          toggle_leds();
+
+          if (count_value == 0)
+
+          {
+
+            g_done = true;
+
+          } /\* if \*/          
+
+        }  /\* if \*/
+
+        break;
+
+       
+
+      // Check if unexpected event
+
+      default:
+
+        break;
+
+    } /\* switch \*/
+
+  } while (timer_iidx != 0);
+
+} /\* TIMA0_IRQHandler \*/
+
+Listing 26.11: Code to Handle Timer Interrupt
+
+In this example, the ISR only needs to handle the Z (Zero) interrupt
+source. As discussed in the Timer Operating Mode section, the timer is
+configured to generate a Zero Event every 20 mSecond, corresponding to
+an interrupt frequency of 50 Hz. However, the application requirement is
+to flash the LED once per second, not fifty times per second.
+
+To accomplish this, the ISR uses the static variable isr_call_count to
+count the number of Zero Events that have occurred. Each time a Zero
+Event is received, the counter is incremented. When the counter reaches
+the value stored in MAX_ISR_COUNT_DELAY (50), approximately one second
+has elapsed. At that point, the LED state is updated, and the interrupt
+counter is reset to begin timing the next one-second interval.
+
+Notice that the ISR processes interrupt events by repeatedly reading the
+IIDX register until no interrupt sources remain pending. This approach
+ensures that all pending timer events are handled before returning to
+the interrupted code.
+
+The variable count_value is used as a simple software counter that
+tracks how many LED flashes remain. Each time a one-second interval
+expires, the value is decremented. When the count reaches zero, the
+global flag g_done is set, allowing the foreground application to detect
+that the operation has completed.
+
+Although this example performs a small amount of processing within the
+ISR, interrupt service routines should generally be executed as quickly
+as possible. Lengthy operations such as calculations, display updates,
+or communication processing are typically deferred to the main
+application. Keeping ISRs short reduces interrupt latency and improves
+overall system responsiveness.
+

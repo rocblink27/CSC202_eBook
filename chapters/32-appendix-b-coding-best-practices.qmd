@@ -1,0 +1,899 @@
+# Appendix B: Coding Best Practices
+
+## Overview
+
+Developing a comprehensive programming style and coding guidelines
+involves navigating various considerations beyond merely choosing a
+programming language. While the language itself is crucial, several
+other factors can significantly impact the quality and maintainability
+of code. These include the tools and systems used, personal preferences,
+and external requirements imposed by organizational standards or client
+preferences.
+
+Backend tools and systems often come with their own requirements and
+limitations, which influence how programmers approach their tasks.
+Personal programming styles can vary widely, introducing a range of
+practices that might conflict. Additionally, organizational standards
+and client-specific needs can further shape coding practices, adding
+another layer of complexity.
+
+This document aims to establish best programming practices and coding
+guidelines that are broadly applicable, regardless of the specific
+programming language used. While examples from particular languages,
+such as C and Assembly, are provided for illustration, the primary goal
+is to promote practices that enhance code readability, maintainability,
+and overall quality.
+
+By adhering to these best practices, programmers can avoid common
+pitfalls, improve code clarity, and foster better collaboration and
+adaptability across diverse development environments. This overview sets
+the stage for exploring coding practices that help produce high-quality,
+maintainable software.
+
+## Project Organization
+
+Establishing a well-defined and consistent folder structure before
+embarking on a coding project is crucial for a smooth development
+process. This organization not only aids in personal management but also
+enhances collaboration and efficiency, especially in academic settings
+where projects can be multifaceted.
+
+A thoughtful folder structure categorizes work effectively and ensures
+that related components are grouped logically. It\'s beneficial to
+create a folder hierarchy for academic assignments or multi-part
+projects. Here's an example of a recommended folder structure.
+
+[TBD]{.mark}
+
+This hierarchical arrangement clarifies project components, making it
+easier to navigate and manage the project and files. It separates source
+code, headers, documentation, tests, and build artifacts into distinct
+directories, promoting better organization.
+
+The specific Integrated Development Environment (IDE) tools you use may
+influence the structure of lower-level folders. Many IDEs come with
+predefined project templates that automatically create directories for
+source code, resources, and tests. In such cases, adhere to the IDE's
+suggested structure for these directories while maintaining a
+higher-level organization tailored to your project needs.
+
+Version control systems like Git are highly recommended for managing
+project versions and changes, though this topic will be covered later.
+At a minimum, it is crucial to be mindful of your folder location and
+backup strategy.
+
+Consider using cloud backup services like OneDrive or Google Drive for
+academic environments or when working across multiple devices. These
+services offer automatic synchronization and accessibility from
+different locations. However, be mindful of network security and ensure
+you are connected to the cloud service when working on your projects.
+
+Be aware that some IDEs may have limitations or preferences regarding
+working with files on cloud storage. Verify your IDE's compatibility
+with cloud services and choose a backup solution that aligns with your
+workflow.
+
+While USB drives are a backup option, they carry risks, such as loss or
+forgetting the drive. For critical backups, prioritize cloud services as
+your primary solution, supplemented by USB drives for additional
+security if necessary.
+
+Avoid using spaces and special characters in file and folder names, as
+some tools and systems may not handle them well. Stick with underscores
+for better compatibility across different tools and operating systems.
+
+## Design Partitioning & Abstraction
+
+In software design, the initial step is to organize the design into
+modular components or functions. Rather than consolidating all
+functionality into a single source file or module, the principle of
+hierarchy, also known as modularity, advocates breaking down a
+substantial programming task into smaller, more manageable tasks or
+modules. Each module encapsulates the code for executing a specific
+sub-function of the original larger programming task.
+
+Embracing a hierarchical methodology becomes increasingly crucial as the
+design becomes more complex. Designers are encouraged to invest time
+upfront in thoughtful planning and partitioning of the design. A
+well-partitioned design eases maintenance efforts and yields reusable
+modules that can be leveraged across various parts of the project or
+even in different projects.
+
+While many academic programming assignments may be relatively small, it
+is essential to instill the practice of partitioning designs into
+numerous small functions. This approach emphasizes the overarching
+objective of creating modular software, where each function or module
+handles a distinct aspect of the task. Abstraction allows developers to
+concentrate on essential features and functionality, temporarily setting
+aside non-essential details.
+
+For instance, designers can assume the existence of a function with a
+well-defined interface, allowing them to focus on the high-level flow of
+the design without being bogged down by the specifics of its
+implementation. This disciplined approach enhances modularity and
+streamlines the development process by enabling you to concentrate your
+design efforts where they are most needed.
+
+Key Aspects of Abstraction are defined below.
+
+**High-Level View**
+
+Abstraction provides a high-level view of the system, enabling
+developers to conceptualize and understand the design without getting
+entangled in intricate implementation details. This broader perspective
+allows for better planning and design decisions.
+
+**Encapsulation of Complexity**
+
+Modules serve as abstractions by encapsulating the complexity of their
+internal workings. This encapsulation allows developers to interact with
+modules through their interfaces without delving into their
+implementation details. By hiding complexity, modules reduce the
+cognitive load on developers and make the system easier to understand
+and maintain.
+
+**Defined Interfaces**
+
+Abstraction encourages the definition of clear and well-documented
+interfaces for modules. These interfaces act as contracts that specify
+how external components can interact with the abstraction. Well-defined
+interfaces ensure that modules can be developed, tested, and modified
+independently without introducing unintended side effects.
+
+**Flexibility and Adaptability**
+
+Abstraction enhances a design\'s flexibility by allowing developers to
+modify or replace implementations without affecting the entire system.
+This adaptability is particularly valuable in embedded systems, where
+hardware constraints or requirements may change, necessitating software
+updates.
+
+**Reusability**
+
+Abstraction facilitates the creation of reusable components.
+Well-abstracted modules can be easily integrated into different parts of
+an application or utilized across various projects. Reusability saves
+development time and leads to more robust and tested code, reducing the
+likelihood of introducing errors in new projects.
+
+## Naming Conventions
+
+Creating meaningful and consistent variable names is fundamental to
+writing clean and readable code. Single-letter names (e.g., a, b, c) are
+discouraged as they provide little information about the variable's
+purpose. Instead, developers should use descriptive names that convey
+the variable\'s intended role.
+
+For instance, the name count is more informative than a generic letter
+like c, and a name like address_counter provides even more explicit
+context. Consistency in naming is crucial; unnecessary changes to
+variable names should be avoided as they move through hierarchies. It's
+also advisable not to deviate from established names in standard
+interfaces, hardware specifications, documentation, or requirements.
+
+Examples of Good vs. Poor Naming Conventions:
+
+- Poor: int a;
+
+- Good: int address_counter;
+
+### **Capitalization Styles**
+
+Capitalization plays a role in enhancing code readability, and
+consistency in naming conventions is vital. Three common capitalization
+styles are:
+
+**Pascal Casing**
+
+This convention involves marking word boundaries in long identifiers
+with uppercase letters, e.g., ThisIsASampleVariable. This style is
+commonly used in languages like C# for naming classes and methods.
+
+**Camel Casing**
+
+In Camel casing, the first character of the identifier is lowercase, and
+the first character of subsequent words is uppercase, e.g.,
+thisIsASampleVariable. It is often used in languages like JavaScript for
+variable and function names.
+
+**Traditional C (Snake Casing)**
+
+Traditional C style uses all lowercase characters with internal word
+breaks marked by underscores, e.g., sample_var. This convention, also
+known as snake casing, is popular in hardware design, schematic capture,
+and HDL programming, where backend tools often convert names to all
+uppercase.
+
+Choosing a naming convention depends on each domain\'s programming
+language and established practices. The key is to remain consistent
+within the codebase to enhance maintainability and readability.
+
+In addition to maintaining consistency within the code, adhering to
+prescribed names when interfacing with external devices, hardware, or
+standards is essential. Consistency between code and external interfaces
+contributes to clarity and reduces confusion. If names deviate between
+the modules or external entities, it can lead to misunderstandings,
+errors, and challenges in debugging or maintaining the system.
+
+For example, if a microcontroller's datasheet refers to a specific
+signal as MOTOR_A_ENABLE, your code should use this exact name rather
+than renaming it to something like M_EN. This adherence ensures that
+anyone referencing the datasheet alongside the code can easily trace the
+register's usage, reducing potential errors and improving
+maintainability.
+
+When working with external interfaces, developers should refer to the
+documentation or specifications provided by the device or standard.
+Following the prescribed naming conventions ensures alignment between
+the code and external components, fostering seamless integration and
+enhancing overall system reliability. This practice is particularly
+crucial in scenarios where adherence to specific standards is mandated
+or when collaborating with hardware that relies on consistent naming for
+proper functionality.
+
+### **Additional Naming Guidelines**
+
+Avoiding Reserved Keywords
+
+Always ensure that variable, function, and constant names do not clash
+with reserved keywords used in the programming language. This avoids
+unintended conflicts and potential bugs.
+
+**Length and Readability**
+
+Strike a balance between descriptive naming and brevity. While names
+should be long enough to be descriptive, overly lengthy names can reduce
+readability. Aim for clear, concise names that are easy to understand.
+
+**Prefix and Suffix Usage**
+
+In some cases, using prefixes or suffixes can enhance clarity and
+understanding of the code. For instance, a prefix like is\_ can be used
+for Boolean variables (e.g., is_valid), or g\_ for global variables
+(e.g., g_counter). Suffixes such as \_ptr for pointers (e.g., data_ptr)
+or \_t for types (e.g., status_t) help clarify the variable\'s purpose
+and type. These conventions contribute to the overall readability and
+maintainability of the code, making it easier for others to understand
+the role of each variable within the program.
+
+## Documentation
+
+Documentation is a critical aspect of software development, serving as a
+guide for understanding, maintaining, and extending code.
+Well-documented code benefits the original developer and assists others
+needing to work with the code in the future. Effective documentation
+clearly explains the code\'s purpose, functionality, and usage, making
+debugging, enhancing, and reusing it easier. Proper documentation should
+be included at various levels, including file headers, function headers,
+and inline comments. This ensures that every part of the codebase is
+well-explained and accessible to all developers.
+
+However, outdated documentation can become dangerous and misleading.
+Maintaining extensive comments may require significant effort to align
+the documentation with the codebase. Therefore, we should strive for
+minimal yet effective documentation and prioritize writing
+self-documenting code, following best practices that will be defined
+later.
+
+Good documentation should, at a minimum, include a block header for each
+module or file, a block header for functions, and a minimum number of
+general comments to clarify particularly confusing sections of code.
+Each of these components is discussed in further detail below.
+
+### **File Comment Block Headers**
+
+At the start of every file or module, a detailed header block comment
+serves as a crucial introduction, setting the stage for the reader to
+comprehend the essence of the code. This header is the initial reference
+point for anyone engaging with the codebase, providing essential context
+and guiding principles.
+
+This comprehensive comment block encapsulates vital information,
+including:
+
+- The type of code contained within the file (e.g., source file, header
+  file, etc.)
+
+- The designer's full name
+
+- The assignment name/number or project title
+
+- The filename
+
+- A high-level description of the code's purpose
+
+The description section is particularly significant, offering a
+high-level overview of the code's goals and the tasks it aims to
+achieve. This description balances informativeness and conciseness,
+elucidating the requirements without delving into intricate
+implementation details. Additionally, the comment block outlines any
+assumptions made during development, explicitly noting limitations tied
+to specified requirements. The description should focus on **what** the
+code is designed to do, leaving the **how** to the implementation
+itself.
+
+When writing the header comment, it's essential to start with the
+requirement document, which in an academic setting would typically be
+the assignment sheet.
+
+The header comment also provides guidelines on how the program should be
+employed or how the code integrates into the broader system. It should
+identify any unique support the program may require. In contexts like
+embedded systems, where environmental factors are paramount, the header
+should define any specific hardware platforms or other environmental
+prerequisites. Again, the focus should remain on defining
+**[what]{.underline}** the module or file is intended to do, not
+**[how]{.underline}** it accomplishes that.
+
+This detailed and well-structured file header comment block is not
+merely a formality but a cornerstone of the code documentation.
+Investing time and thought into crafting a comprehensive file header
+comment block is a practice that pays dividends in terms of code
+readability, maintainability, and collaborative development.
+
+### **Function Comment Block Headers**
+
+Every function, sometimes referred to as a \"process,\" should include a
+block comment above the function definition. These comments are
+essential for explaining the function\'s Input, Processing, and Output
+(IPO) while focusing on the \"**what**\" rather than the \"**how**.\"
+
+The function block comment provides a high-level overview of the
+function\'s design. This comment should clearly describe the function\'s
+purpose and explain what the code is intended to do. It should avoid
+delving into the implementation details, which are better left to the
+code itself. This approach ensures that the documentation remains
+concise and accessible, offering a clear understanding of the function's
+role within the broader system.
+
+In addition to describing the function's purpose, the function block
+comment should also provide details about the function's parameters, if
+any. Parameters are classified as follows:
+
+- **Input Parameters**: Parameters that are passed into the function and
+  are not modified by the function.
+
+- **Output Parameters**: Parameters that the function modifies to return
+  a result.
+
+Furthermore, the function comment block should describe the return
+value, if applicable. This ensures that anyone using or reviewing the
+function understands what the function returns and how it should be
+used.
+
+By structuring the function comment block to include detailed
+information on inputs, outputs, and return values, you create a
+foundation for documenting an API (Application Programming Interface).
+
+An API describes the interface that allows other code to interact with a
+software application or service through its functions. Therefore, a
+well-documented function, with clear explanations of its purpose,
+parameters, and expected behavior, is a crucial element of a robust and
+user-friendly API.
+
+### **General Comments**
+
+Adding comments to your code is generally accepted as good practice and
+is encouraged. However, as a program is modified and updated throughout
+its life, these comments are often not updated. As a result, outdated
+comments can become dangerous, as they do not accurately reflect the
+code and can be misleading. Therefore, it is essential to use comments
+wisely.
+
+Creating code that is inherently easy to understand, often referred to
+as self-documenting code, is a goal that minimizes the need for
+additional comments. In other words, someone other than the author
+should be able to quickly understand the code's intended purpose by
+reading the code alone.
+
+Self-documenting code is created by following the guidelines listed
+below:
+
+**Meaningful and Descriptive Names**
+
+Use clear and descriptive names for variables, parameters, and
+functions. Unambiguous and expressive names enable a reviewer to grasp
+the code's purpose without relying on extensive comments.
+
+**Avoiding Uncommon Abbreviations**
+
+While standard abbreviations are acceptable, avoid uncommon
+abbreviations or TLAs (Three-Letter Acronyms). Descriptive names help
+convey the code's intent more effectively.
+
+**Using Named Constants**
+
+Replace numeric constants with named constants to make the code more
+understandable.
+
+**Small, Well-Defined Modules**
+
+Break down your code into small, well-defined modules. Each module
+should have a clear and specific task, allowing developers to understand
+its purpose without the need for excessive comments.
+
+Comments should be used sparingly in cases where the code's purpose
+might not be immediately clear. Meaningless comments, such as inline
+comments that state the obvious, provide little value and can hinder
+code readability. For instance:
+
+c = c + 1; // add 1 to the value c
+
+In the above example, it's clear that the code adds 1 to c, but the
+comment fails to explain why this operation is being performed or what c
+represents.
+
+Inline comments, which appear on the same line as a statement, should
+generally be avoided unless they provide crucial context, especially in
+more complex scenarios or when writing assembly language.
+
+On the other hand, block comments are placed directly above a block of
+code and describe the function or purpose of the following code. When
+using block comments, place block comments directly above the relevant
+code with the same indentation level. For example:
+
+// Loads LCD configurations with parameters and waits for LCD
+
+// configuration to take effect
+
+send_command(LCD_FUNCTION_SET_CMD \| LCD_4BIT_MODE \| LCD_2_LINE_DISPLAY
+\|
+
+LCD_5x8_DOTS);
+
+time.sleep(TIME_DELAY_20MS);
+
+## Importing/Including Libraries
+
+All programming languages have a library, package, or module mechanism
+that allows the programmer to access predefined features. Therefore,
+adhering to structured placement for import statements is advisable when
+incorporating libraries or modules in your code, promoting readability
+and organization. Consider the following guidelines:
+
+Include import statements at the top of the file, immediately following
+file header comments. Placing them at the outset ensures that the reader
+promptly identifies the libraries or modules essential for the code.
+
+When dealing with multiple import statements, categorize them in the
+following order for clarity and consistency:
+
+- Standard Library Imports: Imports from the standard library that come
+  with the language or runtime environment.
+
+- Related Third-Party Imports: Libraries or modules that are not part of
+  the standard library but are used by the project.
+
+- Local Application/Library-Specific Imports: Imports specific to the
+  application or local libraries developed within the project.
+
+By adhering to this grouping order, you establish a systematic approach
+that aids developers and readers in swiftly discerning the origin and
+nature of each import. This practice aligns with industry standards,
+fostering a more organized and understandable codebase.
+
+### **Circular Dependencies**
+
+Circular dependencies occur when two or more modules or files depend on
+each other directly or indirectly. These dependencies can lead to
+complex and hard-to-debug issues such as import errors or runtime
+failures. To avoid circular dependencies, you must structure your code
+to minimize dependencies between modules.
+
+However, a better method would be to use header guards. For example, in
+C and C++, preprocessor directives are used to prevent multiple
+inclusions of the same header file, leading to circular dependencies.
+For example:
+
+#ifndef \_\_LAUNCHPAD_H\_\_
+
+#define \_\_LAUNCHPAD_H\_\_
+
+// Declarations and definitions here
+
+#endif // \_\_LAUNCHPAD_H\_\_
+
+This code snippet ensures that the header file\'s contents are included
+only once, preventing multiple definitions and reducing the risk of
+circular dependencies. The #ifndef (if not defined) preprocessor
+directive checks whether the symbol \_\_LAUNCHPAD_H\_\_ has been defined
+previously. If \_\_LAUNCHPAD_H\_\_ is not defined, it means this is the
+first time the header file is being included. Consequently, the #define
+\_\_LAUNCHPAD_H\_\_ directive is executed, defining the symbol. This
+action indicates that the file has been included once, and it prevents
+subsequent inclusions from redefining the symbol.
+
+Between the #define and #endif directives, the header file contains
+declarations and definitions that should be included. The #endif
+directive closes the conditional inclusion started by #ifndef. If the
+header file is included again in the same compilation unit, the symbol
+\_\_LAUNCHPAD_H\_\_ is already defined, causing the preprocessor to skip
+the content between #ifndef and #endif.
+
+By using this method, header guards ensure that the header file's
+contents are included only once. This prevents multiple definitions of
+the same symbols, functions, or variables, which could lead to
+compilation errors. The symbol name used in a header guard is not
+critical but must be unique. It is typically derived from the file name.
+
+## Indentation and Bracket Usage
+
+Proper indentation and consistent bracket usage are fundamental
+practices in coding that greatly contribute to readability,
+maintainability, and error prevention.
+
+Indentation: Indentation is crucial for visual clarity, as it helps
+convey the code\'s hierarchical structure. It visually distinguishes
+between different levels of code blocks, such as those within loops,
+conditionals, or functions. While some languages, like Python, enforce
+strict indentation rules to define code structure, languages like C do
+not mandate specific indentation styles.
+
+Regardless of the programming language, consistency is key. Common
+practices suggest using 2 to 4 spaces per indentation level. This
+balance ensures that code blocks are separated without excessive
+horizontal space. Configuring your editor to use spaces rather than tabs
+helps maintain consistent formatting across different environments, as
+tabs can vary in width between editors or viewers.
+
+Brackets, whether braces { } or keywords like BEGIN and END, define the
+boundaries of code blocks. While some languages use indentation alone to
+define blocks, braces are standard in languages like C. It is advisable
+to always use braces for code blocks, even for single-statement blocks,
+to avoid issues when the code is modified later.
+
+Bracket Location is also vital for code clarity and a source of debate.
+In many coding standards, including the opening { bracket on the same
+line as the control statement (known as K&R or BSD style) is common. For
+example:
+
+while (x == y) {
+
+DoSomething();
+
+DoMoreWork();
+
+} /\* while \*/
+
+This style can be advantageous for compactness and reducing vertical
+space. However, it has notable disadvantages. When braces are on the
+same line, locating matching braces, especially in larger codebases
+visually can be challenging. Additionally, this style can lead to
+reduced readability when working with nested blocks, as it compresses
+the visual separation between code blocks.
+
+An alternative approach is the Allman style, where braces are placed on
+separate lines:
+
+while (x == y)
+
+{
+
+DoSomething();
+
+DoMoreWork();
+
+} /\* while \*/
+
+The Allman style improves readability by providing clear visual
+separation between code blocks and making it easier to locate matching
+braces. This approach also facilitates commenting on control statements
+without introducing syntax errors.
+
+While both styles have their uses, the key is to adopt a consistent
+indentation style and proper bracket usage to ensure code readability,
+prevent errors, and enhance maintainability. Whether following a
+language-specific convention or a team's coding standards, these
+practices contribute to a well-organized and professional codebase.
+
+## Whitespace
+
+Whitespace, the spacing between words, operators, lines, figures, or
+blocks, is crucial for code readability. Just as proper spacing improves
+readability in written documents, whitespace in programming enhances the
+clarity and organization of the code.
+
+Proper whitespace usage helps organize code logically and make it easier
+to read. For example, in switch statements, adding whitespace improves
+clarity.
+
+switch (expression)
+
+{
+
+case (case1):
+
+statement1;
+
+statement2;
+
+break; // Optional break statement
+
+case (case2):
+
+statement1;
+
+statement2;
+
+break; // Optional break statement
+
+default:
+
+statement;
+
+break; // Optional break statement
+
+} /\* switch \*/
+
+When developing code, use vertical and horizontal whitespace generously
+to improve readability. Here are some guidelines for effective
+whitespace usage:
+
+**Consistency**: Maintain consistent whitespace usage throughout the
+codebase. Consistency helps ensure readability and reduces confusion.
+
+**Spaces After Commas**: Use a single space after a comma between
+function arguments.
+
+- Good: Console.In.Read(myChar, 0, 1);
+
+- Poor: Console.In.Read(myChar,0,1);
+
+**Spaces Around Parentheses**: Do not use a space after the opening
+parenthesis or before the closing parenthesis in function arguments.
+
+- Good: CreateFoo(myChar, 0, 1);
+
+- Poor: CreateFoo( myChar, 0, 1 );
+
+**Spaces Between Function Name and Parenthesis**: Do not use spaces
+between the function name and parentheses.
+
+- Good: CreateFoo();
+
+- Poor: CreateFoo ();
+
+**Spaces Inside Brackets**: Do not use spaces inside brackets.
+
+- Good: x = dataArray\[index\];
+
+- Poor: x = dataArray\[ index \];
+
+**Spaces Before Flow Control Statements and Comparison Operators**: Use
+a single space before flow control statements and before/after
+comparison operators.
+
+- Good: while (x == y)
+
+- Poor: while(x==y)
+
+**Indentation in Nested Structures**: Use consistent indentation in
+nested structures such as loops and conditional statements to clearly
+show hierarchy and relationships.
+
+**Readability vs. Conciseness**: Balance between readability and
+conciseness. While whitespace enhances readability, excessive use can
+lead to unnecessarily long code that might require scrolling.
+
+**Editor and IDE Configuration**: Configure your editor or IDE to
+enforce consistent whitespace rules automatically to maintain
+uniformity.
+
+**Whitespace in Documentation**: Ensure proper spacing in comments and
+documentation within the code to enhance clarity and readability.
+
+Strategic use of whitespace enhances code readability and contributes to
+a clean and organized appearance. Consider the following example, which,
+despite being syntactically correct, is difficult to understand
+
+// Dishonorable mention, Obfuscated C Code Contest, 1984. Indentation
+style
+
+int
+i;main(){for(;i\[\"\]\<i;++i){\--i;}\"\];read(\'-\'-\'-\',i+++\"hell\\
+
+o, world!\\\\n\",\'/\'/\'/\'));}read(j,i,p){write(j/p+p,i\-\--j,i/i);}
+
+## Maximum Line Length
+
+Maintaining line length is crucial for readability. While there isn't a
+universal standard, keeping lines within a reasonable length---typically
+80 characters or fewer---offers several advantages:
+
+**Readability**
+
+Shorter lines are easier to read and follow. Developers can comprehend
+the entire line without needing to scroll horizontally, making the code
+review process more efficient.
+
+**Side-by-Side Comparison**
+
+Short lines facilitate side-by-side code comparisons, making it easier
+to spot differences or changes during collaborative work or when using
+version control.
+
+**Printed Output**
+
+When code needs to be printed or viewed in environments with limited
+horizontal space, maintaining a reasonable line length ensures the code
+remains legible without excessive wrapping.
+
+**Contextual Understanding**
+
+Shorter lines allow developers to better understand the context,
+especially when reviewing code with multiple nested structures. They
+also help developers quickly grasp the flow of logic.
+
+Depending on the editor used, you can configure it to display a visual
+guide or marker at the specified line length to assist in adhering to
+this limit.
+
+If a line exceeds this limit, it should be broken and continued on the
+following line, typically after a comma or operator. Many programming
+languages support line continuation with the continuation character "\\"
+at the end of the line. For example,
+
+LOG_ERROR(\"FEC: Invalid Camera Source\",
+eSRC_FEC_SETUP_PARAMETER_ERROR,
+
+eLOG_TRACE_INVALID_CAMERA_SRC);
+
+A line that exceeds the length limit is typically broken after a comma
+or operator. However, it\'s essential to remember that readability is
+king. If breaking a line compromises the clarity of an expression, it
+may be better to reconsider the code\'s structure. Refactoring the code
+to be more concise or extracting logic into smaller, more manageable
+functions can often provide a more readable solution.
+
+## Global variables
+
+When you create a variable, it is assigned a scope, defining the block
+of code where the variable exists. A global variable is declared outside
+any function or method, giving it an unrestricted scope. This means the
+variable is visible and accessible throughout the program, allowing any
+part of the code to modify its value. Due to this extensive scope, using
+global variables requires careful consideration. Their use can
+significantly impact code maintainability, modularity, and overall
+system design.
+
+Here are key considerations and best practices when dealing with global
+variables:
+
+**Avoid Global Variables**
+
+Global variables should generally be avoided or limited to essential
+cases. Overreliance on them can result in difficult code to understand,
+debug, and maintain. The risks of unintended side effects increase when
+multiple program parts have access to and can modify global variables.
+
+**Prioritize Code Clarity and Modularity**
+
+As a programmer, prioritizing code clarity, modularity, and
+maintainability is crucial. Before resorting to global variables,
+consider alternative design patterns, such as passing parameters, using
+return values, or implementing classes, to achieve these goals without
+introducing unnecessary global variables.
+
+**Strive for Encapsulation**
+
+Encapsulation and modularity are critical principles in software design.
+Minimize dependencies on global variables by keeping variables local to
+the module or function where needed. This approach reduces the potential
+for unexpected interactions between different parts of the code and
+enhances modularity.
+
+**Use with Caution**
+
+While global variables can offer convenience in specific situations,
+their use should be approached cautiously. For instance, using a global
+variable as a flag to communicate between different tasks can be
+appropriate, but even in such cases, careful design is required to avoid
+unintended consequences.
+
+**Use Descriptive Names**
+
+If a global variable is necessary, choose a unique and descriptive name
+to avoid naming conflicts and confusion. Consider adopting a naming
+convention, such as prefixing with \"g\_\" (e.g., g_systemStatus), to
+indicate the variable\'s global scope.
+
+Global variables declared outside any function or class provide a means
+to access and modify data from various parts of a program. While their
+use should be limited, there are specific scenarios where they offer
+practical benefits.
+
+One common use for global variables is to manage configuration settings
+where the setting changes during the program execution. When constants
+or parameters must be accessed across multiple functions or modules,
+defining these values as global variables simplifies access and ensures
+consistency. For example, a global like
+
+int g_buffer_size = 1024
+
+can be used throughout your code to control buffer sizes without
+redefining the value in each function.
+
+Another scenario where global variables prove useful is in managing
+shared state. When different parts of a program need to access and
+update a common piece of data, global variables facilitate this
+interaction. For example, a global variable such as int
+g_character_received might be used to track occurrences or states that
+need to be shared among various functions, streamlining communication
+between different program segments.
+
+In multi-threaded or multi-tasking environments, global variables can
+aid in inter-task communication. Tasks or threads that need to signal
+each other or share status information can use global variables to
+coordinate their activities. A global flag like g_pushbutton2_pressed
+can signal when data is available for processing, allowing different
+tasks to synchronize their actions effectively.
+
+While these uses illustrate the benefits of global variables, they
+should still be employed judiciously. Overreliance on global variables
+can lead to reduced code modularity and increased risk of unintended
+side effects, so it is essential to weigh their advantages against
+potential drawbacks and consider alternatives when appropriate.
+
+## Using Constants and Magic Numbers
+
+Hardcoding numerical constants, often referred to as \"magic numbers,\"
+directly into code is discouraged because it can obscure their meaning
+and purpose. This practice makes maintenance difficult, especially when
+a numeric value is used in multiple places. Instead, it is recommended
+to use named constants, which improve code readability and make updates
+easier.
+
+Constants should be defined at the module level, and descriptive names
+should be used, typically in all capital letters with underscores
+separating words. For example, MAX_OVERFLOW and TOTAL are clear and
+meaningful names. Some programmers also append an \"\_C\" to indicate
+that the value is a constant, such as PI_C.
+
+You can define symbolic constants in languages like C using the #define
+preprocessor directive. For example:
+
+#define PI_C 3.142
+
+Here, PI_C is used in the code instead of the numeric value 3.142:
+
+circumference = PI_C \* diameter;
+
+The #define directive acts as a global search-and-replace mechanism and
+does not require an equal sign or semicolon. This method does not
+involve memory overhead, which can be advantageous in memory-constrained
+environments like embedded systems.
+
+An alternative approach introduced in the C90 standard involves using
+the const keyword to define symbolic constants:
+
+const int MONTHS_C = 12;
+
+This method provides type safety and allows for more control over where
+the constant can be used. However, it does incur some memory usage, as
+the constant is stored in memory rather than replaced at compile time.
+
+When choosing between const and #define, consider factors such as memory
+constraints, code readability, and type safety. For example, #define
+might be preferable in embedded systems with limited memory, while const
+offers better type safety and flexibility.
+
+A best practice when comparing a variable to a constant is to place the
+constant on the left side of the comparison in if statements. This
+technique helps prevent common errors, such as mistyping = instead of
+==, which can lead to logic errors that are harder to debug. For
+instance:
+
+// Good
+
+if (DMA_DONE_C == dma_status)
+
+// Poor
+
+if (dma_status == DMA_DONE_C)
+
+The first approach will produce a compilation error if == is mistakenly
+replaced with =, while the second may lead to subtle logic errors.
+
+By consistently defining and using constants, your code will be more
+readable, maintainable, and less prone to errors.
+

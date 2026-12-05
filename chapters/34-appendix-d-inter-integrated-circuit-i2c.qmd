@@ -1,0 +1,193 @@
+# Appendix D: Inter-Integrated Circuit (I2C)
+
+## Overview
+
+I²C (Inter-Integrated Circuit) is a two-wire serial communication
+protocol that Philips Semiconductor (now NXP Semiconductors) developed
+in 1982. It uses a Serial Data Line (SDA) and a Serial Clock Line (SCL)
+to facilitate communication between multiple devices on a single bus.
+The protocol is designed to support multiple target devices and can
+accommodate multiple controllers that send and receive commands and
+data.
+
+I²C sends data in byte packets, with each target device on the bus
+identified by a unique address. This allows the master controller to
+communicate with any connected slave devices using their respective
+addresses. The protocol\'s simplicity is one of its key strengths, as it
+requires only two lines for communication: one for data and one for the
+clock signal.
+
+I²C, often pronounced as \"I-two-C,\" stands out for its efficiency and
+ease of implementation. It is particularly valued for its low-speed
+communication capabilities, making it suitable for connecting
+microcontrollers and processors to various module devices such as data
+converters. Since 2006, the I²C protocol has been royalty-free, leading
+to widespread adoption by semiconductor manufacturers, including Texas
+Instruments (TI). This has resulted in a broad range of I²C-compatible
+devices being available, enhancing the protocol\'s versatility and
+popularity.
+
+The I²C protocol\'s minimalist hardware requirements and its ability to
+connect multiple devices with just two lines make it economical and
+simple to implement, contributing to its widespread use in embedded
+systems and electronic designs.
+
+## IIC Modes
+
+I²C supports several speed modes designed to accommodate different data
+transfer rates and application requirements. The protocol\'s versatility
+allows for various configurations, from low-speed communication to
+ultra-fast data transfer. Here's an overview of the different I²C speed
+modes:
+
+- Standard mode (Sm): Operating at up to 100 kilobits per second (kbps),
+  this mode is the most basic and widely supported. It is suitable for
+  applications where lower data rates are sufficient.
+
+- Fast mode (Fm): This mode increases the speed to 400 kilobits per
+  second (kbps). Fast mode is useful when the bus capacitance and drive
+  capability can support higher speeds, offering improved performance
+  over Standard Mode.
+
+- Fast mode Plus (Fm+): With a maximum data rate of 1 megabit per second
+  (Mbps), Fast mode Plus requires enhanced drivers to manage faster rise
+  and fall times. This mode allows for more rapid data transfer while
+  maintaining the protocol\'s fundamental structure.
+
+- High-speed mode (Hs-mode): This mode achieves data rates up to 3.4
+  megabits per second (Mbps) and requires a special controller code to
+  activate high-speed data transfer. It may also necessitate an active
+  pull-up scheme to ensure reliable communication at higher speeds.
+
+- Ultra-Fast mode (UFm): The fastest of the I²C modes, Ultra-Fast mode
+  supports data rates up to 5 megabits per second (Mbps). This mode is
+  write-only and omits some standard I²C features to achieve high
+  transfer rates.
+
+Each mode has specific timing specifications and hardware requirements,
+reflecting the need for different implementations to handle varying data
+rates. The following table summarizes the maximum transmission rates for
+the different I²C modes:
+
+  -------------------------------------
+  I2C Mode Name       Maximum Bit Rate
+  ------------------- -----------------
+  Standard-mode       100 kbps
+
+  Fast-mode           400 kbps
+
+  Fast-mode Plus      1 Mbps
+
+  High-speed mode     3.4 Mbps
+
+  Ultra-Fast mode     5 Mbps
+  -------------------------------------
+
+  : : Maximum Transmission Rates for Different I²C Modes
+
+## Physical Layer
+
+The Physical Layer refers to the hardware components and electrical
+characteristics that enable communication between devices using a
+specific protocol. It includes physical connections, such as wires or
+traces on a circuit board, and the electrical signaling standards
+defining how data is transmitted and received.
+
+The physical layer of the I²C protocol is characterized by its
+simplicity and efficiency, using only two shared communication lines for
+all devices on the bus. These lines facilitate bidirectional,
+half-duplex communication, simplifying hardware requirements and
+reducing system complexity. The two lines are:
+
+- SCL (Serial Clock Line): This line is primarily controlled by the
+  controller (aka master) device and synchronizes data transfer between
+  the controller and the target devices. It generates a clock signal
+  that coordinates the timing of data transmission.
+
+- SDA (Serial Data Line): This line transmits data between devices. It
+  carries data to or from target devices, allowing configuration
+  settings, commands, or data transfer.
+
+The figure below illustrates the physical layer of I²C, showing how
+multiple devices, including controllers and peripherals, are connected
+through the SDA and SCL lines.
+
+![: Illustrates a typical I2C
+Implementation](conversion/media/media/image229.png){alt="A diagram of a computer Description automatically generated"
+width="4.604166666666667in" height="1.695959098862642in"}
+
+One of the advantages of I²C is its use of only two communication lines,
+which makes the protocol straightforward and cost-effective. The SDA and
+SCL lines use open-drain connections, meaning that devices can only pull
+the lines low but cannot drive them high. Therefore, pullup resistors to
+a common voltage supply are required to ensure the lines return to a
+high state when not actively driven low. Using pullup resistors on the
+SDA and SCL lines is essential to ensure proper signal levels and
+reliable communication. These resistors pull the lines to a high voltage
+level when no device actively pulls them low, thus maintaining the
+correct logic levels.
+
+One of the benefits of I²C using an open drain is that bus contention
+does not put the bus into a destructive state. With an open-drain
+output, many devices can be connected without destructive contention. If
+any device pulls the line low, the line is low. This type of connection
+is called a wired-AND connection, where the output is the logical AND of
+all the outputs when tied together.
+
+## I2C Protocol
+
+I2C communication begins with a START condition from the controller
+device. To initiate this, the controller pulls the SDA line low before
+pulling the SCL line low, claiming the bus for communication. Once
+communication is complete, the controller releases SCL and SDA,
+signaling a STOP condition. This sequence allows other controllers to
+use the bus or for the same controller to communicate with another
+device.
+
+![: I2C START and STOP
+sequence](conversion/media/media/image230.png){width="1.9722222222222223in"
+height="1.3579232283464566in"}
+
+I2C communication involves sending a sequence of logical ones and zeros.
+The SDA line carries the data bits, while the SCL line provides the
+clock timing. A logical one is represented when SDA is released,
+allowing the pull-up resistor to pull the line to a high level. A
+logical zero is indicated when SDA pulls the line low. For valid data
+transmission, SDA should remain stable between SCL\'s rising and falling
+edges. This ensures that data read from the SDA line is accurate when
+SCL is high.
+
+![: Logic
+Representations](conversion/media/media/image231.png){alt="A diagram of a graph Description automatically generated"
+width="2.6512653105861768in" height="1.3388888888888888in"}
+
+The I2C protocol organizes communication into frames. The controller
+device sends an address frame after initiating a START condition. This
+address frame is followed by one or more data frames, each consisting of
+a single byte of information. Each frame includes an acknowledgment
+(ACK) bit to indicate whether the target device or the controller device
+has successfully received the data. The figure below shows the
+transmission of the address frame followed by the data frame.
+
+![: Illustration of Address and Data
+frames](conversion/media/media/image232.png){alt="A diagram of a number of objects Description automatically generated with medium confidence"
+width="6.090277777777778in" height="1.373938101487314in"}
+
+Every device has a unique address. The controller or master starts a
+transmission with an address frame with the I2C address of the target it
+is to communicate with. Following the address, the 8th bit of this frame
+is the read-write (R/W) bit. If this bit is 1, the controller asks to
+read data from the target device. If this bit is 0, the controller asks
+to write data to the target device. The Data frame is sent because a
+target device recognizes its address and acknowledges the Address frame.
+The target performs this acknowledgment by pulling down the SDA during
+the SCL pulse to indicate to the controller that the address was
+received. This is known as an acknowledge (ACK) bit. If this bit is
+high, no target device received the address, and the communication was
+unsuccessful. In this case, the SDA bit is high, and there is no
+acknowledgment. This condition is known as a NACK (No ACK).
+
+## Sample Application (C code)
+
+[\*\*\* PLACE HOLDER FOR FUTURE CODE \*\*\*]{.mark}
+

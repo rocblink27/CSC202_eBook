@@ -3,14 +3,49 @@ project:
   output-dir: _book
 
 book:
-  title: "Course Notes"
-  author: "Your Name"
-  repo-url: https://github.com/YOUR-USER/class-notes
+  title: "Programming Embedded Microcontrollers in C and Assembly"
+  subtitle: "CSC202 Course Notes"
+  author: "Bruce Link"
+  repo-url: https://github.com/rocblink27/CSC202_eBook
   repo-actions: [edit, issue]
   chapters:
     - index.qmd
-    - chapters/01-number-systems.qmd
-    - chapters/02-gpio-registers.qmd
+    - chapters/01-course-overview-and-transition.qmd
+    - chapters/02-introduction-to-number-systems.qmd
+    - chapters/03-unsigned-and-signed-numbers.qmd
+    - chapters/04-understanding-processor-architecture.qmd
+    - chapters/05-embedded-systems.qmd
+    - chapters/06-arm-cortex-m0-microcontroller.qmd
+    - chapters/07-texas-instruments-mspm0.qmd
+    - chapters/08-mspm0-software-development-kit-sdk.qmd
+    - chapters/09-launchpad-development-kit.qmd
+    - chapters/10-csc202-expansion-board.qmd
+    - chapters/11-fundamentals-of-software-development.qmd
+    - chapters/12-assembly-language-programming.qmd
+    - chapters/13-c-language-programming-basics.qmd
+    - chapters/14-applied-c-programming.qmd
+    - chapters/15-understanding-the-stack.qmd
+    - chapters/16-interfacing-with-output-devices.qmd
+    - chapters/17-interfacing-with-input-devices.qmd
+    - chapters/18-introduction-to-state-machines.qmd
+    - chapters/19-interfacing-a-1602-lcd-module-i2c-interface.qmd
+    - chapters/20-working-with-interrupts.qmd
+    - chapters/21-analog-to-digital-converter-adc.qmd
+    - chapters/22-pulse-width-modulation-pwm.qmd
+    - chapters/23-pwm-controlled-dc-motors.qmd
+    - chapters/24-pwm-controlled-servomotors.qmd
+    - chapters/25-audio-buzzers.qmd
+    - chapters/26-timers.qmd
+    - chapters/27-serial-communication.qmd
+    - chapters/28-serial-peripheral-interface-spi.qmd
+    - chapters/29-digital-to-analog-converter-dac.qmd
+    - chapters/30-ultrasonic-sensor-hc-sr04.qmd
+    - chapters/31-appendix-a-mspm0g3507-pin-function.qmd
+    - chapters/32-appendix-b-coding-best-practices.qmd
+    - chapters/33-appendix-c-git-and-github.qmd
+    - chapters/34-appendix-d-inter-integrated-circuit-i2c.qmd
+    - chapters/35-appendix-e-using-transistors.qmd
+    - chapters/36-appendix-f-glossary-of-terminology.qmd
 
 lang: en
 
@@ -20,13 +55,13 @@ format:
     toc: true
     number-sections: true
     code-copy: true
-    highlight-style: a11y   # accessible, high-contrast syntax colors
+    highlight-style: a11y
   typst:
     toc: true
     number-sections: true
     papersize: us-letter
     mainfont: "Libertinus Serif"
-    monofont: "DejaVu Sans Mono"   # verify option name against your Quarto version
+    monofont: "DejaVu Sans Mono"
   epub:
     toc: true
     highlight-style: a11y

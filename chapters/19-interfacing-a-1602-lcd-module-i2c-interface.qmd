@@ -1,0 +1,715 @@
+# Interfacing a 1602 LCD Module (I2C Interface)
+
+## Overview
+
+A liquid crystal display (LCD) is widely used in applications such as
+watches, calculators, and laptop computers. One of the primary
+advantages of LCDs is their lower power consumption than light-emitting
+diodes (LEDs), making them ideal for battery-powered devices. An LCD
+consists of liquid crystal material sandwiched between two conducting
+plates. When an AC voltage is applied across these plates, the
+reflectance or transmittance of the liquid crystal changes, making
+characters visible on the screen.
+
+Among the most common LCD modules is the 1602 LCD, which features a
+2-line by 16-character display. This module typically uses a built-in
+Hitachi HD44780 LCD Controller/Driver to simplify communication with a
+processor. The HD44780 provides an easy interface through an 8-bit data
+bus (DB0-DB7) and three control signals: Register Select (RS),
+Read/Write (R/W), and Enable (E). This architecture enables the LCD to
+perform the necessary functions, such as displaying characters and
+controlling the screen\'s behavior efficiently.
+
+## Types of 1602 LCD Modules
+
+Before delving into the specifics of interfacing, it\'s important to
+understand that there are two primary types of 1602 LCD modules
+available on the market: those equipped with an I2C daughter board on
+the back of the module and those with integrated I2C functionality, as
+shown below.
+
+![: LCD Module with I2C Daughter Board (left) and Integrated I2C
+(right)](conversion/media/media/image102.png){alt="Two pictures of the back of the LCD Module with I2C Daughter Board (left) and Integrated I2C (right)."
+width="5.902984470691163in" height="1.209877515310586in"}
+
+The version with an I2C daughter board utilizes a separate PCF8574 or
+similar I/O expander chip mounted on the module. This allows for easy
+connection to the microcontroller via I2C while keeping the main
+module\'s pin configuration standard. In contrast, the integrated I2C
+version has the I/O expander built directly onto the LCD module,
+streamlining the design and reducing the need for additional components.
+
+Both versions allow efficient communication with microcontrollers using
+fewer GPIO pins than traditional parallel connections. An important
+aspect of I2C devices is that each device is assigned a unique I2C
+address. The 1602 LCD modules typically use one of two addresses: 0x27
+or 0x3F, depending on the specific controller used in the module.
+Understanding these addresses is essential for programmers when
+selecting components for their projects and writing code to interface
+with the LCD. This knowledge ensures proper communication and helps
+avoid conflicts when multiple I2C devices are connected to the same bus.
+
+## HD44780 Controller/Driver
+
+For example, the Sanyo DM1623 displays 2 lines of 16 characters. This
+display, like many others, uses a built-in Hitachi HD44780 LCD
+Controller/Driver that performs all the necessary functions to drive the
+LCD and provides an easy interface to a microcontroller using an 8-bit
+data bus (DB0-DB7) and three control signals (RS, R/W, and E).
+
+Communicating with the Hitachi HD44780 LCD Controller/Driver over a
+4-bit data bus is also possible.
+
+The signal RS (Register Select) selects either the LCD control register
+(RS = 0) or the LCD data register (RS = 1). The read/write signal R/W is
+set to 1 for a read operation and 0 for a write operation. Data or
+instruction codes are written on the falling edge of E, and E must be
+high for a read operation.
+
+The HD44780 has its own instruction set, shown in the table below. (For
+a complete data sheet, visit
+<https://www.crystalfontz.com/controllers/Hitachi/HD44780/>.)
+
+![Table 19.1: HD44780 Instructions
+Set](conversion/media/media/image103.png){alt="HD44780 Instructions Set and pins setting for RS, RW, DB[7:0]"
+width="6.778513779527559in" height="4.9487182852143485in"}
+
+The first eight are instruction codes written to the LCD control
+register with RS = 0 and R/W = 0, as shown in the table. The last entry
+in the table shows the format of the busy flag and address counter when
+reading from the LCD control register with RS = 0 and R/W = 1.
+
+The HD44780 contains a 128-byte data display memory (DDRAM) that holds
+the ASCII codes of the characters displayed on the LCD. The DDRAM
+address is set using the \"Set DDRAM Address\" instruction, with address
+0 corresponding to the display\'s home position. After setting the
+address, subsequent data writes store the ASCII code of the character to
+be displayed at the specified DDRAM address, and the address is
+incremented automatically for the next character.
+
+The figure below illustrates how the 1602 LCD screen overlays the DDRAM.
+
+![: Illustration of How 1602 LCD Screen Overlays
+DDRAM](conversion/media/media/image104.png){alt="An illustrates for how the 1602 LCD screen overlays the DDRAM."
+width="5.208955599300087in" height="0.8991644794400699in"}
+
+The DDRAM within the HD44780 is designed to support LCD screens of
+various sizes, but the 1602 LCD screen does not fully utilize the entire
+DDRAM capacity. For the 1602 LCD screen, Line 1 starts at address 0x00
+and ends at 0x0F, while Line 2 begins at 0x40 and ends at 0x4F. It is
+important to note that any data written to the DDRAM outside of these
+address ranges will not be displayed on the 1602 LCD screen.
+
+Additionally, the HD44780 contains a Character Generator ROM (CGROM)
+that holds the character map for all displayable characters. Each CGROM
+address corresponds to a specific character code, typically aligned with
+standard ASCII values. For example, the ASCII code for \'A\' is 0x41,
+and the character representation for \'A\' is stored at CGROM address
+0x41.
+
+The HD44780 also contains a 64-byte Character-Generator memory (CGRAM)
+that can define up to 16 custom characters. The HD44780 datasheet
+provides more details on this.
+
+The HD44780\'s data bus (DB0-DB7) can be connected directly to a
+microcontroller\'s data bus, and the controller can be configured to
+respond to reads and writes to a specific set of addresses. The HD44780
+can also be connected to the parallel I/O ports on a microcontroller,
+with software written to produce the control signals. We could take this
+approach with the LP-MSPM0G3507, but it would require 7 GPIO pins if
+configured in 4-bit mode or 11 GPIO pins if the module is configured in
+8-bit mode.
+
+A better alternative is to use an I2C LCD Adapter. At the heart of the
+adapter is an 8-bit I/O expander chip, the PCF8574. This chip converts
+the I2C data from an MCU into the parallel data required for an LCD.
+
+## PCF8574 8-bit IO Expander for I2C
+
+Due to the microcontroller\'s limited number of GPIO pins, we will use
+an I2C-controlled LCD module equipped with the PCF8574 I/O expander IC.
+This approach simplifies the LCD\'s connection and control, making it
+more feasible to integrate with the microcontroller.
+
+The 1602 LCD module, featuring 16 columns and 2 rows, is popular for
+displaying alphanumeric characters. To efficiently interface this LCD
+with the processor with the fewest pins, we leverage the PCF8574 IC, a
+general-purpose I/O expander that the microcontroller communicates with
+over I2C. A high-level block diagram of PCF8574 is shown below.
+
+![: PCF8574 Block
+Diagram](conversion/media/media/image105.png){alt="A Block Diagram of I/O for the PCF8574 IC."
+width="3.837661854768154in" height="2.2241688538932634in"}
+
+Two pins need to be configured for the I2C interface on the PROCESSOR.
+The LCD\'s parallel interface connects to the I/O side of the PCF8574.
+Since the PCF8574 has only 8 I/O bits, the LCD is configured to use a
+4-bit interface, as described below.
+
+- **P0 Pin**: This pin is connected to the LCD\'s Register Select (RS)
+  pin.
+
+- **P1 Pin**: This pin connects to the LCD\'s Read/Write (RW) pin.
+
+- **P2 Pin**: This pin is connected to the LCD Enable (EN) pin.
+
+- **P3 Pin**: This pin is connected to the LCD's LED backlight control.
+
+- **P4 to P7 Pins**: These pins are connected to the data lines D4 to D7
+  of the LCD module.
+
+A schematic diagram showing these connections is provided below.
+
+![: PCF8574 Connections to LCD
+Module](conversion/media/media/image106.png){alt="A schematic diagram showing PCF8574 Connections to LCD Module."
+width="3.92162510936133in" height="2.5416666666666665in"}
+
+## LCD Module Configuration
+
+Configuring the 1602 LCD module involves a sequence of initialization
+commands to set the display\'s operating mode and ensure proper
+functionality. This process is crucial for ensuring the LCD interacts
+correctly with the processor. This section discusses the steps in
+configuring the LCD and explains the provided code that performs this
+initialization.
+
+The 1602 LCD module can operate in either 8-bit or 4-bit mode, and the
+configuration steps are slightly different depending on the mode. In our
+case, we use 4-bit mode to conserve GPIO pins, allowing us to interface
+with the LCD using fewer data lines. The initialization sequence
+involves sending a series of commands to configure the LCD\'s operating
+mode, display settings, and entry mode, as shown below.
+
+![: LCD1602 4-bit Configuration
+Procedure](conversion/media/media/image107.png){alt="A flow chart illustrating Configuration Procedure for a LCD1602 in 4-bit mode."
+width="7.0in" height="3.229861111111111in"}
+
+While the procedure may appear intimidating, it comprises 6 sets
+required to configure the LCD. These steps are defined as follows.
+
+**1) Synchronization 8-bit Mode**
+
+At power-up, the LCD is assumed to be in 8-bit mode. To synchronize with
+this state, the processor must send the command 0x30 (Function Set:
+8-bit mode) three times using only the upper nibble. This step ensures
+the LCD is correctly interpreting subsequent instructions and prepares
+it for transitioning to 4-bit mode.
+
+**2) Switch to 4-bit Mode**
+
+The controller sends the 0x20 command (Function Set: 4-bit mode), again
+using only the upper nibble. This formally switches the LCD into 4-bit
+communication mode, reducing the required data lines from eight to four.
+
+**3) Configure Display Settings**
+
+Once the LCD is in 4-bit mode, the processor must send the Function Set
+command to define how the display will operate. This command configures
+key display settings, including the number of lines and the character
+font size. The full 8-bit Function Set command follows the format: 001
+DL N F x, where:
+
+- DL (bit 4) selects data length: 0 = 4-bit mode, 1 = 8-bit mode.
+
+- N (bit 3) selects the number of display lines: 0 = 1 line, 1 = 2
+  lines.
+
+- F (bit 2) selects the font: 0 = 5x8 dot characters, 1 = 5x10 dots
+  (only valid for 1-line mode).
+
+- X (bits 1 and 0) are don't care and are typically set to 0.
+
+Since the LCD has already been set to 4-bit mode in the previous step,
+we only need to specify the N and F bits. In our case, we set N = 1 to
+enable two-line mode and F = 0 to use the standard 5x8 font. This
+results in a Function Set command of 0x28, which is transmitted in two
+4-bit parts: the upper nibble 0x2 (0010) and the lower nibble 0x8
+(1000). This configuration ensures that the LCD will display two lines
+of text with standard-sized characters.
+
+**4) Set Display Control**
+
+After configuring the display format, the next step is to set the
+display control features using the Display Control command. This command
+determines whether the display is on, whether the cursor is visible, and
+whether the cursor blinks. The full 8-bit command follows the format:
+00001DCB, where:
+
+- D (bit 2) turns the display on (1) or off (0).
+
+- C (bit 1) shows (1) or hides (0) the cursor.
+
+- B (bit 0) enables (1) or disables (0) blinking of the cursor.
+
+In our configuration, we set D = 1 to turn on the display, C = 0 to hide
+the cursor, and B = 0 to disable blinking. This results in a Display
+Control command of 0x0C, which is sent in two 4-bit transfers: the upper
+nibble 0x0 (0000) and the lower nibble 0xC (1100). This setup provides a
+clean and static text display without any distracting cursor artifacts
+
+**5) Set Entry Mode**
+
+Next, the Entry Mode Set command defines how the LCD updates its
+internal address counter after each character is written. The full 8-bit
+command follows the format: 000001 I S, where:
+
+- I (bit 1) controls the increment (1) or decrement (0) of the address
+  counter (cursor position).
+
+- S (bit 0) enables (1) or disables (0) display shifting after each
+  character write.
+
+In our configuration, we set I = 1 to increment the cursor and S = 0 to
+disable automatic display shifting. This results in an Entry Mode
+command of 0x06, which is sent as two 4-bit transfers: the upper nibble
+0x0 (0000) and the lower nibble 0x6 (0110). This configuration allows
+characters to be written left to right, one after another, without
+shifting the display contents.
+
+**6) Clear Display**
+
+Finally, the LCD is cleared using the 0x01 command. This erases any
+existing characters and resets the cursor to the home position (top-left
+corner), providing a blank slate for new content.
+
+## Programming Considerations 
+
+While the previous steps describe the logical sequence for configuring
+the LCD controller, our specific hardware setup introduces an important
+detail: the LCD is not connected directly to the microcontroller\'s GPIO
+pins. Instead, we use an I2C-based I/O expander (PCF8574) to reduce the
+number of required GPIO pins.
+
+This change means that we cannot directly manipulate the LCD's control
+and data lines (such as EN, RS, or D4--D7) through individual GPIO
+instructions. Instead, each command or data byte must be translated into
+a corresponding I2C write transaction that sets or clears the
+appropriate bits on the PCF8574\'s 8-bit port.
+
+- **P0**: This pin is connected to the LCD\'s Register Select (RS) pin.
+
+- **P1**: This pin connects to the LCD\'s Read/Write (RW) pin.
+
+- **P2**: This pin is connected to the LCD Enable (EN) pin.
+
+- **P3**: This pin is connected to the LCD's LED backlight control.
+
+- **P4 to P7 Pins**: These pins are connected to the data lines D4 to D7
+  of the LCD module.
+
+This mapping determines how each byte sent over the I2C bus controls
+both data and command flow to the LCD.
+
+Each I2C transmission to the PCF8574 sends a full 8-bit value. The bit
+layout is structured as follows:
+
+Bit: B7 B6 B5 B4 B3 B2 B1 B0
+
+Use: D7 D6 D5 D4 LED EN R/W RS
+
+It is important to note that D7--D4 (Bits 7-4) are used to transfer the
+4-bit data nibble to the LCD.
+
+From a software perspective, this interface introduces two key
+requirements:
+
+1\) Two Transfers per Byte:
+
+Since the LCD is operating in 4-bit mode, each 8-bit command or
+character must be split into two 4-bit nibbles. The high nibble is sent
+first, followed by the low nibble. For each nibble:
+
+- Set D7--D4 to the nibble's bits.
+
+- Assert or deassert control signals (RS, RW, EN) as needed.
+
+- Toggle the EN bit high and then low to latch the data into the LCD.
+
+2\) Bit Shifting and Masking:
+
+Each nibble must be shifted into the upper half (bits 7--4) of the I2C
+byte. The control signals (EN, R/W, RS) must then be logically OR'ed
+into bits 3-0 of the byte. This ensures that each I2C write operation
+constructs the full 8-bit value the PCF8574 needs to assert the correct
+LCD control lines and transmit the nibble.
+
+To ensure proper communication with the LCD1602 module, we must closely
+follow the timing constraints outlined in its datasheet. The figures
+below are taken from the Tinsharp TC1602B-01 datasheet, commonly
+included with the Freenove RFID kit.
+
+![: LCD1602 Write Mode Timing
+Diagram](conversion/media/media/image108.png){alt="Sample LCD1602 Write Mode Timing Diagram for a LCD1602 module. "
+width="5.104166666666667in" height="1.949507874015748in"}
+
+![: LCD1602 AC Timing
+Characteristics](conversion/media/media/image109.png){alt="Sample AC Timing Characteristics for a LCD1602 module. "
+width="5.152777777777778in" height="1.5795713035870516in"}
+
+From these timing diagrams, we learn that specific delays and signal
+relationships must be respected when writing to the LCD. These include:
+
+- **Tsp1 (Setup Time for RS and R/W):** The Register Select (RS) and
+  Read/Write (R/W) lines must be stable and correctly asserted at least
+  60 ns before the Enable (E) line is brought high.
+
+- **Tpw (Enable Pulse Width):** Once the E line is asserted high, it
+  must remain high for at least 450 ns to ensure the LCD latches the
+  data.
+
+- **Thd1 (Hold Time after E):** After deasserting the E line, the RS and
+  R/W signals must remain steady for at least 20 ns.
+
+- **Tc (Cycle Time):** The minimum time before the E line can be
+  reasserted is 1000 ns (1 μs).
+
+While these hardware timings are critical, they represent only part of
+the story. Some LCD commands, especially those that move the cursor,
+clear the display, or change configuration, require longer execution
+times. These operations can take up to a few milliseconds, so it is best
+to wait at least 2 milliseconds between such commands to ensure the LCD
+controller has completed processing.
+
+Because our system uses an I2C I/O expander (the PCF8574) instead of
+direct GPIO control, we cannot manipulate EN, RS, or R/W lines
+individually. Instead, each change of state on the LCD interface must be
+mapped to an 8-bit value and sent as a complete I2C write transaction.
+
+This introduces two major implications for writing data to the LCD
+module in software.
+
+1\) Each 8-bit byte to the LCD must be split into two 4-bit nibbles.
+
+2\) Each nibble must be sent using at least two I2C transfers:
+
+- One transfer to set the EN bit high (to latch data).
+
+- One transfer to set the EN bit low (to complete the write cycle).
+
+The I2C transfer of a single byte to the LCD is shown in the flowchart
+below.
+
+![: Software Steps to Write a Byte to LCD
+Module](conversion/media/media/image110.png){alt="A high-level flowchart that illustrates the steps to Write a Byte to LCD Module"
+width="4.923611111111111in" height="3.9403543307086615in"}
+
+The flowchart above outlines the software steps required to transfer a
+single byte to the LCD. The core of this process involves extracting and
+shifting each nibble of the data so that it aligns with bits B7 to B4 of
+the I2C byte. Then, using bitwise operations, the appropriate control
+signals (RS, R/W, and EN) are combined to form the full byte to be sent.
+
+- First, the upper nibble (bits 7--4) is transferred.
+
+- Next, the lower nibble (bits 3--0) is handled in the same way.
+
+- For each nibble, two I2C transactions are required to toggle the EN
+  signal: one with EN high and one with EN low.
+
+This results in a minimum of five I2C write transactions for every byte
+sent to the LCD:
+
+- One transfer to set the RS and RW control bits
+
+- One transfer to set the upper nibble with EN high.
+
+- One for the upper nibble with EN low.
+
+- One for the lower nibble with EN high.
+
+- One for the lower nibble with EN low.
+
+- One optional transfer to deassert RS/RW or prepare for the next
+  operation
+
+The figure below shows the actual waveform generated by these I2C
+operations. The red arrows indicate individual I2C transactions.
+Although the flowchart describes five required transfers, the waveform
+shows six transactions. This sixth transfer may optionally be used to
+de-assert the RS and R/W lines or may represent the start of the next
+command sequence.
+
+![: Illustration of Waveform Created via I2C
+Transfers](conversion/media/media/image111.png){alt="Illustration of Waveform Created via I2C Transfers"
+width="5.826388888888889in" height="2.2768000874890637in"}
+
+The critical takeaway is that even a single-byte transfer involves
+multiple I2C messages, each with specific timing and control-line
+considerations. Properly sequencing these operations ensures that the
+LCD interprets and responds to the data correctly, maintaining reliable
+display operation.
+
+## Sample Application (C code)
+
+The SDK creates a C struct in the file
+.\\source\\ti\\devices\\msp\\peripheral\\hw_i2c.h to overlay the I2C
+registers. In addition, the file creates #defines for all the bits.
+
+The MSPM0G3507 has two separate I2C modules: I2C0 and I2C1. The first
+step is to reset and activate the I2C module we wish to use. The reset
+should only be done once. We refer to the RSTCTL register within the I2C
+module.
+
+![: RSTCTL Register within the I2C
+Module](conversion/media/media/image72.png){alt="The bit definition for the MSPM)G3507 RSTCTL register."
+width="5.297001312335958in" height="2.0552154418197723in"}
+
+For the reset operation, bits 31-24 of the RSTCLR are the unlock key and
+must be 0xB1. The RESETSTKYCLR bit (bit 1) clears the RESETSTKY bit in
+the STAT register, indicating whether the port has been reset. Setting
+bit 0 will perform the reset operation. The code to reset the I2C module
+is shown below.
+
+![: Code to Reset the I2C
+Peripherals](conversion/media/media/image112.png){width="5.813311461067366in"
+height="0.6667596237970254in"}
+
+The next step is activating both ports, which is done with the PWREN
+register (shown below) within the I2C module.
+
+![: PWEN Register within the I2C
+Module](conversion/media/media/image74.png){alt="The bit definition for the MSPM)G3507 PWEN register."
+width="5.24747375328084in" height="1.9386504811898513in"}
+
+To activate the I2C, bits 31-24 of the PWREN are the unlock key and must
+be 0x26. Setting bit 0 applies power to the port, and then we wait about
+24 bus cycles.
+
+![: Code to Activate the I2C
+Peripherals](conversion/media/media/image113.png){alt="A black background with white text Description automatically generated"
+width="5.719548337707787in" height="0.531324365704287in"}
+
+Since the I2C requires two outputs, we configure the pins we want to use
+as I2C outputs. Referring to Appendix A\'s MSPM0G3507 Pin Function
+Table, we set the PF to mode to select the I2C functionality for the
+desired pins. The code for this is below.
+
+![: Code to Configure I2C Pins in IOMUX
+Module](conversion/media/media/image114.png){alt="A black screen with white text Description automatically generated"
+width="5.167387357830271in" height="0.7501049868766404in"}
+
+At this point, we have reset and powered on the I2C module. We have also
+identified the pins to serve as the I2C pins. Now, we can configure the
+I2C module clock and function.
+
+## Exploring the CSC202 SDK
+
+### Overview
+
+An SDK has been provided to simplify working with the CSC202 Expansion
+Board and avoid manually managing each bit and register that controls
+the 1602 LCD. The SDK contains a set of routines that abstract the
+underlying hardware details between the MSPM0G3507 microcontroller and
+the CSC202 Expansion Board. These functions are available in the default
+project directory, making it easier to interact with various modules
+without dealing directly with low-level hardware registers.
+
+Below is a table of functions useful for working with 1602 LCD Module
+devices.
+
++-------------------------------+------------------------------------------+
+| Function Prototype            | General Description Overview             |
++===============================+==========================================+
+| void I2C_mstr_init(void);     | Perform I2C bus initialization,          |
+|                               | configure the I2C bus timing, and enable |
+|                               | the I2C module for master-mode           |
+|                               | operation.                               |
++-------------------------------+------------------------------------------+
+| uint32_t lcd1602_init(void);  | Perform initialization of the LCD module |
+|                               | per specification.                       |
++-------------------------------+------------------------------------------+
+| void lcd_clear(void);         | Sends the clear display command to the   |
+|                               | LCD module to clear the LCD.             |
++-------------------------------+------------------------------------------+
+| void                          | Sets the DDRAM address of the LCD module |
+| lcd_set_ddram_addr(uint8_t    | where the data should be stored.         |
+| address);                     |                                          |
++-------------------------------+------------------------------------------+
+| void lcd_write_char(uint8_t   | Write a single character into the DDRAM  |
+| character);                   | at the current address.                  |
++-------------------------------+------------------------------------------+
+| void lcd_write_string(const   | Write a string to the DDRAM starting at  |
+| char \*string);               | the current address.                     |
++-------------------------------+------------------------------------------+
+| void                          | Asserts the LCD signal to turn on the    |
+| lcd_set_display_on(void);     | LCD power.                               |
++-------------------------------+------------------------------------------+
+| void                          | De-asserts the LCD signal to turn off    |
+| lcd_set_display_off(void);    | the LCD power.                           |
++-------------------------------+------------------------------------------+
+| void hex_to_lcd(uint8_t       | This function takes an 8-bit hexadecimal |
+| hex_value);                   | value and writes the ASCII               |
+|                               |                                          |
+|                               | representation to the DDRAM address of   |
+|                               | the LCD module.                          |
++-------------------------------+------------------------------------------+
+| int8_t hex_to_ascii(uint8_t   | This function takes an 8-bit hexadecimal |
+| hex_value);                   | value and returns the ASCII              |
+|                               | representation.                          |
++-------------------------------+------------------------------------------+
+| void lcd_write_byte(uint8_t   | This function accepts a byte argument,   |
+| byte);                        | converts it to its binary ASCII string   |
+|                               | representation, and writes the string to |
+|                               | the LCD. The string is always displayed  |
+|                               | in a 3-character field.                  |
++-------------------------------+------------------------------------------+
+| void                          | This function accepts a 16-bit argument, |
+| lcd_write_doublebyte(uint16_t | converts it to a binary ASCII string,    |
+| doublebyte);                  | and writes the string to the LCD. The    |
+|                               | string is always displayed in a          |
+|                               | 5-character field. If the value requires |
+|                               | fewer than three characters, the string  |
+|                               | is right-justified, and the remaining    |
+|                               | space is padded with spaces.             |
++-------------------------------+------------------------------------------+
+| void                          | This function accepts a 32-bit argument, |
+| lcd_write_quadbyte(uint32_t   | converts it to a binary ASCII string,    |
+| word);                        | and writes the string to the LCD. The    |
+|                               | string is always displayed in 10         |
+|                               | right-justified, and the remaining space |
+|                               | is padded with spaces.                   |
++-------------------------------+------------------------------------------+
+
+: Table 19.2: CSC202 Support Functions for LCD
+
+### **Overview of Key Functions**
+
+This section provides a high-level overview of some of the SDK's key
+functions. Refer to the source code for specific implementation details.
+
+#### *I2C Bus Initialization*
+
+When powering up the Launchpad, the first task is configuring the
+microcontroller\'s clock. The I2C initialization function assumes that
+the clock frequency is set to 40 MHz after power-up.
+
+Once the clock is configured, the I2C bus must be a master to use the
+LCD function. Therefore, the I2C module must be properly initialized
+before calling for other LCD functions.
+
+For additional details on the I2C bus, refer to Appendix D.
+
+#### LCD Initialization
+
+This function carries out the LCD initialization sequence, as detailed
+in the 1602LCD flowchart. The sequence guarantees that the LCD is
+properly configured and prepared for use. This function should be
+invoked after the I2C bus has been initialized but before any general
+LCD *functions* are executed.
+
+#### *Writing a byte to LCD*
+
+The lcd_write_byte function accepts an 8-bit byte as input and displays
+its decimal value on the LCD. Since a byte can hold a value between 0
+and 255, the function always reserves space for three (3) characters on
+the display.
+
+If the decimal value requires fewer than 3 digits, the string is
+right-justified, and the remaining space is padded with spaces. For
+example, the value 3 would be displayed as \" 3\" with two leading
+spaces, while the value 255 would be displayed as \"255\" using all
+3-character spaces.
+
+#### *Writing a double byte to LCD*
+
+The lcd_write_doublebyte function accepts two bytes as input and
+displays its decimal value on the LCD. Since a byte can hold a value
+between 0 and 65535, the function always reserves space for five (5)
+characters on the display.
+
+If the decimal value requires fewer than 5 digits, the string is
+right-justified, and the remaining space is padded with spaces. For
+example, the value 3 would be displayed as \" 3\" with four (4) leading
+spaces, while the value 65536 would be displayed as \"65535\" using all
+5-character spaces.
+
+#### Writing a quad byte to LCD
+
+The lcd_write_quadbyte function accepts four bytes as input and displays
+its decimal value on the LCD. Since a byte can hold a value between 0
+and 42,949,672,295, the function always reserves space for ten (10)
+characters on the display.
+
+If the decimal value requires fewer than 10 digits, the string is
+right-justified, and the remaining space is padded with spaces. For
+example, the value 3 would be displayed as \" 3\" with nine (9) leading
+spaces, while the value 42,949,672,295 would be displayed as
+\"42949672295\" using all 10-character spaces.
+
+## Write a String to the LCD Module (C code)
+
+The following example illustrates a C program that utilizes the
+LaunchPad support files to display a message on the LCD module.
+
+![Listing 19.1: Code Example to Write a String to the LCD
+Module](conversion/media/media/image115.png){alt="A screenshot of a computer program Description automatically generated"
+width="3.989970472440945in" height="5.335821303587052in"}
+
+In this program, two arrays (msg1 and msg2) are created to hold the
+strings displayed on the LCD. When defining these arrays, square
+brackets indicate that they are unbounded. This allows the compiler to
+automatically determine the size of each array based on the string\'s
+length.
+
+When working with strings, it is essential to remember that a string in
+C is a null-terminated array of characters. This means that it ends with
+a special character, \'\\0\' (the null character), which marks the end
+of the string. As a result, each array is one element larger than the
+number of characters in the string due to the null terminator.
+
+The program begins by configuring the LaunchPad board, which includes
+initializing the clock and general-purpose input/output (GPIO) modules.
+The next step is configuring the I²C interface by calling the
+I2C_mstr_init() function, which prepares the system for communication
+with the LCD module.
+
+The program calls the lcd1602_init() function to initialize the LCD1602
+module. After the initialization, it is important to clear the display
+and set the cursor position to line 1, character 1. This is achieved by
+calling the lcd_clear() function, ensuring that any previous content on
+the screen is removed.
+
+The program then displays the first message. To do this, it calls the
+lcd_write_string() function and passes in the first string array,
+message1. This function displays the string starting at line 1,
+character 1 of the LCD.
+
+Next, the program must set the cursor to the second line and the fourth
+character position. To achieve this, it uses the lcd_set_ddram_address()
+function, which provides the LCD\'s address and the desired position
+(which corresponds to line 2, character position 4).
+
+Finally, the program displays the second message by calling
+lcd_write_string() again, this time with the second string array,
+message2. This completes writing both messages to the LCD, effectively
+demonstrating how to utilize the LaunchPad support files to control the
+LCD module.
+
+## Displaying Integers to the LCD Module (C code)
+
+The following example illustrates a C program that writes integers to
+the LCD.
+
+![Listing 19.2: Code Example to Write Integers to the LCD
+Module](conversion/media/media/image116.png){alt="A screenshot of a computer program Description automatically generated"
+width="4.019958442694663in" height="6.305970034995625in"}
+
+The program begins by creating and initializing two integer variables.
+The first variable, value_16bit, is defined as a uint16_t and
+initialized to 54321. The second variable, named value_32bit, is of type
+uint32_t and is initialized to 1234567890.
+
+The program configures the LaunchPad board, the I²C interface, and the
+LCD module as in the previous example. It clears the LCD and sets the
+cursor position to line 1, character 1.
+
+The function lcd_write_doublebyte() displays a 16-bit integer
+right-justified within a field of 5 digits. This ensures that the
+integer is aligned to the right, making it easier to read, especially
+when dealing with smaller numbers.
+
+Similarly, the function lcd_write_quadbyte() is designed to display a
+32-bit long integer, also right-justified, but within a field of 10
+digits. This allows for proper alignment of larger integers, ensuring
+they are presented on the LCD.
+

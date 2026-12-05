@@ -1,0 +1,908 @@
+# Applied C Programming
+
+## Overview
+
+The previous chapter introduced the fundamental building blocks of the C
+programming language, including variables, control structures, arrays,
+pointers, and user-defined data types. These elements form the syntax
+and structure required to write valid C programs.
+
+This chapter builds on those fundamentals and introduces applied
+programming techniques commonly used in embedded and low-level systems
+development. Rather than focusing on individual language constructs, the
+emphasis now shifts toward combining multiple concepts to solve
+practical problems.
+
+The topics covered in this chapter, including string manipulation and
+bitwise operations, are not isolated features of the language. Instead,
+they are practical techniques for manipulating, organizing, and
+processing data efficiently.
+
+These techniques are particularly important in embedded systems, where
+memory constraints, performance requirements, and direct hardware
+interaction are common. Bitwise operations are widely used when
+manipulating hardware registers, configuring peripherals, and
+interpreting status information from embedded devices.
+
+## Bitwise Manipulations
+
+### Overview
+
+Bitwise operations are a fundamental aspect of programming embedded
+microcontrollers. They allow direct manipulation of individual bits
+within a byte or word, which is essential for efficiently controlling
+hardware registers and peripheral devices.
+
+C provides several bitwise operators that operate at the bit level.
+
+AND (&): Sets each bit to 1 if both are 1.
+
+- OR (\|): Sets each bit to 1 if one of the bits is 1.
+
+- XOR (\^): Sets each bit to 1 if only one of the bits is 1.
+
+- NOT (\~): Inverts all the bits.
+
+- Left Shift (\<\<): Shifts bits to the left by a specified number of
+  positions.
+
+- Right Shift (\>\>): Shifts bits to the right by a specified number of
+  positions.
+
+Bitwise operators are commonly used with bitmasks, which are binary
+values that select specific bits within a register. Together, bitwise
+operators and masks allow software to set, clear, toggle, and test
+individual bits without affecting the remaining bits.
+
+These techniques are especially important in embedded systems, where
+hardware features are often controlled through memory-mapped registers.
+Each bit within a register may correspond to a specific hardware
+function, such as enabling a peripheral, controlling an output pin, or
+indicating a status condition.
+
+### Bit Numbering
+
+In an 8-bit register, bits are indexed from 0 to 7, with bit 0 being the
+least significant bit (LSB) and located on the right. Bit numbering
+begins at the least significant bit (LSB). The rightmost bit is numbered
+0, the next bit is numbered 1, and the numbering increases as you move
+left toward the most significant bit (MSB).
+
+For instance, in an 8-bit binary number 00000101, bit 0 is set to 1,
+while bit 2 is also set to 1. The pattern of bits from right to left
+reflects increasing significance.
+
+Each bit in the register is represented by a power of 2. Specifically:
+
+- Bit 0 corresponds to 2^0^, representing 0x01 in hexadecimal or
+  00000001 in binary.
+
+- Bit 1 corresponds to 2^1^, representing 0x02 in hexadecimal or
+  00000010 in binary.
+
+- Bit 2 corresponds to 2^2^, representing 0x04 in hexadecimal or
+  00000100 in binary.
+
+- And so on, up to bit 7, corresponding to 2^7^, representing 0x80 in
+  hexadecimal or 10000000 in binary.
+
+Because each bit represents a distinct power of two, individual bits can
+be manipulated independently using bitwise operations. This relationship
+also allows bit values to be generated directly in C using shift
+operators:
+
+1U \<\< n → sets bit n
+
+For example:
+
+1U \<\< 3 → 00001000 (bit 3 set)
+
+This form will be used extensively when creating bitmasks in the next
+section.
+
+### **Creating Masks** 
+
+A bitmask is a value used to select, modify, or test one or more
+specific bits within a register. In embedded systems, masks are commonly
+used to isolate individual hardware control or status bits.
+
+Because each bit position corresponds to a power of two, bitmasks can be
+created directly using shift operations.
+
+A single-bit mask is created using the left shift operator (1U \<\< 3),
+which produces a value where only bit *n* is set.
+
+For example, (1U \<\< 3) equals 00001000 in binary, which can be used as
+a mask for bit 3.
+
+Multiple bits can be combined using the bitwise OR operator. For
+example, ((1U \<\< 3) \| (1U \<\< 4))
+
+This creates a mask where both bit 3 and bit 4 are selected.
+
+A bitmask does not modify data by itself. Instead, it specifies which
+bits are affected by a bitwise operation.
+
+Bitmasks are used with bitwise operators to:
+
+- set specific bits
+
+- clear specific bits
+
+- toggle specific bits
+
+- test specific bits
+
+The following sections explain these operations in detail.
+
+### Setting a Bit
+
+We sometimes say: "set the bit on," "set the bit to 1," or "set the bit"
+to mean the same thing -- after the operation, we want the bit to be a
+logic-1.
+
+The OR logic function is crucial because it directly influences how
+bitwise operations set individual bits. Here\'s a quick summary of the
+OR logic function based on your truth table.
+
+![: OR Truth
+Table](conversion/media/media/image48.png){alt="The OR Truth Table"
+width="0.9249726596675416in" height="1.3836996937882764in"}
+
+The result of an OR operation is 1 if at least one of the input bits
+is 1. This behavior is fundamental in setting specific bits in a
+register without altering the other bits.
+
+When working with variables or hardware registers, setting a bit is
+typically performed in three steps:
+
+Read the current value
+
+Modify the value
+
+Write the new value back
+
+This is known as a read-modify-write (RMW) operation. Therefore, to set
+a specific bit in a register, follow these steps shown below.
+
+#include \<stdint.h\>
+
+uint8_t reg_value = 0x00; // Example register initialized to 0
+
+// Read the current value of the register
+
+uint8_t temp = reg_value;
+
+// Modify the value by setting bit 3 (0-based index)
+
+temp \|= (1 \<\< 3);
+
+// Write the new value back to the register
+
+reg_value = temp;
+
+Listing 14.1: Sample Code to Set a Bit using RMW Operation
+
+These three steps can be combined into one line of code:
+
+reg_value \|= (1 \<\< 3);
+
+###  Clearing a Bit
+
+We sometimes say: "Clear the bit off," "Clear the bit to 0," "Set the
+bit to 0," or "Clear the bit" to mean the same thing -- after the
+operation, we want the bit to be a logic-0.
+
+The AND logic function is crucial because it directly influences how
+bitwise operations clear individual bits. Here\'s a quick summary of the
+AND logic function based on your truth table.
+
+![: AND Truth
+Table](conversion/media/media/image49.png){alt="The AND Truth Table"
+width="0.7503390201224847in" height="1.1318678915135607in"}
+
+The result of an AND operation is 1 only if both input bits are 1. This
+behavior is fundamental in clearing specific bits in a register without
+altering the other bits.
+
+This operation also uses the read-modify-write pattern introduced in the
+previous section, since the register value must be read, modified, and
+written back.
+
+Therefore, the code sequence to clear a specific bit is shown below.
+
+#include \<stdint.h\>
+
+uint8_t reg_value = 0xFF; // Example register initialized to 255 (all
+bits set)
+
+// Read the current value of the register
+
+uint8_t temp = reg_value;
+
+// Modify the value by clearing bit 3 (0-based index)
+
+temp &= \~(1 \<\< 3);
+
+// Write the new value back to the register
+
+reg_value = temp;
+
+Listing 14.2: Sample Code to Clear a Bit using RMW Operation
+
+These three steps can be combined into one line of code:
+
+reg_value &= \~(1 \<\< 3);
+
+It should be noted that performing this same operation with different
+logic operators is logically possible. While logically equivalent, using
+the AND logic function and an inverted bitmask is easy to understand.
+
+### Toggling a Bit
+
+The XOR logic function is crucial because it directly influences how
+bitwise operations modify individual bits. Here\'s a quick summary of
+the XOR logic function based on your truth table.
+
+![: XOR Truth
+Table](conversion/media/media/image50.png){alt="The XOR Truth Table"
+width="0.8349759405074366in" height="1.241758530183727in"}
+
+The result of an XOR operation is to invert (flip) the value of an input
+when the other input bit is 1. Stated another way, XOR with 1 flips a
+bit. XOR with 0 leaves a bit unchanged. This behavior is fundamental for
+toggling specific bits in a register while leaving the other bits
+unchanged.
+
+Therefore, to toggle a specific bit in a register, follow the same
+read-modify-write pattern:
+
+#include \<stdint.h\>
+
+uint8_t reg_value = 0x08; // Example register with bit 3 set
+
+// Read the current value of the register
+
+uint8_t temp = reg_value;
+
+// Modify the value by toggling bit 3 (0-based index)
+
+temp \^= (1 \<\< 3);
+
+// Write the new value back to the register
+
+reg_value = temp;
+
+Listing 14.3: Sample Code to Toggle a Bit using RMW Operation
+
+These three steps can be combined into one line of code:
+
+reg_value \^= (1 \<\< 3);
+
+### Testing if a Bit is Set
+
+In embedded systems, bit testing is one of the most frequently used
+operations. It is commonly used to check status flags, read peripheral
+states, or validate hardware conditions.
+
+Unlike setting, clearing, or toggling a bit, **testing does not modify
+the register**. The operation is purely observational and therefore does
+not require a read-modify-write sequence.
+
+A single bit can be tested using the bitwise AND operator. The mask
+isolates the target bit, and all other bits are ignored.
+
+if (reg_value & (1 \<\< 3))
+
+{
+
+    // Bit 3 is set
+
+} /\* if \*/
+
+In this example, the bitmask (1 \<\< 3) selects bit 3. If bit 3 is set,
+the result of the AND operation will be non-zero. If bit 3 is clear, the
+result will be zero.
+
+A more robust and explicit form is to compare the result against zero as
+shown below.
+
+if ((reg_value & (1U \<\< 3)) != 0U)
+
+{
+
+    // Bit 3 is set
+
+} /\* if \*/
+
+This style is preferred in production embedded systems because it:
+
+- avoids ambiguity
+
+- makes intent explicit
+
+- prevents misuse when expressions become more complex
+
+However, additional care is required when testing multiple bits
+simultaneously. Suppose bits 3 and 4 must both be set. A common mistake
+is to write:
+
+if (reg_value & ((1U \<\< 3) \| (1U \<\< 4)))
+
+{
+
+    // One or more bits are set
+
+} /\* if \*/
+
+This condition becomes true if either bit 3 or bit 4 is set. It does not
+guarantee that both bits are set.
+
+To verify that all bits specified by the mask are set, compare the
+result to the mask itself:
+
+if ((reg_value & ((1U \<\< 3) \| (1U \<\< 4))) == ((1U \<\< 3) \| (1U
+\<\< 4))
+
+{
+
+    // Both bit 3 and bit 4 are set
+
+} /\* if \*/
+
+Comparing the result to the mask ensures that every bit specified by the
+mask is present in the register value.
+
+Even when testing a single bit, some programmers prefer to compare
+against the mask because the intent is explicit and the code can be
+easily extended if additional bits are added to the mask later.
+
+if ((reg_value & (1U \<\< 3)) == (1U \<\< 3))
+
+{
+
+    // Bit 3 is set
+
+} /\* if \*/
+
+This style is particularly useful in embedded software where masks often
+evolve as hardware designs change. Therefore, when bit testing, always
+make the intent explicit.
+
+**Important Note on Precedence**
+
+When combining bitwise and comparison operators, parentheses must always
+be used.
+
+if ((reg & MASK) != 0U)
+
+Without parentheses, operator precedence can lead to incorrect
+evaluation.
+
+### **Creating Masks with #define**
+
+In practice, bitmasks are rarely written directly in expressions.
+Instead, they are defined using the preprocessor to improve readability
+and maintainability:
+
+#define BIT3_MASK (1U \<\< 3)   // mask for bit 3
+
+Using named masks makes code easier to understand and reduces the risk
+of errors caused by using incorrect bit positions.
+
+Multiple bits can be combined using the bitwise OR operator:
+
+#define BIT3_MASK (1U \<\< 3)
+
+#define BIT4_MASK (1U \<\< 4)
+
+#define BIT3_BIT4_MASK (BIT3_MASK \| BIT4_MASK)
+
+This creates a mask where both bit 3 and bit 4 are selected.
+
+### Bit Manipulation Practices
+
+Bitwise operations are simple in syntax but require careful discipline
+in real embedded systems. Incorrect or unclear usage can lead to subtle
+hardware bugs that are difficult to detect.
+
+This section summarizes recommended practices when working with bitwise
+operations and hardware registers.
+
+#### Avoid Magic Numbers
+
+Direct use of numeric bit positions should be avoided in production
+code.
+
+reg \|= (1U \<\< 3);
+
+While correct, the meaning of "3" is not obvious.
+
+Instead, symbolic definitions improve clarity:
+
+#define BIT3_MASK (1U \<\< 3)
+
+reg \|= BIT3_MASK;
+
+This makes the intent explicit and reduces maintenance errors.
+
+#### Prefer Mask-Based Operations
+
+All bit manipulation should be expressed through masks rather than raw
+bit positions.
+
+Masks clearly define which bits are affected, independent of how they
+are computed. This becomes especially important when hardware
+specifications change.
+
+For example, instead of using a raw shift expression (1U \<\< 7)
+throughout the code, use a named mask:
+
+#define UART_ENABLE (1U \<\< 7)
+
+With this approach, the exact bit position does not need to be
+remembered in application code. The developer does not need to recall
+whether the UART enable bit is bit 5 or bit 7, or whether the mask was
+originally written using a shift or a hexadecimal value.
+
+#### Be Explicit in Bit Tests
+
+When testing bits, always make intent explicit.
+
+if ((reg & MASK) != 0U)   // Recommended
+
+if (reg & MASK) // avoid
+
+Both are valid C, but the explicit form improves readability and
+prevents misinterpretation in complex expressions.
+
+#### Understand "Any Bit" vs "All Bits" Logic
+
+A critical distinction in embedded systems.
+
+if ((reg & MASK) != 0U)   // All bits set
+
+if (reg & MASK) // Any bit set
+
+Incorrect assumptions here are a common source of firmware defects.
+
+#### Keep Bit Operations Symmetrical
+
+For consistency, use the same mask style across all operations:
+
+reg \|= MASK;    // set
+
+reg &= \~MASK;   // clear
+
+reg \^= MASK;    // toggle
+
+Symmetry improves readability and reduces cognitive load.
+
+#### Treat Bit Masks as Interfaces
+
+In embedded systems, bitmasks effectively act as an interface between
+software and hardware.
+
+Changing a bit position should only require updating the mask
+definition, not modifying application logic.
+
+## String Manipulation
+
+### **Overview**
+
+Strings in C are a fundamental data structure but can often be
+misunderstood, especially by those coming from higher-level languages.
+Unlike in many modern languages, C does not have a dedicated string data
+type. Instead, strings are represented as arrays of characters.
+Understanding how strings work in C and how to manipulate them using
+arrays and pointers is crucial for efficient programming, particularly
+in embedded systems where memory and processing power are limited.
+
+In C, a string is simply an array of characters with a special property:
+it is null-terminated, meaning that the last character in the array is
+always the null character (\'\\0\'). This marks the end of the string.
+
+NOTE: The null character (\'\\0\') is a character with the numeric value
+zero and is used to indicate the end of a string. It should not be
+confused with NULL, which is a null pointer constant indicating that a
+pointer does not reference a valid object. Although both are commonly
+defined in a way that evaluates to zero, they are used in different
+contexts: \'\\0\' is a character, whereas NULL is a pointer value
+
+Please note that single quotes (\' \') are used to represent a single
+character, while double quotes (\" \") are used to create a string in C.
+
+For example:
+
+- \'A\' is a single character with an ASCII value of 65.
+
+- \"A\" is a string containing one character and the null terminator
+  (\'\\0\'), which would take up two bytes of memory.
+
+### **Accessing String Elements**
+
+Just like arrays, the individual characters within a string can be
+accessed using either array notation or pointer notation. Since a string
+is simply an array of characters, the same techniques used to access
+array elements can also be used to access characters within a string.
+
+The expressions str\[i\] and \*(str + i) are equivalent.
+
+In the first expression, array notation is used to access the character
+at index i. In the second expression, pointer arithmetic is used to move
+the pointer i positions from the beginning of the string, and the
+resulting pointer is dereferenced to access the character.
+
+For example, given the string: char str\[\] = \"Hello\";
+
+The following expressions both evaluate to the character \'e\':
+
+str\[1\]
+
+\*(str + 1)
+
+Although array notation is often easier to read, it is important to
+understand that array indexing in C is implemented using pointer
+arithmetic. As a result, both forms access the same memory location and
+produce the same result.
+
+### **Converting a String to uint16**
+
+#### Overview
+
+Let's consider the following example, where we convert a string
+representing a number into its corresponding integer equivalent. In this
+example, we will write a function that takes a null-terminated string as
+input and returns the 16-bit integer representation of the number.
+
+We will implement this function in two ways:
+
+1\. Using array notation.
+
+2\. Using pointer notation.
+
+The process involves iterating over the string from left to right
+(starting from the most significant character) and converting each
+character to its integer value. This is done using the ASCII values of
+the characters, which, for numeric digits, are sequential, starting at
+0x30 (the ASCII character \'0\').
+
+To convert an ASCII character (e.g., \'5\') to its integer value, we
+subtract the ASCII value of \'0\' (i.e., 0x30) from the character's
+ASCII value.
+
+#### Array Notation
+
+NOTE: The following examples are intentionally simplified to demonstrate
+string traversal and conversion using arrays and pointers. They assume
+that the input string is a valid, null-terminated string consisting only
+of numeric digits and that the resulting value fits within a uint16_t.
+Error conditions such as invalid characters and integer overflow are not
+handled. A more robust implementation will be presented later.
+
+Below is the implementation of the string_to_uint16 function using array
+notation.
+
+#include \<stdint.h\>
+
+uint16_t string_to_uint16(const char string\[\])
+
+{
+
+    uint16_t result = 0;
+
+    uint8_t index = 0;
+
+    // Convert the string to an integer
+
+    while (string\[index\] != \'\\0\')
+
+    {
+
+        result = result \* 10 + (string\[index\] - \'0\');
+
+        index++;
+
+    } /\* while \*/
+
+    return result;
+
+} /\* string_to_uint16 \*/
+
+Listing 14.4: Converting a Numeric String to a uint16_t Integer
+
+In the function above, string\[index\] is used to access each character
+within the string in sequence. A loop is used to cycle through each
+element in the string. We know we have processed the entire string when
+we get to the null character (not to be confused with the NULL Pointer).
+
+We subtract the ASCII value of \'0\' (0x30) from each character to get
+the corresponding numeric value. The result is updated by multiplying
+the current result by 10 (to shift the digits left) and adding the new
+numeric value.
+
+For example, let's say the string is "243". The first time through the
+loop, the '2' is extracted, converted to 2, and added to the result,
+which is initialized to 0. The second time through the loop, the '4' is
+extracted, converted to 4, and added to 2\*10 to get 24. Then the last
+character, '3', is extracted and converted to 3. The result is
+multiplied by 10 to get 240, and 3 is added to get the final integer
+243.
+
+#### Pointer Notation
+
+The previous example used array notation to access each character in the
+string. The same algorithm can also be implemented using pointer
+notation. In this version, the pointer is incremented to traverse the
+string one character at a time.
+
+Below is the same function but expressed in pointer notation.
+
+#include \<stdint.h\>
+
+uint16_t string_to_uint16(const char \*string)
+
+{
+
+    uint16_t result = 0;
+
+    // Convert the string to an integer
+
+    while (\*string != \'\\0\')
+
+    {
+
+        result = result \* 10 + (\*string - \'0\');
+
+        string++;
+
+    } /\* while \*/
+
+    return result;
+
+} /\* string_to_uint16 \*/
+
+Listing 14.5: Converting a Numeric String to a uint16_t Integer Using
+Pointer Notation
+
+In this function, string is a pointer to a character, pointing to the
+string\'s first character. The pointer is dereferenced (\*string) to
+access the character it points to. After processing a character, the
+pointer is incremented (string++), moving it to the next character.
+
+**Key Differences:**
+
+- In the array version, we access each character via string\[index\] and
+  increment the index.
+
+- In the pointer version, we access each character by dereferencing the
+  pointer (\*string) and incrementing the pointer (string++).
+
+#### Input Validation and Error Reporting
+
+The implementations above are intentionally simplified for instructional
+purposes. They assume that the input string contains only numeric
+characters (\'0\'--\'9\') and that the resulting value fits within a
+uint16_t. If the string contains non-numeric characters (e.g.,
+\"12A3\"), an incorrect result will be produced because the character is
+treated as a digit. In production code, each character should be
+validated before conversion, and overflow conditions should also be
+checked.
+
+A common technique is to have the function return a Boolean indicating
+whether the conversion succeeded and use an output parameter to return
+the converted value. This allows the calling function to distinguish
+between a successful conversion and an invalid input string.
+
+#include \<stdbool.h\>
+
+#include \<stdint.h\>
+
+bool string_to_uint16(const char \*string, uint16_t \*value)
+
+{
+
+    uint16_t result = 0;
+
+    // Convert the string to an integer
+
+    while (\*string != \'\\0\')
+
+    {
+
+        // Verify the character is a numeric digit
+
+        if ((\*string \< \'0\') \|\| (\*string \> \'9\'))
+
+        {
+
+            return false;
+
+        } /\* if \*/
+
+        result = result \* 10 + (\*string - \'0\');
+
+        string++;
+
+    } /\* while \*/
+
+    \*value = result;
+
+    return true;
+
+} /\* string_to_uint16 \*/
+
+Listing 14.6: Converting a Numeric String with Input Validation
+
+In this version of the function, each character is checked to ensure
+that it is a valid numeric digit before being incorporated into the
+result. If a non-numeric character is encountered, the function
+immediately returns false, indicating that the conversion failed. If all
+characters are valid, the converted value is written to the output
+parameter and the function returns true.
+
+The calling function can then determine whether the conversion succeeded
+by examining the return value as shown below.
+
+uint16_t value;
+
+if (string_to_uint16(\"243\", &value))
+
+{
+
+  /\* Conversion successful. value contains 243. \*/
+
+} /\* if \*/
+
+else
+
+{
+
+  /\* Conversion failed due to invalid input. \*/
+
+} /\* else \*/
+
+Listing 14.7: Check for a Numeric String Conversion Success
+
+A future enhancement to this function would be to detect overflow
+conditions and return an error if the converted value exceeds the range
+of a uint16_t (0 to 65,535).
+
+### **Converting uint to String**
+
+So far, we\'ve seen how to convert a string of numeric characters into
+an integer. Now let\'s look at the reverse: converting an unsigned
+integer into a string of characters.
+
+This is a very common operation, especially when we want to display
+numbers to users (e.g., sending a message over UART in an embedded
+system). Since C does not have built-in functions like to_string() (as
+in higher-level languages), we have to do this conversion manually.
+
+Unfortunately, the reverse function is a little trickier. Let's walk
+through an example where we want to take a number like 1234 and convert
+it into a null-terminated character array that looks like this in
+memory:
+
+buffer\[0\] = \'1\';
+
+buffer\[1\] = \'2\';
+
+buffer\[2\] = \'3\';
+
+buffer\[3\] = \'4\';
+
+buffer\[4\] = \'\\0\';
+
+Let's walk through how we can convert an unsigned 32-bit integer into a
+null-terminated string of ASCII characters in C. Below is the function.
+
+void uint_to_string(uint32_t number, char \*buffer)
+
+{
+
+    #define MAX_UINT32_STR_LEN              (11)
+
+    // Create a temporary buffer to build the string
+
+    char temp_buf\[MAX_UINT32_STR_LEN\];
+
+    // Handle the special case of 0
+
+    if (number == 0)
+
+    {
+
+        buffer\[0\] = \'0\';
+
+        buffer\[1\] = \'\\0\';
+
+    } /\* if \*/
+
+    else
+
+    {
+
+        uint8_t num_ascii_digits = 0;
+
+        // Convert the number to a string in reverse order
+
+        while ((number \> 0) && (num_ascii_digits \<
+MAX_UINT32_STR_LEN - 1))
+
+        {
+
+           // Convert last digit to ASCII and stuff into temp buffer
+
+            temp_buf\[num_ascii_digits++\] = (number % 10) + \'0\';
+
+            // Remove the last digit and update the number
+
+            number /= 10;
+
+        } /\* while \*/
+
+        // Copy and reverse ASCII digits from temp buffer to buffer
+
+        for (uint8_t i = 0; i \< num_ascii_digits; i++)
+
+        {
+
+            buffer\[i\] = temp_buf\[num_ascii_digits - i - 1\];
+
+        } /\* for \*/
+
+        // Null terminate the buffer
+
+        buffer\[num_ascii_digits\] = \'\\0\';
+
+    } /\* else \*/
+
+} /\* uint_to_string \*/
+
+Listing 14.8: Converting a uint Integer to a Numeric String Integer
+
+The first thing to note is that the function requires two parameters:
+
+- number: the unsigned 32-bit integer we want to convert.
+
+- buffer: a character array where the resulting string will be stored.
+
+This function does not return anything. Instead, it modifies the buffer
+directly. In C, any variable defined inside a function is stored on the
+stack and goes out of scope when the function exits. That means
+returning a local array would cause undefined behavior. So instead, the
+calling program must allocate the buffer and pass its address to the
+function. Therefore, the calling function must allocate a buffer large
+enough to hold the converted number plus a null terminator. Since the
+maximum 32-bit unsigned integer is 4294967295, which has 10 digits, the
+buffer should be at least 11 bytes.
+
+The number 0 is a special case because the conversion loop we\'ll use
+(explained next) only works for numbers greater than 0. So, we must
+handle the special case where the number is 0 before entering the loop.
+
+If the number is greater than 0, we use a loop to extract each digit
+from right to left and convert it to its ASCII equivalent. The modulus
+operator (% 10) gives us the rightmost digit of the number. To convert
+that digit to a character, we add the ASCII code of \'0\' (48). Then, we
+divided the number by 10 to remove the digit we just processed. This
+repeats until the number becomes 0. As we extract digits from the
+number, we store them in a temporary buffer. But remember, we're
+extracting digits from right to left, so the characters are added to the
+temporary buffer in reverse order. For example, for the number 243, we'd
+extract the digits in this order: 3, 4, 2. So the temporary buffer is
+
+temp_buf\[0\] = \'3\'
+
+temp_buf\[1\] = \'4\'
+
+temp_buf\[2\] = \'2\'
+
+To make the final string correct, we need to reverse the characters from
+the temporary buffer and copy them into the actual buffer. We can use a
+simple loop starting at 0 and incrementing up to the number of ASCII
+digits found in the while loop. Finally, we need to terminate the string
+with a null character (\'\\0\') to ensure the buffer is properly
+null-terminated.
+

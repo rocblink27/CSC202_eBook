@@ -1,0 +1,384 @@
+# PWM Controlled DC Motors
+
+### **Operation Basics**
+
+DC motors are among the most common electromechanical devices you'll
+encounter. They convert electrical energy into mechanical motion and are
+used in everything from toys to robotics.
+
+The basic principle behind a DC motor is straightforward: when a voltage
+is applied across its terminals, the motor spins. Reversing the
+connections reverses the rotation direction, enabling versatile control.
+
+When voltage is applied, current flows through the motor windings,
+generating a magnetic field that interacts with the permanent magnets,
+causing rotation. By swapping the voltage supply connections, the
+motor\'s direction can be easily reversed, facilitating both forward and
+backward motion.
+
+Pulse Width Modulation (PWM) is an effective technique for controlling
+the speed of a DC motor. By varying the pulse width in a PWM signal, you
+can adjust the average voltage supplied to the motor, which directly
+affects its speed.
+
+While PWM allows speed control, it does not allow you to dynamically
+change the direction of the motor without manually altering the wire
+connections to the motor terminals. An H-bridge circuit dynamically
+changes the polarity of the connections via software.
+
+### **H-Bridge**
+
+An H-bridge is a specific electronic circuit configuration that allows a
+voltage to be applied across a load in either direction. This capability
+is particularly useful for controlling the direction of DC and stepper
+motors. The name \"H-Bridge\" derives from the typical graphical
+representation of the circuit, which resembles the letter \"H.\" as
+shown below.
+
+![: Illustration of H-Bridge and
+Motor](conversion/media/media/image165.png){alt="Illustration of H-Bridge and Motor"
+width="2.2960575240594925in" height="3.115384951881015in"}
+
+An H-bridge typically consists of four switches (transistors or relays)
+arranged in a bridge configuration. The switches are labeled S1, S2, S3,
+and S4, and are paired diagonally. The load (motor) is connected between
+the two vertical legs of the \"H,\" as shown in the figure above.
+
+When the switches are closed in specific combinations, they control the
+current flow through the motor. For example, closing S1 and S4 while
+keeping S2 and S3 open allows current to flow from the positive supply
+through S1 into one motor terminal, then out through S4 to ground. This
+configuration makes the motor spin forward.
+
+![: Illustration of S1 & S4 Closed (Motor spin in the forward
+direction)](conversion/media/media/image166.png){alt="Illustration of H-Bridge and Motor with Switches S1 and S4 closed"
+width="2.6385115923009623in" height="3.2820516185476816in"}
+
+S2 and S3 can be closed to reverse the motor\'s direction while S1 and
+S4 remain open. In this case, current flows from the positive supply
+through S2, into the other terminal of the motor, and out through S3 to
+the ground. This configuration reverses the polarity across the motor,
+causing it to spin in the opposite direction.
+
+![: Illustration of S2 & S3 Closed (Motor spins in the reverse
+direction)](conversion/media/media/image167.png){alt="Illustration of H-Bridge and Motor with Switches S3 and S2 closed"
+width="2.705290901137358in" height="3.384615048118985in"}
+
+To stop the motor, open all switches to allow it to coast.
+Alternatively, closing S1 and S3 or S2 and S4 applies a short circuit
+across the motor terminals, effectively slowing the motor.
+
+### **L293D Motor Driver IC**
+
+The L293D is a popular motor driver chip that uses an H-Bridge
+configuration to control the direction and speed of DC motors. This chip
+features two H-bridges, enabling it to control two DC motors
+simultaneously.
+
+Each side of the IC supports a DC motor connection, as shown below.
+
+![: L293D Motor Driver
+IC](conversion/media/media/image168.png){alt="A illustration of the L293D Motor Driver IC package."
+width="2.0793700787401574in" height="2.216418416447944in"}
+
+The key input pins are defined below.
+
+**[Input 1, Input 2; Input 3, Input 4]{.underline}**
+
+These pins control the H-bridge switches and determine the direction of
+motor spin. They are driven by GPIO pins from a microcontroller to set
+the motor\'s direction.
+
+Inputs 1 and 2 control the motor connected to outputs 1 and 2.
+
+Inputs 3 and 4 control the motor connected to outputs 3 and 4.
+
+**[Enable 1, 2; Enable 3, 4]{.underline}**
+
+These pins connect to a PWM signal from the microcontroller, enabling
+speed control of the motors.
+
+Enable1, 2 control the motor connected to outputs 1 and 2.
+
+Enable3, 4 to control the motor connected to outputs 3 and 4.
+
+**[VCC2 (]{.underline}**V~Motor~)
+
+This power supply pin powers the motor. It can be connected to an
+external voltage source, typically 4.5V to 36V, and has a maximum output
+current of 600 mA per channel.
+
+The voltage applied to this pin directly affects the motor\'s speed and
+torque, making it essential for effective motor control in various
+applications.
+
+**[VCC1 (Vdd)]{.underline}**
+
+This pin provides the internal logic voltage supply and is usually
+connected to the same voltage as the microcontroller\'s GPIO pins. For
+the MSPM0G3507, this would be 3.3 VDC.
+
+Using the L293D\'s two H-bridges enables it to control the speed and
+direction of two motors simultaneously, as illustrated in the figure
+below.
+
+![: Illustration of L293D
+Configuration](conversion/media/media/image169.png){alt="Illustration of L293D Configuration connected to two motors"
+width="3.798700787401575in" height="2.4623720472440946in"}
+
+## Exploring the CSC202 SDK
+
+### Overview
+
+An SDK (Software Development Kit) has been provided to simplify working
+with the CSC202 Expansion Board and avoid manually managing each bit and
+register that controls the outputs. The SDK contains a set of routines
+that abstract the underlying hardware details between the MSPM0G3507
+microcontroller and the CSC202 Expansion Board. These functions are
+available in the default project directory, making it easier to interact
+with various modules without having to deal directly with low-level
+hardware registers.
+
+Below is a table of functions useful for working with output devices.
+
++-------------------------------+-------------------------------------------+
+| Function Prototype            | General Description Overview              |
++===============================+===========================================+
+| void motor0_init(void);       | This function configures the IOMUX to     |
+|                               | drive a motor using PWM. The motor        |
+|                               | control assumes that one side of the      |
+|                               | L293D IC is used. This function           |
+|                               | repurposes LED0 for TIMA0 output 3, which |
+|                               | is connected to the ENable pin of the     |
+|                               | L293D. LED1 and LED2 are configured as    |
+|                               | general-purpose outputs to control the    |
+|                               | motor\'s direction and are connected to   |
+|                               | the IN pins of the L293D.                 |
++-------------------------------+-------------------------------------------+
+| void motor0_pwm_init(uint32_t | This function configures Timer A0 as an   |
+| load_value, uint32_t          | up counter to generate a PWM signal. The  |
+| compare_value);               | timer is set to operate at 200 kHz        |
+|                               | without generating interrupts,            |
+|                               | continuously restarting when it reaches   |
+|                               | the specified terminal value (load).      |
++-------------------------------+-------------------------------------------+
+| void                          | This function adjusts the PWM signal by   |
+| motor0_set_pwm_dc(uint8_t     | setting the timer\'s threshold            |
+| duty_cycle);                  |                                           |
+|                               | based on the given duty cycle percentage. |
+|                               | The threshold is a percentage of the      |
+|                               | timer's terminal count (load value).      |
++-------------------------------+-------------------------------------------+
+| void                          | This function adjusts the PWM signal by   |
+| motor0_set_pwm_count(uint32_t | setting the timer's raw threshold based   |
+| count);                       | on the given timer count. The threshold   |
+|                               | controls the duty cycle of the PWM, which |
+|                               | influences how long the output remains    |
+|                               | high within each PWM period               |
++-------------------------------+-------------------------------------------+
+| void motor0_pwm_enable(void); | Enables the timer, allowing the PWM       |
+|                               | signal generation to begin.               |
++-------------------------------+-------------------------------------------+
+| void                          | Disables the timer, forcing the PWM       |
+| motor0_pwm_disable(void);     | signal generation to stop                 |
++-------------------------------+-------------------------------------------+
+
+: Table 23.1: CSC202 Support Functions for Motors (PWM)
+
+The following sections provide a high-level overview of key SDK
+functions. We will revisit the implementation details later in the Timer
+Module Section.
+
+### motor0_init()
+
+The motor0_init() function prepares the microcontroller's pins so the
+PWM output can control a DC motor through the L293D motor driver IC on
+the CSC202 Expansion Board.
+
+At its core, this function configures the I/O multiplexer (IOMUX) so
+that one of the LaunchPad's LEDs (LED0) no longer drives the LED;
+instead, it becomes the output of Timer A0, Channel 3 (TIMA0_C3). This
+timer output connects to the Enable pin on the L293D, which controls the
+motor\'s PWM duty cycle to turn the motor on and off.
+
+The other two LEDs, LED1 and LED2, are set as general-purpose outputs.
+These are connected to the L293D\'s IN1 and IN2 pins, which determine
+the motor\'s direction. By setting these outputs high or low, you can
+make the motor spin forward, reverse, or stop entirely.
+
+When you call this function:
+
+- LED0 is reassigned from a simple LED to a PWM-capable timer output.
+
+- LED1 and LED2 become logic control lines for the motor's direction.
+
+- The microcontroller is effectively wired (via IOMUX) to drive the
+  L293D and, through it, the motor.
+
+In short, motor0_init() sets the stage. It doesn't start the motor yet;
+instead, it prepares the hardware so later functions can generate the
+PWM and control the direction cleanly.
+
+### motor0_pwm_init()
+
+Once the pins are configured, the next step is to generate the PWM
+signal that actually controls motor speed. That's the job of the
+motor0_pwm_init() function.
+
+This function configures Timer A0 to operate in up-counting mode at a
+base frequency of 200 kHz. The timer continuously counts upward from
+zero until it reaches a load value, then resets and starts again forming
+a repeating time base for the PWM signal.
+
+The PWM output is produced when the timer's compare value determines the
+point in the counting cycle at which the output transitions from high to
+low.
+
+The load value defines the overall period of the PWM waveform (i.e., how
+long one complete cycle lasts).
+
+The compare value defines the duty cycle, or how long the output stays
+high within that cycle.
+
+Behind the scenes, the function:
+
+- Enables the clock and power for Timer A0.
+
+- Defines the timer prescaler so that it runs at 200 kHz from the
+  system's 40 MHz clock.
+
+- Defines how the timer toggles the PWM output at compare and zero
+  events.
+
+- Programs the load and compare registers using the values you pass in.
+
+Once configured, the timer can continuously generate a PWM waveform
+without CPU involvement. This means the microcontroller's processor is
+free to perform other tasks while the timer hardware handles precise
+signal timing.
+
+### MOTOR0_SET_PWM_DC()
+
+Once the timer has been initialized, you can adjust the motor speed by
+changing the PWM duty cycle --- that's what motor0_set_pwm_dc() does.
+
+This function takes a percentage value (0--100) and converts it into a
+threshold that determines how long the PWM output remains high during
+each cycle. For example:
+
+- A 0% duty cycle keeps the output low --- the motor is off.
+
+- A 50% duty cycle delivers half power --- the motor spins at medium
+  speed.
+
+- A 100% duty cycle keeps the output high --- the motor runs at full
+  speed.
+
+Internally, the function calculates the timer's compare value based on
+the duty cycle and the timer's load value. The new compare value tells
+the timer when to toggle the PWM output, effectively adjusting how long
+the motor receives power within each period.
+
+Because the PWM operates entirely in hardware, these updates happen
+smoothly. You can safely call motor0_set_pwm_dc() repeatedly to vary the
+motor's speed without stopping the timer or disrupting other operations.
+
+### MOTOR0_SET_PWM_COUNT()
+
+While the previous function adjusts the PWM duty cycle as a percentage,
+motor0_set_pwm_count() gives you direct control via a raw timer count.
+
+This version is useful if you're working with calculations or
+experiments that use timer values rather than percentages. For example,
+when tuning response curves or verifying timing relationships.
+
+When you call this function, the provided count becomes the new
+threshold for the timer's compare event. A smaller count results in a
+shorter high pulse (low speed), while a larger count extends the high
+time (higher speed).
+
+In other words:
+
+- motor0_set_pwm_dc() → easy for general use (percentage-based)
+
+- motor0_set_pwm_count() → precise for low-level control or testing
+
+Both modify the same hardware register but through different levels of
+abstraction.
+
+### MOTOR0_PWM_ENABLE()
+
+After configuration, the PWM signal won't begin until it's explicitly
+enabled.\
+The function motor0_pwm_enable() performs that task.
+
+It sets the timer's enable bit, enabling the counter to run and produce
+a PWM output at the IOMUX-configured pin. Once enabled:
+
+- The timer begins counting from zero up to the load value.
+
+- The PWM waveform appears on the output pin connected to the motor
+  driver's enable input.
+
+- The motor begins to spin at the speed defined by the duty cycle.
+
+From this point, the PWM runs continuously in hardware, and the CPU
+doesn't need to "babysit" it. The microcontroller can focus on other
+tasks, like monitoring sensors or responding to user input.
+
+### MOTOR0_PWM_DISABLE()
+
+To stop the PWM signal, the function motor0_pwm_disable() clears the
+timer's enable bit. This halts the counter immediately, removing the PWM
+output and stopping the motor.
+
+This function is often used when:
+
+- You want to shut down the motor safely.
+
+- You're switching operating modes (for example, from forward to
+  reverse).
+
+- Or when entering a low-power state where PWM generation isn't needed.
+
+Disabling the PWM doesn't undo any configuration. Instead, it just
+pauses signal generation. You can re-enable it at any time with
+motor0_pwm_enable() to resume operation at the previous settings.
+
+## DC Motor Application (C code)
+
+In this code example, we use the MSPM0G3507 LaunchPad and the CSC202
+expansion board to control a DC motor's speed and direction effectively.
+
+The code uses PWM to regulate the motor's speed by modulating the
+average voltage supplied. A potentiometer value, read through the ADC,
+controls the motor\'s speed. The raw 10-bit ADC value is shifted to
+reduce noise and mapped to a percentage (0--100%) for the PWM duty
+cycle.
+
+Additionally, the switches SW1-3 and SW1-4 are read to allow the user to
+control the motor\'s direction.
+
+- If the switch indicates CCW (bit pattern xx01), one LED turns on to
+  represent CCW rotation.
+
+- If the switch indicates CW (bit pattern xx10), a different LED
+  indicates CW rotation.
+
+- If the switch is in any other state, the motor is not enabled, and
+  both LEDs are turned off.
+
+Finally, the duty cycle is displayed on the LCD, providing real-time
+feedback on the motor\'s operational status. A loop allows the user to
+adjust the potentiometer or switch at any time.
+
+The code for this is shown below.
+
+![Listing 23.1: Code Example to Drive the DC Motor (1 of
+2)](conversion/media/media/image170.png){alt="A screenshot of a computer program Description automatically generated"
+width="4.776000656167979in" height="4.055810367454068in"}
+
+![Listing 23.2: Code Example to Drive the DC Motor (2 of
+2)](conversion/media/media/image171.png){alt="A screenshot of a computer program Description automatically generated"
+width="4.712000218722659in" height="6.083027121609799in"}
+

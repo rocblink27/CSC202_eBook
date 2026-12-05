@@ -1,0 +1,422 @@
+# Appendix C: Git and GitHub
+
+## Software Configuration Management (SCM)
+
+Configuration management is crucial to software development. It involves
+processes, tools, and policies for systematically managing changes
+throughout the software development lifecycle. This ensures effective
+control, tracking, and maintenance of software configurations, including
+source code, documentation, dependencies, and other artifacts.
+
+SCM is vital because it helps maintain consistency and integrity
+throughout the development process. It allows teams to manage changes
+systematically, ensuring all modifications are tracked and reversible.
+This reduces errors, facilitates collaboration, and improves the overall
+quality and reliability of the software.
+
+Version Control Systems (VCS) are tools specifically designed to manage
+source code changes and files within the SCM framework. They provide
+mechanisms to track revisions, facilitate collaboration, and maintain
+historical records of changes. Commonly used VCS tools include Git,
+Subversion (SVN), and Perforce Helix Core.
+
+## Git Introduction
+
+Git has become the de facto standard for version control in modern
+software development workflows, and it is the one we will focus on here.
+Git is a distributed version control system developed by Linus Torvalds
+in 2005. With Git, developers can track code changes, collaborate
+seamlessly with team members, and efficiently manage different versions
+of their software projects.
+
+Git offers several benefits:
+
+- Distributed Nature: No single point of failure, as every developer has
+  a full copy of the repository.
+
+- Local and Remote Repositories: Work locally and push changes to a
+  remote server when ready.
+
+- Easy Branching and Merging: Create and manage branches effortlessly,
+  making it easier to work on different features simultaneously.
+
+- Collaborative Workflows: Facilitate collaboration with team members
+  through branching, merging, and pull requests.
+
+Understanding Git\'s key concepts and terminology is essential for
+effective use. These foundational terms will help you navigate and
+utilize Git\'s powerful version control and collaboration features.
+
+**Repository (Repo)**
+
+A central storage location for project files and directories. It
+typically contains source code, configuration files, documentation, and
+other related assets. Repositories enable developers to track file
+changes over time, collaborate with team members, and maintain different
+versions of a project. Each repository maintains a complete history of
+changes, allowing developers to revert to previous versions and track
+changes made by contributors.
+
+**Commit**
+
+Commits are the fundamental units of change in Git. They are snapshots
+of changes with a message describing them.
+
+**Branch**
+
+A separate line of development. Branches allow you to work on different
+features or fixes simultaneously without affecting the main codebase.
+
+**Merge**
+
+Combining changes from different branches. Merging integrates changes
+from one branch into another, facilitating collaborative development.
+
+**Clone**
+
+Copying a repository to your local machine. Cloning creates a local copy
+of a remote repository.
+
+**Pull**
+
+Fetching changes from a remote repository to your local repository.
+Pulling updates your local repository with the latest changes from the
+remote repository.
+
+**Push**
+
+Sending changes from your local repository to a remote repository.
+Pushing updates the remote repository with your local commits.
+
+**Remote**
+
+A repository is hosted on a server (e.g., GitHub). Remotes are used to
+track and manage repositories that are not stored on your local machine.
+
+While Git is the version control system, GitHub is a web-based platform
+built around Git that offers additional features such as project
+hosting, code review, issue tracking, and collaboration tools. Founded
+in 2008, GitHub has become one of the most popular platforms for hosting
+Git repositories and facilitating collaborative software development
+workflows. It\'s important to note that Git and GitHub are different.
+Git is a version control system, while GitHub is a service built on Git
+that provides additional functionality and collaboration features.
+
+In this course, we will use the CCS Theia IDE, which supports
+configuration management directly from the IDE. Git is pre-installed on
+the lab PCs, but if you are working on your own computer, follow the Git
+installation instructions. This section explains how to use Git within
+CCS Theia to create a local repository and push it to GitHub.
+
+## Setting Up Git in CCS Theia
+
+Git software is already installed on the lab PCs, so detailed
+installation instructions are unnecessary. However, if you use a PC
+where Git has not been installed, please install it from
+<https://git-scm.com/>.
+
+You must create a local repository for each CCS workspace. This
+repository manages software for all projects. This process only needs to
+be done once per workspace.
+
+Within CCS, ensure that you have the proper workspace folder opened.
+Then, go to **Source Control** in the Activity Bar. If no local
+repository has been initiated for the workspace, it will say **SOURCE
+CONTROL: NO REPOSITORY FOUND**. To initialize a Git repository, click
+the \"**+**\" button at the top right corner of the Source Control view,
+as shown below.
+
+![: Initialize Local
+Repository](conversion/media/media/image215.png){alt="A screenshot of a computer Description automatically generated"
+width="2.8571423884514435in" height="1.5136056430446194in"}
+
+When you initialize a repository in Git, it creates a new .git
+subdirectory in your current working directory and establishes a default
+branch named \'master\'. Any files not explicitly instructed to be
+ignored by the .gitignore file are considered potential changes to be
+tracked.
+
+The .gitignore file is crucial for managing which files and directories
+Git should ignore in your repository. Typically, you should only include
+source code files, configuration files, and other necessary files under
+version control. Files such as compiled binaries, generated files, and
+temporary files should be excluded from SCM. A typical file might
+include patterns to ignore:
+
+- Compiled object files (\*.o, \*.obj)
+
+- Executable files (\*.exe, \*.out)
+
+- Temporary files (\*.tmp)
+
+- Build directories (/build/, /bin/)
+
+- IDE-specific files and directories
+
+Once the local repository has been initialized, you will see both the
+changes you have made and those staged for commit in the Source Control
+view. The Source Control icon displays the number of changes in your
+repository. The files in the view may be marked with different icons:
+
+- A \'**U**\' icon signifies unstaged changes.
+
+- An \'**A**\' icon indicates files added to the repository.
+
+- An \'**M**\' icon represents modified files.
+
+This is further illustrated in the figure below.
+
+![: View of Potential files to Add to the
+Repository](conversion/media/media/image216.png){alt="A screenshot of a computer Description automatically generated"
+width="2.636363735783027in" height="2.3987193788276464in"}
+
+You can stage or discard each file listed under the CHANGES individually
+or together. To stage all the files listed, click the respective icon in
+the CHANGE header as shown below.
+
+![: Add All Files to the
+Repository](conversion/media/media/image217.png){width="3.259740813648294in"
+height="0.4074671916010499in"}
+
+To stage the files individually, click the respective icon in the file
+as shown below.
+
+![: Add individual files to the
+Repository](conversion/media/media/image218.png){alt="A screenshot of a computer Description automatically generated"
+width="3.1038965441819775in" height="0.8416786964129483in"}
+
+Once the files are staged, you can unstage them or commit them by
+entering a message describing the changes, then clicking the checkmark
+at the top of the **Source Control** view, as shown below.
+
+![: Commit
+Repository](conversion/media/media/image219.png){alt="A black and red box with white text Description automatically generated"
+width="2.4870122484689414in" height="0.8720702099737533in"}
+
+At the bottom of the CCS Theia window, in the status bar, you will see
+the branch you are currently on. Clicking the branch indicator lets you
+create a new branch or check out the current one.
+
+![: Local Repository Branch Status
+Bar](conversion/media/media/image220.png){alt="A screen shot of a computer Description automatically generated"
+width="3.1038965441819775in" height="0.702665135608049in"}
+
+If you open a Git repository folder and begin making changes, functional
+annotations will be added to the gutter (next to the line number), as
+shown in the figure below.
+
+- A red triangle indicates where lines have been deleted
+
+- A green bar indicates newly added lines
+
+- A blue bar indicates modified lines
+
+![: Gutter
+Indicators](conversion/media/media/image221.png){alt="A screen shot of a computer Description automatically generated"
+width="3.3831167979002625in" height="1.732318460192476in"}
+
+Any time a file changes, it reappears under **CHANGES** in Source
+Control. At that point, you can either accept or reject the change. If
+you want to keep the change, stage the file, then commit it to the
+repository.
+
+Now, you have a local repository on your PC to track your software
+changes. However, this repository exists only on that PC, which means
+you cannot access the files from another PC or easily share them.
+Additionally, if your PC crashes, you risk losing all your work.
+
+In the next sections, we will set up a remote repository on GitHub to
+avoid these issues.
+
+## Creating a Repository on GitHub
+
+Before you can publish to GitHub, you must create a repository on
+GitHub. If you don't already have a GitHub account, go to
+<https://github.com/> and sign up for a free account. The basic account
+is free and provides all the features you need for this course.
+
+Now that you have a GitHub account, log into GitHub and click the
+Repositories tab in the upper left corner of the screen.
+
+![: GitHub Repositories
+Tab](conversion/media/media/image222.png){width="4.136363735783027in"
+height="0.4452821522309711in"}
+
+Click the green New button
+![](conversion/media/media/image223.png){width="0.9063768591426071in"
+height="0.34379811898512685in"}on the right.
+
+The Create a new repository dialog appears, where you can name the
+repository and define how you want it to behave. For simplicity, we will
+assign the name csc202_workspace and set the repository to private, as
+shown below.
+
+![: Creating a New Repository on
+GitHub](conversion/media/media/image224.png){alt="A screenshot of a computer Description automatically generated"
+width="3.8046981627296588in" height="2.5194805336832897in"}
+
+Once you have named and configured the repository, click **Create
+Repository** at the bottom of the dialog.
+
+Do not create any files in the new GitHub repository. In the next
+section, we will populate GitHub from CCS Theia.
+
+## Connect CCS to Repository on GitHub
+
+Now, we can return to the CCS Theia to complete the connection.
+
+Open the terminal window in CSS by selecting New Terminal from the
+TERMINAL menu item.
+
+In the window, type the following commands below.
+
+git config \--global user.email \"enter_your_github_user_email\"
+
+git config \--global user.name \" enter_your_user_name\"
+
+The username is purely for commit history. You can put your real name, a
+nickname, or even a team name.
+
+For the email, it is recommended that you use your GitHub email (or one
+registered with GitHub) so GitHub can associate commits with your
+account.
+
+Now let\'s connect to the remote GitHub repository. While you can name
+the remote repository almost anything, it\'s common practice in the Git
+community to use \"origin\" as the default name, especially when working
+with GitHub. Replace \"github_user_name\" with your GitHub username and
+\"csc202_workspace\" with the name of your repository.
+
+git remote add origin
+[https://github.com/**enter_your_github_user_name**/csc202_workspace.git](https://github.com/enter_your_github_user_name/csc202_workspace.git)
+
+Finally, use the following command to push the local repository to the
+remote repository on GitHub. The -u or \--set-upstream flag tells Git to
+remember this relationship, so you can use Git push without specifying
+the remote and branch names each time.
+
+git push -u origin master
+
+A GitHub sign-in window may appear when you run the push command, as
+shown below.
+
+![: Sign-on Pop for
+GitHub](conversion/media/media/image225.png){alt="A screenshot of a computer Description automatically generated"
+width="2.0875153105861766in" height="1.7922080052493439in"}
+
+Click \"Sign in with your Browser\". If you\'re already logged into
+GitHub, authentication will occur automatically; otherwise, enter your
+GitHub credentials.
+
+If successful, you\'ll see \"Authentication Succeeded\" in the browser
+and a message in the CSS terminal window confirming that the repository
+was published to GitHub. Additionally, the cloud icon in the status bar
+will be replaced with a sync icon, as shown below.
+
+![: Synchronization Icon to Remote
+Repository](conversion/media/media/image226.png){width="1.0486111111111112in"
+height="0.31543635170603673in"}
+
+If the connection to GitHub fails, verify that your username and email
+address are set properly using the command git config \--global \--list.
+In addition, verify the GitHub URL is correct by clicking on it and
+ensuring it takes you to your repository.
+
+Lastly, the operating system may not save your username and password
+credentials. You can work around this by creating a personal access
+token on GitHub. From your GitHub account, go to Settings 🡪 Developer
+Settings 🡪 Personal Access Token 🡪 Token (Classic) 🡪 Generate New Token.
+Enter a name for your token, such as csc202_lab, and then click
+**Generate token**. Once the token is generated, copy it. Now, open the
+**Credential Manager** in Windows and then select ***Windows
+Credentials***. If you don't see git:https://github.com listed, click
+Add a generic credential and set the Internet address to
+git:https://github.com, enter your GitHub username, and set the password
+to your personal token. You should see a new or updated token when you
+are done, as shown below.
+
+![: Windows Credential
+Manager](conversion/media/media/image227.png){alt="A white rectangular object with a black border Description automatically generated with medium confidence"
+width="5.138888888888889in" height="0.5342814960629921in"}
+
+From this point on, the local repository and remote repository are
+connected. Click the sync icon to push the local changes to the remote
+repository. For example, the icon below shows there is one change in the
+local repository that needs to be pushed to the remote repository.
+
+![: Local and Remote Repository Need to be
+Synced](conversion/media/media/image228.png){width="1.375in"
+height="0.2275863954505687in"}
+
+## Danger of Improper Synchronization 
+
+### **Key Configuration Files for CCS Theia Projects**
+
+TI CCS Theia relies on several key configuration files to determine
+whether a folder is a valid CCS project. If any of these files are
+missing, corrupted, or misconfigured, Theia will not treat the folder as
+a valid project, which means you may encounter issues when trying to
+build or debug.
+
+The most important configuration files include:
+
+.project
+
+This file is crucial for CCS Theia to recognize the directory as a valid
+project. It contains essential metadata about the project, such as its
+name and nature (C, C++, etc.).
+
+.cproject
+
+This file contains build settings and project-specific configurations.
+If it is missing, corrupted, or not properly synchronized, CCS Theia may
+fail to recognize the project, and you will be unable to build and debug
+it.
+
+.cssproject
+
+This configuration file is used by Code Composer Studio (CCS) and CCS
+Theia to manage project settings for embedded development with Texas
+Instruments (TI) hardware. It contains metadata and options for setting
+up the project environment.
+
+If these files are missing, CCS Theia will fail to identify the folder
+as a valid CCS project. This could prevent you from opening or
+building/debugging the project.
+
+### **Be Rigorous About Syncing**
+
+It\'s crucial to sync with GitHub frequently to prevent issues when
+switching between computers or environments. The more often you sync,
+the more backups you create of your work, ensuring you don\'t lose any
+work.
+
+Before starting on a new computer, always sync with GitHub to ensure
+you\'re working with the latest version of the project.
+
+Before taking a break or finishing a session, sync your changes with
+GitHub. This ensures that your latest modifications are available, so if
+you switch to another machine, you can pick up right where you left off.
+
+By making syncing a regular habit, you\'ll minimize the risk of file
+conflicts, merge issues, and project recognition problems, ensuring
+smooth transitions between machines and environments.
+
+### **Never Use Clone**
+
+Once you've initially cloned the repository, never clone it again on a
+different machine or workspace. Cloning creates a separate, unlinked
+copy of the repository, which can lead to problems such as merge
+conflicts and out-of-sync files.
+
+Instead of cloning, use git pull to fetch the latest changes from GitHub
+and git push to upload your local changes.
+
+Cloning again resets the connection to the original repository, which
+may cause problems when switching between machines. Using push and pull
+ensures your local changes stay synchronized with GitHub.
+
+Following this workflow will keep your project and changes properly
+synchronized, reducing the risk of errors when switching machines or
+collaborating with others.
+

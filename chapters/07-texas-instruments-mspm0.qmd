@@ -1,0 +1,443 @@
+# Texas Instruments MSPM0+
+
+## MSPM0 Device Families and Selection
+
+The MSPM0 family is Texas Instruments\' portfolio of ARM Cortex-M0+
+microcontrollers. Although all MSPM0 devices share a common processor
+architecture and software development environment, they are available in
+a variety of performance levels, memory sizes, peripheral
+configurations, and package options. This lets designers select a device
+that best matches a particular application\'s requirements while
+maintaining compatibility across the product family.
+
+When selecting a microcontroller, engineers must consider processing
+performance, power consumption, memory capacity, available peripherals,
+and package size. To address these diverse requirements, Texas
+Instruments organizes the MSPM0 portfolio into several device families,
+each optimized for a different balance of performance, power, and cost.
+
+This section introduces the MSPM0 device portfolio and explains how
+Texas Instruments identifies individual devices through its part-number
+naming convention. Understanding the portfolio structure and naming
+scheme will help you quickly identify suitable devices and interpret key
+features directly from their names.
+
+### M0+ Portfolio
+
+Texas Instruments offers three families of ARM Cortex-M0+
+microcontrollers under the MSPM0 platform. Although these devices target
+different applications, they share a common architecture and development
+environment, allowing software and hardware designs to scale easily
+across the product line.
+
+The MSPM0 portfolio is categorized into three groups based on
+performance, power efficiency, and cost.
+
+**MSPM0G Series**
+
+At the high end, the MSPM0G microcontrollers offer a performance core
+for the most demanding applications, capable of clocking up to 80 MHz.
+This line of MCUs supports hardware accelerators and Error Correction
+Code (ECC) in Flash and SRAM, making them suitable for high-performance
+and reliable applications.
+
+**MSPM0L Series**
+
+The MSPM0L microcontrollers are designed for ultra-low power consumption
+and offer the lowest standby current in the series. These MCUs can be
+clocked up to 32 MHz and are optimized for standby applications, such as
+sensing and monitoring, where low power consumption is critical.
+
+**MSPM0C Series**
+
+The MSPM0C microcontrollers can be clocked up to 32 MHz and are
+optimized for cost-sensitive applications. This group balances
+performance and affordability, making it ideal for applications where
+budget constraints are a primary concern.
+
+All MCUs in these series come in various package sizes and offer
+pin-to-pin (shown by vertical columns) scalability across memory and
+packages.
+
+The figure below organizes the MSPM0G and MSPM0L devices according to:
+
+- Vertical axis: Flash memory size
+
+- Horizontal axis: Package size (number of pins)
+
+- Color: Device family
+
+![: Texas Instruments MSPM0+
+Portfolio](conversion/media/media/image20.png){alt="A chart of the Texas Instrument M0+ Portfolio based on package and memory."
+width="5.473844050743657in" height="3.7757578740157482in"}
+
+Notice that devices in the same vertical column often share a similar
+pinout. This pin-to-pin compatibility allows designers to start with a
+smaller, lower-cost device and later migrate to a larger memory version
+with minimal redesign.
+
+For example, suppose a prototype uses an MSPM0L1305 device with 32 kB of
+Flash memory. If additional program memory is needed later, the design
+can often be upgraded to an MSPM0L1306 (64 kB) or MSPM0L1307 (128 kB) in
+the same package while maintaining a similar hardware design.
+
+This scalability reduces development risk and allows engineers to select
+only the resources required for a given application.
+
+### MSPM0 Device Naming Convention
+
+Texas Instruments uses a structured naming convention for MSPM0
+microcontrollers. Each character or group of characters in the part
+number provides information about the device family, performance level,
+peripheral set, memory size, operating temperature range, and package
+type.
+
+Consider the device with the part number MSPM0G3507SPM.
+
+The meaning of each field is summarized in the table below.
+
+  -------------------------------------------------
+  FIELD         EXAMPLE      DESCRIPTION
+  ------------- ------------ ----------------------
+  Product       MSPM0        ARM Cortex-M0+
+  Family                     microcontroller family
+
+  CPU Frequency G            Maximum CPU frequency
+  Class                      and device family
+
+  Features /    3            Digital peripheral
+  Interfaces                 feature set
+
+  Analog        5            Analog peripheral
+  Features                   feature set
+
+  Unique Sub-ID 0            Device variant
+                             identifier
+
+  Flash Memory  7            Program Flash memory
+  Size                       capacity
+
+  Temperature   S            Qualified operating
+  Rating                     temperature range
+
+  Packages      PM           Physical package type
+  -------------------------------------------------
+
+Table 7.1: MSPM0 Device Configuration Matrix
+
+The MSPM0 part number can be interpreted by decoding each field;
+however, the valid combinations of these fields are constrained by the
+device configuration matrix shown in the table below.
+
+  -------------------------------------------------------------------------------------
+  CPU         Features /     Analog         Unique     Flash   Temperature   Packages
+  Frequency   Interfaces     Features       Sub-ID     Size                  
+  ----------- -------------- -------------- ---------- ------- ------------- ----------
+  C: 24 MHz   1: Standard    1: ADC         0:         4: 16   T: -40 to     DYY: SOT16
+                                            Standard   kB      105°C         
+
+  L: 32 MHz   2: LCD         2: ADC +       4: TIAs    5: 32   S: -40 to     DGS20:
+                             comparator                kB      125°C         VSSOP20
+
+  G: 80 MHz   3: CAN         3: ADC +                  6: 64   Q: -40 to     RHB: QFN32
+                             opamps +                  kB      125°C         
+                             comparator                                      
+
+              4: USB         5: dual ADC +             7: 128                PM: QFP64
+                             opamps +                  kB                    
+                             comparator +                                    
+                             DAC                                             
+
+              5--7:                                                          RGZ: QFN48
+              combinations                                                   
+  -------------------------------------------------------------------------------------
+
+Table 7.2: MSPM0 Device Naming Constraints
+
+Using the table above, the MSPM0G3507SPM part number can be decoded to
+identify the device\'s key characteristics. The decoding process is
+shown below.
+
+- MSPM0 → Cortex-M0+ family
+
+- G → CPU frequency class (80 MHz device family)
+
+- 3 → CAN feature set
+
+- 5 → Analog configuration (ADC + op-amps + comparator + DAC)
+
+- 0 → Standard variant
+
+- 7 → 128 kB Flash
+
+- S → −40°C to 125°C
+
+- PM → QFP package
+
+Therefore, MSPM0G3507SPM is a high-performance MSPM0 device with CAN
+support, advanced analog peripherals, 128 kB of Flash memory, an
+industrial temperature range, and QFP packaging.
+
+NOTE: Not all combinations shown in the table above represent valid
+MSPM0 devices. The MSPM0 part number encodes a constrained set of valid
+device configurations in which CPU class, peripheral set, memory size,
+temperature rating, and package type must follow predefined combinations
+defined by Texas Instruments.
+
+## MSPM0G350x Device Family
+
+All MSPM0G-series microcontrollers share a common Arm® Cortex®-M0+
+platform, while differing in memory configuration, peripheral set, and
+package options. The G-series represents the high-performance segment of
+the MSPM0 portfolio, operating at up to 80 MHz and supporting a broad
+range of digital and analog peripherals.
+
+The MSPM0G350x subgroup includes devices that share a common peripheral
+architecture and are differentiated primarily by Flash memory size and
+package configuration. This scalability allows designers to select a
+device that best matches application requirements while maintaining
+hardware and software compatibility within the family.
+
+The figure below shows a functional block diagram for the MSPM0G350x
+device.
+
+![: MSPM0G350x Functional Block
+Diagram](conversion/media/media/image21.png){alt="MSPM0G350x Functional Block Diagram"
+width="4.324646762904637in" height="5.386502624671916in"}
+
+For CSC202, we will use the MSPM0G3507 microcontroller. The MSPM0G3507
+operates from a 1.62 V to 3.6 V supply range and integrates the
+following key subsystems. This device provides 128 kB of embedded flash
+program memory with built-in error-correction code (ECC) and 32 kB of
+SRAM with a hardware parity option. The MCUs also incorporate a memory
+protection unit, a 7-channel DMA, a math accelerator, and a variety of
+high-performance analog modules, such as:
+
+- Two 12-bit 4-MSPS ADCs with a configurable internal shared voltage
+  reference
+
+- One 12-bit 1-MSPS DAC
+
+- Three high-speed comparators with built-in reference DACs
+
+- Two zero-drift zero-crossover op-amps with programmable gain
+
+- One general-purpose amplifier
+
+These devices also offer intelligent digital modules, including:
+
+- Two 16-bit advanced control timers
+
+- Five general-purpose timers (one 16-bit general-purpose timer for the
+  QEI interface, two 16-bit general-purpose timers for STANDBY mode, and
+  one 32-bit general-purpose timer)
+
+- Two windowed watchdog timers
+
+- One RTC with alarm and calendar modes
+
+Additionally, these devices provide data integrity and encryption
+modules (AES, CRC, TRNG) and enhanced communication interfaces (four
+UARTs, two I2C, two SPI, CAN 2.0/FD).
+
+In CSC202, the MSPM0G3507 in an LQFP package with 60 GPIO pins is used
+as the reference device throughout the laboratory exercises.
+
+To understand how these memory resources are organized within the
+device, the next section presents the MSPM0G3507 memory map.
+
+## MSPM0G3507 Memory Map
+
+A memory map is a visual representation or conceptual layout of the
+memory resources available within the microcontroller\'s address space.
+It provides a structured view of how the memory is organized and
+allocated for various purposes. A memory map typically includes
+information about memory regions and addresses.
+
+All Cortex-M microcontrollers share a similar memory map, but each
+device differs slightly in memory capacity and the types of I/O modules
+available. The MSPM0G3507 memory is illustrated below.
+
+![: MSPM0G3507 Memory
+Map](conversion/media/media/image22.png){alt="MSPM0G305 Memory Map"
+width="1.858969816272966in" height="2.329669728783902in"}
+
+## Interfacing with the external world
+
+Any embedded system must interact with the external world. A pin on the
+microcontroller chip (IC) must be connected to accomplish this. These
+pins can either input or output data, depending on whether the data
+enters or exits the MCU. For example, output pins allow the system to
+affect its environment, such as turning on an LED or driving a motor.
+Input pins allow external information, like sensor data or user input,
+to enter the system.
+
+Sometimes, a collection of I/O pins associated with a function is called
+a port. If a pin can be configured as an input or output in software, it
+is called a General-Purpose Input/Output (GPIO) pin. Unlike dedicated
+pins that serve a specific direction (e.g., input or output), GPIO pins
+are flexible and can be programmed as inputs or outputs.
+
+To support this programmability, each GPIO pin has a tristate buffer
+that can be enabled and disabled. A tristate driver is a digital
+fundamental logic device (a triangle-shaped logic gate) that can be
+turned on, off, or in a high-impedance state with a control signal. A
+control signal is provided to enable or disable the tristate buffer.
+
+The figure below shows that the control signal is asserted to logic 1,
+enabling the tristate driver to pass the data to the pin as an output.
+
+![A diagram of a triangle Description automatically
+generated](conversion/media/media/image23.png){width="2.3680555555555554in"
+height="0.693672353455818in"}
+
+: Illustration of Tristate Buffer Enabled
+
+When disabled, the tristate buffer enters a high-impedance state in
+which the pin is electrically disconnected from the driver, allowing it
+to be used as an input, as shown below. This allows the pin to be used
+as an input to read, for example, a switch.
+
+![: Illustration of Tristate Buffer
+Disabled](conversion/media/media/image24.png){alt="Illustration of Tristate Buffer Disabled"
+width="2.6319444444444446in" height="1.267944006999125in"}
+
+The figures above illustrate how a pin on the microcontroller can be
+dynamically configured as an input or output. We will revisit this
+concept of GPIO later when we explore configuring the MSPM0G3507
+microcontroller to interface with external circuitry in greater detail.
+
+## MSPM0G3507 GPIO Details
+
+The MSPM0G3507 microcontroller has two general-purpose I/O (GPIO) ports:
+Port A and Port B. Port A has 32 pins, and Port B has 28 pins. The
+number of GPIO pins available depends on the device package type and pin
+multiplexing configuration. The larger the package, the more GPIO pins
+it can support. The MSPM0G3507 is available in a 64-pin QFP package,
+with 60 pins designated as general-purpose I/O.
+
+The pins are named systematically:
+
+- Port A pins are labeled PA0 to PA31
+
+- Port B pins are labeled PB0 to PB27
+
+For example, PA18 refers to Port A, pin 18.
+
+It is critical to note that all pins on the MSPM0G3507 can support only
+a maximum input voltage of 3.3 V. However, specific pins (PA0 and PA1)
+are designed to be 5-volt tolerant. This means that while most GPIO pins
+should not be exposed to voltages higher than 3.3 volts, PA0 and PA1 can
+safely handle input voltages up to 5 volts without damage.
+
+## Alternative Pin Functions
+
+The MSPM0G3507 microcontroller is designed to handle a range of tasks
+through its versatile pins. A pin\'s primary function is to perform
+General Purpose Input/Output (GPIO). However, each pin can also be
+configured to perform one or more alternate functions. The I/O pins on
+the MSPM0G3507 microcontroller can interface with a wide range of module
+blocks, including:
+
+- UART (Universal Asynchronous Receiver/Transmitter): Facilitates serial
+  communication
+
+- SPI (Serial Peripheral Interface): Enables synchronous serial
+  communication
+
+- IIC (Inter-Integrated Circuit): Supports communication between
+  integrated circuits
+
+- Timer: Handles periodic interruptions, input capture, and pulse width
+  modulation (PWM)
+
+- ADC (Analog to Digital Converter): Converts analog signals to digital
+  data
+
+- Analog Op Amp: Functions as an analog amplifier
+
+- Analog Comparator: Compares two analog signals
+
+- DAC (Digital to Analog Converter): Converts digital data to analog
+  signals
+
+While understanding these alternate functions is crucial, we will delve
+into the specifics later when we discuss configuring the MSPM0G3507 for
+specific applications. For now, we will be content with establishing a
+high-level foundational understanding of the MSPM0 microcontroller.
+Next, we will introduce the LaunchPad Development Kit, which will be
+extensively used in our practical applications.
+
+## Clock Module
+
+The clock module is a critical component of a microcontroller, serving
+as the heartbeat that regulates the timing of all system operations.
+Understanding the clock generation mechanism in the TI MSPM0G3507
+microcontroller is crucial because it directly influences applications\'
+performance, power consumption, and overall functionality. The clock
+module determines how quickly or slowly the microcontroller executes
+instructions, interacts with modules, and processes data. Therefore,
+understanding the clock module\'s limitations and overall
+configurability is essential for optimizing performance and power
+consumption in embedded applications.
+
+In this section, we will explore the clock module of the MSPM0G3507,
+which comprises four main sources, as illustrated in the high-level
+block diagram below.
+
+![: High-Level Block Diagram of MSPM0G Clock
+Module](conversion/media/media/image25.png){alt="High-Level Block Diagram of MSPM0G Clock Module"
+width="4.221339676290464in" height="3.553073053368329in"}
+
+Starting from the top left corner of the figure, the internal
+Low-Frequency Oscillator (LFOSC) provides a 32-kilohertz clock signal.
+This low-speed clock is essential for maintaining basic module functions
+and supporting low-power modes.
+
+Next, the System Oscillator (SYSOSC), located in the lower third of the
+figure, operates between 4 MHz and 32 MHz and provides a high-speed
+clock signal to the system. The Phase-Locked Loop (PLL) multiplies the
+SYSOSC frequency to generate the system's maximum operating frequency of
+80 MHz.
+
+Additionally, the MSPM0G3507 supports external crystals for both high
+and low frequencies, named HFXT (High-Frequency Crystal) and LFXT
+(Low-Frequency Crystal), respectively. These external inputs offer
+additional flexibility by using precise external clock sources rather
+than internal oscillators. Furthermore, the microcontroller supports
+receiving a digital clock signal.
+
+Finally, the MSPM0G3507 can be configured to run from any of these
+sources. The microcontroller includes multiple multiplexers (MUXes) and
+dividers on different clock buses, offering a high degree of
+configurability in clock generation. This flexibility is designed to
+meet the clock-frequency requirements of various modules and to manage
+clock frequency across different power modes.
+
+The MSPM0G3507\'s clock tree is divided into several sub-clock domains,
+each catering to specific parts of the microcontroller. Key clock
+domains include LFCLK (Low-Frequency Clock) and ULPCLK (Ultra-Low-Power
+Clock), which drive the modules on Power Domain 0 (PD0); MCLK (Main
+Clock), which drives the modules on Power Domain 1 (PD1); and CPUCLK,
+which drives the CPU.
+
+LFCLK is related to the low-frequency clock sources within the
+microcontroller. It typically involves clocks that operate at lower
+frequencies, often used for low-power or low-speed modules. These clocks
+are usually derived from sources like the internal low-frequency
+oscillator or an external low-frequency source.
+
+ULPCLK is associated with the microcontroller\'s ultra-low-power
+subsystem. This clock manages the modules and functions designed to
+operate in ultra-low-power modes, ensuring that the ULP subsystem
+continues to function while the microcontroller\'s main core is in a
+low-power state.
+
+In MSPM0G3507, MCLK and CPUCLK operate at the same frequency, meaning
+the CPU executes instructions at the same rate as the main system clock.
+It\'s important to note that while the system can operate at a maximum
+frequency of 80 MHz, certain low-speed modules and Power Domain 0 (PD0)
+have a maximum input clock frequency of only 40 MHz. Additional clock
+domains may be created from these clock sources to support various
+modules.
+

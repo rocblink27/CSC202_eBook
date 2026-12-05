@@ -1,0 +1,85 @@
+# MSPM0+ Software Development Kit (SDK)
+
+## Overview
+
+SDK stands for Software Development Kit. Developers use tools,
+libraries, documentation, and sample code to create software
+applications for specific platforms (like operating systems, frameworks,
+or hardware).
+
+SDKs are designed to simplify and streamline development by providing
+pre-written code and components that integrate easily into new
+applications. They often include APIs (Application Programming
+Interfaces) that developers use to access the functionality of the
+platform or service they are targeting.
+
+Texas Instruments (TI) provides Software Development Kits (SDKs) for its
+MSPM0+ microcontrollers, offering support for developers across various
+microcontroller families.
+
+The MSPM0 SDK includes a comprehensive suite of software tools and
+documentation designed to expedite application development for the MSPM0
+MCU platform. Optimized for performance and memory efficiency, this SDK
+provides a cohesive development experience through a unified software
+package that includes drivers, libraries, and practical examples. SDKs
+typically abstract hardware complexities with high-level APIs and
+libraries, simplifying application development without requiring
+in-depth hardware knowledge.
+
+However, it\'s important to note that SDK availability and licensing
+rights can vary. Sometimes, SDKs may not be available, or their use may
+be restricted due to licensing constraints. Additionally, SDKs may be
+provided \"as-is,\" meaning they may have limited support if something
+does not perform as expected or correctly.
+
+This course will focus on understanding the fundamental operations of
+microcontrollers without relying too heavily on Software Development
+Kits (SDKs). Therefore, we will minimize the use of SDKs whenever
+feasible. By limiting the use of the SDK, working directly with hardware
+registers, and writing low-level code, you will understand how
+microcontrollers function and how to control them effectively.
+
+In addition, this approach strengthens your understanding of
+microcontroller architecture and programming and equips you with
+essential skills for troubleshooting and optimizing embedded systems.
+
+NOTE: While SDKs can expedite development, our focus on direct hardware
+interaction ensures you build a robust foundation in embedded
+programming, preparing you for real-world challenges. In this course,
+unless explicitly stated, you are encouraged to solve programming
+assignments using direct hardware access, even if SDKs may offer more
+convenient implementations.
+
+## MSPM0+ SDK
+
+Texas Instruments provides a comprehensive Software Development Kit
+(SDK) for the MSPM0+ microcontroller series. This SDK offers a complete
+suite of software, tools, and documentation bundled into a single
+package, facilitating rapid application development for the MSPM0 MCU
+platform.
+
+The MSPM0+ SDK is installed in the folder named ti on the C:\\ by
+default. Each version of the SDK is installed in a folder with the
+version. The MSPM0 SDK has the following structure.
+
+![: SDK Installation Directory
+Structure](conversion/media/media/image26.png){alt="An illustration of the SDK Installation Directory Structure"
+width="6.208588145231846in" height="2.1927154418197725in"}
+
+The folders that will be the most important to us in this course are in
+the source\\ti\\devices folder. This folder contains the device header
+files.
+
+One essential file included in the SDK is the
+.\\source\\ti\\devices\\msp\\m0p\\mspm0g350x.h file. This file provides
+definitions for programming structures and constants, enabling access to
+all registers and bits specifically tailored for MSPM0350x devices.
+
+In addition to the file above, the SDK contains a header file for each
+module with the MSPM0+ processor. These files are located in the
+.\\source\\ti\\devices\\msp\\peripheral folder.
+
+As we build various applications, we will continuously return the header
+files located here. You should take a moment to familiarize yourself
+with the contents of the mspm0g350x.h and the various peripheral files.
+

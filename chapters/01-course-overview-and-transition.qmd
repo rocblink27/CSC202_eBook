@@ -1,0 +1,162 @@
+# Course Overview and Transition
+
+In *CSC-202: Programming Embedded Microcontrollers in C and Assembly*,
+you will learn to program, interface, and troubleshoot modern embedded
+processors using C and Assembly Language. The course will emphasize
+microcontroller architecture and cover topics such as Analog-to-Digital
+Conversion (ADC), Digital-to-Analog Conversion (DAC), Pulse Width
+Modulation (PWM), Timing/Counters, Interrupts, and interfacing with
+external hardware using serial protocols.
+
+The course heavily relies on laboratory work to develop your
+programming, implementation, and debugging skills. Several programming
+projects will be assigned for completion outside of class and in the
+lab. Throughout the labs, you will encounter concepts that span Computer
+Science (CS), Computer Engineering (CE), and Electrical Engineering
+(EE).
+
+## Course Evolution and Improvements
+
+In previous years, this course utilized the HCS12 microcontroller and
+the Dragon12 development board. This setup provided an excellent
+platform for learning microcontroller programming. However, the HCS12
+was originally released by Motorola in 2002, and the Dragon12 board,
+priced at \$186, was considered excessive for a single course.
+
+In addition, the course utilized the CodeWarrior Integrated Development
+Environment (IDE) as the development platform. Although effective, the
+CodeWarrior IDE for the HCS12 microcontroller has been frozen since 2008
+and lacks features found in modern IDEs. Additionally, it is only
+available for Windows, limiting accessibility.
+
+## Transition to Modern Tools
+
+To address these limitations, including aging hardware, outdated
+software, and growing compatibility issues with newer operating systems
+like Windows 11, we evaluated alternative platforms that are more
+current, affordable, and cross-platform.
+
+By the end of the Fall 2024 semester, we transitioned to the latest
+Texas Instruments Launchpad™ featuring MSP M0+ microcontrollers. This
+newer microcontroller is more common and supported by the Code Composer
+Studio™ IDE, which is also available on Windows, macOS, and Linux, thus
+enhancing students\' access to the tool.
+
+##  Advantages of Texas Instruments Launchpad
+
+The Texas Instruments Launchpad is well-regarded in academia, DIY
+communities, and industry, and boasts a large development community. By
+switching to the Texas Instruments MSP M0+ Launchpad (priced at \$25),
+we have reduced costs while enhancing learning opportunities.
+
+As part of this transition, we also created a CSC-202-specific
+development board (i.e., BoosterPack™) that can be used to teach
+interested students soldering skills to build their own development
+board for the CSC-202 class. This board not only supports lab activities
+but also provides students with hands-on opportunities to learn
+soldering and basic electronics assembly.
+
+Together, the TI LaunchPad and the custom BoosterPack provide a modern,
+cost-effective, and engaging platform that preserves the simplicity of
+earlier systems while leveraging the capabilities and accessibility of
+current tools.
+
+## Acknowledgements and Contributions
+
+This eBook/notebook is provided with the hope that it will be valuable
+to students taking *CSC-202: Programming Microcontrollers in C and
+Assembly*. Creating and maintaining this resource takes significant time
+and effort. Special thanks go to the CSC-202 students at MCC from the
+Fall 2024 and Spring 2025 semesters. Their feedback, insights, and
+contributions have been essential in shaping this resource into a more
+effective learning tool.
+
+If you find this resource helpful, please consider contributing to its
+improvement. Your input, whether by providing feedback, suggesting
+enhancements, or simply letting us know how this eBook/Notebook has
+supported your learning, will help make this resource even more valuable
+for students who follow.
+
+## Purpose and Use of this eBook
+
+This eBook/Notebook is provided as a reference for students enrolled in
+CSC-202: Programming Embedded Microcontrollers in C and Assembly. It
+aims to enhance the learning experience by combining material from
+multiple sources into a cohesive, practical guide to embedded
+programming.
+
+While this resource offers a focused entry point into microcontroller
+programming, it does not replace the detailed information found in
+official datasheets and manufacturer manuals. Students are encouraged to
+use this eBook alongside other resources to gain a deeper, more complete
+understanding of the subject.
+
+The material reflects both instructor input and student feedback from
+recent courses and will continue to evolve as the course evolves.
+
+### Source Acknowledgment
+
+This instructional material incorporates technical specifications,
+electrical characteristics, figures, and application information derived
+from publicly available manufacturer datasheets and technical
+documentation. All such materials remain the intellectual property of
+their respective owners. All trademarks and product names are the
+property of their respective owners. Referenced datasheets include, but
+are not limited to, publications from manufacturers such as Texas
+Instruments (TI) and Arm Limited (Arm). This material is provided solely
+for instructional use within CSC-202 and is not intended for commercial
+redistribution.
+
+## eBook Scope and Limitations
+
+This eBook/Notebook is a supplemental resource designed to support
+understanding of embedded microcontroller programming with the Texas
+Instruments MSPM0+ LaunchPad and the CSC-202 BoosterPack. It emphasizes
+concepts, practical examples, and hands-on experimentation to help
+readers connect theory to observable system behavior.
+
+This eBook is not a textbook on C programming. While C is used
+throughout, it focuses on applying C to embedded systems rather than
+teaching the language from first principles.
+
+This eBook is not a Code Composer Studio or LaunchPad user manual.
+Hardware setup, IDE features, and troubleshooting steps are covered only
+as needed to illustrate programming concepts. For complete technical
+reference, official manuals and datasheets should be consulted.
+
+This resource is provided as-is and does not follow the structure or
+polish of a traditional textbook. It is a curated collection of
+explanations, figures, and examples that may evolve over time.
+
+## References
+
+MSPM0 G-Series 80-MHz Microcontrollers Technical Reference Manual, Texas
+Instruments, <https://www.ti.com/lit/pdf/slau846>
+
+MSPM0G350xMixed-Signal Microcontrollers with CAN-FD Interface datasheet;
+Texas Instruments, <https://www.ti.com/lit/gpn/mspm0g3507>
+
+MSPM0G3507 LaunchPad Development Kit User\'s Guide (LP-MSPM0G3507),
+Texas Instruments, <https://www.ti.com/lit/pdf/slau873>
+
+MSPM0-SDK --- MSPM0 Software Development Kit (SDK) download, Texas
+instruments, <https://www.ti.com/tool/MSPM0-SDK#downloads>
+
+Cortex-M0+ Technical Reference Manual, ARM Limited,
+<https://developer.arm.com/documentation/ddi0484/latest/>
+
+ARMv6-M Architecture Reference Manual, ARM Limited,
+<https://developer.arm.com/documentation/ddi0419/latest/>
+
+ARM® Compiler armclang Reference Guide, ARM Limited,
+<https://developer.arm.com/documentation/dui0774/latest/>
+
+Educational BoosterPack MKII (BOOSTXL-EDUMKII), Quick Start Guide, Texas
+Instruments, <https://www.ti.com/lit/pdf/slau600>
+
+BOOSTXL-EDUMKII Educational BoosterPack Plug-in Module Mark II User\'s
+Guide, Texas Instruments, <https://www.ti.com/lit/pdf/slau599>
+
+1.8\" TFT Display Breakout and Shield, Adafruit,
+<https://learn.adafruit.com/1-8-tft-display/downloads>
+

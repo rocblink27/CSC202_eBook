@@ -1,0 +1,503 @@
+# Appendix F: Glossary of Terminology
+
++----------------------+------------------------------------------------+
+| Term                 | Definition                                     |
++======================+================================================+
+| Abstraction          | In programming, abstraction hides complex      |
+|                      | implementation details and focuses on          |
+|                      | high-level operations and functionalities      |
+|                      | (i.e., the big picture). This allows           |
+|                      | developers to work with simplified models or   |
+|                      | interfaces, making understanding and managing  |
+|                      | complex systems easier.                        |
++----------------------+------------------------------------------------+
+| Analog               | Analog refers to a signal or information       |
+|                      | represented by a continuous range of values,   |
+|                      | which can be finite or infinite. Unlike        |
+|                      | digital signals, which are discrete, analog    |
+|                      | signals vary smoothly over time and can        |
+|                      | represent a wide range of values.              |
++----------------------+------------------------------------------------+
+| Application-Specific | An Application-Specific Integrated Circuit     |
+|                      | (ASIC) is an integrated circuit (IC) designed  |
+| Integrated Circuit   | for a specific application or purpose. Unlike  |
+| (ASIC)               | general-purpose ICs, ASICs are customized to   |
+|                      | meet particular performance, size, or power    |
+|                      | requirements for a single company or specific  |
+|                      | use case. This tailored design enables         |
+|                      | optimized performance and efficiency for the   |
+|                      | targeted application.                          |
++----------------------+------------------------------------------------+
+| Arithmetic-Logic     | An Arithmetic Logic Unit (ALU) is a component  |
+| Unit                 | within a CPU that performs arithmetic          |
+|                      | operations (such as addition, subtraction,     |
+| (ALU)                | multiplication, and division) and bitwise      |
+|                      | operations (such as AND, OR, and XOR) on       |
+|                      | binary numbers. The ALU is essential for       |
+|                      | executing the fundamental operations required  |
+|                      | for computing tasks.                           |
++----------------------+------------------------------------------------+
+| Assembler            | An assembler is a program that translates      |
+|                      | assembly language code into machine code or    |
+|                      | binary code. Assembly language is a low-level  |
+|                      | programming language that uses symbolic        |
+|                      | representations of instructions and addresses. |
+|                      | The assembler converts these symbols into the  |
+|                      | binary instructions that a computer's CPU can  |
+|                      | execute directly.                              |
++----------------------+------------------------------------------------+
+| Bus                  | A bus is a set of digital signals and pathways |
+|                      | that connects the CPU, memory, and I/O devices |
+|                      | within a computer system. It facilitates       |
+|                      | communication and data transfer between these  |
+|                      | components. A bus typically consists of three  |
+|                      | main types of signals: address signals, which  |
+|                      | specify the memory location or I/O device;     |
+|                      | data signals, which carry the actual data      |
+|                      | being transferred; and control signals, which  |
+|                      | manage and coordinate the operations of the    |
+|                      | bus.                                           |
++----------------------+------------------------------------------------+
+| Call-by-Value        | Call-by-Value is a method of passing arguments |
+|                      | to a function where a copy of the argument\'s  |
+|                      | value is provided to the function. Changes     |
+|                      | made to the parameter within the function do   |
+|                      | not affect the original argument outside the   |
+|                      | function.                                      |
++----------------------+------------------------------------------------+
+| Call-by-Reference    | Call-by-Reference is a method of passing       |
+|                      | arguments to a function where the function     |
+|                      | receives a reference (or address) to the       |
+|                      | actual argument rather than a copy of its      |
+|                      | value. This allows the function to modify the  |
+|                      | original argument, as any changes made to the  |
+|                      | parameter inside the function directly affect  |
+|                      | the original argument.                         |
++----------------------+------------------------------------------------+
+| Central Processing   | The CPU (Central Processing Unit) is the       |
+| Unit                 | primary component of a computer system         |
+|                      | responsible for interpreting and executing     |
+| (CPU)                | instructions from programs. It contains the    |
+|                      | circuitry necessary for performing arithmetic  |
+|                      | and logic operations, as well as controlling   |
+|                      | the flow of data within the system.            |
++----------------------+------------------------------------------------+
+| Complex Instruction  | Complex Instruction Set Computer (CISC) is a   |
+| Set Computer (CISC)  | type of computer architecture that features a  |
+|                      | rich set of instructions, each capable of      |
+|                      | performing multiple operations or addressing   |
+|                      | modes in a single instruction cycle. The       |
+|                      | design focuses on reducing the number of       |
+|                      | instructions required to perform a task by     |
+|                      | allowing more complex instructions that can    |
+|                      | execute multiple low-level operations.         |
++----------------------+------------------------------------------------+
+| Compiler             | A compiler is a software tool that converts    |
+|                      | high-level programming code into object code,  |
+|                      | which is a low-level representation of the     |
+|                      | code that can be executed by a computer\'s     |
+|                      | CPU.                                           |
++----------------------+------------------------------------------------+
+| DC Motor             | A DC motor, or direct current motor, is an     |
+|                      | electrical machine that converts electrical    |
+|                      | energy into mechanical energy. It achieves     |
+|                      | this by generating a magnetic field through    |
+|                      | direct current (DC), which interacts with the  |
+|                      | motor\'s components to produce rotational      |
+|                      | motion.                                        |
++----------------------+------------------------------------------------+
+| Digital              | Digital refers to a signal or information      |
+|                      | represented by discrete values or distinct     |
+|                      | states, typically in binary form (0s and 1s).  |
+|                      | Unlike analog signals, which vary              |
+|                      | continuously, digital signals represent data   |
+|                      | in separate, distinct levels or steps.         |
++----------------------+------------------------------------------------+
+| Embedded System      | An embedded system is a specialized computer   |
+|                      | integrated into a larger product to provide    |
+|                      | specific functionality or control. These       |
+|                      | systems are dedicated to performing particular |
+|                      | tasks and are commonly found in a wide range   |
+|                      | of devices, including automobiles, digital     |
+|                      | music players, elevators, and smart devices    |
+|                      | (IoT).                                         |
++----------------------+------------------------------------------------+
+| Falling Edge         | digital circuits, a falling edge (or negative  |
+|                      | edge) refers to the transition of a digital    |
+|                      | signal from a high voltage level to a low      |
+|                      | voltage level. This change is important in     |
+|                      | timing and synchronization within digital      |
+|                      | systems.                                       |
++----------------------+------------------------------------------------+
+| Frequency            | Frequency refers to the number of cycles of a  |
+|                      | periodic wave that pass a fixed point in a     |
+|                      | given amount of time. For example, in a        |
+|                      | digital signal, frequency is measured by the   |
+|                      | number of rising edges (or transitions) per    |
+|                      | unit time. Frequency is the inverse of the     |
+|                      | period, which is the duration of one complete  |
+|                      | cycle of the wave.                             |
++----------------------+------------------------------------------------+
+| Global Variable      | A global variable is a variable declared in    |
+|                      | the global scope, meaning it is accessible     |
+|                      | from any part of the program, including        |
+|                      | different functions and modules. While global  |
+|                      | variables can be convenient for sharing data   |
+|                      | across parts of a program, their use is        |
+|                      | generally discouraged in best programming      |
+|                      | practices because they can make code harder to |
+|                      | understand, maintain, and debug.               |
++----------------------+------------------------------------------------+
+| General-Purpose      | A General-Purpose Input/Output (GPIO) is a     |
+| Input/Output         | versatile digital signal pin on an integrated  |
+|                      | circuit or electronic circuit board that can   |
+| (GPIO)               | be configured as either an input or an output, |
+|                      | or both. GPIO pins are controlled by software, |
+|                      | allowing them to be used for various functions |
+|                      | depending on the needs of the application.     |
++----------------------+------------------------------------------------+
+| Hardware             | Hardware refers to the physical components of  |
+|                      | a computer system, including the main memory,  |
+|                      | input/output (I/O) peripherals, storage        |
+|                      | devices, and other tangible parts that make up |
+|                      | the computer system. It encompasses all the    |
+|                      | physical elements necessary for the system\'s  |
+|                      | operation.                                     |
++----------------------+------------------------------------------------+
+| Harvard Architecture | The Harvard Architecture uses separate memory  |
+|                      | storage and buses for data and instructions.   |
+|                      | This separation allows the simultaneous        |
+|                      | fetching of instructions and performing of     |
+|                      | data operations, improving processing          |
+|                      | efficiency compared to architectures that use  |
+|                      | a single shared bus for both functions.        |
++----------------------+------------------------------------------------+
+| Integrated           | IDE (Integrated Development Environment) is a  |
+| Development          | software application that provides a           |
+| Environment          | comprehensive set of tools for software        |
+|                      | development. It typically includes features    |
+| (IDE)                | for code editing, compiling, debugging, and    |
+|                      | managing projects, all within a unified        |
+|                      | interface to streamline the development        |
+|                      | process.                                       |
++----------------------+------------------------------------------------+
+| Inter-Integrated     | I2C (Inter-Integrated Circuit) is a            |
+| Circuit              | synchronous, multi-master, multi-slave,        |
+|                      | packet-switched serial communication protocol  |
+| (I2C or IIC)         | used for connecting peripherals. It allows     |
+|                      | multiple devices to communicate over a         |
+|                      | two-wire bus (SDA for data and SCL for clock)  |
+|                      | with support for addressing and data           |
+|                      | packetization.                                 |
++----------------------+------------------------------------------------+
+| Integrated Circuits  | Integrated circuits (ICs), often referred to   |
+|                      | as chips, are found on computer motherboards   |
+| (ICs)                | and other circuit boards. An IC consists of    |
+|                      | semiconductor material, typically silicon,     |
+|                      | where multiple transistors and other           |
+|                      | components are integrated to form complex      |
+|                      | electronic circuits on a single substrate.     |
+|                      | This integration allows for compact and        |
+|                      | efficient circuit designs.                     |
++----------------------+------------------------------------------------+
+| Interrupt            | A signal that notifies the processor that an   |
+|                      | event has occurred and requires its attention  |
+|                      | is called an interrupt. Interrupts allow the   |
+|                      | processor to pause its current activities and  |
+|                      | handle the event, enabling responsive and      |
+|                      | efficient processing of important tasks or     |
+|                      | conditions.                                    |
++----------------------+------------------------------------------------+
+| Interrupt Flag       | An interrupt flag is a status bit set by       |
+|                      | hardware to indicate that an external or       |
+|                      | internal event has occurred and requires       |
+|                      | attention. In microcontrollers such as those   |
+|                      | in the MSP430 family, including the ARM        |
+|                      | Cortex-M0 core-based MSPM0 series, most        |
+|                      | interrupt flags are found in the Raw Interrupt |
+|                      | Status Register (RIS). These flags signal the  |
+|                      | presence of pending interrupts and help the    |
+|                      | processor identify and respond to the events.  |
++----------------------+------------------------------------------------+
+| Interrupt Mask       | An interrupt mask is a control bit in a        |
+|                      | register that determines whether a specific    |
+|                      | interrupt request is enabled or disabled. When |
+|                      | the mask bit is set to one, it allows the      |
+|                      | associated interrupt flag to generate an       |
+|                      | interrupt request when the flag is set.        |
+|                      | Conversely, if the mask bit is cleared, the    |
+|                      | interrupt request will be ignored even if the  |
+|                      | flag is set. This mechanism helps manage which |
+|                      | interrupts are active and can trigger the      |
+|                      | processor to execute the corresponding         |
+|                      | interrupt service routine.                     |
++----------------------+------------------------------------------------+
+| Kilobyte(kB)\        | The term \'kilo\' originally referred to 1,000 |
+| Kibibyte (KiB)       | units according to the metric system. However, |
+|                      | where binary systems are prevalent in          |
+|                      | computing, \'kilo\' was often interpreted as   |
+|                      | 1,024 units (2\^10). To address this           |
+|                      | discrepancy and avoid confusion, the term      |
+|                      | \'kibi\' was introduced. Consequently, a       |
+|                      | kilobyte (kB) traditionally means 1,000 bytes, |
+|                      | while a kibibyte (KiB) represents 1,024 bytes. |
+|                      | Similarly, a kibibit (kibit) represents 1,024  |
+|                      | bits. Despite this distinction, the use of     |
+|                      | \'kB\' to mean 1,024 bytes is still common in  |
+|                      | practice.                                      |
++----------------------+------------------------------------------------+
+| LaunchPad            | The LaunchPad is a development kit provided by |
+|                      | Texas Instruments for prototyping and          |
+| Development Board    | developing embedded applications with MSP430   |
+|                      | and MSPM0 microcontrollers. It includes        |
+|                      | essential hardware and software tools for      |
+|                      | designing, debugging, and testing embedded     |
+|                      | applications.                                  |
++----------------------+------------------------------------------------+
+| Main Memory          | In computer systems, the term \'main memory\'  |
+|                      | refers to the memory that interacts directly   |
+|                      | with the CPU. This memory is where data and    |
+|                      | instructions reside and are processed during   |
+|                      | computation. It is also known as primary       |
+|                      | storage, RAM (Random Access Memory), or        |
+|                      | internal memory.                               |
++----------------------+------------------------------------------------+
+| MegaByte (MB)\       | According to the metric system, the term       |
+| MebiByte (MiB)       | \'mega\' originally referred to 1,000,000      |
+|                      | units. However, where binary systems are       |
+|                      | prevalent in computing, \'mega\' was often     |
+|                      | interpreted as 1,024\^2 units (2\^20). To      |
+|                      | address this discrepancy and avoid confusion,  |
+|                      | the term \'mebi\' was introduced.              |
+|                      | Consequently, a megabyte (MB) traditionally    |
+|                      | means 1,000,000 bytes, while a mebibyte (MiB)  |
+|                      | represents 1,048,576 bytes. Despite this       |
+|                      | distinction, the use of \'MB\' to mean         |
+|                      | 1,048,576 bytes is still common in practice.   |
++----------------------+------------------------------------------------+
+| Microcontroller      | A microcontroller is an integrated circuit     |
+|                      | (IC) chip that typically includes one or more  |
+| (MCU)                | processor cores and additional peripherals     |
+|                      | such as memory, serial interfaces, timers, and |
+|                      | programmable I/O interfaces, all integrated    |
+|                      | into a single chip. This compact design allows |
+|                      | microcontrollers to handle a variety of        |
+|                      | control and processing tasks in embedded       |
+|                      | systems.                                       |
++----------------------+------------------------------------------------+
+| Microprocessor       | A microprocessor is an integrated circuit (IC) |
+|                      | chip that contains the central processing unit |
+|                      | (CPU) functions. Unlike microcontrollers, a    |
+|                      | microprocessor typically relies on external    |
+|                      | components for memory and peripheral devices,  |
+|                      | which are connected externally to the chip.    |
++----------------------+------------------------------------------------+
+| microsecond          | The prefix \'micro\' denotes a factor of       |
+|                      | 10^−6^ (or 1E-6). Therefore, 1 microsecond     |
+| (µs)                 | (µs) equals 10^−6^ seconds.                    |
++----------------------+------------------------------------------------+
+| 1 millisecond        | The prefix \'milli\' denotes a factor of       |
+|                      | 10^−3^ (or 1E-3). Therefore, 1 millisecond     |
+| (ms)                 | (ms) equals 10^−3^ seconds, or 0.001 seconds.  |
++----------------------+------------------------------------------------+
+| Mnemonic             | A mnemonic is a symbolic name used in assembly |
+|                      | language to represent a machine-level          |
+|                      | operation or instruction. Mnemonics serve as a |
+|                      | human-readable shorthand for operations,       |
+|                      | making writing and understanding assembly code |
+|                      | easier.                                        |
++----------------------+------------------------------------------------+
+| Modularity           | In software design, modularity refers to       |
+|                      | breaking down a larger problem into smaller,   |
+|                      | manageable parts or modules. This approach     |
+|                      | makes developing, understanding, and           |
+|                      | maintaining the software easier. Modularity is |
+|                      | a form of abstraction, as it simplifies        |
+|                      | complex systems by dividing them into          |
+|                      | discrete, functional components.               |
++----------------------+------------------------------------------------+
+| MSPM0G3507 MCU       | The MSPM0G3507 is a specific Texas Instruments |
+|                      | microcontroller model with an ARM Cortex-M0+   |
+|                      | core. It is designed for low-power and         |
+|                      | high-efficiency applications and integrates a  |
+|                      | range of peripherals and memory options        |
+|                      | suitable for embedded systems development.     |
++----------------------+------------------------------------------------+
+| Nonvolatile Memory   | Nonvolatile memory is a type of memory that    |
+|                      | retains stored information even when power is  |
+|                      | removed. Unlike volatile memory, which loses   |
+|                      | its data when the system is powered off,       |
+|                      | nonvolatile memory preserves data across power |
+|                      | cycles, making it suitable for storing         |
+|                      | critical data and firmware.                    |
++----------------------+------------------------------------------------+
+| Period               | The period of a periodic wave refers to the    |
+|                      | time it takes for one complete cycle of the    |
+|                      | wave to pass a specified point. For example,   |
+|                      | in a digital signal, one period is the time    |
+|                      | between consecutive rising edges. The period   |
+|                      | is the reciprocal of the frequency, meaning    |
+|                      | that the period T = 1/ f​, where f is the       |
+|                      | frequency.                                     |
++----------------------+------------------------------------------------+
+| Polling              | In computer programs, the term \'polling\'     |
+|                      | refers to continuously checking the status of  |
+|                      | devices or conditions by the program. For      |
+|                      | example, in a classroom setting, polling would |
+|                      | be akin to an instructor repeatedly asking     |
+|                      | each student if they have any questions,       |
+|                      | ensuring that no student\'s needs are          |
+|                      | overlooked.                                    |
++----------------------+------------------------------------------------+
+| Processor            | The term \'processor\' is a generic term for   |
+|                      | an integrated circuit that contains the        |
+|                      | central processing unit (CPU) or other         |
+|                      | components capable of executing a sequence of  |
+|                      | operations. The processor is responsible for   |
+|                      | interpreting and executing instructions within |
+|                      | a computer system. The term \'processor\' is   |
+|                      | often used interchangeably with                |
+|                      | \'microprocessor\' or \'microcontroller,\'     |
+|                      | depending on the context.                      |
++----------------------+------------------------------------------------+
+| Program Counter      | The program counter (PC) is a register in the  |
+|                      | processor that holds the address of the memory |
+| (PC)                 | location containing the next instruction to be |
+|                      | fetched and executed. As instructions are      |
+|                      | executed, the program counter is updated to    |
+|                      | point to the subsequent instruction in the     |
+|                      | sequence.                                      |
++----------------------+------------------------------------------------+
+| Pulse Width          | Pulse Width Modulation (PWM) is a technique    |
+| Modulation           | for controlling the amount of power delivered  |
+|                      | to a load by varying the duty cycle of a       |
+| (PWM)                | digital signal. By adjusting the proportion of |
+|                      | time the signal is on versus off within a      |
+|                      | given period, PWM can effectively regulate     |
+|                      | power, speed, and other parameters in          |
+|                      | electronic circuits.                           |
++----------------------+------------------------------------------------+
+| Random Access Memory | RAM (Random Access Memory) is a memory used    |
+|                      | for temporary data storage during program      |
+| (RAM)                | execution. It allows data to be read from and  |
+|                      | written to any location in memory with equal   |
+|                      | access time. RAM is typically volatile,        |
+|                      | meaning it loses its data when power is        |
+|                      | removed, but the term itself only refers to    |
+|                      | the memory\'s access method, not its           |
+|                      | volatility.                                    |
++----------------------+------------------------------------------------+
+| Real-Time System     | A real-time system is designed to operate in   |
+|                      | time-critical environments where responses     |
+|                      | must be deterministic, meaning they are        |
+|                      | predictable and occur within a specified time  |
+|                      | frame. Meeting deadlines is crucial for proper |
+|                      | functionality in such systems. Examples        |
+|                      | include navigation systems, rapid transit      |
+|                      | systems, and industrial control systems, where |
+|                      | timely and reliable responses are essential    |
+|                      | for operational success.                       |
++----------------------+------------------------------------------------+
+| Reduced Instruction  | Reduced Instruction Set Computer (RISC) is a   |
+| Set Computer (RISC)  | type of computer architecture that focuses on  |
+|                      | a simplified instruction set, with each        |
+|                      | instruction designed to execute in a single    |
+|                      | clock cycle. The RISC design philosophy aims   |
+|                      | to streamline the processor\'s operations by   |
+|                      | using a limited set of instructions that are   |
+|                      | simple and efficient.                          |
++----------------------+------------------------------------------------+
+| Rising Edge          | In digital circuits, a rising edge (or         |
+|                      | positive edge) refers to the transition of a   |
+|                      | digital signal from a low-voltage level to a   |
+|                      | high-voltage level. This transition is         |
+|                      | important in timing and synchronization within |
+|                      | digital systems.                               |
++----------------------+------------------------------------------------+
+| Servomotor           | A servomotor is designed to control angular    |
+|                      | position, velocity, and acceleration           |
+|                      | precisely. It includes a feedback mechanism to |
+|                      | ensure accurate positioning and movement,      |
+|                      | making it ideal for applications requiring     |
+|                      | precise control, such as robotics, automation  |
+|                      | systems, and CNC machinery.                    |
++----------------------+------------------------------------------------+
+| SPI                  | SPI (Serial Peripheral Interface) is a         |
+|                      | synchronous serial communication protocol for  |
+|                      | short-distance communication. It facilitates   |
+|                      | high-speed data exchange between a master      |
+|                      | device and one or more slave devices using a   |
+|                      | clock signal to synchronize the data           |
+|                      | transmission.                                  |
++----------------------+------------------------------------------------+
+| Stack Memory         | Stack memory is a region of memory allocated   |
+|                      | automatically by the compiler or interpreter   |
+|                      | to store temporary data. It is used primarily  |
+|                      | for storing local variables defined within     |
+|                      | functions and function call information. The   |
+|                      | stack operates on a Last-In, First-Out (LIFO)  |
+|                      | basis, meaning the most recently added data is |
+|                      | the first to be removed.                       |
++----------------------+------------------------------------------------+
+| Universal            | UART (Universal Asynchronous                   |
+| Asynchronous         | Receiver/Transmitter) is a serial              |
+| Receiver/Transmitter | communication protocol for asynchronous data   |
+|                      | transfer. It enables device communication by   |
+| (UART)               | sending and receiving data one bit at a time   |
+|                      | without requiring a synchronized clock signal. |
++----------------------+------------------------------------------------+
+| VCC                  | In electrical diagrams, VCC typically refers   |
+|                      | to the positive supply voltage for a circuit   |
+|                      | or component. Depending on the system, it is   |
+|                      | often associated with a supply voltage of +5V, |
+|                      | +3.3V, or other specified levels. VCC is       |
+|                      | commonly used in contexts involving bipolar    |
+|                      | junction transistors (BJTs).                   |
++----------------------+------------------------------------------------+
+| VDD                  | In electrical diagrams, VDD typically refers   |
+|                      | to the positive supply voltage for a circuit   |
+|                      | or component. Depending on the system, it is   |
+|                      | often associated with a supply voltage of +5V, |
+|                      | +3.3V, or other specified levels. VDD is       |
+|                      | primarily used in CMOS (Complementary          |
+|                      | Metal-Oxide-Semiconductor) technology.         |
++----------------------+------------------------------------------------+
+| Vector               | In the context of interrupts, a vector is a    |
+|                      | specific memory address corresponding to a     |
+|                      | particular interrupt service routine (ISR).    |
+|                      | These vectors are stored in the vector table,  |
+|                      | allowing the system to quickly locate and      |
+|                      | execute the appropriate ISR when an interrupt  |
+|                      | occurs.                                        |
++----------------------+------------------------------------------------+
+| Vector Number        | A vector number is an index or identifier      |
+|                      | referencing a specific entry in the vector     |
+|                      | table. It corresponds to a particular          |
+|                      | interrupt or exception source and determines   |
+|                      | the associated interrupt service routine (ISR) |
+|                      | address within the vector table.               |
++----------------------+------------------------------------------------+
+| Vector Table         | The vector table is a memory data structure    |
+|                      | that contains a list of addresses (vectors)    |
+|                      | pointing to interrupt service routines (ISRs). |
+|                      | Each entry corresponds to a specific interrupt |
+|                      | or exception and provides the address where    |
+|                      | the ISR for that interrupt can be found. The   |
+|                      | processor uses this table to locate and        |
+|                      | execute the appropriate ISR when an interrupt  |
+|                      | occurs.                                        |
++----------------------+------------------------------------------------+
+| Volatile Memory      | Volatile memory is a type of memory that loses |
+|                      | its stored information when power is removed.  |
+|                      | It requires a continuous power supply to       |
+|                      | retain data. Common examples of volatile       |
+|                      | memory include Random Access Memory (RAM).     |
++----------------------+------------------------------------------------+
+| Von Neumann          | The Von Neumann Architecture uses a shared     |
+| Architecture         | memory and bus for data and instructions. This |
+|                      | common interface can create a bottleneck       |
+|                      | because an instruction fetch and a data        |
+|                      | operation cannot occur simultaneously,         |
+|                      | potentially limiting overall system            |
+|                      | performance.                                   |
++----------------------+------------------------------------------------+

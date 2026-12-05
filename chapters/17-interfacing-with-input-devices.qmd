@@ -1,0 +1,903 @@
+# Interfacing with Input Devices
+
+## Overview
+
+In embedded systems, inputs enable interaction between the user and the
+microcontroller. They enable the capture of signals from various
+devices, such as switches and pushbuttons, that can affect the system\'s
+operation. Understanding how to interface with these inputs is essential
+for developing responsive applications.
+
+This section will explore the different types of switches, including
+their configurations and operating principles, as well as the importance
+of pull-up and pull-down resistors for reliable input signal detection.
+
+## Switches and Pushbuttons
+
+A switch is a fundamental electronic component that establishes or
+interrupts an electrical connection. Switches are classified based on
+their configuration, typically by the number of poles and throws. A pole
+refers to the number of circuits the switch controls, while a throw
+denotes the number of contacts (outputs). For instance, a switch can be
+open or closed, representing a single throw.
+
+- Single Pole, Single Throw (SPST): This is the basic toggle switch with
+  one input and output. A common example is a light switch in a house.
+
+- Single Pole, Double Throw (SPDT): This type of switch, also known as a
+  three-way switch, features one input and two outputs. A typical
+  application is the light switch at the bottom of a house\'s staircase.
+
+Pushbuttons are specialized switches that create a momentary electrical
+connection when pressed. They can be classified as normally open (NO) or
+normally closed (NC).
+
+A normally open (NO) pushbutton remains open (no electrical connection)
+until pressed, making it ideal for applications requiring temporary
+activation, such as a doorbell or an elevator call button. Conversely, a
+normally closed (NC) pushbutton is closed (providing an electrical
+connection) until pressed. This characteristic makes it useful in
+applications that require a continuous connection until interrupted,
+such as safety switches or emergency stop buttons.
+
+In embedded systems, switches and pushbuttons serve as vital interfaces
+for user input. To effectively read the state of these inputs, the
+microcontroller must access an input port. It is crucial to understand
+that switches do not generate logic signals on their own; they require
+pull-up or pull-down resistors to provide a stable signal level.
+
+## Pull-Up and Pull-Down Resistors
+
+Pull-up and pull-down resistors are crucial components that ensure an
+input pin is driven to a known logic level when a switch is open.
+
+A pull-down resistor connects the input pin and ground (GND). When the
+switch is open, the pull-down resistor pulls the input pin to a low
+logic level (0), ensuring that the pin is read as a stable low state.
+This is referred to as the pin being \"pulled low.\" Conversely, a
+pull-up resistor connects the input pin to the positive supply voltage
+(VCC). When the switch is open, the pull-up resistor pulls the input pin
+to a high logic level (1), resulting in the pin being \"pulled high.\"
+
+These resistors can be either external components added to the circuit
+or integrated internally within the microcontroller. Many
+microcontrollers, including the MSPM0G3507, provide the option to enable
+or disable internal pull-up and pull-down resistors through software
+configuration. This feature simplifies circuit design and enhances
+reliability by minimizing the need for additional external components.
+
+Proper configuration is critical when using internal pull-up or
+pull-down resistors to avoid floating states on the input pin. A
+floating state occurs when the input pin is not connected to a defined
+high or low logic level, leading to unpredictable behavior. In such
+cases, the pin may pick up electrical noise and switch randomly between
+high and low levels. Therefore, ensuring that a valid logic level is
+consistently present is essential for accurate switch state detection.
+
+## DIP Switch
+
+DIP switches, or Dual In-Line Package switches, have been used since the
+1970s as electromechanical devices to configure electronic circuits
+manually. These switches are often mounted on a PCB or breadboard,
+enabling users to set or change various operational modes or
+configurations for electronic devices. A DIP switch comprises a series
+of individual switches packaged together. Each switch operates as a
+single-pole single-throw (SPST) switch, having two positions: ON or OFF.
+The ON position completes the electrical circuit, while the OFF position
+breaks it. Common types of DIP switches include slide, piano, and rotary
+actuators. This course will focus on the slide DIP switch shown in the
+figure below, which uses a sliding mechanism to toggle between its two
+states.
+
+![: Example of DIP Switch with 8
+Switches](conversion/media/media/image80.jpeg){alt="The Complete Guide to DIP Switches | RS Components"
+width="1.3992661854768154in" height="1.0494510061242344in"}
+
+The DIP package is typically labeled "ON" to indicate the position when
+the electrical connection is made. To operate a slide DIP switch, move
+the actuator to either the ON or OFF position. In the ON position, the
+switch closes the circuit, while in the OFF position, the circuit
+remains open.
+
+## Interfacing a Microcontroller with Switches & Pushbuttons
+
+Two primary configurations are commonly used when interfacing a
+microcontroller to switches and pushbuttons: active-high and active-low.
+Understanding these configurations is essential for accurate detection
+of input signals and reliable circuit behavior.
+
+In an active high configuration (shown in the figure below), the
+microcontroller reads a high voltage (logic 1) when the switch is
+pressed and a low voltage (logic 0) when it is not pressed. In this
+setup, a pull-down resistor keeps the microcontroller pin at a stable
+low logic level when the switch opens. When the switch is closed, it
+directly connects the microcontroller pin to the high-voltage (VCC)
+rail, resulting in a logic high (1) reading.
+
+![: Active High Switched Configuration and
+Logic](conversion/media/media/image81.png){alt="A diagram of a port logic level AI-generated content may be incorrect."
+width="3.538461286089239in" height="1.548076334208224in"}
+
+In contrast, in an active low configuration (as shown in the figure
+below), the processor reads a low voltage (logic 0) when the switch is
+pressed and a high voltage (logic 1) when it is not pressed. In this
+setup, a pull-up resistor keeps the microcontroller pin at a stable high
+logic level when the switch opens. When the switch is closed, it
+directly connects the microcontroller pin to ground (GND), resulting in
+a logic low (0) reading.
+
+![: Active Low Switched Configuration and
+Logic](conversion/media/media/image82.png){alt="A diagram of a voltage and a port logic level Description automatically generated"
+width="3.5153127734033247in" height="1.6380369641294839in"}
+
+The choice between active-high and active-low configurations depends on
+the application\'s specific requirements. Many microcontrollers have
+built-in pull-up resistors, making an active low configuration
+convenient because it eliminates the need for an external resistor.
+Additionally, active low logic is often preferred because pressing the
+button directly pulls the pin low, simplifying input detection.
+
+Many microcontrollers include internal pull-up resistors, which makes an
+active-low configuration convenient because the internal resistor can be
+enabled in software, eliminating the need for an external pull-up
+resistor. However, simultaneously using both a pull-up and a pull-down
+resistor can create an unintended voltage divider, potentially leading
+to ambiguous or unreliable input detection.
+
+When selecting a pull-up or pull-down configuration, it is generally
+best to use either the internal or a properly chosen external resistor
+to ensure a well-defined logic level. Using an internal and an external
+pull-up together does not create a voltage divider but may affect the
+overall resistance and circuit behavior.
+
+## CSC202 Expansion Board Switches & Pushbuttons
+
+On the CSC202 Expansion Board, the DIP switches are connected to the
+high side of the switch. This means that when a switch is in the OFF
+position, it is open, and the microcontroller port reads a high logic
+level. Conversely, when the switch is in the ON position, it closes the
+circuit, pulling the port low. This configuration is often called an
+\"active low\" switch because the ON position produces a logic 0.
+
+It is also important to note that the DIP switches on the CSC202
+Expansion Board are labeled from 1 to 4, from left to right. However,
+this course will follow the convention in which Switch 4 represents the
+Least Significant Bit (LSB) and Switch 1 represents the Most Significant
+Bit (MSB), with Switch 4 corresponding to bit 0 of the binary value.
+
+In addition to the DIP switches, the CSC202 Expansion Board has two
+momentary push buttons that are normally open. These two pushbuttons are
+connected in parallel with the DIP switches labeled 3 and 4, as shown in
+the figure below.
+
+![: CSC202 Expansion Board Switches and
+Pushbuttons](conversion/media/media/image83.png){alt="A diagram of a circuit Description automatically generated"
+width="4.880597112860892in" height="3.3297484689413825in"}
+
+Pushing the push button has the same effect as sliding the DIP switch.
+The only difference is that the push buttons are momentary, meaning they
+return to their normally open position when you release them.
+
+## Switches Bouncing and Debouncing
+
+When working with physical switches in embedded systems, engineers often
+encounter a phenomenon known as switch bounce. This occurrence, called
+contact bounce or chatter, makes reliable signal detection and
+processing difficult.
+
+Switch bounce manifests as a temporary and rapid fluctuation in the
+electrical signal output when a mechanical switch transitions from one
+state to another. The bouncing effect arises from the switch\'s inherent
+mechanical properties, including the physical motion of its contacts and
+the elasticity of its materials. The contacts bounce during a switch
+transition, causing intermittent electrical connections, as shown below.
+
+![: Signal Transition due to Switch
+Bounce](conversion/media/media/image84.png){alt="A diagram of a low steady low Description automatically generated"
+width="2.5902777777777777in" height="1.975171697287839in"}
+
+This bouncing phenomenon typically lasts only milliseconds and poses
+significant challenges for embedded systems design and programming.
+During bounce, the electrical signal oscillates rapidly between logic
+high (1) and logic low (0) states, leading to multiple actions,
+unpredictable behavior, and system malfunctions.
+
+To ensure reliable switch operation in embedded systems, engineers
+employ various debouncing techniques:
+
+**Hardware Debouncing**: This approach utilizes hardware components such
+as capacitors, resistors, or debounce ICs to filter out bounce noise and
+deliver a clean signal to the microcontroller or embedded system. By
+conditioning the signal externally with hardware circuitry, the switch
+signal undergoes a clean transition before reaching the microcontroller.
+However, this method may incur additional costs.
+
+**Software Debouncing**: In software debouncing, engineers implement
+debounce algorithms within the digital signal processing stage. The
+software distinguishes valid switch transitions from bounce-induced
+fluctuations by tracking the switch state over time and applying
+filtering or delay-based techniques. While the bouncing signal remains
+present, the software tolerates switch bounce, ensuring that the program
+behavior remains unaffected. The simplest software debouncing method
+involves introducing a time delay to "step away" from the switch bounce,
+effectively filtering out bounce noise.
+
+Here is a simple example of pseudocode that illustrates how to implement
+software debouncing when reading a pushbutton:
+
+**if (is_pb_down(SW_ID))**
+
+**{**
+
+// Service the switch
+
+// Simple time delay to step away from bouncing on the button going down
+
+**msec_delay(DEBOUNCE_DELAY);**
+
+// Wait for the button to be released
+
+**while (is_pb_down(SW_ID));**
+
+// Simple time delay to step away from bouncing on button bouncing up
+
+**msec_delay(DEBOUNCE_DELAY);**
+
+**} /\* if \*/**
+
+In the example above, the program checks the button state using
+is_pb_down(SW_ID). When a button press is detected, it services the
+switch by executing the code to perform the desired action.
+
+The code then introduces a delay (msec_delay(DEBOUNCE_DELAY)) to allow
+time for any bouncing when the button is pressed. The while
+(is_pb_down(SW_ID)); line waits until the button is released before
+continuing, ensuring that no further actions are taken while the button
+is still down. Finally, another delay accounts for any bouncing when the
+button is released.
+
+This sequence of debounce management, delaying after the action, waiting
+for release, and a final delay, eliminates the need for a single large
+delay that would block the system for an extended period. By keeping the
+debouncing delays short and tightly tied to the button actions, the
+program remains responsive, providing a smoother user experience while
+effectively filtering out most of the effects of switch bounce.
+
+## GPIO Glitch Filter
+
+Building on the previous discussion of switch bounce and the challenges
+it poses in embedded systems, let\'s examine another related phenomenon:
+signal glitches. Understanding what glitches are and how to manage them
+will provide us with additional tools to address noise in digital
+signals, especially when dealing with mechanical switches.
+
+A glitch in digital electronics refers to a brief, unintended
+fluctuation or spike in an input signal that does not represent a valid
+state change. Glitches often occur due to various sources of noise or
+interference, such as:
+
+- Mechanical contacts bounce in switches.
+
+- Signal reflection in high-speed digital circuits.
+
+- Electromagnetic interference (EMI) from nearby components or external
+  sources.
+
+- Power supply noise or ground bounce.
+
+For example, when a mechanical switch is pressed or released, the
+contacts may momentarily make and break contact, resulting in brief
+signal spikes. Without filtering, these fluctuations can be interpreted
+as multiple state transitions, leading to incorrect readings or
+unintended actions in a microcontroller.
+
+**GPIO Glitch Filter on the MSPM0G3507**
+
+To address issues such as switch bounce and transient noise, the
+MSPM0G3507 microcontroller provides a GPIO glitch filter. This feature
+helps to suppress brief glitches, ensuring that only stable input
+changes are registered by the system. The glitch filter works by
+synchronizing the GPIO signal to a stable clock source and filtering out
+fluctuations shorter than a configured threshold.
+
+The GPIO glitch filter on the MSPM0G3507 is shown below.
+
+![: GPIO Input Glitch Filtering and
+Synchronization](conversion/media/media/image85.png){width="3.4725273403324586in"
+height="1.0174168853893264in"}
+
+The filter comprises two main stages. The first stage synchronizes the
+signal to the Ultra-Low Power Clock (ULPCLK), which operates in the
+Power Domain 0 clock domain. This synchronization reduces the chance of
+capturing random noise and ensures the input changes are aligned with a
+stable clock.
+
+In the second stage, the synchronized signal passes through a
+programmable glitch filter configured to reject glitches shorter than a
+specified duration. The filter level is independently configurable for
+each GPIO pin by setting the corresponding two bits in the FILTEREN31_16
+or FILTEREN15_0 registers. The filter level bit definitions are defined
+as shown below
+
+[00: No filtering]{.underline}
+
+In this mode, the input signal is synchronized, but no filter is
+applied. This means that very short transitions or glitches may be
+detected. The important point is that the pulse width is not limited to
+1 clock cycle. Any pulse 1 clock cycle or longer will pass through
+correctly after synchronization
+
+[01: 1 ULPCLK cycle filter]{.underline}
+
+In this mode, the glitch filter ensures that any signal lasting fewer
+than 1 ULPCLK cycle is filtered out and does not propagate into the GPIO
+logic.
+
+[10: 3 ULPCLK cycle filter]{.underline}
+
+In this mode, the glitch filter ensures that any signal lasting fewer
+than 3 ULPCLK cycles is filtered out and does not propagate into the
+GPIO logic.
+
+[11: 8 ULPCLK cycle filter]{.underline}
+
+In this mode, the glitch filter ensures that any signal lasting fewer
+than 8 ULPCLK cycles is filtered out and does not propagate into the
+GPIO logic.
+
+For example, suppose we have an input switch on GPIOA, Pin 22 (PA22).
+The code below enables the 3 ULPCLK cycle glitch filter.
+
+  GPIOA-\>FILTEREN31_16 \|= GPIO_FILTEREN31_16_DIN22_EIGHT_CYCLE;
+
+**Practical Applications**
+
+As discussed in Section 16.7, switch bounce is a common source of
+glitches. The GPIO glitch filter on the MSPM0G3507 can be thought of as
+a form of hardware debouncing, as it mitigates the effects of switch
+bounce directly at the hardware level. This approach not only offloads
+the task from software but also provides a more reliable solution for
+stabilizing noisy inputs, especially in high-noise environments. By
+configuring the glitch filter to a higher level, such as 3 or 8 ULPCLK
+cycles, the system can ignore transient fluctuations caused by bounce,
+allowing only stable transitions once the switch has settled.
+
+In addition to addressing switch bounce, the glitch filter suppresses
+noise from sources like electromagnetic interference (EMI) and power
+fluctuations, preventing erroneous readings on GPIO pins. Since
+different switches exhibit varying bounce characteristics, the
+MSPM0G3507's adjustable filter levels allow customization based on each
+input's specific needs. For switches with brief bounce durations, the
+1-cycle filter may suffice, while switches with longer bounce periods
+may benefit from the 3- or 8-cycle settings.
+
+While the glitch filter enhances stability by reducing noise and bounce
+issues, it's essential to consider each signal\'s timing requirements.
+Using a high filter setting could result in missed signals, particularly
+for inputs that require rapid response. Thus, careful configuration of
+the glitch filter can improve system reliability, but it should be
+applied judiciously to ensure fast, essential signals are not filtered
+out.
+
+## Exploring the TI LaunchPad Board
+
+Recall that the SDK mspm0g350x.h file provides definitions for
+programming structures and constants, enabling access to all registers
+and bits specifically tailored for MSPM0350x devices. Specifically, this
+file contains a typedef enum for the IOMUX_PINCM. To find the correct
+PINCMx for our application, refer to the appendix or the IOMUX.pdf
+provided on the Brightspace course website.
+
+In this example, we will configure the LP_MSPM0G3507 LaunchPad to detect
+if SW1 or SW2 is pressed or down. The program will display a message on
+the terminal indicating which button was pressed.
+
+Before we can start, we must identify the pin number, port number, and
+bit number for each switch in the schematic shown below.
+
+![: SW1 and SW2 on
+LaunchPad](conversion/media/media/image86.png){alt="A diagram of a button and a user button Description automatically generated"
+width="1.613196631671041in" height="1.902597331583552in"}
+
+The details from the schematic are shown in the table below.
+
+  ---------------------------------------------------------------------------
+  Switch    PIN       PORT      BIT     PINCIM    SDK ENUM        Polarity
+  --------- --------- --------- ------- --------- --------------- -----------
+  SW1       PA18      GPIOA     18      39        IOMUX_PINCM40   Active High
+
+  SW2       PB21      GPIOB     21      48        IOMUX_PINCM49   Active Low
+  ---------------------------------------------------------------------------
+
+  : Table 17.1: Pin IO Assignments for SW1 and SW2
+
+From the schematic, we can see that SW1 is pulled high, so when the
+button is pressed, PA18 goes high. We say this is an active high switch.
+Similarly, SW2 is pulled down to ground, so we call this switch
+active-low because PB21 goes low when SW2 is pressed.
+
+The first step is to reset and activate the GPIO modules if they have
+not already been done. The code to reset the two ports is shown below.
+
+![Listing 17.1: Code Example to Reset the GPIO
+peripherals](conversion/media/media/image73.png){alt="A screen shot of a computer program Description automatically generated"
+width="4.019263998250219in" height="1.257668416447944in"}
+
+Then, we configure the IOMUX for SW1 and SW2 as GPIO inputs, as shown in
+the code snippet below.
+
+![Listing 17.2: Code Example to Configure IOMUX for SW1 and SW2 on
+LaunchPad](conversion/media/media/image87.png){alt="A white background with black and green text Description automatically generated"
+width="5.888059930008749in" height="1.2360258092738408in"}
+
+Configuring the IOMUX for input is similar to configuring for output,
+except you need to set the Input Enable Control Selection (bit 18) to 1.
+This enables the pin to be used as an IOMUX input. The IOMUX also
+includes a Data Inversion Selection (Bit 26), which can invert the input
+before forwarding it. This is useful for handling active low signals
+like SW2, making them appear as active high. In this configuration, the
+Inversion Selection bit is not enabled, so the code should account for a
+logic 0.
+
+Since the pins are inputs, the corresponding DOE bits are not set. To
+read the pin status, simply read the DIN register of the GPIO module.
+For example, the code snippet below creates a function that returns TRUE
+if SW1 is pressed.
+
+![Listing 17.3: Code Example to Check if SW1 on LaunchPad is
+Pressed](conversion/media/media/image88.png){alt="A white background with black text Description automatically generated"
+width="3.544775809273841in" height="1.46083552055993in"}
+
+The GPIOA-\>DIN31_0 reads the inputs on GPIOA. Recall that if SW1 is
+active high, meaning when the switch is not pressed, the bit within DIN
+is 0, and when SW1 is pressed, the bit is 1. Therefore, we can perform a
+bitwise AND with the mask that represents the bit location within DIN.
+If the bitwise operation returns the mask, then the bit is set, and SW1
+was pressed, so return TRUE. Otherwise, it was not pressed, so return
+FALSE.
+
+For SW2, an active low switch, we need to account for the fact that the
+Inversion Selection bit was not enabled in the IOMUX configuration. As a
+result, when SW2 is not pressed, the bit within DIN is 1, and when SW2
+is pressed, the bit is 0. To determine if SW2 is pressed, perform a
+bitwise AND operation with the mask representing the bit location for
+SW2 within DIN. If the result is 0 (indicating that the bit is 0), SW2
+is pressed, and the function should return TRUE. If the result is the
+mask (indicating that the bit is 1), then SW2 is not pressed, and the
+function should return FALSE. The code for this function is shown below.
+
+![Listing 17.4: Code Example to Check if SW2 on LaunchPad is
+Pressed](conversion/media/media/image89.png){alt="A computer code with text Description automatically generated with medium confidence"
+width="3.3076924759405073in" height="1.5841437007874015in"}
+
+We could use these functions with a task to check the switches\' status.
+In this case, a simple loop polls the switches, as shown in the code
+snippet below.
+
+![Listing 17.5: Code Example for Primary Task for Monitoring LaunchPad
+Switches](conversion/media/media/image90.png){alt="A screenshot of a computer code Description automatically generated"
+width="2.1923075240594927in" height="1.684763779527559in"}
+
+To confirm that a switch is not pressed, we could create two additional
+functions---one for SW1 (is_sw1_up) and one for SW2 (is_sw2_up). These
+functions would check whether each switch has been released (i.e., in
+the up position). Implementing these functions ensures the program waits
+for the switch to return to its unpressed state before detecting a new
+press. Without this check, the program might falsely register multiple
+presses if the button has not been released.
+
+Interfacing a 4x4 Matrix Keypad
+
+In many microcontroller-based projects, especially those involving user
+interfaces, efficient input methods are crucial. One common input device
+is the keypad, which offers a compact and organized way to gather user
+input. To understand how to interface a 4x4 matrix keypad with a
+microcontroller, it\'s helpful first to consider the simpler approach of
+interfacing individual switches.
+
+Initially, interfacing switches with a microcontroller typically
+involves connecting each switch to a separate GPIO (General Purpose
+Input/Output) pin. This method is straightforward: each switch is wired
+to its pin, and the microcontroller reads the state of each pin to
+determine if a switch is pressed. A setup with 16 switches would require
+16 GPIO pins---one for each switch.
+
+While this approach is simple, it quickly becomes impractical as the
+number of switches increases. For instance, using 16 GPIO pins for 16
+switches might leave few pins available for other functions, which can
+be a significant limitation in more complex projects.
+
+To address this limitation, the 4x4 matrix keypad provides a more
+efficient way to interface with multiple switches. Instead of dedicating
+16 GPIO pins, the matrix keypad uses only 8 GPIO pins---4 for the rows
+and 4 for the columns. This grid layout drastically reduces the required
+GPIO pins while managing all 16 switches. The matrix keypad simplifies
+wiring and makes the overall board layout more compact and organized by
+requiring only 8 connections instead of 16.
+
+The matrix design is scalable, allowing it to handle more switches by
+adding rows and columns, with a predictable increase in the required
+GPIO pins. For example, a 5x5 keypad would require 10 GPIO pins (5 rows
+and 5 columns), demonstrating the flexibility of this approach.
+
+The 4x4 matrix keypad is arranged similarly to a telephone keypad,
+making it intuitive and user-friendly. Its layout is shown below.
+
+![: 4x4 Keypad and Row/Column
+Layout](conversion/media/media/image91.png){width="5.153846237970254in"
+height="2.5288615485564305in"}
+
+In this arrangement, the columns and rows are associated with the keys
+as follows:
+
+- Row 0: Keys 1, 2, 3, A
+
+- Row 1: Keys 4, 5, 6, B
+
+- Row 2: Keys 7, 8, 9, C
+
+- Row 3: Keys \*, 0, #, D
+
+- Column 0: 1, 4, 7, \*
+
+- Column 1: 2, 5, 8, 0
+
+- Column 2: 3, 6, 9, \#
+
+- Column 3: A, B, C, D
+
+This setup requires only 8 GPIO pins to interface with a microcontroller
+like the MSPM0G3507---4 for the rows and 4 for the columns.
+
+While the matrix keypad reduces the number of GPIO pins required, it
+introduces complexity in detecting which key is pressed. The keypad
+functions by connecting rows and columns through the individual
+pushbuttons. The microcontroller must identify the active row and column
+to determine which key was pressed.
+
+Each push button connects a specific row to a specific column in the
+matrix. When a button is pressed, it establishes a connection between a
+row and a column, allowing the microcontroller to determine the active
+row and column based on the pressed button. For example, if switch 5 is
+pressed, rows 1 and columns are connected as shown below.
+
+![: 4x4 Key 5 Pressed -- Columns 1 and Row 1
+Connected](conversion/media/media/image92.png){alt="A diagram of a circuit Description automatically generated"
+width="3.7450831146106736in" height="2.543956692913386in"}
+
+Typically, the rows are kept high by default using internal or external
+pull-up resistors, as shown below. Thus, when no buttons are pressed,
+the voltage level on the rows remains high.
+
+![: Rows with Pull-up
+Resistors](conversion/media/media/image93.png){width="3.6940627734033247in"
+height="2.0769236657917762in"}
+
+Assuming the microcontroller drives all columns low simultaneously.
+Then, a button is pressed to connect a column to a row so the
+microcontroller can sense it. However, determining the exact key pressed
+can be challenging. For example, suppose all columns are driven low, and
+the microcontroller detects a low voltage on row 2. In that case, it
+doesn\'t immediately indicate which specific key is pressed, because row
+2 connects to multiple columns (e.g., keys 7, 8, 9, and C), as shown
+below.
+
+![: Key 8
+Pressed](conversion/media/media/image94.png){width="3.851648075240595in"
+height="2.1796795713035872in"}
+
+The microcontroller must perform a systematic scan to accurately
+identify the pressed key. It sequentially sets each column low while
+keeping the other columns high. By isolating each column, the
+microcontroller can determine which row goes low in response. This
+process, known as \"walking the 0\" across the columns, involves the
+following steps:
+
+- Set one column low at a time, keeping the others high.
+
+- Read the state of the rows.
+
+- A row reading a logic low reveals a connection between that row and
+  the active column.
+
+- Repeat this process for each column to identify all key presses.
+
+Using this scanning process, the microcontroller can accurately
+determine which key is pressed by analyzing the combination of row and
+column readings. For example, if column 0 is driven low and the
+microcontroller detects a low state on row 2, it indicates that the key
+in row 2 and column 0 (key 7) is pressed.
+
+## Exploring the CSC202 SDK
+
+### Overview
+
+An SDK (Software Development Kit) has been provided to simplify working
+with the CSC202 Expansion Board and avoid manually managing each bit and
+register that controls the inputs. The SDK contains a set of routines
+that abstract the underlying hardware details between the MSPM0G3507
+microcontroller and the CSC202 Expansion Board. These functions are
+available in the default project directory, making it easier to interact
+with various peripherals without having to deal directly with low-level
+hardware registers.
+
+Below is a table of functions useful for working with input devices.
+
+  -------------------------------------------------------------------------
+  Function Prototype          General Description Overview
+  --------------------------- ---------------------------------------------
+  launchpad_gpio_init(void)   Initializes the GPIO Ports A and B
+                              peripherals on the TI LaunchPad
+                              (LP-MSPM0G3507).
+
+  void dipsw_init(void)       Configure the IOMUX to connect the GPIO pins
+                              to the switches/pushbuttons on the CSC202
+                              Expansion Board.
+
+  uint8_ytdipsw_read(void)    Returns the value of switch SW1 on the CSC202
+                              Expansion Board.
+
+  bool is_pb_down(uint8_t     Returns true if the pushbutton identified by
+  pb_idx)                     pb_idx is pressed (closed) on the CSC202
+                              Expansion Board.
+
+  bool is_pb_up(uint8_t       Returns true if the pushbutton identified by
+  pb_idx)                     pb_idx is not pressed (open) on the CSC202
+                              Expansion Board.
+
+  void lpsw_init(void)        Configures the IOMUX to connect the GPIO pins
+                              to the switches/pushbuttons on the TI
+                              LaunchPad (LP-MSPM0G3507).
+
+  boolis_lpsw_down(uint8_t    Returns true if the pushbutton identified by
+  pb_idx)                     pb_idx is pressed (closed) on the TI
+                              LaunchPad (LP-MSPM0G3507).
+
+  bool is_lpsw_up(uint8_t     Returns true if the pushbutton identified by
+  pb_idx)                     pb_idx is not pressed (open) on the TI
+                              LaunchPad (LP-MSPM0G3507).
+
+  void keypad_init(void)      Configure the IOMUX to connect the GPIO pins
+                              to the keypad header on the CSC202 Expansion
+                              Board.
+
+  uint8_t keypad_scan(void)   Scans the keypad matrix on the CSC202
+                              Expansion Board to detect which key is
+                              currently pressed. Returns 0x10 if no key is
+                              pressed.
+
+  uint8_t                     The function waits for a key to be pressed on
+  getkey_pressed(void)        the keypad matrix and returns a value between
+                              0 and 15 corresponding to the pressed key.
+
+  void                        This function waits until no key is pressed
+  wait_no_key_pressed(void    on the keypad matrix and returns immediately
+                              if no key is pressed.
+  -------------------------------------------------------------------------
+
+  : Table 17.2: CSC202 Support Functions for Switches and Keypad
+
+The following sections provide a high-level overview of key SDK
+functions. Refer to the source code for specific implementation details.
+
+### **Overview of Key Functions**
+
+This section provides a high-level overview of some of the SDK's key
+functions. Refer to the source code for specific implementation details.
+
+#### Clock Initialization
+
+Upon powering the Launchpad, the first task is configuring the
+microcontroller\'s clock. The clock support files contain functions to
+initialize and configure the system, handle delayed initialization, and
+generate clock signals. For most work, we want to call the function
+clock_init_40mhz() to set the microprocessor\'s clock frequency to 40
+MHz after power-up.
+
+Another important function is msec_delay(), which pauses the program\'s
+execution for a specified number of milliseconds. This function takes an
+argument that defines the delay time in milliseconds.
+
+#### GPIO Initialization
+
+The launchpad support files include functions to initialize and
+configure the GPIO (General Purpose Input/Output) ports for various
+peripherals, such as LEDs, 7-segment displays, keypads, dip switches,
+and push buttons.
+
+Before using any peripheral connected to the GPIO, you must call the
+launchpad_gpio_init() function. This function initializes the I/O
+multiplexer (IO mux) to match the hardware pin connections defined in
+the CSC202 Launchpad support board.
+
+Once the clock and GPIO have been initialized, you can proceed with
+initializing any peripheral you want to use. For example, when working
+with the LED Bar Graph or 7-segment displays, you must call the
+appropriate initialization function with the launchpad support file for
+those peripherals.
+
+## Sample Application (C code)
+
+### Overview
+
+In this example, we will use the four-position DIP switch on the CSC202
+Expansion Board as a digital input device. The objective is to
+demonstrate how a microcontroller can read the state of GPIO input pins
+and then use that information to control an output device.
+
+The application continuously reads the four DIP switch positions and
+displays a value on the four-digit seven-segment display. Each switch is
+associated with the following value and a seven-segment display.
+
+- If SW1-1 is ON, then a '3' is displayed on DIG3
+
+- If SW1-2 is ON, then a '2' is displayed on DIG2
+
+- If SW1-3 is ON, then a '1' is displayed on DIG1
+
+- If SW1-4 is ON, then a '0' is displayed on DIG0
+
+If multiple switches are ON simultaneously, the higher-numbered switch
+has priority. For example, if SW1-1 and SW1-3 are both ON, the
+application displays the value associated with SW1-3. If all switches
+are OFF, the entire seven-segment display is turned off.
+
+Although the DIP switch positions are labeled SW1-1 through SW1-4 from
+left to right on the board, the switch values are read as a four-bit
+binary number. In this representation, SW1-4 corresponds to bit 0 (the
+Least Significant Bit), while SW1-1 corresponds to bit 3 (the Most
+Significant Bit). Therefore, the software must examine each bit position
+individually to determine which switch is active.
+
+The application repeatedly performs the following steps:
+
+- Read the current DIP switch value.
+
+- Determine which switch is ON.
+
+- Display the corresponding value on the appropriate seven-segment
+  digit.
+
+- Repeat the process continuously.
+
+### Design
+
+The complete application is shown below.
+
+//\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+
+// MSP launchpad board support macros and definitions
+
+//\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+
+#include \"LaunchPad.h\"
+
+#include \"clock.h\"
+
+#define BIT0_BIT_MASK                               (1U \<\< 0)
+
+#define BIT1_BIT_MASK                               (1U \<\< 1)
+
+#define BIT2_BIT_MASK                               (1U \<\< 2)
+
+#define BIT3_BIT_MASK                               (1U \<\< 3)
+
+int main(void)
+
+{
+
+  uint8_t switch_value = 0;
+
+  // Configure the MSPM0G3507 and launchpad board
+
+  clock_init_40mhz();
+
+  launchpad_gpio_init();
+
+  seg7_init();
+
+  dipsw_init();
+
+  // Main loop forever
+
+  while (1)
+
+  {
+
+    switch_value = dipsw_read();
+
+    if ((switch_value & BIT0_BIT_MASK) == BIT0_BIT_MASK)
+
+    {
+
+      seg7_hex(0x3, SEG7_DIG3_ENABLE_IDX);
+
+    } /\* if \*/
+
+    else if ((switch_value & BIT1_BIT_MASK) == BIT1_BIT_MASK)
+
+    {
+
+      seg7_hex(0x2, SEG7_DIG2_ENABLE_IDX);
+
+    } /\* else if \*/
+
+    else if ((switch_value & BIT2_BIT_MASK) == BIT2_BIT_MASK)
+
+    {
+
+      seg7_hex(0x1, SEG7_DIG1_ENABLE_IDX);
+
+    } /\* else if \*/
+
+    else if ((switch_value & BIT3_BIT_MASK) == BIT3_BIT_MASK)
+
+    {
+
+      seg7_hex(0x0, SEG7_DIG0_ENABLE_IDX);
+
+    } /\* else if \*/
+
+    else
+
+    {
+
+      seg7_off();
+
+    } /\* else  \*/
+
+    // wait for 0.5 seconds before re-reading switch
+
+    msec_delay(500);
+
+  } /\* while \*/
+
+  return 0;
+
+} /\* main \*/
+
+Listing 17.6: Code Example to Read DIP Switches
+
+### Design Explanation
+
+The program begins by configuring the MSPM0G3507 and the peripherals
+used in the example. Specifically, the system clock is configured first,
+followed by initialization of the LaunchPad GPIO pins. The seven-segment
+display and DIP switch interfaces are then initialized so they are ready
+for use.
+
+Once initialization is complete, the application enters an infinite
+loop.
+
+Each iteration begins by reading the DIP switch\'s current state using
+the dipsw_read function. The returned value contains the state of all
+four switches packed into a single 8-bit variable.
+
+The switch value is then examined one bit at a time using bit masking to
+test whether the specified bit is set. The bitwise AND operation
+isolates the bit defined by the mask. If the results of the bitwise
+operation are the mask, then the bit is set.
+
+When this condition is true, the statement to display the appropriate
+value to the seven-segment display digit is performed.
+
+Because an if-else-if structure is used, only the first matching
+condition executes. This establishes a priority order. For example, if
+both SW1-4 and SW1-2 are ON simultaneously, the Bit 0 test succeeds
+first, so the value 3 is displayed on DIG3 and the remaining conditions
+are skipped.
+
+If none of the switch bits are set, execution reaches the final else
+statement, and all digits of the seven-segment display are turned off.
+
+Finally, the program waits 500 mSeconds before reading the switches
+again to slow the update rate, making it easier to observe changes. In
+many real-world applications, this delay would be reduced or eliminated
+entirely so the switches could be monitored more responsively.
+
+This example demonstrates the fundamental process of reading GPIO
+inputs, testing individual bits using masks, and making program
+decisions based on the input state. These same techniques are commonly
+used when interfacing with pushbuttons, keypads, DIP switches, and other
+digital input devices.
+
