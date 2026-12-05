@@ -67,11 +67,12 @@ The figure below organizes the MSPM0G and MSPM0L devices according to:
 
 -   Color: Device family
 
-![A chart of the Texas Instrument M0+ Portfolio based on package and
-memory.](../media/image20.png){width="5.473844050743657in"
-height="3.7757578740157482in"}
-
-Figure .: Texas Instruments MSPM0+ Portfolio
+![Texas Instruments MSPM0+ Portfolio](../media/image20.png){
+  #fig-texasinstrumentsmspm0-1
+  fig-alt="Diagram illustrating texas instruments mspm0+ portfolio."
+  width="5.276in"
+  fig-align="center"
+}
 
 Notice that devices in the same vertical column often share a similar
 pinout. This pin-to-pin compatibility allows designers to start with a
@@ -200,11 +201,13 @@ hardware and software compatibility within the family.
 The figure below shows a functional block diagram for the MSPM0G350x
 device.
 
-![MSPM0G350x Functional Block
-Diagram](../media/image21.png){width="4.324646762904637in"
-height="5.386502624671916in"}
-
-Figure .: MSPM0G350x Functional Block Diagram
+![MSPM0G350x Functional Block Diagram](../media/image21.png){
+  #fig-texasinstrumentsmspm0-2
+  fig-alt="Diagram showing the organization and labeled components 
+  of the mspm0g350x functional block diagram."
+  width="4.276in"
+  fig-align="center"
+}
 
 For CSC202, we will use the MSPM0G3507 microcontroller. The MSPM0G3507
 operates from a 1.62 V to 3.6 V supply range and integrates the
@@ -259,11 +262,12 @@ All Cortex-M microcontrollers share a similar memory map, but each
 device differs slightly in memory capacity and the types of I/O modules
 available. The MSPM0G3507 memory is illustrated below.
 
-![MSPM0G305 Memory
-Map](../media/image22.png){width="1.858969816272966in"
-height="2.329669728783902in"}
-
-Figure .: MSPM0G3507 Memory Map
+![MSPM0G3507 Memory Map](../media/image22.png){
+  #fig-texasinstrumentsmspm0-3
+  fig-alt="Diagram showing the organization and labeled components of the mspm0g3507 memory map."
+  width="3.276in"
+  fig-align="center"
+}
 
 ## Interfacing with the external world
 
@@ -290,22 +294,24 @@ control signal is provided to enable or disable the tristate buffer.
 The figure below shows that the control signal is asserted to logic 1,
 enabling the tristate driver to pass the data to the pin as an output.
 
-![A diagram of a triangle Description automatically
-generated](../media/image23.png){width="2.3680555555555554in"
-height="0.693672353455818in"}
-
-Figure .: Illustration of Tristate Buffer Enabled
+![Illustration of Tristate Buffer Enabled](../media/image23.png){
+  #fig-texasinstrumentsmspm0-4
+  fig-alt="Diagram illustrating illustration of tristate buffer enabled."
+  width="3.276in"
+  fig-align="center"
+}
 
 When disabled, the tristate buffer enters a high-impedance state in
 which the pin is electrically disconnected from the driver, allowing it
 to be used as an input, as shown below. This allows the pin to be used
 as an input to read, for example, a switch.
 
-![Illustration of Tristate Buffer
-Disabled](../media/image24.png){width="2.6319444444444446in"
-height="1.267944006999125in"}
-
-Figure .: Illustration of Tristate Buffer Disabled
+![Illustration of Tristate Buffer Disabled](../media/image24.png){
+  #fig-texasinstrumentsmspm0-5
+  fig-alt="Diagram illustrating illustration of tristate buffer disabled."
+  width="3.276in"
+  fig-align="center"
+}
 
 The figures above illustrate how a pin on the microcontroller can be
 dynamically configured as an input or output. We will revisit this
@@ -390,11 +396,13 @@ In this section, we will explore the clock module of the MSPM0G3507,
 which comprises four main sources, as illustrated in the high-level
 block diagram below.
 
-![High-Level Block Diagram of MSPM0G Clock
-Module](../media/image25.png){width="4.234797681539807in"
-height="3.564400699912511in"}
-
-Figure .: High-Level Block Diagram of MSPM0G Clock Module
+![High-Level Block Diagram of MSPM0G Clock Module](../media/image25.png){
+  #fig-texasinstrumentsmspm0-6
+  fig-alt="Diagram showing the organization and labeled components of
+  the high-level block diagram of mspm0g clock module."
+  width="6.276in"
+  fig-align="center"
+}
 
 Starting from the top left corner of the figure, the internal
 Low-Frequency Oscillator (LFOSC) provides a 32-kilohertz clock signal.

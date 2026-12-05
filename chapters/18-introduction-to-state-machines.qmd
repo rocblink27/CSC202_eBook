@@ -385,11 +385,12 @@ states. In this simple traffic light simulation, the states are named
 GREEN, YELLOW, and RED, corresponding to the lights in the traffic light
 system.
 
-![A white background with black text Description automatically
-generated](../media/image95.png){width="2.9887642169728785in"
-height="1.008086176727909in"}
-
-Figure .: Using Enum to define States
+![Using Enum to define States](../media/image95.png){
+  #fig-introductiontostatemachines-1
+  fig-alt="Diagram illustrating using enum to define states."
+  width="7.276in"
+  fig-align="center"
+}
 
 The run_LED_fsm() function is the core of our state machine. It
 continuously monitors inputs, decides when to change states, and

@@ -20,11 +20,12 @@ in Thread mode, the value of the CONTROL.SPSEL bit.
 The stack pointer always points to the top of the stack, the most
 recently added item, as shown below.
 
-![Memory map Showing that the Stack Growing Down to Lower
-Addresses](../media/image51.png){width="2.6958333333333333in"
-height="2.8766469816272964in"}
-
-Figure .: Stack Growing Down to Lower Addresses
+![Stack Growing Down to Lower Addresses](../media/image51.png){
+  #fig-understandingthestack-1
+  fig-alt="Diagram illustrating stack growing down to lower addresses."
+  width="2.5in"
+  fig-align="center"
+}
 
 When data is pushed onto the stack, the stack pointer is decremented
 first by the size of the data (4 bytes since the stack is 32-bit wide),
@@ -190,22 +191,25 @@ the updated stack pointer. For example, suppose we call a function with
 seven parameters: (a, b, c, d, e, f, g). The arguments are transferred
 to the function as shown below.
 
-![Breakd own for how a functions passes arguments to a
-Function](../media/image52.png){width="5.944120734908137in"
-height="0.7394761592300962in"}
-
-Figure .: Passing Arguments to a Function
+![Passing Arguments to a Function](../media/image52.png){
+  #fig-understandingthestack-2
+  fig-alt="Diagram illustrating passing arguments to a function."
+  width="7.0in"
+  fig-align="center"
+}
 
 The parameters a, b, c, and d are placed in R0, R1, R2, and R3,
 respectively, and variables e, f, and g are pushed on the stack in the
 order they are listed. The figure below shows the stack before and after
 the function call.
 
-![Comparision of a Stack Before (left) and After (right) the
-Function](../media/image53.png){width="4.805970034995625in"
-height="2.259472878390201in"}
-
-Figure .: Stack Before (left) and After (right) the Function
+![Stack Before (left) and After (right) the Function](../media/image53.png){
+  #fig-understandingthestack-3
+  fig-alt="Diagram illustrating stack before (left) and after (right) the
+  function."
+  width="6.0in"
+  fig-align="center"
+}
 
 The stack memory in the ARM Cortex-M0+ core, on which the MSPM0G3507
 microcontroller is based, is 32 bits wide. This means that each stack
@@ -243,7 +247,7 @@ crucial for setting up and cleaning up the stack frame for the function,
 ensuring that the function executes correctly, and maintaining the
 calling environment.
 
-### **Function Prologue**
+### Function Prologue
 
 The operations performed in the prologue and epilogue are directly
 related to the register usage rules defined by the AAPCS discussed in
@@ -273,7 +277,7 @@ allocate space for local variables and additional temporary data the
 function will use. This is done by decrementing the stack pointer (SP)
 to allocate space.
 
-### **Function Epilogue**
+### Function Epilogue
 
 Before returning, the function deallocates the local variable space and
 restores the callee-saved registers from the stack. The function does

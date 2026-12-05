@@ -100,7 +100,7 @@ For example:
 This form will be used extensively when creating bitmasks in the next
 section.
 
-### **Creating Masks** 
+### Creating Masks
 
 A bitmask is a value used to select, modify, or test one or more
 specific bits within a register. In embedded systems, masks are commonly
@@ -145,11 +145,13 @@ The OR logic function is crucial because it directly influences how
 bitwise operations set individual bits. Here's a quick summary of the OR
 logic function based on your truth table.
 
-![The OR Truth
-Table](../media/image48.png){width="0.9331452318460193in"
-height="1.395926290463692in"}
-
-Figure .: OR Truth Table
+![OR Truth Table](../media/image48.png){
+  #fig-appliedcprogramming-1
+  fig-alt="Truth table listing the input combinations and resulting output 
+  for the or truth table."
+  width="1.50in"
+  fig-align="center"
+}
 
 The result of an OR operation is 1 if at least one of the input bits
 is 1. This behavior is fundamental in setting specific bits in a
@@ -200,11 +202,12 @@ The AND logic function is crucial because it directly influences how
 bitwise operations clear individual bits. Here's a quick summary of the
 AND logic function based on your truth table.
 
-![The AND Truth
-Table](../media/image49.png){width="0.7503390201224847in"
-height="1.1318678915135607in"}
-
-Figure .: AND Truth Table
+![AND Truth Table](../media/image49.png){
+  #fig-appliedcprogramming-2
+  fig-alt="Truth table listing the input combinations and resulting output for the and truth table."
+  width="1.50in"
+  fig-align="center"
+}
 
 The result of an AND operation is 1 only if both input bits are 1. This
 behavior is fundamental in clearing specific bits in a register without
@@ -249,11 +252,13 @@ The XOR logic function is crucial because it directly influences how
 bitwise operations modify individual bits. Here's a quick summary of the
 XOR logic function based on your truth table.
 
-![The XOR Truth
-Table](../media/image50.png){width="0.837843394575678in"
-height="1.2460225284339457in"}
-
-Figure .: XOR Truth Table
+![XOR Truth Table](../media/image50.png){
+  #fig-appliedcprogramming-3
+  fig-alt="Truth table listing the input combinations and resulting output 
+  for the xor truth table."
+  width="1.5in"
+  fig-align="center"
+}
 
 The result of an XOR operation is to invert (flip) the value of an input
 when the other input bit is 1. Stated another way, XOR with 1 flips a
@@ -383,7 +388,7 @@ if ((reg & MASK) != 0U)
 Without parentheses, operator precedence can lead to incorrect
 evaluation.
 
-### **Creating Masks with #define**
+### Creating Masks with #define
 
 In practice, bitmasks are rarely written directly in expressions.
 Instead, they are defined using the preprocessor to improve readability
@@ -503,7 +508,7 @@ definition, not modifying application logic.
 
 ## String Manipulation
 
-### **Overview**
+### Overview
 
 Strings in C are a fundamental data structure but can often be
 misunderstood, especially by those coming from higher-level languages.
@@ -534,7 +539,7 @@ For example:
 -   "A" is a string containing one character and the null terminator
     ('\\0'), which would take up two bytes of memory.
 
-### **Accessing String Elements**
+### Accessing String Elements
 
 Just like arrays, the individual characters within a string can be
 accessed using either array notation or pointer notation. Since a string
@@ -562,7 +567,7 @@ understand that array indexing in C is implemented using pointer
 arithmetic. As a result, both forms access the same memory location and
 produce the same result.
 
-### **Converting a String to uint16**
+### Converting a String to uint16
 
 #### Overview
 
@@ -754,7 +759,7 @@ A future enhancement to this function would be to detect overflow
 conditions and return an error if the converted value exceeds the range
 of a uint16_t (0 to 65,535).
 
-### **Converting uint to String**
+### Converting uint to String
 
 So far, we've seen how to convert a string of numeric characters into an
 integer. Now let's look at the reverse: converting an unsigned integer

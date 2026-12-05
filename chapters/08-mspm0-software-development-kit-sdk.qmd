@@ -62,11 +62,12 @@ The MSPM0+ SDK is installed in the folder named `ti` on the `C:\` by
 default. Each version of the SDK is installed in a folder with the
 version. The MSPM0 SDK has the following structure.
 
-![An illustration of the SDK Installation Directory
-Structure](../media/image26.png){width="6.208588145231846in"
-height="2.1927154418197725in"}
-
-Figure .: SDK Installation Directory Structure
+![SDK Installation Directory Structure](../media/image26.png){
+  #fig-mspm0softwaredevelopmentkitsdk-1
+  fig-alt="Diagram illustrating sdk installation directory structure."
+  width="7.276in"
+  fig-align="center"
+}
 
 The folders that will be the most important to us in this course are in
 the `source\ti\devices` folder. This folder contains the device header
@@ -79,7 +80,7 @@ all registers and bits specifically tailored for MSPM0350x devices.
 
 In addition to the file above, the SDK contains a header file for each
 module with the MSPM0+ processor. These files are located in the
-.\\source\\ti\\devices\\msp\\peripheral folder.
+`.\source\ti\devices\msp\peripheral` folder.
 
 As we build various applications, we will continuously return the header
 files located here. You should take a moment to familiarize yourself

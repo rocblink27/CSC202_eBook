@@ -35,21 +35,24 @@ its anode to its cathode.
 The LED features two distinct pins: an anode and a cathode, as shown by
 the LED symbol below.
 
-![LED Schematic
-Symbol](../media/image54.png){width="1.0840387139107612in"
-height="1.1889468503937008in"}
-
-Figure .: LED Schematic Symbol
+![LED Schematic Symbol](../media/image54.png){
+  #fig-interfacingwithoutputdevices-1
+  fig-alt="Schematic showing the wiring, signals, and connections for 
+  LED schematic symbol."
+  width="1.5in"
+  fig-align="center"
+}
 
 It must be noted that current flows only from the anode to the cathode.
 Therefore, to illuminate the LED, the voltage at the anode must be
 higher than that at the cathode, as illustrated in the figure below.
 
-![Examples of Current through an LED
-](../media/image55.png){width="4.587879483814524in"
-height="1.4660279965004375in"}
-
-Figure .: Examples of Current through an LED
+![Examples of Current through an LED](../media/image55.png){
+  #fig-interfacingwithoutputdevices-2
+  fig-alt="Diagram illustrating examples of current through an LED."
+  width="7.276in"
+  fig-align="center"
+}
 
 Interfacing an LED with a microcontroller involves two methods: sourcing
 the current and sinking the current.
@@ -75,11 +78,13 @@ flow and turning off the LED.
 
 The two configurations are summarized in the figure below.
 
-![A figure comparing Sourcing and Sinking Configurations with an
-LED](../media/image56.png){width="5.096527777777778in"
-height="2.4036603237095364in"}
-
-Figure .: Comparison of Sourcing and Sinking Configurations
+![Comparison of Sourcing and Sinking Configurations](../media/image56.png){
+  #fig-interfacingwithoutputdevices-3
+  fig-alt="Schematic showing the wiring, signals, and connections for
+  comparison of sourcing and sinking configurations."
+  width="7.276in"
+  fig-align="center"
+}
 
 NOTE: VCC is often used generically to refer to a positive supply
 voltage, typically +5V or +3.3V, depending on the specific requirements
@@ -112,21 +117,24 @@ A seven-segment display is an electronic device commonly used to display
 numerical digits. It comprises seven individual segments (LEDs) arranged
 in a figure-eight pattern, as shown below.
 
-![Seven Segment Display Segments with segments A-H
-labeled.](../media/image57.png){width="0.8583869203849519in"
-height="1.082088801399825in"}
-
-Figure .: Seven Segment Display Segments
+![Seven Segment Display Segments](../media/image57.png){
+  #fig-interfacingwithoutputdevices-4
+  fig-alt="Image identifying the physical components and layout of the
+  seven segment display segments."
+  width=2.5in"
+  fig-align="center"
+}
 
 These segments can be individually illuminated to display various
 decimal or hexadecimal values, as shown below.
 
-![Seven Segment Display Segments with segments A-H labeled and various
-LED configurations to make the hex digits 0 to
-F](../media/image58.png){width="5.841240157480315in"
-height="1.3635345581802274in"}
-
-Figure .: Seven-Segment Display and Patterns
+![Seven-Segment Display and Patterns](../media/image58.png){
+  #fig-interfacingwithoutputdevices-5
+  fig-alt="Image identifying the physical components and layout of the
+  seven-segment display and patterns."
+  width="7.276in"
+  fig-align="center"
+}
 
 Interfacing a seven-segment display typically involves two common
 configurations: a common cathode and a common anode.
@@ -134,11 +142,13 @@ configurations: a common cathode and a common anode.
 In a common cathode configuration, all LEDs' cathodes are connected and
 typically tied to the ground, as shown below.
 
-![A schematic showing Seven-Segment Display in a Common Cathode
-configurations.](../media/image59.png){width="1.691084864391951in"
-height="2.1188287401574804in"}
-
-Figure .: Seven-Segment Display – Common Cathode
+![Seven-Segment Display – Common Cathode](../media/image59.png){
+  #fig-interfacingwithoutputdevices-6
+  fig-alt="Image identifying the physical components and layout of the 
+  seven-segment display – common cathode."
+  width="2.5in"
+  fig-align="center"
+}
 
 Each segment is controlled by applying a signal to the anode. When logic
 1 (high voltage) is applied to the anode of a segment, the circuit is
@@ -148,11 +158,13 @@ display. This is equivalent to sourcing the current described above.
 On the other hand, in a common anode configuration, all LEDs' anodes are
 connected to VCC, ensuring they share the same voltage, as shown below.
 
-![A schematic showing Seven-Segment Display in a Common Anode
-configurations.](../media/image60.png){width="1.4324529746281716in"
-height="1.7101727909011373in"}
-
-Figure .: Seven-Segment Display – Common Anode
+![Seven-Segment Display – Common Anode](../media/image60.png){
+  #fig-interfacingwithoutputdevices-7
+  fig-alt="Image identifying the physical components and layout of the
+  seven-segment display – common anode."
+  width="2.5in"
+  fig-align="center"
+}
 
 Each segment is controlled by applying a signal to the cathode. In this
 configuration, logic 0 (low voltage) is applied to the cathode of a
@@ -168,11 +180,13 @@ due to the requirement of multiple output pins for each segment.
 
 Manufacturers offer multi-digit seven-segment displays, as shown below.
 
-![A picture showing Four Digit Seven-Segment
-Display](../media/image61.png){width="1.5486111111111112in"
-height="0.7183923884514436in"}
-
-Figure .: Four Digit Seven-Segment Display
+![Four Digit Seven-Segment Display](../media/image61.png){
+  #fig-interfacingwithoutputdevices-8
+  fig-alt="Image identifying the physical components and layout of the
+  four digit seven-segment display."
+  width="3.5in"
+  fig-align="center"
+}
 
 However, all segments are interconnected to address this issue and limit
 the required output pins. In this setup, the segments of multiple
@@ -180,11 +194,12 @@ displays are connected in parallel. This means that each segment (a, b,
 c, d, e, f, g) of all digits is linked to the corresponding segment of
 other digits as shown below.
 
-![Schematic of Four-Digit Seven-Segment
-Display](../media/image62.png){width="3.6805555555555554in"
-height="1.7895242782152232in"}
-
-Figure .: Schematic of Four-Digit Seven-Segment Display
+![Schematic of Four-Digit Seven-Segment Display](../media/image62.png){
+  #fig-interfacingwithoutputdevices-9
+  fig-alt="Schematic showing the wiring, signals, and connections for schematic of four-digit seven-segment display."
+  width="7.276in"
+  fig-align="center"
+}
 
 This parallel arrangement enables simultaneous control of the segments
 across all digits. Only a single enable pin is needed for each
@@ -219,40 +234,21 @@ all four characters appear to be displayed simultaneously.
 The simple C code below shows how to implement multiplexing to display
 the number "1234" on a four-digit, seven-segment display.
 
-![C code showing how to Multiplexing Code to Display
-"1234"](../media/image63.png){width="3.388888888888889in"
-height="2.5338648293963253in"}
+![Schematic for LED1 LED](../media/image63.png){
+  #fig-interfacingwithoutputdevices-10
+  fig-alt="Schematic showing the wiring, signals, and connections for
+  schematic for led1 led."
+  width="7.276in"
+  fig-align="center"
+}
 
-Listing 16.1: Code Example of Multiplexing to Display "1234"
-
-## Launchpad MSPM0G3507
-
-The LP-MSPM0G3507 LaunchPad Development Kit includes a red LED labeled
-LED1 and an RGB LED labeled LED2. For this discussion, we will focus on
-configuring the MSPM0G3507 microcontroller to control the LEDs
-effectively. By understanding the MSPM0G3507 microcontroller, we can
-harness the full potential of the onboard components, enabling us to
-create dynamic and interactive applications.
-
-Before proceeding with any LED tasks, it's essential to identify the
-pins to which the LEDs are connected. To accomplish this, we need to
-refer to the schematic diagram for the LaunchPad board, which provides
-detailed information about the device connections. By locating the LEDs
-on the schematic, we can pinpoint the specific pins associated with
-them. This step is crucial for accurately configuring the MSPM0G3507
-microcontroller to control the LEDs effectively.
-
-![Schematic for LED1 LED on the LP-MSPM0G3507
-board.](../media/image64.png){width="3.963190069991251in"
-height="0.8042180664916886in"}
-
-Figure .: Schematic for LED1 LED
-
-![Schematic for LED2 RGB LED on the LP-MSPM0G3507
-board.](../media/image65.png){width="4.220858486439195in"
-height="1.5493241469816272in"}
-
-Figure .: Schematic for LED2 (RGB LED)
+![Schematic for LED2 (RGB LED)](../media/image65.png){
+  #fig-interfacingwithoutputdevices-11
+  fig-alt="Schematic showing the wiring, signals, and connections for
+  schematic for led2 (rgb led)."
+  width="7.276in"
+  fig-align="center"
+}
 
 From the schematics, we determine that LED1 and LED2 have the following
 connections.
@@ -297,11 +293,13 @@ Each LED's cathode is connected to an individual GPIO pin on the
 LaunchPad, specifically to the LED(7:0) pins on the booster connector
 header, as shown below.
 
-![Illustration of the signal connections to LED Bar Graph on the CSC202
-board.](../media/image66.png){width="5.085333552055993in"
-height="2.5892049431321085in"}
-
-Figure .: Illustration of LED Bar Graph Connections
+![Illustration of LED Bar Graph Connections](../media/image66.png){
+  #fig-interfacingwithoutputdevices-12
+  fig-alt="Schematic showing the wiring, signals, and connections for 
+  illustration of led bar graph connections."
+  width="7.276in"
+  fig-align="center"
+}
 
 When the Enable signal is high, setting a GPIO pin (LD7 to LD0) to low
 will complete the circuit, causing the corresponding LED to light up.
@@ -317,13 +315,14 @@ the segments (A to G and the decimal point) are shared across all digits
 and connected to the same GPIO pins used by the LED bar graph (LD7 to
 LD0), as shown in the figure below.
 
-![Illustration of the signal connections to LED Bar Graph and
-Seven-segment display on the CSC202
-board.](../media/image67.png){width="5.41044728783902in"
-height="2.49374343832021in"}
-
-Figure .: Illustration of LED Bar Graph and Seven Segment Display
-Connections
+![Illustration of LED Bar Graph and Seven Segment 
+Display Connections](../media/image67.png){
+  #fig-interfacingwithoutputdevices-13
+  fig-alt="Schematic showing the wiring, signals, and connections for 
+  illustration of led bar graph and seven segment display connections."
+  width="7.276in"
+  fig-align="center"
+}
 
 A separate digit enable line is provided for each of the four digits
 (DIG0 to DIG3) to control which digit is active. When a specific digit's
@@ -349,20 +348,23 @@ some pins may lack analog functions, wake-up logic, or drive-strength
 control. Refer to the device-specific datasheet for detailed information
 on which features are available for each pin.
 
-![A diagram of MSPM0 IO
-Pin](../media/image68.png){width="4.869408355205599in"
-height="4.774725503062117in"}
-
-Figure .: Schematic Illustration of MSPM0 IO Pin
+![Schematic Illustration of MSPM0 IO Pin](../media/image68.png){
+  #fig-interfacingwithoutputdevices-14
+  fig-alt="Schematic showing the wiring, signals, and connections fors
+  chematic illustration of mspm0 io pin."
+  width="7.276in"
+  fig-align="center"
+}
 
 Every signal or bit in the diagram above corresponds to a PINCM
 register, as shown in the IOMUX below.
 
-![The bit definition for the MSPM)G3507 PINCM
-register.](../media/image69.png){width="6.018728127734033in"
-height="2.246871172353456in"}
-
-Figure .: PINCM Register
+![PINCM Register](../media/image69.png){
+  #fig-interfacingwithoutputdevices-15
+  fig-alt="Diagram showing the organization and labeled components of the pincm register."
+  width="7.276in"
+  fig-align="center"
+}
 
 Configuring the MSPM0 IO is now simply setting the appropriate bit
 within the PINCM register to the desired value.
@@ -508,11 +510,13 @@ moment.
 The figure below illustrates some of the registers associated with the
 GPIO peripheral.
 
-![A figure showing the GPIO Module and the IOMUX
-module.](../media/image70.png){width="2.987729658792651in"
-height="1.3265321522309712in"}
-
-Figure .: Primary GPIO Registers
+![Primary GPIO Registers](../media/image70.png){
+  #fig-interfacingwithoutputdevices-16
+  fig-alt="Diagram showing the organization and labeled components of the
+  primary gpio registers."
+  width="4.5in"
+  fig-align="center"
+}
 
 The DIN31_0 register is the data input register for a specific GPIO
 port. Reading the DIN31_0 register corresponds to reading the voltage
@@ -594,26 +598,12 @@ can start with a new project folder or use the **Duplicate** and
 is assigned. In your source code file, ensure you start with the
 following code.
 
-![A screenshot of a computer program Description automatically
-generated](../media/image71.png){width="5.269166666666667in"
-height="3.688416447944007in"}
-
-Listing 16.2: Code Template for C Programming
-
-The SDK creates a C struct in the file
-.\\source\\ti\\devices\\msp\\peripheral\\hw_gpio.h to overlay the GPIO
-registers. In addition, the file creates #defines for all the bits.
-
-Since the program uses Ports A and B in this example, the first step is
-to reset and activate both GPIO modules at the start of our project. The
-reset should only be done once. We refer to the RSTCTL register within
-the GPIO peripheral.
-
-![The bit definition for the MSPM)G3507 RSTCTL
-register.](../media/image72.png){width="5.3100229658792655in"
-height="2.060267935258093in"}
-
-Figure .: RSTCTL Register within the GPIO Module
+![RSTCTL Register within the GPIO Module](../media/image71.png){
+  #fig-interfacingwithoutputdevices-17
+  fig-alt="Diagram showing the organization and labeled components of the rstctl register within the gpio module."
+  width="7.276in"
+  fig-align="center"
+}
 
 For the reset operation, bits 31-24 of the RSTCLR are the unlock key and
 must be 0xB1. The RESETSTKYCLR bit (bit 1) clears the RESETSTKY bit in
@@ -621,56 +611,23 @@ the STAT register, indicating whether the port has been reset. Setting
 bit 0 will perform the reset operation. The code to reset the two ports
 is shown below.
 
-![A screen shot of a computer program Description automatically
-generated](../media/image73.png){width="4.029737532808399in"
-height="1.260945975503062in"}
-
-Listing 16.3: Code Example to Reset the GPIO peripherals
-
-The next step is to activate both ports, which is done using the PWREN
-register (shown below) in the GPIO peripheral.
-
-![The bit definition for the MSPM)G3507 PWEN
-register.](../media/image74.png){width="5.263657042869641in"
-height="1.9446292650918635in"}
-
-Figure .: PWEN Register within the GPIO Module
+![PWEN Register within the GPIO Module](../media/image73.png){
+  #fig-interfacingwithoutputdevices-18
+  fig-alt="Diagram showing the organization and labeled components of the pwen register within the gpio module."
+  width="7.276in"
+  fig-align="center"
+}
 
 To activate the ports, bits 31-24 of the PWREN are the unlock key and
 must be 0x26. Setting bit 0 applies power to the port, and then we wait
 about 24 bus cycles.
 
-![A black background with white text Description automatically
-generated](../media/image75.png){width="6.355053587051619in"
-height="0.6667596237970254in"}
-
-Listing 16.4: Code Example to Activate the GPIO peripherals
-
-At this point, we are ready to start configuring the pins for GPIO use.
-A C structure is created in the SDK
-`.\source\ti\devices\msp\peripheral\hw_iomux.`h to overlay the IOMUX
-registers. Ensure you take a moment to familiarize yourself with this
-file as we use these structures.
-
-Since the LEDs only require outputs, we configure PA0, PB22, PB26, and
-PB27 as outputs. Referring to the PINCM register figure above, we set
-the PF to mode 1 for the GPIO and the PC bit to 1. The code for this is
-below.
-
-![A computer screen shot of text Description automatically
-generated](../media/image76.png){width="4.416185476815398in"
-height="2.636770559930009in"}
-
-Listing 16.5: Code Example to Configure LED Pins in IOMUX Module
-
-Since the pin to LED1 is an output pin, we need to enable the output
-buffer using the DOE31_0 register shown below.
-
-![The bit definition for the MSPM)G3507 DOE
-register.](../media/image77.png){width="5.689838145231846in"
-height="2.111111111111111in"}
-
-Figure .: GPIO DOE Register
+![GPIO DOE Register](../media/image75.png){
+  #fig-interfacingwithoutputdevices-19
+  fig-alt="Diagram showing the organization and labeled components of the gpio doe register."
+  width="7.276in"
+  fig-align="center"
+}
 
 This register is used to enable the data outputs for DIO31 to DIO0.
 Writing a 1 to a bit enables the data outputs, while a 0 disables them.
@@ -836,7 +793,7 @@ intend to use either of these components
 Consider the C program shown below, which first turns on LEDs 0, 2, and
 4 on the LED bar and then turns some off after a brief delay.
 
-```c
+```{.c #lst-led-example lst-cap="Code Example to Turn LEDs On"}
 // Loads MSP launchpad board support macros and definitions
 #include "LaunchPad.h"
 #include "clock.h"

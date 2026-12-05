@@ -281,11 +281,13 @@ if
 
 The flowchart illustrates the decision-making process.
 
-![A diagram of a state AI-generated content may be
-incorrect.](../media/image41.png){width="2.845336832895888in"
-height="1.5321041119860017in"}
-
-Figure .: Flowchart for if Statement
+![Flowchart for if Statement](../media/image41.png){
+  #fig-clanguageprogrammingbasics-1
+  fig-alt="Flowchart showing the sequence of steps for flowchart for
+  if statement."
+  width="4.276in"
+  fig-align="center"
+}
 
 Below is an example of a small program that uses a simple if statement.
 
@@ -334,11 +336,13 @@ else
 } /* else */
 ```
 
-![Flowchart for if-else
-Statement](../media/image42.png){width="2.456043307086614in"
-height="1.8599693788276466in"}
-
-Figure .: Flowchart for if-else Statement
+![Flowchart for if-else Statement](../media/image42.png){
+  #fig-clanguageprogrammingbasics-2
+  fig-alt="Flowchart showing the sequence of steps for flowchart for
+  if-else statement."
+  width="4.276in"
+  fig-align="center"
+}
 
 Below is an example of a small program using the if-else statement.
 
@@ -385,11 +389,13 @@ else
 } /* else */
 ```
 
-![Flowchart for if-else if -else
-Statement](../media/image43.png){width="2.4495909886264218in"
-height="2.7374573490813647in"}
-
-Figure .: Flowchart for if-else if -else Statement
+![Flowchart for if-else if -else Statement](../media/image43.png){
+  #fig-clanguageprogrammingbasics-3
+  fig-alt="Flowchart showing the sequence of steps for flowchart for
+  if-else if -else statement."
+  width="4.276in"
+  fig-align="center"
+}
 
 Below is an example of a program using an if-else if-else structure.
 
@@ -447,11 +453,13 @@ or the switch block ends.
 
 The flowchart for a switch statement is shown below.
 
-![Flowchart for Switch
-Statement](../media/image44.png){width="2.3490529308836394in"
-height="3.3898468941382327in"}
-
-Figure .: Flowchart for Switch Statement
+![Flowchart for Switch Statement](../media/image44.png){
+  #fig-clanguageprogrammingbasics-4
+  fig-alt="Flowchart showing the sequence of steps for flowchart for
+  switch statement."
+  width="3.276in"
+  fig-align="center"
+}
 
 It should be noted that the switch statement contains a special case
 called default. This case condition is similar to the else in an if-else
@@ -614,11 +622,13 @@ while (expression)
 
 The flowchart for the while loop is shown below.
 
-![Flowchart for while
-Statement](../media/image45.png){width="2.8689982502187226in"
-height="1.5823862642169728in"}
-
-Figure .: Flowchart for while Statement
+![Flowchart for while Statement](../media/image45.png){
+  #fig-clanguageprogrammingbasics-5
+  fig-alt="Flowchart showing the sequence of steps for flowchart for
+  while statement."
+  width="3.276in"
+  fig-align="center"
+}
 
 Below is an example of a program using the while structure.
 
@@ -673,11 +683,13 @@ do
 
 The flowchart for the while loop is shown below.
 
-![Flowchart for do-while
-Statement](../media/image46.png){width="1.2946336395450568in"
-height="1.8400317147856518in"}
-
-Figure .: Flowchart for do-while Statement
+![Flowchart for do-while Statement](../media/image46.png){
+  #fig-clanguageprogrammingbasics-6
+  fig-alt="Flowchart showing the sequence of steps for flowchart for
+  do-while statement."
+  width="3.0in"
+  fig-align="center"
+}
 
 Below is an example of a program using the do-while structure.
 
@@ -718,11 +730,13 @@ for (expression; condition; update)
 
 The flowchart for the for-loop is shown below.
 
-![Flowchart for the for-loop
-Statement](../media/image47.png){width="2.9934448818897637in"
-height="2.2067946194225723in"}
-
-Figure .: Flowchart for the for-loop Statement
+![Flowchart for the for-loop Statement](../media/image47.png){
+  #fig-clanguageprogrammingbasics-7
+  fig-alt="Flowchart showing the sequence of steps for flowchart for the 
+  for-loop statement."
+  width="4.5in"
+  fig-align="center"
+}
 
 Below is an example of a program using the do-while structure.
 

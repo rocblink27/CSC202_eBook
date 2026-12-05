@@ -9,17 +9,21 @@ prototyping and experimentation with I/O peripherals, including LEDs,
 switches, LCD modules, keypads, and communication modules, as shown
 below.
 
-![A picture of the CSC202 Expansion
-Protoboard.](../media/image33.png){width="5.147238626421697in"
-height="1.6886570428696412in"}
+![CSC202 Expansion Protoboard](../media/image33.png){
+  #fig-csc202expansionboard-1
+  fig-alt="Image identifying the physical components and layout of the 
+  csc202 expansion protoboard."
+  width="6.276in"
+  fig-align="center"
+}
 
-Figure .: CSC202 Expansion Protoboard
-
-![A picture of the CSC202 Expansion
-Breadboard.](../media/image34.png){width="5.507112860892389in"
-height="3.6102187226596674in"}
-
-Figure .: CSC202 Expansion Breadboard
+![CSC202 Expansion Breadboard](../media/image34.png){
+  #fig-csc202expansionboard-2
+  fig-alt="Image identifying the physical components and layout of the
+  CSC202 expansion breadboard."
+  width="6.276in"
+  fig-align="center"
+}
 
 Using this expansion board eliminates much of the tedious breadboarding
 usually required, allowing us to concentrate on software development.
@@ -40,17 +44,21 @@ software projects.
 The figure below illustrates the component arrangement on the CSC202
 expansion board.
 
-![Component Layout for the CSC202 Expansion
-Protoboard](../media/image35.png){width="5.722274715660542in"
-height="1.5798698600174979in"}
+![CSC202 Expansion Protoboard Layout](../media/image35.png){
+  #fig-csc202expansionboard-3
+  fig-alt="Image identifying the physical components and layout of the CSC202
+  expansion protoboard layout."
+  width="7.276in"
+  fig-align="center"
+}
 
-Figure .: CSC202 Expansion Protoboard Layout
-
-![Component Layout for the CSC202 Expansion
-Breadboard](../media/image36.png){width="5.784270559930008in"
-height="2.3492858705161854in"}
-
-Figure .: CSC202 Expansion Breadboard Layout
+![CSC202 Expansion Breadboard Layout](../media/image36.png){
+  #fig-csc202expansionboard-4
+  fig-alt="Image identifying the physical components and layout of the CSC202
+  expansion breadboard layout."
+  width="7.276in"
+  fig-align="center"
+}
 
 The components on the CSC202 expansion board are clearly labeled. Note
 the following details:
@@ -87,11 +95,13 @@ J1 on the LaunchPad connects to J1 on the CSC202 expansion board.
 The figure below shows the detailed pinout and corresponding signals for
 the CSC202 expansion BoosterPack headers.
 
-![Pin number and signal assignment for the CSC202 Expansion Board
-Connectors.](../media/image37.png){width="6.565762248468942in"
-height="2.1710017497812775in"}
-
-Figure .: CSC202 Expansion Board Connectors
+![CSC202 Expansion Board Connectors](../media/image37.png){
+  #fig-csc202expansionboard-5
+  fig-alt="Image identifying the physical components and layout of the CSC202
+  expansion board connectors."
+  width="7.276in"
+  fig-align="center"
+}
 
 The CSC202 expansion BoosterPack header signals are grouped and
 summarized by function in the table below.
@@ -207,11 +217,13 @@ The figure below illustrates the pin definitions associated with this
 in commercially available 4x4 matrix keypads. This design allows the
 keypad to be connected directly to the header.
 
-![A picture of the Header/Connector Signal Assignment for 4x4 Matrix
-Keypad ](../media/image38.png){width="3.667178477690289in"
-height="2.2190594925634297in"}
-
-Figure .: Header/Connector Signal Assignment for 4x4 Matrix Keypad
+![Header/Connector Signal Assignment for 4x4 Matrix Keypad](../media/image38.png){
+  #fig-csc202expansionboard-6
+  fig-alt="Schematic showing the wiring, signals, and connections for
+  header/connector signal assignment for 4x4 matrix keypad."
+  width="4.276in"
+  fig-align="center"
+}
 
 While this 8-pin header is intended for interfacing with a 4x4 matrix
 keypad, note that these pins can be reconfigured in software to enable
@@ -243,11 +255,13 @@ ensuring compatibility and ease of use across various applications.
 The figure below shows the pin definitions for this 4-pin header. This
 design allows the I2C bus to be connected directly to external devices.
 
-![I2C Header pinout Pin 1 is GND Pin 2 is 5 VDC Pin 3 is SDA PIn 4 is
-SCL](../media/image39.png){width="2.7399660979877516in"
-height="1.6564807524059493in"}
-
-Figure .: I2C Header Signal Assignment
+![I2C Header Signal Assignment](../media/image39.png){
+  #fig-csc202expansionboard-7
+  fig-alt="Schematic showing the wiring, signals, and connections for I2C
+  header signal assignment."
+  width="3.276in"
+  fig-align="center"
+}
 
 While this 4-pin header is intended for interfacing with any I2C device,
 note that these pins can be reconfigured in software to enable
@@ -278,11 +292,13 @@ commonly used for SPI devices, ensuring compatibility and ease of use in
 various applications. This design allows the SPI bus to be connected
 directly to external devices.
 
-![SPI Header pinout Pin 1 is SCLK Pin 2 is MOSI Pin 3 is MISO PIn 4 is
-CS](../media/image40.png){width="2.6588812335958005in"
-height="1.3746587926509186in"}
-
-Figure 34: SPI Header Signal Assignment
+![SPI Header Signal Assignment](../media/image40.png){
+  #fig-csc202expansionboard-7
+  fig-alt="Schematic showing the wiring, signals, and connections for SPI
+  header signal assignment."
+  width="3.276in"
+  fig-align="center"
+}
 
 While this 4-pin header is intended for interfacing with any SPI device,
 note that these pins can be reconfigured in software to enable
