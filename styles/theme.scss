@@ -28,7 +28,29 @@ div.sourceCode { border: 1px solid #c8c8c8; border-radius: 4px; }
 pre.sourceCode code { font-size: 0.85rem; line-height: 1.45; }
 
 
-/* Center figure captions */
+// Center figure captions
 figcaption {
     text-align: center;
 }
+
+
+
+
+// General table styling
+table.table {
+  margin: 1.25rem auto;
+  border-collapse: collapse;
+}
+table.table th,
+table.table td {
+  border: 1px solid #b5b5b5;
+  padding: 0.45rem 0.75rem;
+  vertical-align: top;
+}
+table.table thead th {
+  background: #eeeeee;
+  color: #1a1a1a;
+  font-weight: 700;
+}
+table.table tbody tr:nth-child(even) { background: #f8f8f8; }
+table caption { text-align: center; }
