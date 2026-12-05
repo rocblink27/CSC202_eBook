@@ -26,3 +26,9 @@ code { font-size: 0.9em; }
 
 div.sourceCode { border: 1px solid #c8c8c8; border-radius: 4px; }
 pre.sourceCode code { font-size: 0.85rem; line-height: 1.45; }
+
+
+/* Center figure captions */
+figcaption {
+    text-align: center;
+}
