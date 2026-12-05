@@ -6,8 +6,9 @@ book:
   title: "Programming Embedded Microcontrollers in C and Assembly"
   subtitle: "CSC202 Course Notes"
   author: "Bruce Link"
-  repo-url: https://github.com/rocblink27/CSC202_eBook
-  repo-actions: [edit, issue]
+  sidebar:
+    logo: media/image1.png
+    logo-alt: "Monroe Community College, Information and Computer Technologies"
   chapters:
     - index.qmd
     - chapters/01-course-overview-and-transition.qmd

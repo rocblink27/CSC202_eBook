@@ -23,3 +23,6 @@ code { font-size: 0.9em; }
 
 // Visible keyboard focus
 :focus-visible { outline: 3px solid #0b5394; outline-offset: 2px; }
+
+div.sourceCode { border: 1px solid #c8c8c8; border-radius: 4px; }
+pre.sourceCode code { font-size: 0.85rem; line-height: 1.45; }
