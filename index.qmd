@@ -1,9 +1,9 @@
-![](../media/image1.png){width="3.6245034995625547in"
+![](./media/image1.png){width="3.6245034995625547in"
 height="0.7842782152230972in"}ingND
 
 +------------------------------------------------------------------------+
 | ![Image of CSC202 Expansion                                            |
-| Board](../media/image2.jpeg){width="5.019444444444445in" |
+| Board](./media/image2.jpeg){width="5.019444444444445in" |
 | height="2.5076388888888888in"}                                         |
 +:======================================================================:+
 | **Programming Embedded Microcontroller in C and Assembly**             |
