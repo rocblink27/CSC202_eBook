@@ -39,9 +39,9 @@ enhances collaboration and efficiency, especially in academic settings
 where projects can be multifaceted.
 
 A thoughtful folder structure categorizes work effectively and ensures
-that related components are grouped logically. It\'s beneficial to
-create a folder hierarchy for academic assignments or multi-part
-projects. Here's an example of a recommended folder structure.
+that related components are grouped logically. It's beneficial to create
+a folder hierarchy for academic assignments or multi-part projects.
+Here’s an example of a recommended folder structure.
 
 [TBD]{.mark}
 
@@ -53,7 +53,7 @@ directories, promoting better organization.
 The specific Integrated Development Environment (IDE) tools you use may
 influence the structure of lower-level folders. Many IDEs come with
 predefined project templates that automatically create directories for
-source code, resources, and tests. In such cases, adhere to the IDE's
+source code, resources, and tests. In such cases, adhere to the IDE’s
 suggested structure for these directories while maintaining a
 higher-level organization tailored to your project needs.
 
@@ -69,7 +69,7 @@ different locations. However, be mindful of network security and ensure
 you are connected to the cloud service when working on your projects.
 
 Be aware that some IDEs may have limitations or preferences regarding
-working with files on cloud storage. Verify your IDE's compatibility
+working with files on cloud storage. Verify your IDE’s compatibility
 with cloud services and choose a backup solution that aligns with your
 workflow.
 
@@ -142,7 +142,7 @@ independently without introducing unintended side effects.
 
 **Flexibility and Adaptability**
 
-Abstraction enhances a design\'s flexibility by allowing developers to
+Abstraction enhances a design's flexibility by allowing developers to
 modify or replace implementations without affecting the entire system.
 This adaptability is particularly valuable in embedded systems, where
 hardware constraints or requirements may change, necessitating software
@@ -160,22 +160,22 @@ likelihood of introducing errors in new projects.
 
 Creating meaningful and consistent variable names is fundamental to
 writing clean and readable code. Single-letter names (e.g., a, b, c) are
-discouraged as they provide little information about the variable's
+discouraged as they provide little information about the variable’s
 purpose. Instead, developers should use descriptive names that convey
-the variable\'s intended role.
+the variable's intended role.
 
 For instance, the name count is more informative than a generic letter
 like c, and a name like address_counter provides even more explicit
 context. Consistency in naming is crucial; unnecessary changes to
-variable names should be avoided as they move through hierarchies. It's
+variable names should be avoided as they move through hierarchies. It’s
 also advisable not to deviate from established names in standard
 interfaces, hardware specifications, documentation, or requirements.
 
 Examples of Good vs. Poor Naming Conventions:
 
-- Poor: int a;
+-   Poor: int a;
 
-- Good: int address_counter;
+-   Good: int address_counter;
 
 ### **Capitalization Styles**
 
@@ -204,7 +204,7 @@ known as snake casing, is popular in hardware design, schematic capture,
 and HDL programming, where backend tools often convert names to all
 uppercase.
 
-Choosing a naming convention depends on each domain\'s programming
+Choosing a naming convention depends on each domain's programming
 language and established practices. The key is to remain consistent
 within the codebase to enhance maintainability and readability.
 
@@ -215,11 +215,11 @@ contributes to clarity and reduces confusion. If names deviate between
 the modules or external entities, it can lead to misunderstandings,
 errors, and challenges in debugging or maintaining the system.
 
-For example, if a microcontroller's datasheet refers to a specific
+For example, if a microcontroller’s datasheet refers to a specific
 signal as MOTOR_A_ENABLE, your code should use this exact name rather
 than renaming it to something like M_EN. This adherence ensures that
 anyone referencing the datasheet alongside the code can easily trace the
-register's usage, reducing potential errors and improving
+register’s usage, reducing potential errors and improving
 maintainability.
 
 When working with external interfaces, developers should refer to the
@@ -251,7 +251,7 @@ In some cases, using prefixes or suffixes can enhance clarity and
 understanding of the code. For instance, a prefix like is\_ can be used
 for Boolean variables (e.g., is_valid), or g\_ for global variables
 (e.g., g_counter). Suffixes such as \_ptr for pointers (e.g., data_ptr)
-or \_t for types (e.g., status_t) help clarify the variable\'s purpose
+or \_t for types (e.g., status_t) help clarify the variable's purpose
 and type. These conventions contribute to the overall readability and
 maintainability of the code, making it easier for others to understand
 the role of each variable within the program.
@@ -262,7 +262,7 @@ Documentation is a critical aspect of software development, serving as a
 guide for understanding, maintaining, and extending code.
 Well-documented code benefits the original developer and assists others
 needing to work with the code in the future. Effective documentation
-clearly explains the code\'s purpose, functionality, and usage, making
+clearly explains the code's purpose, functionality, and usage, making
 debugging, enhancing, and reusing it easier. Proper documentation should
 be included at various levels, including file headers, function headers,
 and inline comments. This ensures that every part of the codebase is
@@ -291,19 +291,19 @@ and guiding principles.
 This comprehensive comment block encapsulates vital information,
 including:
 
-- The type of code contained within the file (e.g., source file, header
-  file, etc.)
+-   The type of code contained within the file (e.g., source file,
+    header file, etc.)
 
-- The designer's full name
+-   The designer’s full name
 
-- The assignment name/number or project title
+-   The assignment name/number or project title
 
-- The filename
+-   The filename
 
-- A high-level description of the code's purpose
+-   A high-level description of the code’s purpose
 
 The description section is particularly significant, offering a
-high-level overview of the code's goals and the tasks it aims to
+high-level overview of the code’s goals and the tasks it aims to
 achieve. This description balances informativeness and conciseness,
 elucidating the requirements without delving into intricate
 implementation details. Additionally, the comment block outlines any
@@ -312,7 +312,7 @@ to specified requirements. The description should focus on **what** the
 code is designed to do, leaving the **how** to the implementation
 itself.
 
-When writing the header comment, it's essential to start with the
+When writing the header comment, it’s essential to start with the
 requirement document, which in an academic setting would typically be
 the assignment sheet.
 
@@ -333,28 +333,28 @@ readability, maintainability, and collaborative development.
 
 ### **Function Comment Block Headers**
 
-Every function, sometimes referred to as a \"process,\" should include a
+Every function, sometimes referred to as a "process," should include a
 block comment above the function definition. These comments are
-essential for explaining the function\'s Input, Processing, and Output
-(IPO) while focusing on the \"**what**\" rather than the \"**how**.\"
+essential for explaining the function's Input, Processing, and Output
+(IPO) while focusing on the "**what**" rather than the "**how**."
 
 The function block comment provides a high-level overview of the
-function\'s design. This comment should clearly describe the function\'s
+function's design. This comment should clearly describe the function's
 purpose and explain what the code is intended to do. It should avoid
 delving into the implementation details, which are better left to the
 code itself. This approach ensures that the documentation remains
-concise and accessible, offering a clear understanding of the function's
+concise and accessible, offering a clear understanding of the function’s
 role within the broader system.
 
-In addition to describing the function's purpose, the function block
-comment should also provide details about the function's parameters, if
+In addition to describing the function’s purpose, the function block
+comment should also provide details about the function’s parameters, if
 any. Parameters are classified as follows:
 
-- **Input Parameters**: Parameters that are passed into the function and
-  are not modified by the function.
+-   **Input Parameters**: Parameters that are passed into the function
+    and are not modified by the function.
 
-- **Output Parameters**: Parameters that the function modifies to return
-  a result.
+-   **Output Parameters**: Parameters that the function modifies to
+    return a result.
 
 Furthermore, the function comment block should describe the return
 value, if applicable. This ensures that anyone using or reviewing the
@@ -383,7 +383,7 @@ wisely.
 Creating code that is inherently easy to understand, often referred to
 as self-documenting code, is a goal that minimizes the need for
 additional comments. In other words, someone other than the author
-should be able to quickly understand the code's intended purpose by
+should be able to quickly understand the code’s intended purpose by
 reading the code alone.
 
 Self-documenting code is created by following the guidelines listed
@@ -393,13 +393,13 @@ below:
 
 Use clear and descriptive names for variables, parameters, and
 functions. Unambiguous and expressive names enable a reviewer to grasp
-the code's purpose without relying on extensive comments.
+the code’s purpose without relying on extensive comments.
 
 **Avoiding Uncommon Abbreviations**
 
 While standard abbreviations are acceptable, avoid uncommon
 abbreviations or TLAs (Three-Letter Acronyms). Descriptive names help
-convey the code's intent more effectively.
+convey the code’s intent more effectively.
 
 **Using Named Constants**
 
@@ -412,14 +412,16 @@ Break down your code into small, well-defined modules. Each module
 should have a clear and specific task, allowing developers to understand
 its purpose without the need for excessive comments.
 
-Comments should be used sparingly in cases where the code's purpose
+Comments should be used sparingly in cases where the code’s purpose
 might not be immediately clear. Meaningless comments, such as inline
 comments that state the obvious, provide little value and can hinder
 code readability. For instance:
 
-c = c + 1; // add 1 to the value c
+```c
+c = c + 1;         // add 1 to the value c
+```
 
-In the above example, it's clear that the code adds 1 to c, but the
+In the above example, it’s clear that the code adds 1 to c, but the
 comment fails to explain why this operation is being performed or what c
 represents.
 
@@ -432,16 +434,13 @@ code and describe the function or purpose of the following code. When
 using block comments, place block comments directly above the relevant
 code with the same indentation level. For example:
 
+```c
 // Loads LCD configurations with parameters and waits for LCD
-
 // configuration to take effect
-
-send_command(LCD_FUNCTION_SET_CMD \| LCD_4BIT_MODE \| LCD_2_LINE_DISPLAY
-\|
-
-LCD_5x8_DOTS);
-
+send_command(LCD_FUNCTION_SET_CMD | LCD_4BIT_MODE | LCD_2_LINE_DISPLAY |
+             LCD_5x8_DOTS);
 time.sleep(TIME_DELAY_20MS);
+```
 
 ## Importing/Including Libraries
 
@@ -458,14 +457,14 @@ promptly identifies the libraries or modules essential for the code.
 When dealing with multiple import statements, categorize them in the
 following order for clarity and consistency:
 
-- Standard Library Imports: Imports from the standard library that come
-  with the language or runtime environment.
+-   Standard Library Imports: Imports from the standard library that
+    come with the language or runtime environment.
 
-- Related Third-Party Imports: Libraries or modules that are not part of
-  the standard library but are used by the project.
+-   Related Third-Party Imports: Libraries or modules that are not part
+    of the standard library but are used by the project.
 
-- Local Application/Library-Specific Imports: Imports specific to the
-  application or local libraries developed within the project.
+-   Local Application/Library-Specific Imports: Imports specific to the
+    application or local libraries developed within the project.
 
 By adhering to this grouping order, you establish a systematic approach
 that aids developers and readers in swiftly discerning the origin and
@@ -485,15 +484,16 @@ C and C++, preprocessor directives are used to prevent multiple
 inclusions of the same header file, leading to circular dependencies.
 For example:
 
-#ifndef \_\_LAUNCHPAD_H\_\_
-
-#define \_\_LAUNCHPAD_H\_\_
+```c
+#ifndef __LAUNCHPAD_H__
+#define __LAUNCHPAD_H__
 
 // Declarations and definitions here
 
-#endif // \_\_LAUNCHPAD_H\_\_
+#endif // __LAUNCHPAD_H__
+```
 
-This code snippet ensures that the header file\'s contents are included
+This code snippet ensures that the header file's contents are included
 only once, preventing multiple definitions and reducing the risk of
 circular dependencies. The #ifndef (if not defined) preprocessor
 directive checks whether the symbol \_\_LAUNCHPAD_H\_\_ has been defined
@@ -510,7 +510,7 @@ header file is included again in the same compilation unit, the symbol
 \_\_LAUNCHPAD_H\_\_ is already defined, causing the preprocessor to skip
 the content between #ifndef and #endif.
 
-By using this method, header guards ensure that the header file's
+By using this method, header guards ensure that the header file’s
 contents are included only once. This prevents multiple definitions of
 the same symbols, functions, or variables, which could lead to
 compilation errors. The symbol name used in a header guard is not
@@ -523,7 +523,7 @@ practices in coding that greatly contribute to readability,
 maintainability, and error prevention.
 
 Indentation: Indentation is crucial for visual clarity, as it helps
-convey the code\'s hierarchical structure. It visually distinguishes
+convey the code's hierarchical structure. It visually distinguishes
 between different levels of code blocks, such as those within loops,
 conditionals, or functions. While some languages, like Python, enforce
 strict indentation rules to define code structure, languages like C do
@@ -547,13 +547,12 @@ In many coding standards, including the opening { bracket on the same
 line as the control statement (known as K&R or BSD style) is common. For
 example:
 
+```c
 while (x == y) {
-
-DoSomething();
-
-DoMoreWork();
-
-} /\* while \*/
+    DoSomething();
+    DoMoreWork();
+} /* while */
+```
 
 This style can be advantageous for compactness and reducing vertical
 space. However, it has notable disadvantages. When braces are on the
@@ -565,15 +564,13 @@ the visual separation between code blocks.
 An alternative approach is the Allman style, where braces are placed on
 separate lines:
 
+```c
 while (x == y)
-
 {
-
-DoSomething();
-
-DoMoreWork();
-
-} /\* while \*/
+    DoSomething();
+    DoMoreWork();
+} /* while */
+```
 
 The Allman style improves readability by providing clear visual
 separation between code blocks and making it easier to locate matching
@@ -583,7 +580,7 @@ without introducing syntax errors.
 While both styles have their uses, the key is to adopt a consistent
 indentation style and proper bracket usage to ensure code readability,
 prevent errors, and enhance maintainability. Whether following a
-language-specific convention or a team's coding standards, these
+language-specific convention or a team’s coding standards, these
 practices contribute to a well-organized and professional codebase.
 
 ## Whitespace
@@ -597,33 +594,24 @@ Proper whitespace usage helps organize code logically and make it easier
 to read. For example, in switch statements, adding whitespace improves
 clarity.
 
+```c
 switch (expression)
-
 {
+    case (case1):
+        statement1;
+        statement2;
+        break;        // Optional break statement
 
-case (case1):
+    case (case2):
+        statement1;
+        statement2;
+        break;        // Optional break statement
 
-statement1;
-
-statement2;
-
-break; // Optional break statement
-
-case (case2):
-
-statement1;
-
-statement2;
-
-break; // Optional break statement
-
-default:
-
-statement;
-
-break; // Optional break statement
-
-} /\* switch \*/
+    default:
+        statement;
+        break;        // Optional break statement
+} /* switch */
+```
 
 When developing code, use vertical and horizontal whitespace generously
 to improve readability. Here are some guidelines for effective
@@ -635,37 +623,37 @@ codebase. Consistency helps ensure readability and reduces confusion.
 **Spaces After Commas**: Use a single space after a comma between
 function arguments.
 
-- Good: Console.In.Read(myChar, 0, 1);
+-   Good: Console.In.Read(myChar, 0, 1);
 
-- Poor: Console.In.Read(myChar,0,1);
+-   Poor: Console.In.Read(myChar,0,1);
 
 **Spaces Around Parentheses**: Do not use a space after the opening
 parenthesis or before the closing parenthesis in function arguments.
 
-- Good: CreateFoo(myChar, 0, 1);
+-   Good: CreateFoo(myChar, 0, 1);
 
-- Poor: CreateFoo( myChar, 0, 1 );
+-   Poor: CreateFoo( myChar, 0, 1 );
 
 **Spaces Between Function Name and Parenthesis**: Do not use spaces
 between the function name and parentheses.
 
-- Good: CreateFoo();
+-   Good: CreateFoo();
 
-- Poor: CreateFoo ();
+-   Poor: CreateFoo ();
 
 **Spaces Inside Brackets**: Do not use spaces inside brackets.
 
-- Good: x = dataArray\[index\];
+-   Good: x = dataArray\[index\];
 
-- Poor: x = dataArray\[ index \];
+-   Poor: x = dataArray\[ index \];
 
 **Spaces Before Flow Control Statements and Comparison Operators**: Use
 a single space before flow control statements and before/after
 comparison operators.
 
-- Good: while (x == y)
+-   Good: while (x == y)
 
-- Poor: while(x==y)
+-   Poor: while(x==y)
 
 **Indentation in Nested Structures**: Use consistent indentation in
 nested structures such as loops and conditional statements to clearly
@@ -686,19 +674,17 @@ Strategic use of whitespace enhances code readability and contributes to
 a clean and organized appearance. Consider the following example, which,
 despite being syntactically correct, is difficult to understand
 
-// Dishonorable mention, Obfuscated C Code Contest, 1984. Indentation
-style
-
-int
-i;main(){for(;i\[\"\]\<i;++i){\--i;}\"\];read(\'-\'-\'-\',i+++\"hell\\
-
-o, world!\\\\n\",\'/\'/\'/\'));}read(j,i,p){write(j/p+p,i\-\--j,i/i);}
+```c
+// Dishonorable mention, Obfuscated C Code Contest, 1984. Indentation style
+int i;main(){for(;i["]<i;++i){--i;}"];read('-'-'-',i+++"hell\
+o, world!\\n",'/'/'/'));}read(j,i,p){write(j/p+p,i---j,i/i);}
+```
 
 ## Maximum Line Length
 
-Maintaining line length is crucial for readability. While there isn't a
-universal standard, keeping lines within a reasonable length---typically
-80 characters or fewer---offers several advantages:
+Maintaining line length is crucial for readability. While there isn’t a
+universal standard, keeping lines within a reasonable length—typically
+80 characters or fewer—offers several advantages:
 
 **Readability**
 
@@ -730,18 +716,18 @@ this limit.
 
 If a line exceeds this limit, it should be broken and continued on the
 following line, typically after a comma or operator. Many programming
-languages support line continuation with the continuation character "\\"
+languages support line continuation with the continuation character “\\”
 at the end of the line. For example,
 
-LOG_ERROR(\"FEC: Invalid Camera Source\",
-eSRC_FEC_SETUP_PARAMETER_ERROR,
-
-eLOG_TRACE_INVALID_CAMERA_SRC);
+```c
+LOG_ERROR("FEC: Invalid Camera Source", eSRC_FEC_SETUP_PARAMETER_ERROR,
+          eLOG_TRACE_INVALID_CAMERA_SRC);
+```
 
 A line that exceeds the length limit is typically broken after a comma
-or operator. However, it\'s essential to remember that readability is
+or operator. However, it's essential to remember that readability is
 king. If breaking a line compromises the clarity of an expression, it
-may be better to reconsider the code\'s structure. Refactoring the code
+may be better to reconsider the code's structure. Refactoring the code
 to be more concise or extracting logic into smaller, more manageable
 functions can often provide a more readable solution.
 
@@ -794,8 +780,8 @@ unintended consequences.
 
 If a global variable is necessary, choose a unique and descriptive name
 to avoid naming conflicts and confusion. Consider adopting a naming
-convention, such as prefixing with \"g\_\" (e.g., g_systemStatus), to
-indicate the variable\'s global scope.
+convention, such as prefixing with "g\_" (e.g., g_systemStatus), to
+indicate the variable's global scope.
 
 Global variables declared outside any function or class provide a means
 to access and modify data from various parts of a program. While their
@@ -808,7 +794,9 @@ or parameters must be accessed across multiple functions or modules,
 defining these values as global variables simplifies access and ensures
 consistency. For example, a global like
 
-int g_buffer_size = 1024
+```c
+ int g_buffer_size = 1024
+```
 
 can be used throughout your code to control buffer sizes without
 redefining the value in each function.
@@ -836,7 +824,7 @@ potential drawbacks and consider alternatives when appropriate.
 
 ## Using Constants and Magic Numbers
 
-Hardcoding numerical constants, often referred to as \"magic numbers,\"
+Hardcoding numerical constants, often referred to as "magic numbers,"
 directly into code is discouraged because it can obscure their meaning
 and purpose. This practice makes maintenance difficult, especially when
 a numeric value is used in multiple places. Instead, it is recommended
@@ -846,17 +834,21 @@ easier.
 Constants should be defined at the module level, and descriptive names
 should be used, typically in all capital letters with underscores
 separating words. For example, MAX_OVERFLOW and TOTAL are clear and
-meaningful names. Some programmers also append an \"\_C\" to indicate
-that the value is a constant, such as PI_C.
+meaningful names. Some programmers also append an "\_C" to indicate that
+the value is a constant, such as PI_C.
 
 You can define symbolic constants in languages like C using the #define
 preprocessor directive. For example:
 
+```c
 #define PI_C 3.142
+```
 
 Here, PI_C is used in the code instead of the numeric value 3.142:
 
-circumference = PI_C \* diameter;
+```c
+circumference = PI_C * diameter;
+```
 
 The #define directive acts as a global search-and-replace mechanism and
 does not require an equal sign or semicolon. This method does not
@@ -866,7 +858,9 @@ environments like embedded systems.
 An alternative approach introduced in the C90 standard involves using
 the const keyword to define symbolic constants:
 
+```c
 const int MONTHS_C = 12;
+```
 
 This method provides type safety and allows for more control over where
 the constant can be used. However, it does incur some memory usage, as
@@ -883,17 +877,16 @@ technique helps prevent common errors, such as mistyping = instead of
 ==, which can lead to logic errors that are harder to debug. For
 instance:
 
+```c
 // Good
-
 if (DMA_DONE_C == dma_status)
 
 // Poor
-
 if (dma_status == DMA_DONE_C)
+```
 
 The first approach will produce a compilation error if == is mistakenly
 replaced with =, while the second may lead to subtle logic errors.
 
 By consistently defining and using constants, your code will be more
 readable, maintainable, and less prone to errors.
-

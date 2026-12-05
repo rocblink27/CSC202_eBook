@@ -15,9 +15,9 @@ systems to influence the analog world: the Digital-to-Analog Converter
 outputs, DACs perform the opposite function. They convert discrete
 digital values into continuous analog signals. Digital systems operate
 in a discrete environment where information is represented using binary
-values---0s and 1s. Although digital systems excel at processing,
-storing, and transmitting data, they require a means to interact with
-continuous, real-world signals. This is where DACs become essential.
+values—0s and 1s. Although digital systems excel at processing, storing,
+and transmitting data, they require a means to interact with continuous,
+real-world signals. This is where DACs become essential.
 
 DACs are critical in numerous embedded system applications where digital
 outputs must be translated into analog actions. Some key applications
@@ -58,36 +58,36 @@ process involves the following steps:
 
 1\) Digital Input
 
-- The DAC receives a binary number from a digital system, typically
-  represented as a series of 0s and 1s.
+-   The DAC receives a binary number from a digital system, typically
+    represented as a series of 0s and 1s.
 
 2\) Conversion Process
 
-- The DAC translates this digital number into a corresponding analog
-  value, a voltage or a current.
+-   The DAC translates this digital number into a corresponding analog
+    value, a voltage or a current.
 
 3\) Analog Output
 
-- The resulting analog signal is a continuous waveform or level that can
-  be used in various applications.
+-   The resulting analog signal is a continuous waveform or level that
+    can be used in various applications.
 
-  DACs come in several types, each with its own architecture and
-  application. The main types of DACs are:
+    DACs come in several types, each with its own architecture and
+    application. The main types of DACs are:
 
 1\) Binary Weighted DACs
 
-- Utilize resistors with weights corresponding to each bit of the
-  digital input.
+-   Utilize resistors with weights corresponding to each bit of the
+    digital input.
 
 2\) R-2R Ladder DACs
 
-- Employ a network of resistors to convert digital values into a
-  continuous analog output.
+-   Employ a network of resistors to convert digital values into a
+    continuous analog output.
 
 3\) Sigma-Delta DACs
 
-- Use oversampling and noise shaping to achieve high-resolution analog
-  signals.
+-   Use oversampling and noise shaping to achieve high-resolution analog
+    signals.
 
 ## MSPM0G3507 DAC
 
@@ -100,16 +100,18 @@ DAC supports voltage output resolution conversions in either 8-bit or
 
 The figure below shows the functional block diagram of the DAC module.
 
-![: Supper Set of MSPM0 IO
-Pin](conversion/media/media/image205.png){alt="A diagram of a computer Description automatically generated"
-width="6.863999343832021in" height="4.255271216097988in"}
+![A diagram of a computer Description automatically
+generated](../media/image205.png){width="6.863999343832021in"
+height="4.255271216097988in"}
+
+Figure .: Supper Set of MSPM0 IO Pin
 
 Key features of the DAC include its 12-bit core, which supports straight
-binary and two\'s complement data formats. In the straight-binary
-format, the full-scale output value is 0xFFF at 12-bit resolution and
-0xFF at 8-bit resolution. Conversely, when using the two\'s-complement
-data format, the output range is shifted; for instance, a DAC data value
-of 0x800 (-2048) in the 12-bit resolution setting and 0x80 (-128) in the
+binary and two's complement data formats. In the straight-binary format,
+the full-scale output value is 0xFFF at 12-bit resolution and 0xFF at
+8-bit resolution. Conversely, when using the two's-complement data
+format, the output range is shifted; for instance, a DAC data value of
+0x800 (-2048) in the 12-bit resolution setting and 0x80 (-128) in the
 8-bit resolution setting results in 0 voltage out. In this case, a value
 of 0x0 represents the mid-scale output voltage, while a value of 0x7FF
 in the 12-bit resolution setting and 0x7F in the 8-bit resolution
@@ -138,9 +140,9 @@ registers.
 
 Below is a table of functions useful for working with output devices.
 
-  ----------------------------------------------------------------------
+  -----------------------------------------------------------------------
   Function Prototype         General Description Overview
-  -------------------------- -------------------------------------------
+  -------------------------- --------------------------------------------
                              
 
                              
@@ -148,9 +150,7 @@ Below is a table of functions useful for working with output devices.
                              
 
                              
-  ----------------------------------------------------------------------
-
-  : : Key Specification for 5 VDC Passive **Buzzer**
+  -----------------------------------------------------------------------
 
 ### TBD
 
@@ -159,4 +159,3 @@ Under construction
 ## Sample Application (C code)
 
 [\*\*\*\*\*\* PLACE HOLDER FOR FUTURE CODE \*\*\*\*\*\*]{.mark}
-

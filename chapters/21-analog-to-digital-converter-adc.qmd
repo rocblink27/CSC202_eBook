@@ -47,10 +47,10 @@ networks.
 
 ## ADC Fundamentals
 
-To understand how ADCs function, let\'s break down the process into
-three main steps: sampling, quantization, and encoding.
+To understand how ADCs function, let's break down the process into three
+main steps: sampling, quantization, and encoding.
 
-### **Sampling**
+### Sampling
 
 The first step in converting an analog signal into digital form is
 sampling. Sampling means measuring the value of the analog signal at
@@ -59,14 +59,14 @@ usually expressed in samples per second (Hz). You can think of this as
 how often the ADC takes a snapshot of the analog input.
 
 To understand why sampling rate matters, imagine a classroom where
-quizzes are used to track students' progress. Each quiz represents a
-"sample" of the class's understanding at that moment. If quizzes are
+quizzes are used to track students’ progress. Each quiz represents a
+“sample” of the class’s understanding at that moment. If quizzes are
 given too infrequently, important changes in understanding could be
 missed. This would be like sampling an analog signal too slowly, which
 can miss rapid changes and distort the digital version of the signal.
 
-However, giving quizzes too often doesn't help either. Suppose the
-material hasn't changed much between quizzes. In that case, the results
+However, giving quizzes too often doesn’t help either. Suppose the
+material hasn’t changed much between quizzes. In that case, the results
 will be repetitive and will waste time. Again, this is like sampling an
 analog signal at a faster rate than necessary, which consumes more
 processing resources without adding any meaningful information.
@@ -74,31 +74,31 @@ processing resources without adding any meaningful information.
 The Nyquist theorem provides a guideline for selecting an appropriate
 sampling rate. It states that to represent a signal accurately, the
 sampling rate must be at least twice the highest frequency present in
-that signal. In our classroom analogy, that's like making sure you quiz
+that signal. In our classroom analogy, that’s like making sure you quiz
 at least twice as often as major new topics are introduced, so you can
 track understanding without missing any key transitions.
 
-### **Quantization**
+### Quantization
 
 Once an analog signal has been sampled, each sample must be assigned to
 a digital level that represents its magnitude. This process is called
 quantization. In essence, quantization converts a continuously varying
 voltage into one of a fixed number of discrete levels. The number of
-available levels depends on the ADC's resolution, measured in bits. For
+available levels depends on the ADC’s resolution, measured in bits. For
 example, an 8-bit ADC can represent 256 distinct levels (2⁸), while a
 12-bit ADC can represent 4,096 levels (2¹²).
 
 A helpful way to think about quantization is to imagine painting a
 picture. If you could only paint using two colors, black and white, you
 would still recognize the main shapes, but all the fine details and
-subtle shading would be lost. Now imagine having more colors---grays,
+subtle shading would be lost. Now imagine having more colors—grays,
 blues, reds, and greens. As the number of colors increases, the image
 becomes more detailed and realistic.
 
 Similarly, an ADC with more bits of resolution can represent finer
 differences in voltage, producing a digital result that more closely
 resembles the original analog signal. With fewer bits, the result
-becomes coarse and "blocky," like a low-resolution image; it captures
+becomes coarse and “blocky,” like a low-resolution image; it captures
 the overall shape but misses the subtle variations.
 
 Each quantized level corresponds to a specific voltage range, known as
@@ -109,7 +109,7 @@ produce a one-bit change in the digital output. It is calculated as:
 $$\text{Step Size} = \frac{V_{\max} - V_{\min}}{2^{N}}
 $$
 
-where $V_{\max}$and $V_{\min}$define the ADC's input voltage range, and
+where $V_{\max}$and $V_{\min}$define the ADC’s input voltage range, and
 $N$is the number of bits of resolution.
 
 Because each analog value is rounded to the nearest quantization level,
@@ -119,7 +119,7 @@ quantization error. In an ideal ADC, the maximum quantization error is
 half of the step size, representing the uncertainty introduced by
 rounding.
 
-### **Encoding**
+### Encoding
 
 The final step in the analog-to-digital conversion process is encoding.
 After each sampled value has been quantized to the nearest level, the
@@ -128,9 +128,8 @@ what the microcontroller reads and processes.
 
 Think of encoding as assigning a number to each paint color in your
 palette. Each color (quantization level) already represents a certain
-range of shades, but now we're giving each one a unique identifier. In
-the ADC, these identifiers are binary numbers---combinations of 0s and
-1s.
+range of shades, but now we’re giving each one a unique identifier. In
+the ADC, these identifiers are binary numbers—combinations of 0s and 1s.
 
 For an ADC with a resolution of N bits, there are $2^{N}$possible
 digital codes, ranging from 0 (for the lowest voltage) to
@@ -144,7 +143,7 @@ Where ⌊x⌋ denotes the floor function, which rounds down to the nearest
 integer.
 
 This equation maps the continuous analog input into discrete digital
-values. If you were to plot this relationship, you'd see a
+values. If you were to plot this relationship, you’d see a
 staircase-shaped transfer function: as the input voltage increases
 smoothly, the output digital code increases in steps. Each step
 corresponds to one quantization level, separated by the step size.
@@ -167,9 +166,12 @@ output.
 
 Consider an ideal 3-bit ADC with an input voltage Vin, as shown below.
 
-![: Ideal transfer function of a 3-bit
-ADC](conversion/media/media/image127.png){alt="A graph with a line graph Description automatically generated with medium confidence"
-width="2.3305063429571304in" height="2.1779144794400698in"}
+![A graph with a line graph Description automatically generated with
+medium
+confidence](../media/image127.png){width="2.3305063429571304in"
+height="2.1779144794400698in"}
+
+Figure .: Ideal transfer function of a 3-bit ADC
 
 This graph illustrates how the analog input voltage (on the x-axis) is
 converted to a 3-bit digital value (on the y-axis). The dashed diagonal
@@ -179,7 +181,7 @@ output.
 
 However, real ADCs can only produce discrete digital values, not
 continuous ones. The thick blue staircase line shows this quantization
-effect: instead of following the smooth diagonal, the ADC "jumps" from
+effect: instead of following the smooth diagonal, the ADC “jumps” from
 one digital level to the next as the input voltage crosses specific
 thresholds.
 
@@ -199,36 +201,35 @@ represent
 $$StepSize = \frac{(Vmax - Vmin)}{2^{N}} = \ \frac{(5 - 0)}{2^{3}} = \ 0.625\ volts$$
 
 This means that any input voltage within one of these 0.625 V intervals
-produces the same digital output code. The ADC "quantizes" the
+produces the same digital output code. The ADC “quantizes” the
 continuous analog input into discrete steps, as shown in the table
 below.
 
-  ---------------------------------------
-  Input Voltage    Binary Digital Code
-  Range            
-  ---------------- ----------------------
-  0 to 0.6250      000
+  -----------------------------------------------------------------------
+  Input Voltage Range           Binary Digital Code
+  ----------------------------- -----------------------------------------
+  0 to 0.6250                   000
 
-  0.625 to 1.25    001
+  0.625 to 1.25                 001
 
-  1.25 to 1.875    010
+  1.25 to 1.875                 010
 
-  1.875 to 2.5     011
+  1.875 to 2.5                  011
 
-  2.5 to 3.125     100
+  2.5 to 3.125                  100
 
-  3.125 to 3.175   101
+  3.125 to 3.175                101
 
-  3.175 to 4.375   110
+  3.175 to 4.375                110
 
-  4.375 to 5       111
-  ---------------------------------------
+  4.375 to 5                    111
+  -----------------------------------------------------------------------
 
-  : Table 21.1: Mapping from Voltage to Digital Code
+Table 21.1: Mapping from Voltage to Digital Code
 
-This table shows the ADC\'s transfer function or the mapping between the
+This table shows the ADC's transfer function or the mapping between the
 analog input voltage and the corresponding digital output code. In other
-words, the transfer function describes how the ADC "transfers" or
+words, the transfer function describes how the ADC “transfers” or
 translates the continuous analog signal into discrete digital values.
 
 If you were to plot this relationship, it would appear as a staircase.
@@ -242,11 +243,11 @@ precision. For instance, a 12-bit ADC would have 4,096 steps compared to
 the 8 steps of a 3-bit ADC, resulting in a much finer approximation of
 the original signal.
 
-### **Using ADCs in Microcontroller Applications**
+### Using ADCs in Microcontroller Applications
 
-Now that we've seen a simple 3-bit ADC in action, it's important to
+Now that we’ve seen a simple 3-bit ADC in action, it’s important to
 understand how its characteristics affect real-world programming. When
-writing code that reads analog signals, you don't just need to know how
+writing code that reads analog signals, you don’t just need to know how
 an ADC works; you also need to know how its resolution, sampling rate,
 and other characteristics influence data storage, processing, and
 interpretation.
@@ -259,16 +260,16 @@ step sizes, which provide more precise readings.
 
 For example:
 
-- An 8-bit ADC over a 0--5 V range has a step size of 0.0195 V per
-  level.
+-   An 8-bit ADC over a 0–5 V range has a step size of 0.0195 V per
+    level.
 
-- A 12-bit ADC over the same range reduces the step size to 0.0012 V per
-  level.
+-   A 12-bit ADC over the same range reduces the step size to 0.0012 V
+    per level.
 
-From a programming standpoint, however, more resolution isn't always
+From a programming standpoint, however, more resolution isn’t always
 better. Each additional bit increases the amount of data that must be
 stored and processed. A 12-bit ADC typically requires storing results in
-a 16-bit variable, while an 8-bit ADC's results can fit in a single
+a 16-bit variable, while an 8-bit ADC’s results can fit in a single
 8-bit variable.
 
 If your application only needs 8-bit precision (for example, reading a
@@ -288,24 +289,24 @@ stored and handled, adding unnecessary computational load.
 When designing your code, try to match the sampling rate to how quickly
 the signal changes:
 
-- A slowly varying input, like temperature, might only need a few
-  samples per second.
+-   A slowly varying input, like temperature, might only need a few
+    samples per second.
 
-- A rapidly changing input, like a motor speed or vibration sensor, may
-  require hundreds or thousands of samples per second.
+-   A rapidly changing input, like a motor speed or vibration sensor,
+    may require hundreds or thousands of samples per second.
 
 **[Accuracy and Real-World Considerations]{.underline}**
 
 No ADC is perfect. Electrical noise, slight nonlinearities, and
 quantization errors cause the digital output to approximate the analog
-input. While this usually doesn't prevent microcontroller programs from
-functioning correctly, it's important to be aware of these factors when
+input. While this usually doesn’t prevent microcontroller programs from
+functioning correctly, it’s important to be aware of these factors when
 precise measurements are critical.
 
 **[Practical Programming Tips]{.underline}**
 
 Choose the ADC resolution wisely. You do not want to exceed your
-application\'s needs excessively. Higher resolution creates more data to
+application's needs excessively. Higher resolution creates more data to
 process and store.
 
 Ensure that variables can accommodate the full range of ADC values. For
@@ -314,7 +315,7 @@ one.
 
 In addition, be aware of signed and unsigned data types when storing ADC
 results. Using unsigned types is appropriate when the ADC input is
-always positive (e.g., 0 to 5 V). An 8-bit ADC produces values 0--255,
+always positive (e.g., 0 to 5 V). An 8-bit ADC produces values 0–255,
 which fits perfectly in an 8-bit unsigned variable. Signed types should
 be used if the ADC can measure negative values (e.g., a sensor output
 that ranges from -2.5 V to +2.5 V). Using a signed 8-bit variable allows
@@ -327,7 +328,7 @@ requires to avoid unnecessary overhead.
 
 In the previous section, we explored how ADC characteristics, such as
 resolution and sampling rate, are used in microcontroller applications.
-Now, let's take a closer look inside the ADC to understand how it
+Now, let’s take a closer look inside the ADC to understand how it
 converts analog voltage to digital code.
 
 There are several methods for performing this conversion, each with its
@@ -355,9 +356,11 @@ The visual representation below shows the connections between the input
 voltage, SAR, DAC, and Comparator, helping you see how they interact
 step by step during the conversion.
 
-![: Block Diagram of a SAR
-ADC](conversion/media/media/image128.png){alt="Successive Approximation ADC | Encyclopedia MDPI"
-width="3.6119411636045493in" height="2.901735564304462in"}
+![Successive Approximation ADC \| Encyclopedia
+MDPI](../media/image128.png){width="3.6119411636045493in"
+height="2.901735564304462in"}
+
+Figure .: Block Diagram of a SAR ADC
 
 The SAR ADC performs the conversion process through the following steps:
 
@@ -377,17 +380,17 @@ acts as the starting guess for the input voltage.
 The SAR sends each digital guess to the DAC, which converts the guess
 back into an analog voltage.
 
-The DAC\'s precision is critical; higher precision enables finer
+The DAC's precision is critical; higher precision enables finer
 adjustments, allowing the digital value to more closely approximate the
 input voltage. If the DAC has insufficient precision, the comparison may
-lead to larger errors, affecting the ADC's accuracy. Therefore, the
+lead to larger errors, affecting the ADC’s accuracy. Therefore, the
 manufacturers carefully design the DAC with sufficient precision to
 ensure that the overall ADC performs optimally.
 
 **Comparison & Feedback**
 
-The DAC's output is compared with Vin​ using the Comparator. The
-comparator checks if the DAC's output is higher or lower than Vin,
+The DAC’s output is compared with Vin​ using the Comparator. The
+comparator checks if the DAC’s output is higher or lower than Vin,
 determining whether the current guess overshoots or undershoots the
 actual input voltage
 
@@ -395,11 +398,11 @@ The Comparator output is used as feedback to the SAR, indicating whether
 the guess is too high or too low. Based on this feedback, the SAR
 adjusts the next bit in the digital value.
 
-- If the DAC output is lower than Vin​, the current guess is too small,
-  so the guess was good.
+-   If the DAC output is lower than Vin​, the current guess is too small,
+    so the guess was good.
 
-- If the DAC output is higher than Vin​, the guess is too large, so the
-  guess was wrong, and the bit is cleared.
+-   If the DAC output is higher than Vin​, the guess is too large, so the
+    guess was wrong, and the bit is cleared.
 
 **Iterative Process**
 
@@ -408,7 +411,7 @@ process continues with the next lower bit until bit D0 is reached. With
 each step, the ADC refines its digital output to more closely
 approximate the input voltage.
 
-After N iterations, where N is the ADC\'s resolution in bits, the ADC
+After N iterations, where N is the ADC's resolution in bits, the ADC
 produces a digital output that best represents the input voltage within
 the resolution limits.
 
@@ -448,11 +451,11 @@ configured using the RES bits in the CTL2 register.
 When the ADC is configured for different resolution modes, the
 conversion phase requires varying clock cycles:
 
-- **12-bit mode**: 14 conversion clock cycles
+-   **12-bit mode**: 14 conversion clock cycles
 
-- **10-bit mode**: 12 conversion clock cycles
+-   **10-bit mode**: 12 conversion clock cycles
 
-- **8-bit mode**: 9 conversion clock cycles
+-   **8-bit mode**: 9 conversion clock cycles
 
 The extra clock cycles beyond the standard N cycles (where N is the bit
 resolution) are necessary for aligning and stabilizing the output.
@@ -464,7 +467,7 @@ mode requires 1 extra clock cycle, primarily for alignment purposes.
 Key features of the ADC include a 12-bit SAR (Successive Approximation
 Register) core, which allows it to capture analog data precisely. It
 also offers sample and conversion mode control, allowing developers to
-tailor the ADC\'s behavior to suit specific application needs.
+tailor the ADC's behavior to suit specific application needs.
 Furthermore, the ADC provides up to 12 independent
 conversion-and-control buffers, facilitating efficient data processing
 without constant CPU oversight.
@@ -477,34 +480,36 @@ without burdening the processor.
 
 The figure below shows the functional block diagram of the ADC module.
 
-![: Supper Set of MSPM0 IO
-Pin](conversion/media/media/image129.png){alt="A diagram of a computer system Description automatically generated"
-width="4.760749125109362in" height="3.8397714348206473in"}
+![A diagram of a computer system Description automatically
+generated](../media/image129.png){width="4.760749125109362in"
+height="3.8397714348206473in"}
 
-The table below shows how the GPIO pins are connected to the ADC\'s
+Figure .: Supper Set of MSPM0 IO Pin
+
+The table below shows how the GPIO pins are connected to the ADC's
 analog channels.
 
-  -----------------------
-  CHANNEL   ADC0   ADC1
-  --------- ------ ------
-  0         PA27   PA15
+  ------------------------------------------------------------------------
+  CHANNEL                         ADC0                  ADC1
+  ------------------------------- --------------------- ------------------
+  0                               PA27                  PA15
 
-  1         PA26   PA16
+  1                               PA26                  PA16
 
-  2         PA25   PA17
+  2                               PA25                  PA17
 
-  3         PA24   PA18
+  3                               PA24                  PA18
 
-  4         PB25   PB17
+  4                               PB25                  PB17
 
-  5         PB24   PB18
+  5                               PB24                  PB18
 
-  6         PB20   PB19
+  6                               PB20                  PB19
 
-  7         PB22   PA21
-  -----------------------
+  7                               PB22                  PA21
+  ------------------------------------------------------------------------
 
-  : Table 21.2: Analog Pins on the MSPM0G3507 ADC
+Table 21.2: Analog Pins on the MSPM0G3507 ADC
 
 Within the SDK for MSPM0+ microcontrollers, TI provides the file
 hw_adc12.h to simplify working with the ADC. This file provides
@@ -526,28 +531,26 @@ hardware registers.
 
 Below is a table of functions useful for working with output devices.
 
-  -----------------------------------------------------------------------------
+  ------------------------------------------------------------------------------
   Function Prototype                General Description Overview
-  --------------------------------- -------------------------------------------
+  --------------------------------- --------------------------------------------
   void ADC0_init(uint32_t           This function initializes the ADC0
   reference)                        peripheral for a single channel. It
-                                    configures the ADC clock, control
-                                    registers, and conversion memory to prepare
-                                    the ADC for
+                                    configures the ADC clock, control registers,
+                                    and conversion memory to prepare the ADC for
 
   uint32_t ADC0_in(uint8_t channel) This function starts an ADC conversion on
-                                    the specified channel of the ADC0
-                                    peripheral and waits for the conversion to
-                                    complete.
+                                    the specified channel of the ADC0 peripheral
+                                    and waits for the conversion to complete.
 
   float                             This function calculates the temperature in
   thermistor_calc_temperature(int   degrees Celsius from the raw ADC value
   raw_ADC)                          obtained from the TMP61 thermistor sensor.
-  -----------------------------------------------------------------------------
+  ------------------------------------------------------------------------------
 
-  : Table 21.3:
+Table 21.3:
 
-### **Overview of Key Functions**
+### Overview of Key Functions
 
 The SDK provides a set of basic functions for serial communication using
 ADC0. These functions allow the microcontroller to transmit and receive
@@ -598,7 +601,7 @@ reference voltage and the ADC resolution. This voltage is then processed
 with a 4th-order polynomial approximation that models the relationship
 between sensor voltage and temperature.
 
-The polynomial coefficients are derived from the sensor's calibration
+The polynomial coefficients are derived from the sensor’s calibration
 data and used to compute an accurate temperature estimate across the
 operating range.
 
@@ -614,9 +617,10 @@ position for the header is on pins 1 and 2, which connects this circuit
 directly to the ADC. In this mode, the output voltage is approximately
 1.6 volts at room temperature.
 
-![: ADC Connectors for Thermometer Pins on the
-MSPM0G3507](conversion/media/media/image130.png){width="3.582821522309711in"
+![](../media/image130.png){width="3.582821522309711in"
 height="1.6090857392825897in"}
+
+Figure .: ADC Connectors for Thermometer Pins on the MSPM0G3507
 
 By default, jumper J9 is installed over pins 1 and 2 to connect the
 thermistor sensor to PB24, which is channel 5 on ADC0.
@@ -626,9 +630,11 @@ our project. The reset should only be done once. The RSTCTL register
 within the ADC0 module controls the reset and activation of the ADC
 module, as shown below.
 
-![: ADC RSTCTL
-Register](conversion/media/media/image72.png){alt="A table with text and numbers Description automatically generated"
-width="5.297001312335958in" height="2.0552154418197723in"}
+![A table with text and numbers Description automatically
+generated](../media/image72.png){width="5.3100229658792655in"
+height="2.060267935258093in"}
+
+Figure .: ADC RSTCTL Register
 
 For the reset operation, bits 31-24 of the RSTCLR are the unlock key and
 must be 0xB1. The RESETSTKYCLR bit (bit 1) clears the RESETSTKY bit in
@@ -636,9 +642,11 @@ the STAT register, which lets us know if the ADC module has been reset.
 Setting bit 0 will perform the reset operation. The code to reset and
 activate ADC0 is shown below.
 
-![: Code to Reset the ADC
-Module](conversion/media/media/image131.png){alt="A black screen with white text Description automatically generated"
-width="5.198641732283464in" height="0.6771773840769904in"}
+![A black screen with white text Description automatically
+generated](../media/image131.png){width="5.198641732283464in"
+height="0.6771773840769904in"}
+
+Figure .: Code to Reset the ADC Module
 
 NOTE: If we also use ADC1, we must do the same reset and activation on
 ADC1. For the remainder of the discussion, we will focus on ADC0.
@@ -648,79 +656,87 @@ operations on ADC1.
 The next step is activating both ports, which is done with the PWREN
 register (shown below) within the ADC module.
 
-![: ADC PWEN
-Register](conversion/media/media/image74.png){alt="A table with text and numbers Description automatically generated"
-width="5.24747375328084in" height="1.9386504811898513in"}
+![A table with text and numbers Description automatically
+generated](../media/image74.png){width="5.263657042869641in"
+height="1.9446292650918635in"}
+
+Figure .: ADC PWEN Register
 
 To activate the ports, bits 31-24 of the PWREN are the unlock key and
 must be 0x26. Setting bit 0 applies power to the ADC, and then we wait
 about 24 bus cycles.
 
 ![A screenshot of a computer program Description automatically
-generated](conversion/media/media/image132.png){width="4.208588145231846in"
+generated](../media/image132.png){width="4.208588145231846in"
 height="1.0215726159230096in"}
 
-: Code to Activate the ADC Module
+Figure .: Code to Activate the ADC Module
 
 We are ready to start configuring the ADC clock configuration using the
 CLKCFG register, as shown below.
 
-![: ADC CLKCFG
-Register](conversion/media/media/image133.png){alt="A screenshot of a computer Description automatically generated"
-width="5.037382983377078in" height="1.8650306211723535in"}
+![A screenshot of a computer Description automatically
+generated](../media/image133.png){width="5.037382983377078in"
+height="1.8650306211723535in"}
+
+Figure .: ADC CLKCFG Register
 
 The CLKCFG Field Descriptions are shown below.
 
-+-------+-----------+---------------------------------------------------+
-| BIT   | FIELD     | DESCRIPTION                                       |
-+=======+===========+===================================================+
-| 31-24 | KEY       | Unlock key                                        |
-|       |           |                                                   |
-|       |           | A9h = KEY to allow write access to this register  |
-+-------+-----------+---------------------------------------------------+
-| 23-6  | RESERVED  | Not used                                          |
-+-------+-----------+---------------------------------------------------+
-| 5     | CCONSTOP  | Forces SYSOSC to run at base frequency when       |
-|       |           | device is in STOP mode which can be used as ADC   |
-|       |           | sample or conversion clock source.                |
-|       |           |                                                   |
-|       |           | 0h = ADC conversion clock source is not kept      |
-|       |           | continuously on during STOP mode.                 |
-|       |           |                                                   |
-|       |           | 1h = ADC conversion clock source kept             |
-|       |           | continuously on during STOP mode.                 |
-+-------+-----------+---------------------------------------------------+
-| 4     | CCONRUN   | Forces SYSOSC to run at base frequency when       |
-|       |           | device is in RUN mode which can be used as ADC    |
-|       |           | sample or conversion clock source.                |
-|       |           |                                                   |
-|       |           | 0h = ADC conversion clock source is not kept      |
-|       |           | continuously on during RUN mode.                  |
-|       |           |                                                   |
-|       |           | 1h = ADC conversion clock source kept             |
-|       |           | continuously on during RUN mode.                  |
-+-------+-----------+---------------------------------------------------+
-| 3-2   | RESERVED  | Not used                                          |
-+-------+-----------+---------------------------------------------------+
-| 1-0   | SAMPCLK   | ADC sample clock source selection.                |
-|       |           |                                                   |
-|       |           | 0h = ULPCLK is the source of ADC sample clock.    |
-|       |           |                                                   |
-|       |           | 1h = SYSOSC is the source of ADC sample clock.    |
-|       |           |                                                   |
-|       |           | 2h = HFCLK clock is the source of ADC sample      |
-|       |           | clock                                             |
-+-------+-----------+---------------------------------------------------+
++----+------------+----------------------------------------------------+
+| B  | FIELD      | DESCRIPTION                                        |
+| IT |            |                                                    |
++====+============+====================================================+
+| 3  | KEY        | Unlock key                                         |
+| 1- |            |                                                    |
+| 24 |            | A9h = KEY to allow write access to this register   |
++----+------------+----------------------------------------------------+
+| 23 | RESERVED   | Not used                                           |
+| -6 |            |                                                    |
++----+------------+----------------------------------------------------+
+| 5  | CCONSTOP   | Forces SYSOSC to run at base frequency when device |
+|    |            | is in STOP mode which can be used as ADC sample or |
+|    |            | conversion clock source.                           |
+|    |            |                                                    |
+|    |            | 0h = ADC conversion clock source is not kept       |
+|    |            | continuously on during STOP mode.                  |
+|    |            |                                                    |
+|    |            | 1h = ADC conversion clock source kept continuously |
+|    |            | on during STOP mode.                               |
++----+------------+----------------------------------------------------+
+| 4  | CCONRUN    | Forces SYSOSC to run at base frequency when device |
+|    |            | is in RUN mode which can be used as ADC sample or  |
+|    |            | conversion clock source.                           |
+|    |            |                                                    |
+|    |            | 0h = ADC conversion clock source is not kept       |
+|    |            | continuously on during RUN mode.                   |
+|    |            |                                                    |
+|    |            | 1h = ADC conversion clock source kept continuously |
+|    |            | on during RUN mode.                                |
++----+------------+----------------------------------------------------+
+| 3  | RESERVED   | Not used                                           |
+| -2 |            |                                                    |
++----+------------+----------------------------------------------------+
+| 1  | SAMPCLK    | ADC sample clock source selection.                 |
+| -0 |            |                                                    |
+|    |            | 0h = ULPCLK is the source of ADC sample clock.     |
+|    |            |                                                    |
+|    |            | 1h = SYSOSC is the source of ADC sample clock.     |
+|    |            |                                                    |
+|    |            | 2h = HFCLK clock is the source of ADC sample clock |
++----+------------+----------------------------------------------------+
 
-: Table 21.4: ADC CLKCFG Field Descriptions
+Table 21.4: ADC CLKCFG Field Descriptions
 
 Before configuring the ADC clock, we must assume that the clock has been
 initialized. This is done by calling the function clock_init_40mhz() as
 soon as main starts. This function configures the bus clock to be 40MHz.
 
-![Listing 21.1: Code Example to Code to Configure the
-Clock](conversion/media/media/image134.png){alt="A black screen with white text Description automatically generated"
-width="1.742331583552056in" height="0.7055129046369204in"}
+![A black screen with white text Description automatically
+generated](../media/image134.png){width="1.742331583552056in"
+height="0.7055129046369204in"}
+
+Listing 21.1: Code Example to Code to Configure the Clock
 
 In the ADC CLKCFG register, we want to set SAMCLK to 00 to select the
 ULPCLK, the fastest available clock. We set CCONRUN to 0 so the ADC
@@ -730,52 +746,62 @@ when we want a new sample.
 
 This code is shown below using the #defines created in the SDK.
 
-![Listing 21.2: Code Example to Configure
-Clock](conversion/media/media/image135.png){alt="A black screen with white text Description automatically generated"
-width="4.312883858267717in" height="0.7128729221347332in"}
+![A black screen with white text Description automatically
+generated](../media/image135.png){width="4.343083989501312in"
+height="0.7178641732283465in"}
+
+Listing 21.2: Code Example to Configure Clock
 
 Next, we tell the ADC how fast the ADC clock is using the CLKFREQ
 register shown below.
 
-![: ADC CLKFREQ
-Register](conversion/media/media/image136.png){alt="A screenshot of a computer Description automatically generated"
-width="5.789318678915135in" height="1.079753937007874in"}
+![A screenshot of a computer Description automatically
+generated](../media/image136.png){width="5.789318678915135in"
+height="1.079753937007874in"}
+
+Figure .: ADC CLKFREQ Register
 
 The CLKFREQ Field Descriptions are shown below.
 
-+------+-----------+----------------------------------------------------+
-| BIT  | FIELD     | DESCRIPTION                                        |
-+======+===========+====================================================+
-| 31-3 | RESERVED  | Not used                                           |
-+------+-----------+----------------------------------------------------+
-| 2-0  | FRANGE    | Frequency Range.                                   |
-|      |           |                                                    |
-|      |           | 0h = 1 to 4 MHz                                    |
-|      |           |                                                    |
-|      |           | 1h = \>4 to 8 MHz                                  |
-|      |           |                                                    |
-|      |           | 2h = \>8 to 16 MHz                                 |
-|      |           |                                                    |
-|      |           | 3h = \>16 to 20 MHz                                |
-|      |           |                                                    |
-|      |           | 4h = \>20 to 24 MHz                                |
-|      |           |                                                    |
-|      |           | 5h = \>24 to 32 MHz                                |
-|      |           |                                                    |
-|      |           | 6h = \>32 to 40 MHz                                |
-|      |           |                                                    |
-|      |           | 7h = \>40 to 48 MHz                                |
-+------+-----------+----------------------------------------------------+
++---+-----------+-----------------------------------------------------+
+| B | FIELD     | DESCRIPTION                                         |
+| I |           |                                                     |
+| T |           |                                                     |
++===+===========+=====================================================+
+| 3 | RESERVED  | Not used                                            |
+| 1 |           |                                                     |
+| - |           |                                                     |
+| 3 |           |                                                     |
++---+-----------+-----------------------------------------------------+
+| 2 | FRANGE    | Frequency Range.                                    |
+| - |           |                                                     |
+| 0 |           | 0h = 1 to 4 MHz                                     |
+|   |           |                                                     |
+|   |           | 1h = \>4 to 8 MHz                                   |
+|   |           |                                                     |
+|   |           | 2h = \>8 to 16 MHz                                  |
+|   |           |                                                     |
+|   |           | 3h = \>16 to 20 MHz                                 |
+|   |           |                                                     |
+|   |           | 4h = \>20 to 24 MHz                                 |
+|   |           |                                                     |
+|   |           | 5h = \>24 to 32 MHz                                 |
+|   |           |                                                     |
+|   |           | 6h = \>32 to 40 MHz                                 |
+|   |           |                                                     |
+|   |           | 7h = \>40 to 48 MHz                                 |
++---+-----------+-----------------------------------------------------+
 
-: Table 21.5: ADC CLKFREQ Field Descriptions
+Table 21.5: ADC CLKFREQ Field Descriptions
 
 For this example, the FRANGE field is set to match the frequency of the
 SAMCLK selection. We set FRANGE to 7 because the bus clock (ULPCLK)
 exceeds 32 MHz. The code for this is shown below.
 
-![Listing 21.3: Code Example to Set Clock
-Frequency](conversion/media/media/image137.png){width="4.667318460192476in"
+![](../media/image137.png){width="4.667318460192476in"
 height="0.41672462817147854in"}
+
+Listing 21.3: Code Example to Set Clock Frequency
 
 Generally, the slower we clock the ADC, the less noise we will have.
 Conversely, the faster we clock the ADC, the faster we can sample, but
@@ -783,58 +809,65 @@ there will be more noise in the sample. As shown below, we manage the
 trade-off between speed and accuracy by setting the sample clock divider
 (SCLKDIV) within Control Register 0.
 
-![: ADC CTL0
-Register](conversion/media/media/image138.png){alt="A screenshot of a computer Description automatically generated"
-width="5.214723315835521in" height="1.9255161854768155in"}
+![A screenshot of a computer Description automatically
+generated](../media/image138.png){width="5.214723315835521in"
+height="1.9255161854768155in"}
+
+Figure .: ADC CTL0 Register
 
 The CTL0 Field Descriptions are shown below.
 
-+-------+----------+-----------------------------------------------------+
-| BIT   | FIELD    | DESCRIPTION                                         |
-+=======+==========+=====================================================+
-| 31-27 | RESERVED | Not used                                            |
-+-------+----------+-----------------------------------------------------+
-| 26-24 | SCLKDIV  | Sample clock divider                                |
-|       |          |                                                     |
-|       |          | 0h = Do not divide clock source                     |
-|       |          |                                                     |
-|       |          | 1h = Divide clock source by 2                       |
-|       |          |                                                     |
-|       |          | 2h = Divide clock source by 4                       |
-|       |          |                                                     |
-|       |          | 3h = Divide clock source by 8                       |
-|       |          |                                                     |
-|       |          | 4h = Divide clock source by 16                      |
-|       |          |                                                     |
-|       |          | 5h = Divide clock source by 24                      |
-|       |          |                                                     |
-|       |          | 6h = Divide clock source by 32                      |
-|       |          |                                                     |
-|       |          | 7h = Divide clock source by 48                      |
-+-------+----------+-----------------------------------------------------+
-| 23-7  | RESERVED | Not used                                            |
-+-------+----------+-----------------------------------------------------+
-| 16    | PWRDN    | Power down policy                                   |
-|       |          |                                                     |
-|       |          | 0h = ADC is powered down on completion of a         |
-|       |          | conversion if there is no pending trigger           |
-|       |          |                                                     |
-|       |          | 1h = ADC remains powered on as long as it is        |
-|       |          | enabled through software.                           |
-+-------+----------+-----------------------------------------------------+
-| 15-1  | RESERVED | Not used                                            |
-+-------+----------+-----------------------------------------------------+
-| 0     | ENC      | Enable conversion                                   |
-|       |          |                                                     |
-|       |          | 0h = Conversion disabled. ENC change from ON to OFF |
-|       |          | will abort single or repeat sequence on a MEMCTLx   |
-|       |          | boundary.                                           |
-|       |          |                                                     |
-|       |          | 1h = Conversion enabled. ADC sequencer waits for a  |
-|       |          | valid trigger (software or hardware).               |
-+-------+----------+-----------------------------------------------------+
++----+----------+------------------------------------------------------+
+| B  | FIELD    | DESCRIPTION                                          |
+| IT |          |                                                      |
++====+==========+======================================================+
+| 3  | RESERVED | Not used                                             |
+| 1- |          |                                                      |
+| 27 |          |                                                      |
++----+----------+------------------------------------------------------+
+| 2  | SCLKDIV  | Sample clock divider                                 |
+| 6- |          |                                                      |
+| 24 |          | 0h = Do not divide clock source                      |
+|    |          |                                                      |
+|    |          | 1h = Divide clock source by 2                        |
+|    |          |                                                      |
+|    |          | 2h = Divide clock source by 4                        |
+|    |          |                                                      |
+|    |          | 3h = Divide clock source by 8                        |
+|    |          |                                                      |
+|    |          | 4h = Divide clock source by 16                       |
+|    |          |                                                      |
+|    |          | 5h = Divide clock source by 24                       |
+|    |          |                                                      |
+|    |          | 6h = Divide clock source by 32                       |
+|    |          |                                                      |
+|    |          | 7h = Divide clock source by 48                       |
++----+----------+------------------------------------------------------+
+| 23 | RESERVED | Not used                                             |
+| -7 |          |                                                      |
++----+----------+------------------------------------------------------+
+| 16 | PWRDN    | Power down policy                                    |
+|    |          |                                                      |
+|    |          | 0h = ADC is powered down on completion of a          |
+|    |          | conversion if there is no pending trigger            |
+|    |          |                                                      |
+|    |          | 1h = ADC remains powered on as long as it is enabled |
+|    |          | through software.                                    |
++----+----------+------------------------------------------------------+
+| 15 | RESERVED | Not used                                             |
+| -1 |          |                                                      |
++----+----------+------------------------------------------------------+
+| 0  | ENC      | Enable conversion                                    |
+|    |          |                                                      |
+|    |          | 0h = Conversion disabled. ENC change from ON to OFF  |
+|    |          | will abort single or repeat sequence on a MEMCTLx    |
+|    |          | boundary.                                            |
+|    |          |                                                      |
+|    |          | 1h = Conversion enabled. ADC sequencer waits for a   |
+|    |          | valid trigger (software or hardware).                |
++----+----------+------------------------------------------------------+
 
-: Table 21.6: ADC CTL0 Field Descriptions
+Table 21.6: ADC CTL0 Field Descriptions
 
 We set the SCLKDIV field to 3 to select a divide-by-8, resulting in an
 ADC clock of 40 MHz/8 = 5 MHz. This setting allows the ADC to perform
@@ -844,126 +877,137 @@ power but will increase the sampling time. During initialization, we
 cleared the ENC bit to disable the ADC. We then set ENC to enable ADC
 sampling. The code below performs this.
 
-![Listing 21.4: Code Example to Configure Control Register
-0](conversion/media/media/image139.png){alt="A black screen with white text Description automatically generated"
-width="4.950919728783902in" height="0.5819783464566929in"}
+![A black screen with white text Description automatically
+generated](../media/image139.png){width="4.976896325459317in"
+height="0.5850317147856517in"}
+
+Listing 21.4: Code Example to Configure Control Register 0
 
 We use Control Register 1, shown below, we can determine how many
 samples to take and how the samples are processed.
 
-![: ADC CTL1
-Register](conversion/media/media/image140.png){alt="A table with text and numbers Description automatically generated"
-width="4.932515310586177in" height="1.8276727909011374in"}
+![A table with text and numbers Description automatically
+generated](../media/image140.png){width="4.932515310586177in"
+height="1.8276727909011374in"}
+
+Figure .: ADC CTL1 Register
 
 The CTL1 Field Descriptions are shown below.
 
-+-------+----------+-----------------------------------------------------+
-| BIT   | FIELD    | DESCRIPTION                                         |
-+=======+==========+=====================================================+
-| 31    | RESERVED | Not used                                            |
-+-------+----------+-----------------------------------------------------+
-| 30-28 | AVGD     | Hardware average denominator. The number to divide  |
-|       |          | the accumulated value by (this is a shift).         |
-|       |          |                                                     |
-|       |          | 0h (R/W) = No shift                                 |
-|       |          |                                                     |
-|       |          | 1h (R/W) = 1 bit shift                              |
-|       |          |                                                     |
-|       |          | 2h (R/W) = 2 bit shift                              |
-|       |          |                                                     |
-|       |          | 3h (R/W) = 3 bit shift                              |
-|       |          |                                                     |
-|       |          | 4h (R/W) = 4 bit shift                              |
-|       |          |                                                     |
-|       |          | 5h (R/W) = 5 bit shift                              |
-|       |          |                                                     |
-|       |          | 6h (R/W) = 6 bit shift                              |
-|       |          |                                                     |
-|       |          | 7h (R/W) = 7 bit shift                              |
-+-------+----------+-----------------------------------------------------+
-| 27    | RESERVED | Not used                                            |
-+-------+----------+-----------------------------------------------------+
-| 26-24 | AVGN     | Hardware average numerator. It selects the number   |
-|       |          | of conversions to accumulate for the current        |
-|       |          | MEMCTLx and then divides it by AVGD.                |
-|       |          |                                                     |
-|       |          | 0h (R/W) = Disables averager                        |
-|       |          |                                                     |
-|       |          | 1h (R/W) = Averages 2 conversions before storing in |
-|       |          | MEMRESx register                                    |
-|       |          |                                                     |
-|       |          | 2h (R/W) = Averages 4 conversions before storing in |
-|       |          | MEMRESx register                                    |
-|       |          |                                                     |
-|       |          | 3h (R/W) = Averages 8 conversions before storing in |
-|       |          | MEMRESx register                                    |
-|       |          |                                                     |
-|       |          | 4h (R/W) = Averages 16 conversions before storing   |
-|       |          | in MEMRESx register                                 |
-|       |          |                                                     |
-|       |          | 5h (R/W) = Averages 32 conversions before storing   |
-|       |          | in MEMRESx register                                 |
-|       |          |                                                     |
-|       |          | 6h (R/W) = Averages 64 conversions before storing   |
-|       |          | in MEMRESx register                                 |
-|       |          |                                                     |
-|       |          | 7h (R/W) = Averages 128 conversions before storing  |
-|       |          | in MEMRESx register                                 |
-+-------+----------+-----------------------------------------------------+
-| 23-21 | RESERVED | Not used                                            |
-+-------+----------+-----------------------------------------------------+
-| 20    | SAMPMODE | Sample mode. This bit selects the source of the     |
-|       |          | sampling signal. MANUAL option is not valid when    |
-|       |          | TRIGSRC is selected as hardware event trigger.      |
-|       |          |                                                     |
-|       |          | 0h = Sample timer high phase is used as sample      |
-|       |          | signal                                              |
-|       |          |                                                     |
-|       |          | 1h = Software trigger is used as sample signal      |
-+-------+----------+-----------------------------------------------------+
-| 19-18 | RESERVED | Not used                                            |
-+-------+----------+-----------------------------------------------------+
-| 17-16 | CONSEQ   | Conversion sequence mode                            |
-|       |          |                                                     |
-|       |          | 0h = ADC channel in MEMCTLx pointed by STARTADD     |
-|       |          | will be converted once                              |
-|       |          |                                                     |
-|       |          | 1h = ADC channel sequence pointed by STARTADD and   |
-|       |          | ENDADD will be converted once                       |
-|       |          |                                                     |
-|       |          | 2h = ADC channel in MEMCTLx pointed by STARTADD     |
-|       |          | will be converted repeatedly                        |
-|       |          |                                                     |
-|       |          | 3h = ADC channel sequence pointed by STARTADD and   |
-|       |          | ENDADD will be converted repeatedly                 |
-+-------+----------+-----------------------------------------------------+
-| 15-9  | RESERVED | Not used                                            |
-+-------+----------+-----------------------------------------------------+
-| 8     | SC       | Start of conversion                                 |
-|       |          |                                                     |
-|       |          | 0h = When SAMPMODE is set to MANUAL, clearing this  |
-|       |          | bit will end the sample phase, and the conversion   |
-|       |          | phase will start.                                   |
-|       |          |                                                     |
-|       |          | When SAMPMODE is set to AUTO, writing 0 has no      |
-|       |          | effect.                                             |
-|       |          |                                                     |
-|       |          | 1h = When SAMPMODE is set to MANUAL, setting this   |
-|       |          | bit will start the sample phase. Sample phase will  |
-|       |          | last as long as this bit is set. When SAMPMODE is   |
-|       |          | set to AUTO, setting this bit will trigger the      |
-|       |          | timer based sample time.                            |
-+-------+----------+-----------------------------------------------------+
-| 7-1   | RESERVED | Not used                                            |
-+-------+----------+-----------------------------------------------------+
-| 0     | TRIGSRC  | Sample trigger source                               |
-|       |          |                                                     |
-|       |          | 0h = Software trigger                               |
-|       |          |                                                     |
-|       |          | 1h = Hardware event trigger                         |
-+-------+----------+-----------------------------------------------------+
++----+----------+------------------------------------------------------+
+| B  | FIELD    | DESCRIPTION                                          |
+| IT |          |                                                      |
++====+==========+======================================================+
+| 31 | RESERVED | Not used                                             |
++----+----------+------------------------------------------------------+
+| 3  | AVGD     | Hardware average denominator. The number to divide   |
+| 0- |          | the accumulated value by (this is a shift).          |
+| 28 |          |                                                      |
+|    |          | 0h (R/W) = No shift                                  |
+|    |          |                                                      |
+|    |          | 1h (R/W) = 1 bit shift                               |
+|    |          |                                                      |
+|    |          | 2h (R/W) = 2 bit shift                               |
+|    |          |                                                      |
+|    |          | 3h (R/W) = 3 bit shift                               |
+|    |          |                                                      |
+|    |          | 4h (R/W) = 4 bit shift                               |
+|    |          |                                                      |
+|    |          | 5h (R/W) = 5 bit shift                               |
+|    |          |                                                      |
+|    |          | 6h (R/W) = 6 bit shift                               |
+|    |          |                                                      |
+|    |          | 7h (R/W) = 7 bit shift                               |
++----+----------+------------------------------------------------------+
+| 27 | RESERVED | Not used                                             |
++----+----------+------------------------------------------------------+
+| 2  | AVGN     | Hardware average numerator. It selects the number of |
+| 6- |          | conversions to accumulate for the current MEMCTLx    |
+| 24 |          | and then divides it by AVGD.                         |
+|    |          |                                                      |
+|    |          | 0h (R/W) = Disables averager                         |
+|    |          |                                                      |
+|    |          | 1h (R/W) = Averages 2 conversions before storing in  |
+|    |          | MEMRESx register                                     |
+|    |          |                                                      |
+|    |          | 2h (R/W) = Averages 4 conversions before storing in  |
+|    |          | MEMRESx register                                     |
+|    |          |                                                      |
+|    |          | 3h (R/W) = Averages 8 conversions before storing in  |
+|    |          | MEMRESx register                                     |
+|    |          |                                                      |
+|    |          | 4h (R/W) = Averages 16 conversions before storing in |
+|    |          | MEMRESx register                                     |
+|    |          |                                                      |
+|    |          | 5h (R/W) = Averages 32 conversions before storing in |
+|    |          | MEMRESx register                                     |
+|    |          |                                                      |
+|    |          | 6h (R/W) = Averages 64 conversions before storing in |
+|    |          | MEMRESx register                                     |
+|    |          |                                                      |
+|    |          | 7h (R/W) = Averages 128 conversions before storing   |
+|    |          | in MEMRESx register                                  |
++----+----------+------------------------------------------------------+
+| 2  | RESERVED | Not used                                             |
+| 3- |          |                                                      |
+| 21 |          |                                                      |
++----+----------+------------------------------------------------------+
+| 20 | SAMPMODE | Sample mode. This bit selects the source of the      |
+|    |          | sampling signal. MANUAL option is not valid when     |
+|    |          | TRIGSRC is selected as hardware event trigger.       |
+|    |          |                                                      |
+|    |          | 0h = Sample timer high phase is used as sample       |
+|    |          | signal                                               |
+|    |          |                                                      |
+|    |          | 1h = Software trigger is used as sample signal       |
++----+----------+------------------------------------------------------+
+| 1  | RESERVED | Not used                                             |
+| 9- |          |                                                      |
+| 18 |          |                                                      |
++----+----------+------------------------------------------------------+
+| 1  | CONSEQ   | Conversion sequence mode                             |
+| 7- |          |                                                      |
+| 16 |          | 0h = ADC channel in MEMCTLx pointed by STARTADD will |
+|    |          | be converted once                                    |
+|    |          |                                                      |
+|    |          | 1h = ADC channel sequence pointed by STARTADD and    |
+|    |          | ENDADD will be converted once                        |
+|    |          |                                                      |
+|    |          | 2h = ADC channel in MEMCTLx pointed by STARTADD will |
+|    |          | be converted repeatedly                              |
+|    |          |                                                      |
+|    |          | 3h = ADC channel sequence pointed by STARTADD and    |
+|    |          | ENDADD will be converted repeatedly                  |
++----+----------+------------------------------------------------------+
+| 15 | RESERVED | Not used                                             |
+| -9 |          |                                                      |
++----+----------+------------------------------------------------------+
+| 8  | SC       | Start of conversion                                  |
+|    |          |                                                      |
+|    |          | 0h = When SAMPMODE is set to MANUAL, clearing this   |
+|    |          | bit will end the sample phase, and the conversion    |
+|    |          | phase will start.                                    |
+|    |          |                                                      |
+|    |          | When SAMPMODE is set to AUTO, writing 0 has no       |
+|    |          | effect.                                              |
+|    |          |                                                      |
+|    |          | 1h = When SAMPMODE is set to MANUAL, setting this    |
+|    |          | bit will start the sample phase. Sample phase will   |
+|    |          | last as long as this bit is set. When SAMPMODE is    |
+|    |          | set to AUTO, setting this bit will trigger the timer |
+|    |          | based sample time.                                   |
++----+----------+------------------------------------------------------+
+| 7  | RESERVED | Not used                                             |
+| -1 |          |                                                      |
++----+----------+------------------------------------------------------+
+| 0  | TRIGSRC  | Sample trigger source                                |
+|    |          |                                                      |
+|    |          | 0h = Software trigger                                |
+|    |          |                                                      |
+|    |          | 1h = Hardware event trigger                          |
++----+----------+------------------------------------------------------+
 
-: Table 21.7: ADC CTL1 Field Descriptions
+Table 21.7: ADC CTL1 Field Descriptions
 
 These three fields are cleared in this example, so an ADC trigger causes
 one sample to be taken. We set SMPMODE to 0 so the sample timer samples
@@ -973,81 +1017,91 @@ We clear TRIGSRC to select software as the method to trigger the ADC.
 
 The code below performs this.
 
-![Listing 21.5: Code Example to Configure Control Register
-1](conversion/media/media/image141.png){alt="A screenshot of a computer program Description automatically generated"
-width="4.76073709536308in" height="0.6732360017497813in"}
+![A screenshot of a computer program Description automatically
+generated](../media/image141.png){width="4.787716535433071in"
+height="0.6770516185476816in"}
+
+Listing 21.5: Code Example to Configure Control Register 1
 
 If the ADC takes multiple samples, we must tell it where to store them.
 We configured the Control Register 2, as shown below.
 
-![: ADC CTL2
-Register](conversion/media/media/image142.png){alt="A screenshot of a computer Description automatically generated"
-width="5.520880358705162in" height="2.0429451006124233in"}
+![A screenshot of a computer Description automatically
+generated](../media/image142.png){width="5.520880358705162in"
+height="2.0429451006124233in"}
+
+Figure .: ADC CTL2 Register
 
 The CTL2 Field Descriptions are shown below.
 
-+-------+----------+-----------------------------------------------------+
-| BIT   | FIELD    | DESCRIPTION                                         |
-+=======+==========+=====================================================+
-| 31-29 | RESERVED | Not used                                            |
-+-------+----------+-----------------------------------------------------+
-| 28-24 | ENDADD   | Sequence end address. These bits select which       |
-|       |          | MEMCTLx is the last one for the sequence mode.      |
-|       |          |                                                     |
-|       |          | The value of ENDADD is 0x00 to 0x17, corresponding  |
-|       |          | to MEMRES0 to MEMRES23. 00h = MEMCTL0 is selected   |
-+-------+----------+-----------------------------------------------------+
-| 23-21 | RESERVED | Not used                                            |
-+-------+----------+-----------------------------------------------------+
-| 20-16 | STARTADD | Sequencer start address. These bits select which    |
-|       |          | MEMCTLx is used for single conversion or as first   |
-|       |          | MEMCTL for sequence mode. The value of STARTADD is  |
-|       |          | 0x00 to 0x17, corresponding to                      |
-|       |          |                                                     |
-|       |          | MEMRES0 to MEMRES23. 00h = MEMCTL0 is selected      |
-+-------+----------+-----------------------------------------------------+
-| 15-11 | SAMPCNT  | Number of ADC converted samples to be transferred   |
-|       |          | on a DMA trigger                                    |
-|       |          |                                                     |
-|       |          | 0h = Minimum value                                  |
-|       |          |                                                     |
-|       |          | 18h = Maximum value                                 |
-+-------+----------+-----------------------------------------------------+
-| 10    | FIFOEN   | Enable FIFO based operation                         |
-|       |          |                                                     |
-|       |          | 0h = Disable                                        |
-|       |          |                                                     |
-|       |          | 1h = Enable                                         |
-+-------+----------+-----------------------------------------------------+
-| 9     | RESERVED | Not used                                            |
-+-------+----------+-----------------------------------------------------+
-| 8     | DMAEN    | Enable DMA trigger for data transfer.               |
-|       |          |                                                     |
-|       |          | 0h (R/W) = DMA trigger not enabled                  |
-|       |          |                                                     |
-|       |          | 1h (R/W) = DMA trigger enabled                      |
-+-------+----------+-----------------------------------------------------+
-| 7-3   | RESERVED | Not used                                            |
-+-------+----------+-----------------------------------------------------+
-| 2-1   | RES      | Resolution. These bits define the resolution of ADC |
-|       |          | conversion result.                                  |
-|       |          |                                                     |
-|       |          | 0h = 12-bits resolution                             |
-|       |          |                                                     |
-|       |          | 1h = 10-bits resolution                             |
-|       |          |                                                     |
-|       |          | 2h = 8-bits resolution                              |
-+-------+----------+-----------------------------------------------------+
-| 0     | CHANNEL  | Data read-back format. Data is always stored in     |
-|       |          | binary unsigned format.                             |
-|       |          |                                                     |
-|       |          | 0h = Digital result reads as Binary Unsigned.       |
-|       |          |                                                     |
-|       |          | 1h = Digital result reads Signed Binary. (2s        |
-|       |          | complement), left aligned.                          |
-+-------+----------+-----------------------------------------------------+
++----+----------+------------------------------------------------------+
+| B  | FIELD    | DESCRIPTION                                          |
+| IT |          |                                                      |
++====+==========+======================================================+
+| 3  | RESERVED | Not used                                             |
+| 1- |          |                                                      |
+| 29 |          |                                                      |
++----+----------+------------------------------------------------------+
+| 2  | ENDADD   | Sequence end address. These bits select which        |
+| 8- |          | MEMCTLx is the last one for the sequence mode.       |
+| 24 |          |                                                      |
+|    |          | The value of ENDADD is 0x00 to 0x17, corresponding   |
+|    |          | to MEMRES0 to MEMRES23. 00h = MEMCTL0 is selected    |
++----+----------+------------------------------------------------------+
+| 2  | RESERVED | Not used                                             |
+| 3- |          |                                                      |
+| 21 |          |                                                      |
++----+----------+------------------------------------------------------+
+| 2  | STARTADD | Sequencer start address. These bits select which     |
+| 0- |          | MEMCTLx is used for single conversion or as first    |
+| 16 |          | MEMCTL for sequence mode. The value of STARTADD is   |
+|    |          | 0x00 to 0x17, corresponding to                       |
+|    |          |                                                      |
+|    |          | MEMRES0 to MEMRES23. 00h = MEMCTL0 is selected       |
++----+----------+------------------------------------------------------+
+| 1  | SAMPCNT  | Number of ADC converted samples to be transferred on |
+| 5- |          | a DMA trigger                                        |
+| 11 |          |                                                      |
+|    |          | 0h = Minimum value                                   |
+|    |          |                                                      |
+|    |          | 18h = Maximum value                                  |
++----+----------+------------------------------------------------------+
+| 10 | FIFOEN   | Enable FIFO based operation                          |
+|    |          |                                                      |
+|    |          | 0h = Disable                                         |
+|    |          |                                                      |
+|    |          | 1h = Enable                                          |
++----+----------+------------------------------------------------------+
+| 9  | RESERVED | Not used                                             |
++----+----------+------------------------------------------------------+
+| 8  | DMAEN    | Enable DMA trigger for data transfer.                |
+|    |          |                                                      |
+|    |          | 0h (R/W) = DMA trigger not enabled                   |
+|    |          |                                                      |
+|    |          | 1h (R/W) = DMA trigger enabled                       |
++----+----------+------------------------------------------------------+
+| 7  | RESERVED | Not used                                             |
+| -3 |          |                                                      |
++----+----------+------------------------------------------------------+
+| 2  | RES      | Resolution. These bits define the resolution of ADC  |
+| -1 |          | conversion result.                                   |
+|    |          |                                                      |
+|    |          | 0h = 12-bits resolution                              |
+|    |          |                                                      |
+|    |          | 1h = 10-bits resolution                              |
+|    |          |                                                      |
+|    |          | 2h = 8-bits resolution                               |
++----+----------+------------------------------------------------------+
+| 0  | CHANNEL  | Data read-back format. Data is always stored in      |
+|    |          | binary unsigned format.                              |
+|    |          |                                                      |
+|    |          | 0h = Digital result reads as Binary Unsigned.        |
+|    |          |                                                      |
+|    |          | 1h = Digital result reads Signed Binary. (2s         |
+|    |          | complement), left aligned.                           |
++----+----------+------------------------------------------------------+
 
-: Table 21.8: CTL2 Field Descriptions
+Table 21.8: CTL2 Field Descriptions
 
 We set STRTADD and ENDADD to 0 to tell the ADC to use MEMCTR\[0\] for
 control and MEMRES\[0\] for data. We clear the SAMPCNT FIFOEN and DMAEN
@@ -1056,85 +1110,103 @@ conversion mode. Remember that running in 8-bit or 10-bit mode would
 improve speed at the expense of resolution. Finally, we clear the DF
 field, so the digital output is unsigned binary, i.e., 0 to 4095.
 
-![Listing 21.6: Code Example to Configure Control Register
-2](conversion/media/media/image143.png){alt="A screenshot of a computer program Description automatically generated"
-width="5.521472003499563in" height="0.8652384076990376in"}
+![A screenshot of a computer program Description automatically
+generated](../media/image143.png){width="5.532988845144357in"
+height="0.8670428696412948in"}
+
+Listing 21.6: Code Example to Configure Control Register 2
 
 We configured the Conversion Memory Control Register 0, as shown in the
 figure below.
 
-![: ADC
-MEMCTL\[y\]Register](conversion/media/media/image144.png){alt="A screenshot of a computer Description automatically generated"
-width="5.355827865266842in" height="1.9818689851268592in"}
+![A screenshot of a computer Description automatically
+generated](../media/image144.png){width="5.355827865266842in"
+height="1.9818689851268592in"}
+
+Figure .: ADC MEMCTL\[y\]Register
 
 The CTL2 Field Descriptions are shown below.
 
-+-------+----------+-----------------------------------------------------+
-| BIT   | FIELD    | DESCRIPTION                                         |
-+=======+==========+=====================================================+
-| 31-29 | RESERVED | Not used                                            |
-+-------+----------+-----------------------------------------------------+
-| 28    | WINCOMP  | Enable window comparator.                           |
-|       |          |                                                     |
-|       |          | 0h = Disable                                        |
-|       |          |                                                     |
-|       |          | 1h = Enable                                         |
-+-------+----------+-----------------------------------------------------+
-| 27-25 | RESERVED | Not used                                            |
-+-------+----------+-----------------------------------------------------+
-| 24    | TRIG     | Trigger policy. Indicates if a trigger will be      |
-|       |          | needed to step to the next MEMCTL in the sequence   |
-|       |          | or to perform next conversion in the case of repeat |
-|       |          | single channel conversions.                         |
-|       |          |                                                     |
-|       |          | 0h = Next conversion is automatic                   |
-|       |          |                                                     |
-|       |          | 1h = Next conversion requires a trigger             |
-+-------+----------+-----------------------------------------------------+
-| 23-21 | RESERVED | Not used                                            |
-+-------+----------+-----------------------------------------------------+
-| 20    | BSCEN    | Enable burn out current source.                     |
-|       |          |                                                     |
-|       |          | 0h = Disable                                        |
-|       |          |                                                     |
-|       |          | 1h = Enable                                         |
-+-------+----------+-----------------------------------------------------+
-| 19-17 | RESERVED | Not used                                            |
-+-------+----------+-----------------------------------------------------+
-| 16    | AVGEN    | Enable hardware averaging.                          |
-|       |          |                                                     |
-|       |          | 0h (R/W) = Averaging disabled.                      |
-|       |          |                                                     |
-|       |          | 1h = Averaging enabled.                             |
-+-------+----------+-----------------------------------------------------+
-| 15-13 | RESERVED | Not used                                            |
-+-------+----------+-----------------------------------------------------+
-| 12    | STIME    | Selects the source of sample timer period between   |
-|       |          | SCOMP0 and SCOMP1.                                  |
-|       |          |                                                     |
-|       |          | 0h = Select SCOMP0                                  |
-|       |          |                                                     |
-|       |          | 1h = Select SCOMP1                                  |
-+-------+----------+-----------------------------------------------------+
-| 11-10 | RESERVED | Not used                                            |
-+-------+----------+-----------------------------------------------------+
-| 9-8   | VRSEL    | Voltage reference selection. VEREFM must be         |
-|       |          | connected to onboard ground when external reference |
-|       |          | option is selected.                                 |
-|       |          |                                                     |
-|       |          | 0h = VDDA reference                                 |
-|       |          |                                                     |
-|       |          | 1h = External reference from pin                    |
-|       |          |                                                     |
-|       |          | 2h = Internal reference                             |
-+-------+----------+-----------------------------------------------------+
-| 7-5   | RESERVED | Not used                                            |
-+-------+----------+-----------------------------------------------------+
-| 4-0   | CHANNEL  | Input channel select: 0x00 select channel 0; 0x01   |
-|       |          | select channel 1, ...                               |
-+-------+----------+-----------------------------------------------------+
++----+----------+------------------------------------------------------+
+| B  | FIELD    | DESCRIPTION                                          |
+| IT |          |                                                      |
++====+==========+======================================================+
+| 3  | RESERVED | Not used                                             |
+| 1- |          |                                                      |
+| 29 |          |                                                      |
++----+----------+------------------------------------------------------+
+| 28 | WINCOMP  | Enable window comparator.                            |
+|    |          |                                                      |
+|    |          | 0h = Disable                                         |
+|    |          |                                                      |
+|    |          | 1h = Enable                                          |
++----+----------+------------------------------------------------------+
+| 2  | RESERVED | Not used                                             |
+| 7- |          |                                                      |
+| 25 |          |                                                      |
++----+----------+------------------------------------------------------+
+| 24 | TRIG     | Trigger policy. Indicates if a trigger will be       |
+|    |          | needed to step to the next MEMCTL in the sequence or |
+|    |          | to perform next conversion in the case of repeat     |
+|    |          | single channel conversions.                          |
+|    |          |                                                      |
+|    |          | 0h = Next conversion is automatic                    |
+|    |          |                                                      |
+|    |          | 1h = Next conversion requires a trigger              |
++----+----------+------------------------------------------------------+
+| 2  | RESERVED | Not used                                             |
+| 3- |          |                                                      |
+| 21 |          |                                                      |
++----+----------+------------------------------------------------------+
+| 20 | BSCEN    | Enable burn out current source.                      |
+|    |          |                                                      |
+|    |          | 0h = Disable                                         |
+|    |          |                                                      |
+|    |          | 1h = Enable                                          |
++----+----------+------------------------------------------------------+
+| 1  | RESERVED | Not used                                             |
+| 9- |          |                                                      |
+| 17 |          |                                                      |
++----+----------+------------------------------------------------------+
+| 16 | AVGEN    | Enable hardware averaging.                           |
+|    |          |                                                      |
+|    |          | 0h (R/W) = Averaging disabled.                       |
+|    |          |                                                      |
+|    |          | 1h = Averaging enabled.                              |
++----+----------+------------------------------------------------------+
+| 1  | RESERVED | Not used                                             |
+| 5- |          |                                                      |
+| 13 |          |                                                      |
++----+----------+------------------------------------------------------+
+| 12 | STIME    | Selects the source of sample timer period between    |
+|    |          | SCOMP0 and SCOMP1.                                   |
+|    |          |                                                      |
+|    |          | 0h = Select SCOMP0                                   |
+|    |          |                                                      |
+|    |          | 1h = Select SCOMP1                                   |
++----+----------+------------------------------------------------------+
+| 1  | RESERVED | Not used                                             |
+| 1- |          |                                                      |
+| 10 |          |                                                      |
++----+----------+------------------------------------------------------+
+| 9  | VRSEL    | Voltage reference selection. VEREFM must be          |
+| -8 |          | connected to onboard ground when external reference  |
+|    |          | option is selected.                                  |
+|    |          |                                                      |
+|    |          | 0h = VDDA reference                                  |
+|    |          |                                                      |
+|    |          | 1h = External reference from pin                     |
+|    |          |                                                      |
+|    |          | 2h = Internal reference                              |
++----+----------+------------------------------------------------------+
+| 7  | RESERVED | Not used                                             |
+| -5 |          |                                                      |
++----+----------+------------------------------------------------------+
+| 4  | CHANNEL  | Input channel select: 0x00 select channel 0; 0x01    |
+| -0 |          | select channel 1, …                                  |
++----+----------+------------------------------------------------------+
 
-: Table 21.9: ADC MEMCTL\[y\]Register
+Table 21.9: ADC MEMCTL\[y\]Register
 
 We set CHANSEL to the channel number to select which pin to sample. In
 this case, the channel is 5 for the PTC sensor. We clear WNDCMP to
@@ -1145,13 +1217,15 @@ disable the burnout current source. We also clear AVGEN to disable
 hardware averaging.
 
 Clearing STIME selects SCOMP0, which is used in the final step. The PTC
-sensor\'s voltage reference is 3.3 V, so we configure the ADC input
-range to 0 to 3.3 V. Therefore, we set VRSEL to select the 3.3 V
-internal power line as the ADC reference.
+sensor's voltage reference is 3.3 V, so we configure the ADC input range
+to 0 to 3.3 V. Therefore, we set VRSEL to select the 3.3 V internal
+power line as the ADC reference.
 
-![Listing 21.7: Code Example to Configure MEMCTL\[0\]
-Register](conversion/media/media/image145.png){alt="A screen shot of a computer program Description automatically generated"
-width="6.386307961504812in" height="1.0313943569553805in"}
+![A screen shot of a computer program Description automatically
+generated](../media/image145.png){width="6.386307961504812in"
+height="1.0313943569553805in"}
+
+Listing 21.7: Code Example to Configure MEMCTL\[0\] Register
 
 The last step is configuring the Sample Time Compare 0 (SCOMP0)
 register, which defines the duration of the sampling period by the VAL
@@ -1161,39 +1235,46 @@ this example, so the sampling rate is 8 clocks. Note that the longer
 sampling times result in less noise at the expense of slower conversion
 time.
 
-![Listing 21.8: Code Example to Configure SCOMP0
-Register](conversion/media/media/image146.png){width="3.2269936570428697in"
-height="0.4338812335958005in"}
+![](../media/image146.png){width="3.291999125109361in"
+height="0.4426213910761155in"}
+
+Listing 21.8: Code Example to Configure SCOMP0 Register
 
 At this point, the ADC is initialized. We can now create a function that
 triggers the ADC to take a single measurement, wait for the conversion,
 and return the ADC value. When the conversion is complete, the sample is
 stored in the MEMRES\[0\] register. The function below can be used.
 
-![Listing 21.9: Code Example to Take an ADC
-Sample](conversion/media/media/image147.png){alt="A computer screen with text Description automatically generated"
-width="3.601227034120735in" height="1.7143219597550305in"}
+![A computer screen with text Description automatically
+generated](../media/image147.png){width="3.601227034120735in"
+height="1.7143219597550305in"}
+
+Listing 21.9: Code Example to Take an ADC Sample
 
 The temperature in Celsius can be calculated from the ADC value obtained
-from Texas Instrument's TMP61 using a 4th-order polynomial regression.
+from Texas Instrument’s TMP61 using a 4th-order polynomial regression.
 For additional details on the TMP61 device, refer to the datasheet for
-the SBO921 on TI's website. In addition, TI provides a Thermistor Design
+the SBO921 on TI’s website. In addition, TI provides a Thermistor Design
 Tool to calculate the polynomials based on the design.
 
 The following coefficients and code can be used for the TMP61 on the
 MSPM0G3507 Launchpad.
 
-![Listing 21.10: Code Example to Calculate the Temperature for
-TMP61](conversion/media/media/image148.png){alt="A screenshot of a computer program Description automatically generated"
-width="3.779141513560805in" height="3.423889982502187in"}
+![A screenshot of a computer program Description automatically
+generated](../media/image148.png){width="3.779141513560805in"
+height="3.423889982502187in"}
+
+Listing 21.10: Code Example to Calculate the Temperature for TMP61
 
 Now that we have the code to configure the ADC, we can create a loop
 that repeatedly calls ADC0_in() to take a temperature sample and print
 it, as shown below.
 
-![Listing 21.11: Code Example to Read and Display
-Temperature](conversion/media/media/image149.png){alt="A screen shot of a computer program Description automatically generated"
-width="4.226993657042869in" height="4.712389545056868in"}
+![A screen shot of a computer program Description automatically
+generated](../media/image149.png){width="4.232666229221348in"
+height="4.718712817147857in"}
+
+Listing 21.11: Code Example to Read and Display Temperature
 
 The function thermistor_calc_temperature() returns a 32-bit value, but
 the variable celcius_reading is a 16-bit value. Therefore, we need to
@@ -1201,7 +1282,7 @@ cast the result to a 16-bit integer to avoid the compiler reporting a
 warning. Additionally, we included a delay in the loop to take a
 temperature reading every 2 seconds.
 
-For simplicity and demonstration purposes, we included the stdio.h
+For simplicity and demonstration purposes, we included the `stdio.h`
 library to allow us to use the printf function to print the information
 on the CIO console.
 
@@ -1210,9 +1291,11 @@ on the CIO console.
 In addition, the LaunchPad includes a light-sensor circuit that uses a
 photodiode, as shown in the figure below.
 
-![: Light Sensors Connections on the
-MSPM0G3507](conversion/media/media/image150.png){alt="A diagram of a light sensor circuit Description automatically generated"
-width="2.723927165354331in" height="2.5748075240594925in"}
+![A diagram of a light sensor circuit Description automatically
+generated](../media/image150.png){width="2.723927165354331in"
+height="2.5748075240594925in"}
+
+Figure .: Light Sensors Connections on the MSPM0G3507
 
 The jumper connections between this circuit and the MSPM0
 microcontroller are populated by default, which means the photodiode is
@@ -1228,47 +1311,49 @@ output is then connected to an ADC channel for sampling the light
 intensity. This process is illustrated in the figure below.
 
 ![A diagram of a diagram Description automatically
-generated](conversion/media/media/image151.png){width="5.165644138232721in"
+generated](../media/image151.png){width="5.165644138232721in"
 height="1.292435476815398in"}
 
-: Illustration of Transimpedance Configuration
+Figure .: Illustration of Transimpedance Configuration
 
 From the schematics, we determine that photodiode is using ADC0 and OPA0
 with the following connections.
 
-  --------------------------------------------------
-  DEVICE       MSPM0G3507   DESCRIPTION
-               PIN          
-  ------------ ------------ ------------------------
-  Cathode      PB27         Port B, Bit 27; OPA0
-  Photodiode                IN0-
+  -----------------------------------------------------------------------
+  DEVICE          MSPM0G3507 PIN     DESCRIPTION
+  --------------- ------------------ ------------------------------------
+  Cathode         PB27               Port B, Bit 27; OPA0 IN0-
+  Photodiode                         
 
-  Anode        PB26         Port B, Bit 26; OPA0
-  Photodiode                IN0+
+  Anode           PB26               Port B, Bit 26; OPA0 IN0+
+  Photodiode                         
 
-  Feedback to  PB22         Port B, Bit 24; ADC0
-  Photodiode                channel 7; OPA0_OUT
-  --------------------------------------------------
+  Feedback to     PB22               Port B, Bit 24; ADC0 channel 7;
+  Photodiode                         OPA0_OUT
+  -----------------------------------------------------------------------
 
-  : Table 21.10: Pin IO Assignments for Photodiode Sensor
+Table 21.10: Pin IO Assignments for Photodiode Sensor
 
 The first step is to reset and activate the OPA0 module at the start of
 our project. The reset should only be done once. The reset and
 activation of the OPA module is controlled by the RSTCTL register within
 the OPA0 module as shown below.
 
-![: OPA RSTCTL
-Register](conversion/media/media/image72.png){alt="A table with text and numbers Description automatically generated"
-width="5.297001312335958in" height="2.0552154418197723in"}
+![A table with text and numbers Description automatically
+generated](../media/image72.png){width="5.3100229658792655in"
+height="2.060267935258093in"}
+
+Figure .: OPA RSTCTL Register
 
 For the reset operation, bits 31-24 of the RSTCLR are the unlock key and
 must be 0xB1. The RESETSTKYCLR bit (bit 1) clears the RESETSTKY bit in
 the STAT register, which lets us know if the OPA module has been reset.
 Setting bit 0 will perform the reset operation.
 
-![Listing 21.12: Code Example to Reset the OPA
-Module](conversion/media/media/image152.png){width="6.230036089238845in"
+![](../media/image152.png){width="6.230036089238845in"
 height="0.44797900262467194in"}
+
+Listing 21.12: Code Example to Reset the OPA Module
 
 NOTE: If we are also using ADC1, we would need to perform the same reset
 and then activate ADC1. For the remainder of the discussion, we will
@@ -1278,82 +1363,94 @@ perform the same operations on ADC1.
 The next step is to activate both ports, which is done using the PWREN
 register (shown below) within the ADC module.
 
-![: OPA PWEN
-Register](conversion/media/media/image74.png){alt="A table with text and numbers Description automatically generated"
-width="5.24747375328084in" height="1.9386504811898513in"}
+![A table with text and numbers Description automatically
+generated](../media/image74.png){width="5.263657042869641in"
+height="1.9446292650918635in"}
+
+Figure .: OPA PWEN Register
 
 To activate the ports, bits 31-24 of the PWREN are the unlock key and
 must be 0x26. Setting bit 0 applies power to the OPA, and then we wait
 about 24 bus cycles.
 
 ![A black screen with white text Description automatically
-generated](conversion/media/media/image153.png){width="4.159508967629046in"
-height="0.6347550306211723in"}
+generated](../media/image153.png){width="4.192389545056868in"
+height="0.6397725284339457in"}
 
 Listing 21.13: Code Example to Activate the OPA Module
 
 [TODO: The OPA CFGBASE register description was omitted from
 TRM.]{.mark}
 
-![Listing 21.14: Code Example to Configure CNFBASE
-Register](conversion/media/media/image154.png){alt="A black background with white text Description automatically generated"
-width="4.542300962379702in" height="0.635505249343832in"}
+![A black background with white text Description automatically
+generated](../media/image154.png){width="4.542300962379702in"
+height="0.635505249343832in"}
+
+Listing 21.14: Code Example to Configure CNFBASE Register
 
 As shown below, we are ready to start the OPA configuration using the
 CFG register.
 
-![: OPA CFG
-Register](conversion/media/media/image155.png){alt="A screenshot of a computer Description automatically generated"
-width="4.269937664041994in" height="1.5775043744531934in"}
+![A screenshot of a computer Description automatically
+generated](../media/image155.png){width="4.269937664041994in"
+height="1.5775043744531934in"}
+
+Figure .: OPA CFG Register
 
 The CFG Field Descriptions are shown below.
 
-+-------+-----------+---------------------------------------------------+
-| BIT   | FIELD     | DESCRIPTION                                       |
-+=======+===========+===================================================+
-| 31-16 | RESERVED  | Not used                                          |
-+-------+-----------+---------------------------------------------------+
-| 15-13 | GAIN      | Gain setting. Refer to TRM for enumeration        |
-|       |           | information.                                      |
-|       |           |                                                   |
-|       |           | 0h = Minimum gain value                           |
-|       |           |                                                   |
-|       |           | 7h = Maximum gain value.                          |
-+-------+-----------+---------------------------------------------------+
-| 12-10 | MSEL      | Mux input selection. Refer to the device specific |
-|       |           | data sheet for exact channels available.          |
-+-------+-----------+---------------------------------------------------+
-| 9-7   | NSEL      | Negative OA input selection. Refer to the device  |
-|       |           | specific data sheet for exact channels available. |
-+-------+-----------+---------------------------------------------------+
-| 6-3   | PSEL      | Positive OA input selection. Refer to the device  |
-|       |           | specific data sheet for exact channels available. |
-+-------+-----------+---------------------------------------------------+
-| 2     | OUTPIN    | Enable output pin.                                |
-|       |           |                                                   |
-|       |           | 0h = Output pin disabled                          |
-|       |           |                                                   |
-|       |           | 1h = Output pin enabled                           |
-+-------+-----------+---------------------------------------------------+
-| 1-0   | CHOP      | Chopping enable.                                  |
-|       |           |                                                   |
-|       |           | 0h = Chopping is disable.                         |
-|       |           |                                                   |
-|       |           | 1h = Standard chopping is enable.                 |
-|       |           |                                                   |
-|       |           | 2h = Chop with post average on. Requires output   |
-|       |           | to be connect to ADC in average mode.             |
-+-------+-----------+---------------------------------------------------+
++----+------------+----------------------------------------------------+
+| B  | FIELD      | DESCRIPTION                                        |
+| IT |            |                                                    |
++====+============+====================================================+
+| 3  | RESERVED   | Not used                                           |
+| 1- |            |                                                    |
+| 16 |            |                                                    |
++----+------------+----------------------------------------------------+
+| 1  | GAIN       | Gain setting. Refer to TRM for enumeration         |
+| 5- |            | information.                                       |
+| 13 |            |                                                    |
+|    |            | 0h = Minimum gain value                            |
+|    |            |                                                    |
+|    |            | 7h = Maximum gain value.                           |
++----+------------+----------------------------------------------------+
+| 1  | MSEL       | Mux input selection. Refer to the device specific  |
+| 2- |            | data sheet for exact channels available.           |
+| 10 |            |                                                    |
++----+------------+----------------------------------------------------+
+| 9  | NSEL       | Negative OA input selection. Refer to the device   |
+| -7 |            | specific data sheet for exact channels available.  |
++----+------------+----------------------------------------------------+
+| 6  | PSEL       | Positive OA input selection. Refer to the device   |
+| -3 |            | specific data sheet for exact channels available.  |
++----+------------+----------------------------------------------------+
+| 2  | OUTPIN     | Enable output pin.                                 |
+|    |            |                                                    |
+|    |            | 0h = Output pin disabled                           |
+|    |            |                                                    |
+|    |            | 1h = Output pin enabled                            |
++----+------------+----------------------------------------------------+
+| 1  | CHOP       | Chopping enable.                                   |
+| -0 |            |                                                    |
+|    |            | 0h = Chopping is disable.                          |
+|    |            |                                                    |
+|    |            | 1h = Standard chopping is enable.                  |
+|    |            |                                                    |
+|    |            | 2h = Chop with post average on. Requires output to |
+|    |            | be connect to ADC in average mode.                 |
++----+------------+----------------------------------------------------+
 
-: Table 21.11: OPA CFG Field Descriptions
+Table 21.11: OPA CFG Field Descriptions
 
 This register is used to configure the OPA (Operational Amplifier). The
 configuration fields listed above are reflected in the OPA block diagram
 below.
 
-![: OPA Block
-Diagram](conversion/media/media/image156.png){alt="A diagram of a computer circuit Description automatically generated"
-width="5.665698818897638in" height="3.1717793088363955in"}
+![A diagram of a computer circuit Description automatically
+generated](../media/image156.png){width="5.665698818897638in"
+height="3.1717793088363955in"}
+
+Figure .: OPA Block Diagram
 
 We will start the configuration with the PSEL and NSEL fields. According
 to the schematic, the anode of the photodiode is connected to Port B,
@@ -1373,23 +1470,27 @@ OPTPIN field must be set to 1.
 Finally, we set the GAIN field to the MINIMUM gain and disable chopping.
 The code for this is shown below.
 
-![Listing 21.15: Code Example to Code to Configure OPA
-Module](conversion/media/media/image157.png){width="5.3680982064741904in"
-height="0.4041447944006999in"}
+![](../media/image157.png){width="5.464872047244095in"
+height="0.4114304461942257in"}
+
+Listing 21.15: Code Example to Code to Configure OPA Module
 
 At this point, the OPA is configured and ready to be enabled via the
 ENABLE field in the CTL register shown below.
 
-![: OPA CTL
-Register](conversion/media/media/image158.png){alt="A table with text and numbers Description automatically generated"
-width="4.575232939632546in" height="1.687117235345582in"}
+![A table with text and numbers Description automatically
+generated](../media/image158.png){width="4.575232939632546in"
+height="1.687117235345582in"}
+
+Figure .: OPA CTL Register
 
 Now that we have the code for configuring the OPA (shown below in its
 entirety), we can use the ADC setup code from above and create a loop to
 call ADC0_in() to read channel 7 of ADC0 to get the light level detected
 by the photodiode.
 
-![Listing 21.16: Code Example to Initialize the
-OPA](conversion/media/media/image159.png){alt="A screenshot of a computer program Description automatically generated"
-width="5.243055555555555in" height="3.1640387139107613in"}
-
+![A screenshot of a computer program Description automatically
+generated](../media/image159.png){width="5.253010717410324in"
+height="3.1700459317585303in"}
+
+Listing 21.16: Code Example to Initialize the OPA

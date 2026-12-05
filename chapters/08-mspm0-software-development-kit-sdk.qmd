@@ -26,10 +26,10 @@ typically abstract hardware complexities with high-level APIs and
 libraries, simplifying application development without requiring
 in-depth hardware knowledge.
 
-However, it\'s important to note that SDK availability and licensing
+However, it's important to note that SDK availability and licensing
 rights can vary. Sometimes, SDKs may not be available, or their use may
 be restricted due to licensing constraints. Additionally, SDKs may be
-provided \"as-is,\" meaning they may have limited support if something
+provided "as-is," meaning they may have limited support if something
 does not perform as expected or correctly.
 
 This course will focus on understanding the fundamental operations of
@@ -58,20 +58,22 @@ suite of software, tools, and documentation bundled into a single
 package, facilitating rapid application development for the MSPM0 MCU
 platform.
 
-The MSPM0+ SDK is installed in the folder named ti on the C:\\ by
+The MSPM0+ SDK is installed in the folder named `ti` on the `C:\` by
 default. Each version of the SDK is installed in a folder with the
 version. The MSPM0 SDK has the following structure.
 
-![: SDK Installation Directory
-Structure](conversion/media/media/image26.png){alt="An illustration of the SDK Installation Directory Structure"
-width="6.208588145231846in" height="2.1927154418197725in"}
+![An illustration of the SDK Installation Directory
+Structure](../media/image26.png){width="6.208588145231846in"
+height="2.1927154418197725in"}
+
+Figure .: SDK Installation Directory Structure
 
 The folders that will be the most important to us in this course are in
-the source\\ti\\devices folder. This folder contains the device header
+the `source\ti\devices` folder. This folder contains the device header
 files.
 
 One essential file included in the SDK is the
-.\\source\\ti\\devices\\msp\\m0p\\mspm0g350x.h file. This file provides
+`.\source\ti\devices\msp\m0p\mspm0g350x.h `file. This file provides
 definitions for programming structures and constants, enabling access to
 all registers and bits specifically tailored for MSPM0350x devices.
 
@@ -82,4 +84,3 @@ module with the MSPM0+ processor. These files are located in the
 As we build various applications, we will continuously return the header
 files located here. You should take a moment to familiarize yourself
 with the contents of the mspm0g350x.h and the various peripheral files.
-

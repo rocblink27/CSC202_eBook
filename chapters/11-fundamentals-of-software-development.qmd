@@ -23,7 +23,7 @@ Procedural abstraction involves hiding the intricate details of a
 process behind a simplified interface. It encapsulates detailed steps or
 operations within higher-level functions or procedures, presenting a
 more manageable and comprehensible view of the outside world. This
-allows programmers to focus on a task\'s functionality without being
+allows programmers to focus on a task's functionality without being
 burdened by its internal workings.
 
 An example of procedural abstraction is creating a well-defined function
@@ -173,15 +173,15 @@ briefly introduce two other version control systems, Subversion (SVN)
 and Perforce (Helix Core), to provide a comparison and understanding of
 different approaches to version control.
 
-### **Git**
+### Git
 
 Git is one of the most widely used version control systems today.
 Developed by Linus Torvalds, Git is a distributed version control
-system, meaning that each developer has a complete copy of the project's
+system, meaning that each developer has a complete copy of the project’s
 history on their local machine. Git supports branching and merging,
 facilitating concurrent development and integrating new features.
 
-A few of Git\'s key features are listed below.
+A few of Git's key features are listed below.
 
 **[Distributed Version Control]{.underline}**
 
@@ -202,14 +202,14 @@ As stated earlier, this course uses Git and GitHub because they are
 well-supported in Visual Studio Code, our integrated development
 environment (IDE).
 
-### **Subversion (SVN)**
+### Subversion (SVN)
 
 Subversion, or SVN, is a centralized version control system, which means
 there is a single central repository where the complete history of
 changes is stored. Developers commit their changes directly to this
 central repository:
 
-A few of Git\'s key features are listed below.
+A few of Git's key features are listed below.
 
 **[Centralized Repository]{.underline}**
 
@@ -233,7 +233,7 @@ parts of the codebase.
 SVN supports fine-grained access control, allowing you to manage
 permissions at a granular level. This helps ensure that only authorized
 personnel can modify specific parts of the code, preventing unauthorized
-changes, thereby maintaining the project's integrity.
+changes, thereby maintaining the project’s integrity.
 
 SVN is typically used in environments where a centralized model is
 preferred, such as projects that require strong access control and where
@@ -245,7 +245,7 @@ Perforce, or Helix Core, is a centralized version control system
 designed for large-scale projects. It is commonly used across industries
 such as gaming, hardware development, and enterprise software.
 
-A few of Git\'s key features are listed below.
+A few of Git's key features are listed below.
 
 **[Centralized Repository]{.underline}**
 
@@ -262,7 +262,7 @@ where managing both code and large media files is crucial.
 
 Perforce supports branching and merging, but the process is often more
 structured compared to Git due to its centralized nature and focus on
-large-scale projects. While Git's branching is very flexible, Perforce's
+large-scale projects. While Git’s branching is very flexible, Perforce’s
 merging strategies are designed for environments where many developers
 work with both code and large binary assets, such as high-resolution
 images or 3D model files.
@@ -275,4 +275,3 @@ assets need to be tracked and versioned efficiently.
 
 Refer to the appendix for instructions on setting up Git and using
 GitHub to create a remote repository for this course.
-

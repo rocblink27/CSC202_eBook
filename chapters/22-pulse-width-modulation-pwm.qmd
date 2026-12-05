@@ -5,7 +5,7 @@
 Microcontrollers are digital devices that work with signals that are
 either high (1) or low (0). This on-off behavior is perfect for logic
 operations. However, it creates a challenge when we need to produce
-signals that behave more like analog voltages---such as controlling the
+signals that behave more like analog voltages—such as controlling the
 brightness of an LED or the speed of a motor.
 
 To bridge this gap, we use Pulse-Width Modulation (PWM). PWM allows a
@@ -13,7 +13,7 @@ digital system to simulate analog control by rapidly switching a pin
 between high and low states and controlling how long it stays high
 during each cycle.
 
-When we vary this "on" time, we vary the *average* voltage that a
+When we vary this “on” time, we vary the *average* voltage that a
 connected device receives. Devices that can average power, such as LEDs,
 motors, or speakers, respond as if the voltage were changing smoothly.
 
@@ -29,42 +29,44 @@ that switches between ON (logic high) and OFF (logic low).
 Even though this signal is purely digital, its average effect over time
 can behave like an analog voltage. For example:
 
-- A signal that stays ON half the time and OFF half the time delivers
-  about half of the full voltage on average.
+-   A signal that stays ON half the time and OFF half the time delivers
+    about half of the full voltage on average.
 
-- A signal that stays ON most of the time delivers a higher average
-  voltage.
+-   A signal that stays ON most of the time delivers a higher average
+    voltage.
 
-- A signal that is almost always OFF delivers very little average
-  voltage.
+-   A signal that is almost always OFF delivers very little average
+    voltage.
 
 These relationships come from two fundamental characteristics of the PWM
 waveform: frequency and duty cycle, which together determine how the
 digital signal behaves in the real world.
 
-### **Frequency and Period**
+### Frequency and Period
 
-The frequency describes how fast the PWM signal repeats its ON--OFF
+The frequency describes how fast the PWM signal repeats its ON–OFF
 pattern.
 
 It is measured in hertz (Hz), or cycles per second, and is the inverse
-of the waveform's period (the total time for one full cycle).
+of the waveform’s period (the total time for one full cycle).
 
 $Frequency\ (Hz) = \frac{1}{Period}$​
 
-You can think of frequency as the tempo of the signal --- how quickly it
-repeats its ON--OFF pattern.
+You can think of frequency as the tempo of the signal — how quickly it
+repeats its ON–OFF pattern.
 
 For example, imagine a light that turns on and off repeatedly:
 
-- At a very low frequency (around 10 Hz), you can clearly see the light
-  switching between ON and OFF states.
+-   At a very low frequency (around 10 Hz), you can clearly see the
+    light switching between ON and OFF states.
 
-- As the frequency increases to around 60 Hz, the flashes start to
-  blend, and the light appears to flicker rather than blink distinctly.
+-   As the frequency increases to around 60 Hz, the flashes start to
+    blend, and the light appears to flicker rather than blink
+    distinctly.
 
-- At higher frequencies (1 kHz or above), the switching happens so fast
-  that the flicker completely disappears, and the light appears steady.
+-   At higher frequencies (1 kHz or above), the switching happens so
+    fast that the flicker completely disappears, and the light appears
+    steady.
 
 This happens because the human eye cannot detect individual flashes
 above roughly 60 Hz. To us, the light seems continuously on, even though
@@ -75,7 +77,7 @@ generate PWM signals using timers and how different applications, such
 as LED dimming and motor control, use specific frequency ranges to
 achieve the desired effect.
 
-### **Duty Cycle**
+### Duty Cycle
 
 While frequency describes how fast the PWM signal repeats, the duty
 cycle tells us how long the signal stays ON during each cycle.
@@ -87,22 +89,22 @@ $Duty\ Cycle\ (\%) = \frac{Time\ High}{Total\ Period}*100$​
 
 For example:
 
-- A 50% duty cycle means the signal is ON half of the time and OFF half
-  of the time.
+-   A 50% duty cycle means the signal is ON half of the time and OFF
+    half of the time.
 
-- A 25% duty cycle means it is ON for one-fourth of the time and OFF for
-  the remaining three-fourths.
+-   A 25% duty cycle means it is ON for one-fourth of the time and OFF
+    for the remaining three-fourths.
 
-- A 100% duty cycle means it stays ON all the time, while 0% means it
-  never turns ON.
+-   A 100% duty cycle means it stays ON all the time, while 0% means it
+    never turns ON.
 
-- To picture this, imagine a light controlled by PWM:
+-   To picture this, imagine a light controlled by PWM:
 
-- At 0%, the light is always off.
+-   At 0%, the light is always off.
 
-- At 50%, the light is half as bright.
+-   At 50%, the light is half as bright.
 
-- At 100%, it shines at full brightness.
+-   At 100%, it shines at full brightness.
 
 Although the signal rapidly switches between ON and OFF, the average
 power delivered depends on the duty cycle. Devices like LEDs and motors
@@ -113,27 +115,26 @@ out the rapid switching.
 As programmers, we can use PWM to create a square-wave signal with a
 constant frequency on a digital output. However, by varying the duty
 cycle, we can control the average voltage delivered to the device over
-time. The effectiveness of PWM depends on the device\'s ability to
+time. The effectiveness of PWM depends on the device's ability to
 average the power of the PWM signal. Many devices, such as motors, LEDs,
 and audio, can effectively average power because their physical
 properties smooth out the rapid on-off switching of the PWM signal.
 
-For example, the inertia of the motor\'s rotor averages rapid switching,
+For example, the inertia of the motor's rotor averages rapid switching,
 allowing the motor to run at a speed proportional to the duty cycle. The
 table below summarizes this relationship:
 
-  ------------------------------------------------
-  Duty Cycle (%)  Time High Time Low Average
-                                     Output
-  --------------- --------- -------- -------------
-  0%              0%        100%     0%
+  -------------------------------------------------------------------------
+  Duty Cycle (%)          Time High      Time Low      Average Output
+  ----------------------- -------------- ------------- --------------------
+  0%                      0%             100%          0%
 
-  50%             50%       50%      50%
+  50%                     50%            50%           50%
 
-  100%            100%      0%       100%
-  ------------------------------------------------
+  100%                    100%           0%            100%
+  -------------------------------------------------------------------------
 
-  : Table 22.1: Relationship Between Duty Cycle and Average Power Output
+Table 22.1: Relationship Between Duty Cycle and Average Power Output
 
 ## PWM Application
 
@@ -149,22 +150,22 @@ microcontroller can only output a digital signal, HIGH (1) or LOW (0),
 PWM allows us to simulate an analog signal by varying the average
 voltage over time.
 
-Let's start with a simple but very common example: controlling the
+Let’s start with a simple but very common example: controlling the
 brightness of an LED using PWM.
 
-When the PWM duty cycle changes, the LED's brightness changes because
+When the PWM duty cycle changes, the LED’s brightness changes because
 the average power delivered to it changes. A 0% duty cycle means the LED
 is off all the time; a 50% duty cycle means it is on for half the time
 (appearing dimmer); and a 100% duty cycle means it is on continuously
 (full brightness).
 
-However, the LEDs\' behavior also depends on how the microcontroller pin
+However, the LEDs' behavior also depends on how the microcontroller pin
 is configured, specifically whether it is configured to source or sink
 current.
 
-### **Pin Sourcing Current**
+### Pin Sourcing Current
 
-When a processor's pin is configured to source current, it means the pin
+When a processor’s pin is configured to source current, it means the pin
 provides the current required to drive the load (e.g., an LED or a
 motor).
 
@@ -172,9 +173,11 @@ Assuming an LED, the anode is connected to a microcontroller pin, and
 the cathode is connected to ground through a current-limiting resistor,
 as shown in the figure below.
 
-![: Processor Pin Sourcing Current to
-LED.](conversion/media/media/image160.png){alt="A diagram of a led Description automatically generated"
-width="2.544000437445319in" height="2.3827088801399827in"}
+![A diagram of a led Description automatically
+generated](../media/image160.png){width="2.5466961942257216in"
+height="2.3852340332458444in"}
+
+Figure .: Processor Pin Sourcing Current to LED.
 
 When the pin or port is set to a logic high (1), current flows from the
 microcontroller pin through the LED and resistor to ground, causing the
@@ -185,27 +188,32 @@ the LED turns off.
 
 In this configuration, a 100% duty cycle PWM signal means the pin is
 always high, so the LED is fully on. Conversely, a PWM signal with a 0%
-duty cycle keeps the pin low, keeping the LED off. The LED\'s average
+duty cycle keeps the pin low, keeping the LED off. The LED's average
 brightness is directly proportional to the PWM duty cycle, as
 illustrated below.
 
-![: Relationship Between PWM and LED Brightness when Sourcing
-Current](conversion/media/media/image161.png){alt="A screenshot of a computer screen Description automatically generated"
-width="3.47169728783902in" height="3.123938101487314in"}
+![A screenshot of a computer screen Description automatically
+generated](../media/image161.png){width="3.47169728783902in"
+height="3.123938101487314in"}
 
-### **Pin Sinking Current**
+Figure .: Relationship Between PWM and LED Brightness when Sourcing
+Current
 
-When a processor\'s pin is configured to sink current, it acts as a path
+### Pin Sinking Current
+
+When a processor's pin is configured to sink current, it acts as a path
 for current to flow into the microcontroller rather than out of it.
 
-Using an LED again as an example, the LED\'s cathode is connected to the
+Using an LED again as an example, the LED's cathode is connected to the
 microcontroller pin, and the anode is connected to a positive voltage
 source through a current-limiting resistor, as shown in the figure
 below.
 
-![Processor Pin-Sinking Current to
-LED.](conversion/media/media/image162.png){alt="A diagram of a voltage Description automatically generated"
-width="2.4720002187226595in" height="2.866554024496938in"}
+![A diagram of a voltage Description automatically
+generated](../media/image162.png){width="2.4729844706911637in"
+height="2.8676957567804027in"}
+
+Figure .Processor Pin-Sinking Current to LED.
 
 In this setup, the LED is turned on when the pin outputs a logic low
 (0). A 100% duty cycle PWM signal means the pin is always high, so the
@@ -214,11 +222,13 @@ the pin is always low, resulting in the LED being fully on. Again, the
 average brightness of the LED is directly proportional to the duty cycle
 of the PWM, as illustrated below.
 
-![: Relationship Between PWM and LED Brightness when Sourcing
-Current](conversion/media/media/image163.png){width="4.503999343832021in"
+![](../media/image163.png){width="4.503999343832021in"
 height="4.123303805774278in"}
 
-### **Sourcing vs. Sinking Configuration**
+Figure .: Relationship Between PWM and LED Brightness when Sourcing
+Current
+
+### Sourcing vs. Sinking Configuration
 
 Both methods are common in microcontroller circuits. The choice depends
 on how the hardware is designed and how much current the pin can safely
@@ -227,20 +237,20 @@ handle.
 Although LEDs are a simple example, the same principle applies to other
 devices, such as motors and buzzers. Understanding these configurations
 ensures that your PWM-based control circuits behave as expected and that
-the microcontroller's output pins are used safely and effectively.
+the microcontroller’s output pins are used safely and effectively.
 
 Now that we understand how PWM signals control devices like LEDs through
 sourcing and sinking current, the next question is: how does the
 microcontroller generate these PWM signals?
 
-## **How PWM Is Generated**
+## How PWM Is Generated
 
-Up to this point, we've focused on what a PWM signal looks like and how
-it can be used to control devices such as LEDs and motors. Now it's time
-to answer the question "How does the microcontroller create a PWM
-signal?"
+Up to this point, we’ve focused on what a PWM signal looks like and how
+it can be used to control devices such as LEDs and motors. Now it’s time
+to answer the question “How does the microcontroller create a PWM
+signal?”
 
-To answer this question, let's start with a simple review of a counter.
+To answer this question, let’s start with a simple review of a counter.
 
 ### Counters
 
@@ -264,19 +274,25 @@ $$Period = \ (4000\ Counts)\left( \frac{5\ microseconds}{count} \right)\  = 20\ 
 This corresponds to a signal with a frequency of 50 Hz, since frequency
 is the inverse of period. Therefore, the maximum count value, sometimes
 referred to as the load value, determines how long one complete cycle
-lasts --- in other words, the period of the PWM signal.
+lasts — in other words, the period of the PWM signal.
 
 ### Counting to PWM
 
 Once the counter is running, we can use its count value to generate the
-PWM signal. Let\'s imagine the output starts low (0). As the counter
-value increases, let\'s assume we define a threshold or comparison value
+PWM signal. Let's imagine the output starts low (0). As the counter
+value increases, let's assume we define a threshold or comparison value
 that determines when the output switches to high (1) as shown in the
 waveform below.
 
-![: Relationship Between Counter and PWM
-Signal](conversion/media/media/image164.png){alt="Diagram illustrating a PWM signal with a timer count from 0 to Max-1 along the horizontal axis, showing a period marked by arrow spanning the entire count range. The PWM output indicating a duty cycle from 0 to a threshold at count 6, where the signal transitions from high to low, highlighting the relationship between timer count, duty cycle, and threshold."
-width="5.772727471566054in" height="1.6900120297462817in"}
+![Diagram illustrating a PWM signal with a timer count from 0 to Max-1
+along the horizontal axis, showing a period marked by arrow spanning the
+entire count range. The PWM output indicating a duty cycle from 0 to a
+threshold at count 6, where the signal transitions from high to low,
+highlighting the relationship between timer count, duty cycle, and
+threshold.](../media/image164.png){width="5.778967629046369in"
+height="1.6918383639545056in"}
+
+Figure .: Relationship Between Counter and PWM Signal
 
 In the figure above, the output remains low while the counter is below
 the threshold. Once the counter reaches the threshold, the output
@@ -287,13 +303,13 @@ well-defined timing characteristics.
 In this example, the period of the PWM signal is the total time for one
 full counter cycle. The threshold value is the point where the output
 changes from low to high. The duty cycle is the portion of that period
-during which the output remains high. For example, if the counter's
+during which the output remains high. For example, if the counter’s
 maximum count is 4,000 and the compare value is 2,000, then the output
 is high for half of the period, producing a 50% duty cycle.
 
 By changing the threshold value, we can adjust how long the signal
-remains high. A smaller threshold produces a shorter "on" time and a
-dimmer LED, while a larger threshold produces a longer "on" time and a
+remains high. A smaller threshold produces a shorter “on” time and a
+dimmer LED, while a larger threshold produces a longer “on” time and a
 brighter LED. This relationship between the counter, threshold, and
 output defines how PWM operates.
 
@@ -340,18 +356,17 @@ specialized type of counter. The timer counts upward based on a clock
 source, compares its count to a threshold, and changes the output at
 precise moments.
 
-The period of the PWM signal is determined by the timer's maximum count
+The period of the PWM signal is determined by the timer’s maximum count
 (called the load value), while the compare value sets the duty cycle.
 Once configured, the timer module handles all the timing and switching
 automatically, freeing the CPU from constantly managing the output.
 
 You can think of the timer as a digital metronome. Once you set its
-tempo (the clock rate) and where the "beat" falls (the compare value),
+tempo (the clock rate) and where the “beat” falls (the compare value),
 it keeps perfect time on its own. The CPU sets the rhythm, and the
 hardware keeps it steady.
 
 This hardware-based approach serves as the foundation for all PWM
-generation in the MSPM0 family. Later, we'll return to the timer module
+generation in the MSPM0 family. Later, we’ll return to the timer module
 on the MSPM0G3507 and take a deeper look at how to configure it to
 generate PWM signals for real-world applications.
-

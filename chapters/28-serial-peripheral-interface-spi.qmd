@@ -22,7 +22,7 @@ applications that require fast, reliable data exchange.
 
 ## Physical layer
 
-### **Signal Names**
+### Signal Names
 
 The SPI physical layer consists of four primary signal lines:
 
@@ -30,7 +30,7 @@ MOSI (Master Out Slave In)
 
 The MOSI signal is a dedicated channel that carries data from the master
 to the slave. Since this line is shared between all slave devices, only
-the selected slave "listens" to the MISO line, while the inactive slaves
+the selected slave “listens” to the MISO line, while the inactive slaves
 ignore the data.
 
 MISO (Master In Slave Out)
@@ -62,11 +62,11 @@ only one slave is selected at a time.
 The traditional SPI (Serial Peripheral Interface) protocol uses the
 terms Master and Slave to describe the roles of devices in
 communication, with the Master controlling data flow and the Slave
-responding to the Master's commands. However, these terms have come
+responding to the Master’s commands. However, these terms have come
 under scrutiny due to their historical connotations, prompting a shift
 toward more neutral alternatives.
 
-### **Evolution of SPI Terminology**
+### Evolution of SPI Terminology
 
 In 2022, the Open-Source Hardware Association (OSHWA) proposed replacing
 Master and Slave with Controller and Peripheral, respectively, to better
@@ -76,7 +76,7 @@ Out) and POCI (Peripheral Out, Controller In) explicitly describing data
 flow between devices. Notably, the order of the terms has changed, with
 the Peripheral now listed first rather than the Master. This new
 terminology is already reflected in some modern microcontrollers, such
-as TI's MSPM0 family.
+as TI’s MSPM0 family.
 
 In contrast, some designs have opted for device-neutral, direction-only
 terms like SDO (Serial Data Out) and SDI (Serial Data In), focusing
@@ -98,9 +98,12 @@ the connected devices. In SPI, the Master/Controller device controls the
 communication process. Below is a diagram illustrating the master
 connected to a single slave.
 
-![: Illustration of SPI Master/Controller with Single
-Slave/Peripheral](conversion/media/media/image195.png){alt="A group of black and brown lines Description automatically generated"
-width="4.276073928258968in" height="0.9572255030621173in"}
+![A group of black and brown lines Description automatically
+generated](../media/image195.png){width="4.276073928258968in"
+height="0.9572255030621173in"}
+
+Figure .: Illustration of SPI Master/Controller with Single
+Slave/Peripheral
 
 The master/controller generates the clock signal (SCLK) that
 synchronizes device data transfer. This device also communicates by
@@ -123,9 +126,12 @@ in the figure below. This requires careful management of the SS/CS lines
 to prevent bus conflicts, ensuring that only one slave is active at any
 given time.
 
-![: Illustration of SPI Master/Controller with Multiple
-Slave/Peripheral](conversion/media/media/image196.png){alt="A diagram of a computer component Description automatically generated"
-width="3.4901367016622924in" height="2.288343175853018in"}
+![A diagram of a computer component Description automatically
+generated](../media/image196.png){width="3.4901367016622924in"
+height="2.288343175853018in"}
+
+Figure .: Illustration of SPI Master/Controller with Multiple
+Slave/Peripheral
 
 Another configuration is daisy-chaining, where multiple slaves are
 connected in series, with the output of one slave feeding into the input
@@ -134,7 +140,7 @@ it requires careful data-flow synchronization to ensure proper
 communication between all slaves. Since this configuration adds
 complexity, it is beyond the scope of this course.
 
-One of SPI\'s key advantages is its ability to operate in full-duplex
+One of SPI's key advantages is its ability to operate in full-duplex
 mode, meaning that data can be sent and received simultaneously. As the
 master sends data to the slave on the MOSI line, the slave responds by
 sending data back on the MISO line. This simultaneous data exchange is
@@ -151,13 +157,13 @@ overall process.
 In addition to its full-duplex capability, SPI also supports flexible
 data frame sizes. While 8-bit frames are common, the protocol can be
 configured to handle different frame sizes depending on the
-application\'s specific needs. This flexibility, combined with the high
+application's specific needs. This flexibility, combined with the high
 data transfer rates achievable with SPI, makes it a versatile choice for
 many embedded systems.
 
-### **Additional Considerations**
+### Additional Considerations
 
-Although SPI\'s simplicity is one of its strengths, it requires careful
+Although SPI's simplicity is one of its strengths, it requires careful
 consideration in complex systems. For instance, bus arbitration is not
 built into SPI, unlike in protocols such as I²C. This means that in
 systems with multiple masters or multiple active slaves, careful bus
@@ -167,7 +173,7 @@ In multi-master configurations, which are less common, additional
 challenges arise. Here, the system must ensure that only one master
 controls the bus at any given time, requiring additional logic to manage
 bus access. However, in most applications, a single master controlling
-multiple slaves is sufficient, and SPI\'s straightforward architecture
+multiple slaves is sufficient, and SPI's straightforward architecture
 makes it easy to implement and troubleshoot
 
 ## SPI Modes
@@ -178,36 +184,36 @@ during idle periods and CPHA (Clock Phase) determines when data is
 sampled. These modes define how data is sampled relative to the clock
 signal and are summarized in the table below.
 
-![: Summary of SPI Modes (SPOL and
-SPHA)](conversion/media/media/image197.png){alt="A close-up of a data sample Description automatically generated"
-width="5.623375984251968in" height="1.1296959755030622in"}
+![A close-up of a data sample Description automatically
+generated](../media/image197.png){width="5.623375984251968in"
+height="1.1296959755030622in"}
 
 The figure below illustrates all four SPI modes at once, which may make
 it seem more complex than it actually is.
 
 ![A diagram of a number and number Description automatically generated
 with medium
-confidence](conversion/media/media/image198.png){width="6.752189413823272in"
+confidence](../media/image198.png){width="6.752189413823272in"
 height="3.2883442694663167in"}
 
-: Illustration of Timing Diagram for SPI Modes
+Figure .: Illustration of Timing Diagram for SPI Modes
 
 At the top of the waveform, we see the SPI clock. Depending on how the
 clock polarity (CPOL) is configured, there are two possible clock
 behaviors.
 
-- When CPOL = 0, the clock idles low when no SPI transmission is active
-  and goes high when the transmission starts.
+-   When CPOL = 0, the clock idles low when no SPI transmission is
+    active and goes high when the transmission starts.
 
-- When CPOL = 1, the clock idles high when no SPI transmission is active
-  and goes low when the transmission begins.
+-   When CPOL = 1, the clock idles high when no SPI transmission is
+    active and goes low when the transmission begins.
 
 This difference in clock polarity results in different leading and
 trailing edges of the clock, which are shown as pink (leading edge) and
 blue (trailing edge) in the diagram. While we often refer to clock edges
-as \"rising\" or \"falling\" because the clock polarity changes the edge
-type, it's more appropriate to refer to them as \"leading\" and
-\"trailing\" edges in this context.
+as "rising" or "falling" because the clock polarity changes the edge
+type, it’s more appropriate to refer to them as "leading" and "trailing"
+edges in this context.
 
 Below the SPI clock, we see the MOSI and MISO data lines. These lines
 are shown twice: once when the clock phase (CPHA) is 0 (top waveform
@@ -215,15 +221,15 @@ pair) and again when the phase is 1 (bottom waveform pair). This is
 where the distinction between leading (pink line) and trailing (blue
 line) edges becomes crucial.
 
-- When CPHA = 0, the data must already be driven onto the data lines
-  because it is sampled on the leading edge.
+-   When CPHA = 0, the data must already be driven onto the data lines
+    because it is sampled on the leading edge.
 
-- When CPHA = 1, the data is sampled on the trailing edge, meaning the
-  data must be stable and ready to be read only after the clock
-  transition to the trailing edge.
+-   When CPHA = 1, the data is sampled on the trailing edge, meaning the
+    data must be stable and ready to be read only after the clock
+    transition to the trailing edge.
 
 The SPI modes are all about flexibility. They exist to enable
-communication with a wide range of devices by allowing the clock's
+communication with a wide range of devices by allowing the clock’s
 polarity and phase (CPOL and CPHA) to be adjusted to match the timing
 requirements of different peripherals. Rather than being tied to
 specific types of devices, each mode is designed to ensure compatibility
@@ -232,16 +238,16 @@ cycle.
 
 While certain devices might commonly use specific modes, these
 associations are not fixed rules. Manufacturers choose modes based on
-each device\'s design and timing needs, which can vary even among
-similar peripherals (e.g., memory chips or displays). The primary
-purpose of SPI modes is to provide adaptability, allowing reliable
-communication by accommodating a range of timing requirements without
-rigidly associating modes with specific devices.
+each device's design and timing needs, which can vary even among similar
+peripherals (e.g., memory chips or displays). The primary purpose of SPI
+modes is to provide adaptability, allowing reliable communication by
+accommodating a range of timing requirements without rigidly associating
+modes with specific devices.
 
 The frequency of the SCLK signal determines the speed of SPI
 communication. The maximum clock speed depends on the microcontroller
 and the peripheral devices. The SPI protocol is flexible, allowing the
-master to select an appropriate clock speed based on the slave devices\'
+master to select an appropriate clock speed based on the slave devices'
 capabilities.
 
 ## SPI Protocol
@@ -269,30 +275,32 @@ peripheral, depending on the system design.
 
 A block diagram of the SPI module is shown below.
 
-![: SPI Function Block
-Diagram](conversion/media/media/image199.png){alt="A diagram of a computer Description automatically generated"
-width="5.028220691163605in" height="4.190183727034121in"}
+![A diagram of a computer Description automatically
+generated](../media/image199.png){width="5.028220691163605in"
+height="4.190183727034121in"}
+
+Figure .: SPI Function Block Diagram
 
 Key features of the SPI module include:
 
-- Programmable clock rates and prescalers for flexible communication
-  speeds.
+-   Programmable clock rates and prescalers for flexible communication
+    speeds.
 
-- FIFO buffers (First-In, First-Out) for both transmit and receive
-  paths, allowing for efficient data transfer with up to 4 entries
-  (16-bit wide).
+-   FIFO buffers (First-In, First-Out) for both transmit and receive
+    paths, allowing for efficient data transfer with up to 4 entries
+    (16-bit wide).
 
-- Direct Memory Access (DMA) support for fast data transfer without CPU
-  intervention.
+-   Direct Memory Access (DMA) support for fast data transfer without
+    CPU intervention.
 
-- Programmable data frame sizes ranging from 4 to 16 bits, depending on
-  whether the module is in controller or peripheral mode.
+-   Programmable data frame sizes ranging from 4 to 16 bits, depending
+    on whether the module is in controller or peripheral mode.
 
-- Support for popular SPI formats such as Motorola, MICROWIRE, and Texas
-  Instruments protocols.
+-   Support for popular SPI formats such as Motorola, MICROWIRE, and
+    Texas Instruments protocols.
 
-- Parity support for data integrity via the PTEN and PREN bits in the
-  CTL1 register.
+-   Parity support for data integrity via the PTEN and PREN bits in the
+    CTL1 register.
 
 Please refer to the MSPM0 G-Series 80-MHz Microcontrollers Technical
 Reference Manual for complete details on the SPI configuration, clock
@@ -302,15 +310,15 @@ control, and operation.
 
 In the MSPM0G3507, the Clock Polarity (CPOL) and Clock Phase (CPHA) are
 controlled by the SPO and SPH bits in the CTL0 register, respectively.
-These terms might differ from the generic terms used above. Here\'s the
+These terms might differ from the generic terms used above. Here's the
 correspondence between the terms used in the MSPM0G3507 and the
 traditional CPOL/CPHA configuration.
 
-- SPO corresponds to CPOL (Clock Polarity), defining whether the clock
-  idles high or low.
+-   SPO corresponds to CPOL (Clock Polarity), defining whether the clock
+    idles high or low.
 
-- SPH corresponds to CPHA (Clock Phase), defining which edge of the
-  clock is used to sample the data.
+-   SPH corresponds to CPHA (Clock Phase), defining which edge of the
+    clock is used to sample the data.
 
 The reader is referred to the MSPM0 G-Series 80-MHz Microcontrollers
 Technical Reference Manual, which provides detailed timing diagrams
@@ -321,9 +329,10 @@ showing the various SPI Modes.
 Below is a simplified block diagram of the SPI module with the
 MSPM0G3507.
 
-![: SPI Simplified Block
-Diagram](conversion/media/media/image200.png){width="4.824675196850394in"
+![](../media/image200.png){width="4.824675196850394in"
 height="3.2341754155730533in"}
+
+Figure .: SPI Simplified Block Diagram
 
 Like many modules in the MSPM0G3507, the SPI module lets you select the
 clock source (SYSCLK, MFCLK, or LFCLK) that drives the module. After
@@ -344,7 +353,7 @@ register can shift out either the MSB (Most Significant Bit) or LSB
 Data is shifted into and out of the shift register during an SPI
 transfer. Once all data is transmitted, the newly received data is moved
 into the RX FIFO. The TX and RX FIFOs provide a buffer between the SPI
-module and the processor, relaxing the core\'s timing requirements for
+module and the processor, relaxing the core's timing requirements for
 handling the SPI transfer. This buffer allows the processor to read the
 received data at its own pace without worrying about data loss.
 
@@ -364,9 +373,11 @@ step is to reset and activate the SPI module we wish to use. The reset
 should only be done once. We refer to the RSTCTL register within the SPI
 module.
 
-![: RSTCTL Register within the SPI
-Module](conversion/media/media/image72.png){alt="A table with text and numbers Description automatically generated"
-width="5.297001312335958in" height="2.0552154418197723in"}
+![A table with text and numbers Description automatically
+generated](../media/image72.png){width="5.3100229658792655in"
+height="2.060267935258093in"}
+
+Figure .: RSTCTL Register within the SPI Module
 
 For the reset operation, bits 31-24 of the RSTCLR are the unlock key and
 must be 0xB1. The RESETSTKYCLR bit (bit 1) clears the RESETSTKY bit in
@@ -375,7 +386,7 @@ bit 0 will perform the reset operation. The code to reset the SPI module
 is shown below.
 
 ![A black screen with white text Description automatically
-generated](conversion/media/media/image201.png){width="4.063066491688539in"
+generated](../media/image201.png){width="4.063066491688539in"
 height="0.8855402449693788in"}
 
 Listing 28.1: Code Example to Reset the SPI Modules
@@ -383,17 +394,21 @@ Listing 28.1: Code Example to Reset the SPI Modules
 The next step is to activate both ports, which is done via the PWREN
 register (shown below) within the SPI module.
 
-![: PWEN Register within the SPI
-Module](conversion/media/media/image74.png){alt="A table with text and numbers Description automatically generated"
-width="5.24747375328084in" height="1.9386504811898513in"}
+![A table with text and numbers Description automatically
+generated](../media/image74.png){width="5.263657042869641in"
+height="1.9446292650918635in"}
+
+Figure .: PWEN Register within the SPI Module
 
 To activate the SPI, bits 31-24 of the PWREN are the unlock key and must
 be 0x26. Setting bit 0 applies power to the port, and then we wait about
 24 bus cycles.
 
-![Listing 28.2: Code Example to Activate the SPI
-Modules](conversion/media/media/image202.png){alt="A screen shot of a computer Description automatically generated"
-width="4.261011592300962in" height="0.9688856080489939in"}
+![A screen shot of a computer Description automatically
+generated](../media/image202.png){width="4.261011592300962in"
+height="0.9688856080489939in"}
+
+Listing 28.2: Code Example to Activate the SPI Modules
 
 Since the SPI requires four pins (SCLK, MOSI, MISO, and CS), we
 configure identify the pins we want to use for SPI. Referring to the
@@ -401,20 +416,23 @@ MSPM0G3507 Pin Function Table in Appendix A, we set the PF to mode to
 select the SPI functionality for the desired pins. The code for this is
 below.
 
-![Listing 28.3: Code Example to Configure SPI Pins in IOMUX
-Module](conversion/media/media/image203.png){alt="A screenshot of a computer program Description automatically generated"
-width="5.302823709536308in" height="2.1252963692038493in"}
+![A screenshot of a computer program Description automatically
+generated](../media/image203.png){width="5.302823709536308in"
+height="2.1252963692038493in"}
+
+Listing 28.3: Code Example to Configure SPI Pins in IOMUX Module
 
 At this point, we have reset and powered on the SPI module. In addition,
 we identified the pins to serve as the SPI pins. Now, we can configure
 the SPI module clock and function.
 
-For this example, let\'s assume the MSPM0G3507 is the SPI master. Since
+For this example, let's assume the MSPM0G3507 is the SPI master. Since
 we are using SPI1, it is on power domain 1.
 
 [\*\*\* PLACE HOLDER FOR FUTURE CODE \*\*\*]{.mark}
 
-![Listing 28.4: Code Example to Configure SPI
-Module](conversion/media/media/image204.png){alt="A screenshot of a computer program Description automatically generated"
-width="3.935553368328959in" height="5.207793088363955in"}
-
+![A screenshot of a computer program Description automatically
+generated](../media/image204.png){width="3.945476815398075in"
+height="5.220925196850394in"}
+
+Listing 28.4: Code Example to Configure SPI Module

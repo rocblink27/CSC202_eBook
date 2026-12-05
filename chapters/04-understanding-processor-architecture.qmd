@@ -1,29 +1,31 @@
 # Understanding Processor Architecture
 
-Before diving into the specifics of microcontrollers, let\'s clarify
-some essential terms you will frequently encounter in this field.
+Before diving into the specifics of microcontrollers, let's clarify some
+essential terms you will frequently encounter in this field.
 
 ## Essential Terms 
 
 **Processor**
 
-The term \"processor\" is often used generically to refer to a computer
-or system\'s main Integrated Circuit (IC). There are typically two types
-of processors: microprocessors and microcontrollers.
+The term "processor" is often used generically to refer to a computer or
+system's main Integrated Circuit (IC). There are typically two types of
+processors: microprocessors and microcontrollers.
 
 **Microprocessor (MPU)**
 
 A microprocessor is an integrated circuit (IC) that serves as a computer
-system\'s central processing unit (CPU), responsible for executing
+system's central processing unit (CPU), responsible for executing
 instructions from programs. It typically includes the arithmetic logic
 unit (ALU), the control unit, and registers. Microprocessors are
 commonly found in general-purpose computers and are known for their
 versatility, which enables them to run a wide range of software
 applications.
 
-![: Illustration of
-Microprocessor](conversion/media/media/image10.png){alt="A diagram of a microprocessor's CPU"
-width="2.5117574365704285in" height="2.506492782152231in"}
+![A diagram of a microprocessor's
+CPU](../media/image10.png){width="2.5117574365704285in"
+height="2.506492782152231in"}
+
+Figure .: Illustration of Microprocessor
 
 **Microcontroller (MCU)**
 
@@ -35,47 +37,51 @@ Microcontrollers are commonly used in applications that require
 dedicated control functions, such as home appliances, automotive
 systems, and industrial machinery.
 
-![: Illustration of
-Microcontroller](conversion/media/media/image11.png){alt="A diagram of a microcontroller's CPU"
-width="3.0303029308836393in" height="2.1309208223972003in"}
+![A diagram of a microcontroller's
+CPU](../media/image11.png){width="3.0303029308836393in"
+height="2.1309208223972003in"}
+
+Figure .: Illustration of Microcontroller
 
 The table below summarizes some differences between a microprocessor and
 a microcontroller.
 
-  ---------------------------------------------------------------------
-  Microprocessor                  Microcontroller
-  ------------------------------- -------------------------------------
-  Contains a CPU in a single IC   Contains the CPU and other
-                                  peripherals in a single IC
+  -----------------------------------------------------------------------
+  Microprocessor                   Microcontroller
+  -------------------------------- --------------------------------------
+  Contains a CPU in a single IC    Contains the CPU and other peripherals
+                                   in a single IC
 
-  Designed for more               Designed for more embedded
-  general-purpose applications    applications
+  Designed for more                Designed for more embedded
+  general-purpose applications     applications
 
-  Designed for very high          Designed for lower computational
-  computational capacity          capacity
+  Designed for very high           Designed for lower computational
+  computational capacity           capacity
 
-  Designed to perform numerous    Designed to perform a few tasks
-  tasks                           
+  Designed to perform numerous     Designed to perform a few tasks
+  tasks                            
 
-  Requires external components to Full system implemented with a single
-  implement a full system         IC alone
+  Requires external components to  Full system implemented with a single
+  implement a full system          IC alone
 
-  Higher cost of IC and system    Lower cost of IC and system
+  Higher cost of IC and system     Lower cost of IC and system
 
-  Designed with very high clock   Designed with lower clock rates
-  rates                           
+  Designed with very high clock    Designed with lower clock rates
+  rates                            
 
-  High power requirements / High  Low power requirements / Low heat
-  heat generation                 generation
+  High power requirements / High   Low power requirements / Low heat
+  heat generation                  generation
 
-  Optimized for instructional     Optimized for low latency /
-  throughput                      deterministic response
+  Optimized for instructional      Optimized for low latency /
+  throughput                       deterministic response
 
-  The cost of IC is spent on      The cost of the IC is spent on adding
-  building a powerful CPU         peripherals around the CPU
-  ---------------------------------------------------------------------
+  The cost of IC is spent on       The cost of the IC is spent on adding
+  building a powerful CPU          peripherals around the CPU
+  -----------------------------------------------------------------------
 
-  : Table 4.1: Differences Between Microprocessor and Microcontroller
+  : Table 34.: Maximum Transmission Rates for Different I²C Modes
+
+Table 4.1: Differences Between Microprocessor and Microcontroller
 
 **Central Processing Unit (CPU)**
 
@@ -107,14 +113,16 @@ as 3D rendering, video playback, and gaming.
 
 Within the CPU, there are three main components:
 
-![: Illustration of Simplified CPU
-Blocks](conversion/media/media/image12.png){alt="A detailed diagram of a CPU showing ALU, CU, and registers"
-width="3.1757567804024496in" height="2.596685258092738in"}
+![A detailed diagram of a CPU showing ALU, CU, and
+registers](../media/image12.png){width="3.1757567804024496in"
+height="2.596685258092738in"}
+
+Figure .: Illustration of Simplified CPU Blocks
 
 Arithmetic Logic Unit (ALU):
 
 The ALU is a critical CPU component for performing arithmetic and
-logical operations on data. It\'s essentially the \"number cruncher\" of
+logical operations on data. It's essentially the "number cruncher" of
 the CPU, carrying out the fundamental mathematical and logical
 computations required by the instructions of a program. The ALU can
 perform various arithmetic operations, such as addition, subtraction,
@@ -127,7 +135,7 @@ Control Unit (CU):
 
 The CU manages and coordinates instruction execution during program
 execution. It ensures that instructions are fetched from memory,
-decoded, and executed in the correct sequence, following the program\'s
+decoded, and executed in the correct sequence, following the program's
 logic. The CU is responsible for directing the flow of data between
 components and handling control signals.
 
@@ -142,7 +150,7 @@ and general-purpose registers.
 **Special-Purpose Registers**
 
 Special-purpose registers are designed for specific tasks or functions
-within the CPU. They serve specialized roles in managing the CPU\'s
+within the CPU. They serve specialized roles in managing the CPU's
 operation and interaction with other components of the computer system.
 Programmers may not directly manipulate special-purpose registers in
 their high-level code. These registers are typically managed by the CPU
@@ -190,7 +198,7 @@ A bus is a group of parallel conductors or wires that serve as the
 primary communication path. It facilitates the transfer of data,
 addresses, and control signals between various computer system
 components. Buses act as highways for information exchange, enabling
-seamless communication among the CPU\'s internal components.
+seamless communication among the CPU's internal components.
 
 Furthermore, buses enable the CPU to communicate with external
 peripherals such as memory and I/O devices.
@@ -231,7 +239,7 @@ volatile and non-volatile.
 Volatile memory requires a continuous power supply to maintain its
 stored data. Once power is removed or lost, the contents of volatile
 memory are erased or lost. This characteristic makes volatile memory
-ideal for temporary storage during a computer system\'s operation,
+ideal for temporary storage during a computer system's operation,
 providing fast access to data and instructions. However, it is not
 suitable for long-term data retention.
 
@@ -307,9 +315,11 @@ program and data memory due to the shared pathway. As a result,
 accessing instructions and data sequentially may create a performance
 bottleneck.
 
-![: Illustration of Von Neumann
-Architecture](conversion/media/media/image13.png){alt="A diagram of a system Description automatically generated"
-width="5.544958442694663in" height="2.151422790901137in"}
+![A diagram of a system Description automatically
+generated](../media/image13.png){width="5.557492344706912in"
+height="2.1562860892388453in"}
+
+Figure .: Illustration of Von Neumann Architecture
 
 ### **Harvard Architecture**
 
@@ -322,9 +332,11 @@ the shared memory pathway. By providing independent access to
 instruction and data memory, the Harvard Architecture enables more
 efficient instruction and data processing.
 
-![: Illustration of Harvard
-Architecture](conversion/media/media/image14.png){alt="A close-up of a diagram Description automatically generated"
-width="7.0in" height="1.9756944444444444in"}
+![A close-up of a diagram Description automatically
+generated](../media/image14.png){width="7.0in"
+height="1.9756944444444444in"}
+
+Figure .: Illustration of Harvard Architecture
 
 ## CISC vs. RISC Architecture
 
@@ -404,7 +416,7 @@ Advantages of RISC
 
 **[Simplicity]{.underline}**
 
-The RISC architecture\'s reduced instruction set simplifies processor
+The RISC architecture's reduced instruction set simplifies processor
 design and implementation, resulting in more straightforward hardware
 structures and easier optimization.
 
@@ -416,7 +428,7 @@ especially for common computing tasks.
 
 **[Lower Power Consumption]{.underline}**
 
-RISC processors\' streamlined design reduces power consumption and heat
+RISC processors' streamlined design reduces power consumption and heat
 generation, making them well-suited for mobile devices and embedded
 systems.
 
@@ -424,7 +436,7 @@ Disadvantages of RISC
 
 **[Code Density]{.underline}**
 
-RISC architecture's simplified instruction set may require more
+RISC architecture’s simplified instruction set may require more
 instructions to accomplish complex tasks than CISC architecture,
 potentially leading to larger code sizes.
 
@@ -456,13 +468,13 @@ architectures, highlighting their key differences.
   processors                                     
   -----------------------------------------------------------------------
 
-  : Table 4.2: Comparison of CISC and RISC Processor Architectures
+Table 4.2: Comparison of CISC and RISC Processor Architectures
 
 In the end, the distinction between CISC and RISC architectures has
 significantly diminished in recent years, as both have adopted features
 from one another to enhance performance and efficiency. This
-convergence, often termed the \"RISCification\" of CISC architecture and
-the \"CISCification\" of RISC architecture, illustrates the mutual
+convergence, often termed the "RISCification" of CISC architecture and
+the "CISCification" of RISC architecture, illustrates the mutual
 influence and adaptation between the two paradigms. Consequently, the
 boundary separating CISC and RISC architectures has become increasingly
 blurred as they have evolved, with aspects of each other borrowed to
@@ -489,29 +501,33 @@ two most common types of endianness are big-endian and little-endian:
 
 The most significant byte (MSB) is stored at the lowest memory address
 when a processor follows Big Endianness. In other words, the most
-significant digit of the number, or \"big end,\" comes first. For
-example, consider storing the 32-bit hexadecimal number 0x12345678 in
-big-endian format. The bytes are stored in memory, as shown below.
+significant digit of the number, or "big end," comes first. For example,
+consider storing the 32-bit hexadecimal number 0x12345678 in big-endian
+format. The bytes are stored in memory, as shown below.
 
-![: Illustration of Byte Stored using Big Endian
-Format](conversion/media/media/image15.png){alt="Illustration of Byte Stored in memory using Big Endian Format"
-width="4.037314085739283in" height="0.6013024934383202in"}
+![Illustration of Byte Stored in memory using Big Endian
+Format](../media/image15.png){width="4.05186789151356in"
+height="0.6034700349956256in"}
+
+Figure .: Illustration of Byte Stored using Big Endian Format
 
 **Little Endian**
 
 In contrast, the little-endian format stores the least significant byte
 (LSB) at the lowest memory address, meaning the least significant or
-\"little end\" comes first. Using the same 32-bit hexadecimal number
+"little end" comes first. Using the same 32-bit hexadecimal number
 0x12345678, it would be stored in the little-endian format as shown
 below.
 
-![: Illustration of Byte Stored using Little Endian
-Format](conversion/media/media/image16.png){alt="Illustration of Byte Stored in memory using Little Endian Format"
-width="3.4328357392825897in" height="0.6045253718285214in"}
+![Illustration of Byte Stored in memory using Little Endian
+Format](../media/image16.png){width="3.4554352580927383in"
+height="0.6085050306211723in"}
 
-It's essential to note that endianness only affects how the bytes are
+Figure .: Illustration of Byte Stored using Little Endian Format
+
+It’s essential to note that endianness only affects how the bytes are
 arranged in memory. The bits within each byte remain unchanged and are
-always stored in the same order, regardless of the system\'s endianness.
+always stored in the same order, regardless of the system's endianness.
 This makes endianness strictly a byte-level issue when working with
 multi-byte data types, not a bit-level one.
 
@@ -525,9 +541,9 @@ account for these differences by performing byte-swapping operations to
 ensure data is correctly interpreted on both ends.
 
 When writing programs for the MSPM0G3507, you should be aware that the
-microcontroller's memory is organized in a little-endian manner, which
+microcontroller’s memory is organized in a little-endian manner, which
 should guide how they manipulate multi-byte data types. By understanding
-the processor\'s endianness, you can avoid potential data
+the processor's endianness, you can avoid potential data
 misinterpretation issues, particularly in cross-platform communication
 scenarios.
 
@@ -538,10 +554,10 @@ represents signed values when converting smaller data types to larger
 ones. It ensures that the numerical value remains consistent when the
 variable size increases, particularly when dealing with signed integers.
 
-When working with signed integers, the value\'s most significant bit
+When working with signed integers, the value's most significant bit
 (MSB) is called the sign bit. If the sign bit is 0, the number is
 positive. If the sign bit is 1, the number is negative. This follows the
-convention of two\'s complement representation, which is widely used in
+convention of two's complement representation, which is widely used in
 modern computing systems, including the MSPM0G3507 microcontroller based
 on the ARM M0+ core.
 
@@ -550,23 +566,23 @@ Sign extension comes into play when converting a smaller signed value
 32-bit integer). The goal is to preserve the sign of the original value
 in the new, larger format.
 
-To achieve this, the sign bit of the smaller value is \"extended\" into
-the upper bits of the larger value. Here\'s how it works:
+To achieve this, the sign bit of the smaller value is "extended" into
+the upper bits of the larger value. Here's how it works:
 
-- If the sign bit is 0 (indicating a positive number), the processor
-  fills the upper bits with 0s.
+-   If the sign bit is 0 (indicating a positive number), the processor
+    fills the upper bits with 0s.
 
-- If the sign bit is 1 (indicating a negative number), the processor
-  fills the upper bits with 1s.
+-   If the sign bit is 1 (indicating a negative number), the processor
+    fills the upper bits with 1s.
 
 For example, consider an 8-bit signed integer 0xF4 (which is -12 in
-two\'s complement):
+two's complement):
 
-- In binary, 0xF4 is 11110100, with the MSB (1) indicating a negative
-  number.
+-   In binary, 0xF4 is 11110100, with the MSB (1) indicating a negative
+    number.
 
-- When the sign is extended to 16 bits, the result becomes 11111111
-  11110100, ensuring the value remains -12 in the 16-bit format.
+-   When the sign is extended to 16 bits, the result becomes 11111111
+    11110100, ensuring the value remains -12 in the 16-bit format.
 
 Without proper sign extension, simply padding the upper bits with 0s
 could incorrectly convert a negative number into a large positive
@@ -579,18 +595,17 @@ situations.
 
 Casting between data types
 
-- When a smaller signed integer is cast to a larger data type, sign
-  extension ensures the original value is correctly maintained.
+-   When a smaller signed integer is cast to a larger data type, sign
+    extension ensures the original value is correctly maintained.
 
 Interfacing with peripherals
 
-- Many peripherals may return data in smaller formats (such as 8-bit or
-  16-bit values), which must be expanded to 32-bit registers. Sign
-  extension ensures that the processor accurately interprets the data,
-  especially negative values.
+-   Many peripherals may return data in smaller formats (such as 8-bit
+    or 16-bit values), which must be expanded to 32-bit registers. Sign
+    extension ensures that the processor accurately interprets the data,
+    especially negative values.
 
 Bitwise operations
 
-- Sign extension also plays a role in bitwise operations, particularly
-  when dealing with sign bits during shifts or logical operations.
-
+-   Sign extension also plays a role in bitwise operations, particularly
+    when dealing with sign bits during shifts or logical operations.

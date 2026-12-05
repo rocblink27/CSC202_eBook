@@ -1,10 +1,10 @@
 # Assembly Language Programming
 
 Before we dive into the specifics of assembly language for the ARM M0+
-processor, it\'s essential to understand where it fits in the
-programming language hierarchy. By grasping the fundamentals of assembly
-language and the ARM M0+ instruction set, we'll be better equipped to
-program embedded microcontrollers effectively.
+processor, it's essential to understand where it fits in the programming
+language hierarchy. By grasping the fundamentals of assembly language
+and the ARM M0+ instruction set, we’ll be better equipped to program
+embedded microcontrollers effectively.
 
 This section is not intended to provide an in-depth review of the
 assembly language or mnemonics for the ARM M0+ processor. Readers are
@@ -13,10 +13,10 @@ in the references.
 
 ## Programming Language Levels
 
-### **Machine Language**
+### Machine Language
 
 Machine language, or machine code, is the lowest level of programming.
-It consists entirely of binary digits (1\'s and 0\'s). Each machine
+It consists entirely of binary digits (1's and 0's). Each machine
 language instruction directly corresponds to a specific operation that
 the processor can perform. These instructions are hardware-dependent,
 meaning they are tailored to the architecture of a specific processor
@@ -25,7 +25,7 @@ run on another. Writing programs in machine language is extremely
 tedious and error-prone, so higher levels of abstraction are generally
 preferred.
 
-### **Assembly Language**
+### Assembly Language
 
 Assembly language serves as a more readable layer of abstraction than
 machine language. Instead of writing programs as long strings of binary
@@ -39,7 +39,7 @@ An assembler is a tool that converts assembly language into machine
 language. Like machine language, assembly language is hardware-dependent
 and specifically designed for a particular processor architecture.
 
-### **High-Level Programming Languages**
+### High-Level Programming Languages
 
 High-level programming languages, such as C or Python, allow programmers
 to write instructions in a way far removed from the underlying hardware.
@@ -56,7 +56,7 @@ processors with minimal modification.
 ## ARM Thumb Instruction Set
 
 The Thumb instruction set, introduced in 1995 with the ARMv4
-architecture, is a subset of ARM\'s Instruction Set Architecture (ISA)
+architecture, is a subset of ARM's Instruction Set Architecture (ISA)
 designed for compactness and efficiency. The initial version, Thumb-1,
 consists primarily of 16-bit instructions, making it well-suited for
 embedded systems with critical memory and code density. Thumb-1 helps
@@ -66,7 +66,7 @@ instruction size.
 In 2003, ARM introduced Thumb-2, an enhancement that added 32-bit
 instructions to the Thumb instruction set. This extension allows for
 more complex operations while retaining the space-saving benefits of
-16-bit instructions. Thumb-2\'s mix of 16-bit and 32-bit instructions
+16-bit instructions. Thumb-2's mix of 16-bit and 32-bit instructions
 balances functionality and memory efficiency. While Thumb-1 is limited
 by its compact form factor, Thumb-2 offers greater flexibility and
 computational power.
@@ -75,7 +75,7 @@ ARM processors operate in two main states: ARM state and Thumb state. In
 the ARM state, the processor executes 32-bit instructions, while in the
 Thumb state, it processes the smaller, more compact Thumb instructions.
 
-### **Instruction Encoding: 16-bit vs 32-bit**
+### Instruction Encoding: 16-bit vs 32-bit
 
 The ARM Cortex-M0+ processor reads instructions in 16-bit segments and
 decodes them to determine their size and function. This decoding process
@@ -93,18 +93,18 @@ instruction sizes and their purposes.
 If bits \[15:11\] of the fetched 16-bit segment contain any of the
 following values, the instruction is part of a 32-bit Thumb instruction.
 
-- 0b11101
+-   0b11101
 
-- 0b11110
+-   0b11110
 
-- 0b11111
+-   0b11111
 
 These values signal that additional information follows in the next 16
 bits, forming a complete 32-bit instruction. The extended encoding
 allows more complex operations, such as branching, function calls, or
 system-level tasks like memory barriers. Despite the instructions being
 32-bit, they are typically stored at 2-byte (half-word) aligned memory
-addresses, maintaining compatibility with the processor\'s fetch
+addresses, maintaining compatibility with the processor's fetch
 mechanism.
 
 When a 32-bit instruction is identified, the processor fetches the first
@@ -122,7 +122,7 @@ such as arithmetic, data transfer, or basic control flow. Their smaller
 size contributes to higher code density, making them well-suited for
 memory-constrained embedded systems.
 
-### **Thumb Mode**
+### Thumb Mode
 
 ARM processors, including those in the Cortex-M family, can operate in
 two distinct states: ARM state (also called ARM mode) and Thumb state
@@ -138,10 +138,10 @@ when cleared (T=0), it operates in ARM mode.
 The Program Counter (PC) always points to an odd address in Thumb mode.
 This ensures that the fetched instruction is aligned with the Thumb
 instructions, which are stored in memory as 16-bit or 32-bit units. This
-mode\'s compact code representation improves code density and reduces
+mode's compact code representation improves code density and reduces
 memory usage, making it highly effective in embedded systems.
 
-### **ARM Cortex-M0+**
+### ARM Cortex-M0+
 
 The ARM Cortex-M0+ processor, based on the ARMv6-M architecture,
 operates entirely in Thumb mode. This means it exclusively uses Thumb
@@ -154,9 +154,9 @@ The exclusive use of Thumb instructions offers several benefits,
 including greater code density, reduced memory usage, and improved power
 efficiency. These features are crucial for embedded systems, where
 resources are often constrained. Additionally, the instruction set is
-optimized for the processor\'s limited resources by using fewer
-registers and focusing on operations essential for low-power,
-resource-efficient applications.
+optimized for the processor's limited resources by using fewer registers
+and focusing on operations essential for low-power, resource-efficient
+applications.
 
 By focusing on 16-bit Thumb instructions and occasionally using 32-bit
 instructions for more complex tasks, the Cortex-M0+ strikes an effective
@@ -168,117 +168,110 @@ The 16-bit Thumb instruction format, central to the Thumb-1 subset,
 achieves its compactness by carefully allocating bits to define the
 operation and its operands:
 
-- Category Encoding: The first few bits (typically bits \[15:12\])
-  determine the broad category of the instruction. These bits indicate
-  whether the instruction is a data-processing operation, a load/store
-  operation, a branch, or another type.
+-   Category Encoding: The first few bits (typically bits \[15:12\])
+    determine the broad category of the instruction. These bits indicate
+    whether the instruction is a data-processing operation, a load/store
+    operation, a branch, or another type.
 
-- Sub-opcode: Within a category, additional bits refine the operation
-  further. For example, in the data-processing category, sub-opcodes
-  distinguish between ADD, SUB, or MOV instructions.
+-   Sub-opcode: Within a category, additional bits refine the operation
+    further. For example, in the data-processing category, sub-opcodes
+    distinguish between ADD, SUB, or MOV instructions.
 
-- Operand Encoding: The remaining bits specify the operands---registers,
-  immediate values, or addresses. However, the limited number of bits
-  available for operands restricts the number of registers that can be
-  directly addressed or the size of immediate values that can be
-  encoded.
+-   Operand Encoding: The remaining bits specify the operands—registers,
+    immediate values, or addresses. However, the limited number of bits
+    available for operands restricts the number of registers that can be
+    directly addressed or the size of immediate values that can be
+    encoded.
 
 This structure divides 16-bit Thumb instructions into categories, as
 summarized below.
 
-+---------------+---------+--------------------------------------+
-| Category      | Primary | Description                          |
-|               | Opcode  |                                      |
-+===============+=========+======================================+
-| Shift, add,   | 00xxxx  | These instructions enable            |
-| subtract,     |         | fundamental operations like shifts,  |
-| move, and     |         | additions, subtractions, and         |
-| compare       |         | comparisons. They are often used for |
-|               |         | bit manipulation, simple             |
-|               |         | calculations, or quick condition     |
-|               |         | evaluations.                         |
-+---------------+---------+--------------------------------------+
-| Data          | 010000  | This category involves logic and     |
-| Processing    |         | arithmetic operations such as AND,   |
-|               |         | ORR, and XOR. These instructions     |
-|               |         | manipulate data at the register      |
-|               |         | level, supporting broader            |
-|               |         | computation needs.                   |
-+---------------+---------+--------------------------------------+
-| Special data  | 010001  | These instructions perform           |
-| instructions  |         | special-purpose operations, such as  |
-| and branch    |         | moving data between high registers   |
-|               |         | or exchanging execution states       |
-|               |         | between ARM and Thumb modes.         |
-+---------------+---------+--------------------------------------+
-| Load from     | 01001x  | This category provides mechanisms    |
-| Literal Pool  |         | for loading constant values from a   |
-|               |         | literal pool in memory, which        |
-|               |         | programs use to reduce hardcoding.   |
-+---------------+---------+--------------------------------------+
-| Load and      | 0101xx  | These instructions perform single    |
-| Store         |         | data transfers between registers and |
-|               | 011xxx  | memory. They are critical for        |
-|               |         | efficiently accessing or storing     |
-|               | 100xxx  | specific variables.                  |
-+---------------+---------+--------------------------------------+
-| Generate      | 10100x  | These instructions compute addresses |
-| PC-relative   |         | relative to the current Program      |
-| address       |         | Counter, enabling efficient access   |
-|               |         | to nearby constants or jump tables.  |
-+---------------+---------+--------------------------------------+
-| Generate      | 10101x  | These instructions simplify          |
-| SP-relative   |         | stack-based data access, which is    |
-| address       |         | essential for function calls and     |
-|               |         | local variable storage. They are     |
-|               |         | used to calculate addresses relative |
-|               |         | to the Stack Pointer.                |
-+---------------+---------+--------------------------------------+
-| Miscellaneous | 1011xx  | A diverse set of specialized         |
-|               |         | instructions, including processor    |
-| instructions  |         | control or stack manipulation        |
-|               |         | operations, that handle specific     |
-|               |         | tasks not covered by other           |
-|               |         | categories.                          |
-+---------------+---------+--------------------------------------+
-| Store         | 11000x  | Facilitates saving the state of      |
-| multiple      |         | multiple registers to memory in a    |
-| registers     |         | single instruction. This is          |
-|               |         | typically used during context saving |
-|               |         | in interrupts or subroutine calls.   |
-+---------------+---------+--------------------------------------+
-| Load multiple | 11001x  | These instructions complement the    |
-| registers     |         | store multiple register instructions |
-|               |         | by retrieving the state of multiple  |
-|               |         | registers from memory, which is used |
-|               |         | for restoring execution contexts.    |
-+---------------+---------+--------------------------------------+
-| Conditional   | 1101xx  | These instructions support branching |
-| branch /      |         | based on conditions (e.g., greater   |
-| Supervisor    |         | than, equal, etc.) and include       |
-| Call          |         | Supervisor Calls (SVC) for           |
-|               |         | system-level interactions.           |
-+---------------+---------+--------------------------------------+
-| Unconditional | 11100x  | These instructions jump directly to  |
-| Branch        |         | a specific address without           |
-|               |         | conditions, enabling non-linear      |
-|               |         | program flow, such as loops and      |
-|               |         | subroutine calls.                    |
-+---------------+---------+--------------------------------------+
++---------------+---------+--------------------------------------------+
+| Category      | Primary | Description                                |
+|               | Opcode  |                                            |
++===============+=========+============================================+
+| Shift, add,   | 00xxxx  | These instructions enable fundamental      |
+| subtract,     |         | operations like shifts, additions,         |
+| move, and     |         | subtractions, and comparisons. They are    |
+| compare       |         | often used for bit manipulation, simple    |
+|               |         | calculations, or quick condition           |
+|               |         | evaluations.                               |
++---------------+---------+--------------------------------------------+
+| Data          | 010000  | This category involves logic and           |
+| Processing    |         | arithmetic operations such as AND, ORR,    |
+|               |         | and XOR. These instructions manipulate     |
+|               |         | data at the register level, supporting     |
+|               |         | broader computation needs.                 |
++---------------+---------+--------------------------------------------+
+| Special data  | 010001  | These instructions perform special-purpose |
+| instructions  |         | operations, such as moving data between    |
+| and branch    |         | high registers or exchanging execution     |
+|               |         | states between ARM and Thumb modes.        |
++---------------+---------+--------------------------------------------+
+| Load from     | 01001x  | This category provides mechanisms for      |
+| Literal Pool  |         | loading constant values from a literal     |
+|               |         | pool in memory, which programs use to      |
+|               |         | reduce hardcoding.                         |
++---------------+---------+--------------------------------------------+
+| Load and      | 0101xx  | These instructions perform single data     |
+| Store         |         | transfers between registers and memory.    |
+|               | 011xxx  | They are critical for efficiently          |
+|               |         | accessing or storing specific variables.   |
+|               | 100xxx  |                                            |
++---------------+---------+--------------------------------------------+
+| Generate      | 10100x  | These instructions compute addresses       |
+| PC-relative   |         | relative to the current Program Counter,   |
+| address       |         | enabling efficient access to nearby        |
+|               |         | constants or jump tables.                  |
++---------------+---------+--------------------------------------------+
+| Generate      | 10101x  | These instructions simplify stack-based    |
+| SP-relative   |         | data access, which is essential for        |
+| address       |         | function calls and local variable storage. |
+|               |         | They are used to calculate addresses       |
+|               |         | relative to the Stack Pointer.             |
++---------------+---------+--------------------------------------------+
+| Miscellaneous | 1011xx  | A diverse set of specialized instructions, |
+|               |         | including processor control or stack       |
+| instructions  |         | manipulation operations, that handle       |
+|               |         | specific tasks not covered by other        |
+|               |         | categories.                                |
++---------------+---------+--------------------------------------------+
+| Store         | 11000x  | Facilitates saving the state of multiple   |
+| multiple      |         | registers to memory in a single            |
+| registers     |         | instruction. This is typically used during |
+|               |         | context saving in interrupts or subroutine |
+|               |         | calls.                                     |
++---------------+---------+--------------------------------------------+
+| Load multiple | 11001x  | These instructions complement the store    |
+| registers     |         | multiple register instructions by          |
+|               |         | retrieving the state of multiple registers |
+|               |         | from memory, which is used for restoring   |
+|               |         | execution contexts.                        |
++---------------+---------+--------------------------------------------+
+| Conditional   | 1101xx  | These instructions support branching based |
+| branch /      |         | on conditions (e.g., greater than, equal,  |
+| Supervisor    |         | etc.) and include Supervisor Calls (SVC)   |
+| Call          |         | for system-level interactions.             |
++---------------+---------+--------------------------------------------+
+| Unconditional | 11100x  | These instructions jump directly to a      |
+| Branch        |         | specific address without conditions,       |
+|               |         | enabling non-linear program flow, such as  |
+|               |         | loops and subroutine calls.                |
++---------------+---------+--------------------------------------------+
 
-: Table 12.1: 16-bit Thumb Instructions Categories
+Table 12.1: 16-bit Thumb Instructions Categories
 
 The remaining bits in each instruction determine specific operations,
 operands, and other parameters. While this encoding scheme maximizes
 code density and memory efficiency, it also imposes certain limitations.
 For example, many instructions are restricted to operating on the lower
-registers (R0--R7). These \"low registers\" are used for basic
-operations, such as arithmetic, data transfer, and function argument
-passing. This limitation arises from the 16-bit instruction format,
-which uses only three bits to encode register addresses.
+registers (R0–R7). These "low registers" are used for basic operations,
+such as arithmetic, data transfer, and function argument passing. This
+limitation arises from the 16-bit instruction format, which uses only
+three bits to encode register addresses.
 
 Some Thumb-1 instructions, however, can access the higher registers
-(R8--R15). These exceptions typically occur in memory access, branching,
+(R8–R15). These exceptions typically occur in memory access, branching,
 or stack operations. Despite these limitations, the compactness of
 Thumb-1 instructions makes them efficient for many embedded
 applications.
@@ -321,7 +314,7 @@ the function call.
 
 **Return Values**
 
-A function\'s return value is placed in R0. If the return value exceeds
+A function's return value is placed in R0. If the return value exceeds
 32 bits, additional registers (R1, etc.) or the stack may be used.
 
 **Stack Usage:**
@@ -335,7 +328,7 @@ function call.
 
 In computer science, function prologues and epilogues refer to the
 sequences of instructions at the beginning and end of a function,
-respectively. The prologue sets up the function's execution environment,
+respectively. The prologue sets up the function’s execution environment,
 ensuring it executes correctly. Conversely, the epilogue cleans up after
 the function runs, ensuring that control is properly returned to the
 caller function.
@@ -351,38 +344,33 @@ before the function returns.
 
 ## Sample Assembly Program Overview
 
-A processor\'s instruction set consists of instructions that the CPU can
+A processor's instruction set consists of instructions that the CPU can
 execute. This set is unique to each processor architecture. It includes
 basic operations such as arithmetic, data movement, logical operations,
 and control flow instructions. Understanding the instruction set of the
 ARM M0+ is crucial for writing efficient assembly programs, as it
 defines what the processor can do and how to control it.
 
-Let's look at the simple ARM Cortex-M0+ assembly program below that adds
+Let’s look at the simple ARM Cortex-M0+ assembly program below that adds
 two hexadecimal values (0x1A24 and 0x682B) and stores the result in a
 register R0.
 
+```gnuassembler
 @ sample assembly program that adds the two 16-bit hex numbers together
-
 @ and returns the result in register R0
-
 // This is also a comment line
+# But wait, this is also a comment line!
 
-\# But wait, this is also a comment line!
+.section .text          // Directive to store code in the text section
+.global _start          // Makes the _start label accessible from other files
 
-.section .text // Directive to store code in the text section
+_start:                 // creates a label so we can refer to it later
+    LDR R0, =0x1A24     // Load the immediate value 0x1A24 into register R0
+    LDR R1, =0x682B     // Load the immediate value 0x682B into register R1
+    ADD R0, R0, R1      // Add values in R0 and R1, store the result in R0
 
-.global \_start // Makes the \_start label accessible from other files
-
-\_start: // creates a label so we can refer to it later
-
-LDR R0, =0x1A24 // Load the immediate value 0x1A24 into register R0
-
-LDR R1, =0x682B // Load the immediate value 0x682B into register R1
-
-ADD R0, R0, R1 // Add values in R0 and R1, store the result in R0
-
-.end // Marks the end of the source file
+.end                    // Marks the end of the source file
+```
 
 Listing 12.1: Assembly Code to Add Two Hex Values
 
@@ -414,7 +402,7 @@ comments.
 
 Assembler directives are instructions to the assembler, not translated
 into machine code. They guide the assembler in processing the source
-code and help define the program\'s structure and organization.
+code and help define the program's structure and organization.
 
 Assembly directives are important for controlling how your program is
 assembled. Therefore, we will discuss the directives later in their own
@@ -436,7 +424,7 @@ Labels are case-sensitive and can be local or global when used with the
 global directive. Local labels are typically used within a single file,
 while global labels can be referenced from other files.
 
-In this program, \`start\` is a label that marks the program\'s entry
+In this program, \`start\` is a label that marks the program's entry
 point, where execution begins.
 
 **Opcode and Operands**
@@ -447,7 +435,7 @@ opcode and operands (if any) make up the instruction. For example, in
 the instruction \`LDR R0, =0x1A24\` above, the \`LDR\` is the opcode
 (load register), and \`R0\` and \`=0x1A24\` are the operands.
 
-The operands\' values can be specific in various notations, such as
+The operands' values can be specific in various notations, such as
 hexadecimal (prefixed with \`0x\`), binary (prefixed with \`0b\`), octal
 (prefixed with \`0\`), or decimal (no prefix).
 
@@ -456,7 +444,7 @@ hexadecimal (prefixed with \`0x\`), binary (prefixed with \`0b\`), octal
 Assembler directives are special instructions in assembly language that
 guide the assembler but do not generate machine code themselves. They
 are used to define and manage various aspects of the assembly process,
-such as organizing the program\'s structure, setting up memory layouts,
+such as organizing the program's structure, setting up memory layouts,
 and defining constants and symbols. These directives often start with a
 dot (.) in many assembly languages, including ARM assembly. This dot is
 a convention that helps distinguish directives from actual instructions,
@@ -475,25 +463,27 @@ Note that the dot prefix is omitted in the discussion below unless the
 directive is used in code, but directives are presented in uppercase for
 clarity.
 
-### **ORG**
+### ORG
 
 The ORG directive specifies the address where subsequent instructions or
 data should be placed in memory. It is used to set the starting address
 for a block of code or data. For example,
 
+```gnuassembler
 .ORG 0x1000
+```
 
 instructs the assembler to place the following code or data at memory
 address 0x1000.
 
-### **END**
+### END
 
 The END directive marks the conclusion of the assembly source file. It
 signals to the assembler that no more instructions or data follow this
 directive. This is essential for properly terminating the assembly
 process.
 
-### **EQU**
+### EQU
 
 The EQU directive defines a symbolic constant that can be used
 throughout the assembly code. This improves code readability and
@@ -501,31 +491,35 @@ maintainability by allowing meaningful names for constant values. The
 Assembler does a global substitution of a symbolic name with a value.
 For instance,
 
+```gnuassembler
 .EQU MAX_VALUE,0xFF
+```
 
 defines MAX_VALUE as 0xFF, and any instance of MAX_VALUE in the code
 will be replaced with 0xFF by the assembler
 
-### **GLOBALS**
+### GLOBALS
 
 The GLOBAL directive declares a symbol as global, making it accessible
 from other files or modules. This is particularly useful when accessing
 variables or labels across different source files. For example, if you
 want to access an assembly function from a C file, you will declare the
-function's label as GLOBAL in your assembly code.
+function’s label as GLOBAL in your assembly code.
 
 For instance,
 
-.GLOBAL my_adder
+```gnuassembler
+.GLOBAL  my_adder
+```
 
 With the GLOBAL directive, you could now call the assembly my_adder from
 a C program.
 
-### **SECTION**
+### SECTION
 
 The SECTION directive designates a specific block of code or data. This
 helps organize the code into logical segments and enables the linker to
-adjust or relocate the section's address. The section name follows the
+adjust or relocate the section’s address. The section name follows the
 SECTION directive, and while the prefix is optional, it is typically
 used to indicate the section type. Some common section names include:
 
@@ -535,7 +529,9 @@ The TEXT section specifies that the following section contains
 executable instructions. This section is typically placed in the ROM.
 For example, the statement
 
+```gnuassembler
 .SECTION .text
+```
 
 Tells the assembler that everything that follows should be placed with
 the .text section.
@@ -546,7 +542,9 @@ The DATA section specifies a section containing initialized data placed
 in RAM. This is where variables might be defined. For example, the
 statement
 
+```gnuassembler
 .SECTION .data
+```
 
 Tells the assembler that everything that follows should be placed with
 the .data section.
@@ -556,12 +554,14 @@ the .data section.
 The RODATA section specifies a section for read-only data, such as
 constants, placed in ROM. For example, the statement
 
+```gnuassembler
 .SECTION .rodata
+```
 
 Tells the assembler that everything that follows should be placed with
 the .rodata section.
 
-### **BYTE, SHORT, LONG**
+### BYTE, SHORT, LONG
 
 The BYTE, SHORT, and LONG directives reserve and initialize memory
 space. In the examples below, each directive also allows a label, which
@@ -573,7 +573,9 @@ program.
 The directive specifies that a single byte of memory should be reserved.
 For example, the statement
 
+```gnuassembler
 mask: .BYTE 0x78
+```
 
 This tells the assembler to reserve a byte of memory and initialize it
 to 0x78. If multiple bytes were to be defined, additional values could
@@ -584,7 +586,9 @@ be listed separated by commas.
 The directive specifies that space for a single 16-bit memory value
 should be reserved. For example, the statement
 
+```gnuassembler
 mask: .SHORT 0x5678
+```
 
 This tells the assembler to reserve a space for a 16-bit value and
 initialize it to 0x5678. If multiple bytes were to be defined,
@@ -595,32 +599,38 @@ additional values could be listed, separated by commas.
 The directive specifies that space for a single 32-bit memory should be
 reserved. For example, the statement
 
+```gnuassembler
 mask: .LONG 0x12345678
+```
 
 This tells the assembler to reserve a space for a 32-bit value and
 initialize it to 0x12345678. If multiple bytes were to be defined,
 additional values could be listed separated by commas.
 
-### **SPACE**
+### SPACE
 
 The SPACE directive reserves a specified number of bytes in memory. This
 is akin to defining a variable. The number following the SPACE directive
 indicates the number of bytes reserved in memory. For example, the
 statement
 
-buffer: .SPACE 4
+```gnuassembler
+buffer:      .SPACE    4
+```
 
 Tells the assembler to reserve 4 bytes of memory and record that address
 in the label buffer.
 
-### **ALIGN x**
+### ALIGN x
 
 The ALIGN directive ensures the next data or instruction is aligned at a
 specified boundary. The alignment value x must be a power of 2,
 indicating the number of bytes to which the data or instruction should
 be aligned. For example, the statement
 
-.ALIGN 2
+```gnuassembler
+.ALIGN    2
+```
 
 It tells the assembler to align the next location to a half-word
 boundary (2 bytes), skipping 0 to 3 bytes as necessary to achieve the
@@ -632,13 +642,13 @@ alignment.
 
 Addressing modes are techniques used by processors to determine the
 effective address where data or instructions are stored in memory. They
-define how an instruction\'s operand is specified and accessed. In
+define how an instruction's operand is specified and accessed. In
 assembly language, addressing modes are crucial because they directly
 determine how instructions access data, which in turn affects code
 efficiency and flexibility.
 
 The effective address is the actual memory address where the data is
-stored. It is computed based on the instruction\'s addressing mode. The
+stored. It is computed based on the instruction's addressing mode. The
 effective address tells the processor where to find or store the data it
 needs to work with. Understanding and choosing the appropriate
 addressing mode is key to writing efficient and effective assembly code.
@@ -646,11 +656,11 @@ addressing mode is key to writing efficient and effective assembly code.
 Different addressing modes offer varying levels of complexity. While
 additional addressing modes enable more sophisticated and flexible
 instructions, they also increase hardware complexity. This complexity
-can affect the processor\'s performance and design. The choice of
+can affect the processor's performance and design. The choice of
 addressing mode often involves a trade-off between the richness of
 instruction set capabilities and the simplicity of the hardware design.
 
-Before exploring the address modes, it\'s important to understand how
+Before exploring the address modes, it's important to understand how
 numerical values are represented in the ARM Cortex-M0+ assembly
 language. The assembly language uses various prefix notations to
 indicate the type or context of numerical values, particularly when
@@ -690,7 +700,7 @@ register R0. This is especially helpful when dealing with large
 constants or addresses that might not fit into the immediate field of
 instruction.
 
-### **Immediate Address Mode**
+### Immediate Address Mode
 
 Immediate Address Mode is one of the simplest addressing modes. The
 operand is a constant value directly specified within the instruction in
@@ -711,18 +721,19 @@ encoded directly in the instruction
 
 Below are a few examples:
 
-MOV R1, #30 // Load immediate decimal value 30 into R1
+```gnuassembler
+MOV R1, #30         // Load immediate decimal value 30 into R1
+MOV R0, #0x10     // Load the immediate hex value 0x10 into R0
+```
 
-MOV R0, #0x10 // Load the immediate hex value 0x10 into R0
-
-### **Registers Address Mode**
+### Registers Address Mode
 
 Register Address Mode is a straightforward addressing mode in which the
 operand is specified as a register rather than a memory location. In
-this mode, the data is held in one of the processor\'s registers, and
-the instruction operates directly on that register. Register Address
-Mode simplifies data access since registers are typically faster than
-memory locations.
+this mode, the data is held in one of the processor's registers, and the
+instruction operates directly on that register. Register Address Mode
+simplifies data access since registers are typically faster than memory
+locations.
 
 In ARM assembly language, Register Address Mode operands are specified
 by register names such as R0, R1, R2, etc. No additional symbols or
@@ -731,7 +742,7 @@ simplest and fastest methods for accessing data.
 
 Register Address Mode has the advantage of speed and simplicity.
 Accessing data from registers is generally faster than accessing data
-from memory because registers are part of the CPU\'s internal
+from memory because registers are part of the CPU's internal
 architecture. Instructions using registers are often simpler and more
 efficient, leading to more compact and faster code execution.
 
@@ -743,26 +754,27 @@ contents of registers
 
 Below are a few examples:
 
-MOV R0, R1 // Move value of R1 into R0
+```gnuassembler
+MOV     R0, R1          // Move value of R1 into R0
+ADD     R0, R0, R1         // R0 = R0 + R1
+```
 
-ADD R0, R0, R1 // R0 = R0 + R1
-
-### **Registers Indirect Address Mode**
+### Registers Indirect Address Mode
 
 The Register Indirect Address Mode is a versatile addressing mode in
 which the address of the operand is held in a register. Instead of
-specifying the operand\'s address directly in the instruction, this mode
+specifying the operand's address directly in the instruction, this mode
 uses a register to store the operandis address. To access the operand,
 the processor performs a sequence of operations:
 
-- ***Read the Instruction***: The CPU first reads the instruction to
-  identify which register contains the address (pointer register).
+-   ***Read the Instruction***: The CPU first reads the instruction to
+    identify which register contains the address (pointer register).
 
-- ***Read the Pointer Register***: The CPU then reads the value stored
-  in the pointer register to obtain the operand\'s effective address.
+-   ***Read the Pointer Register***: The CPU then reads the value stored
+    in the pointer register to obtain the operand's effective address.
 
-- ***Read Memory***: Finally, the CPU accesses the memory at the
-  obtained address to retrieve or store the operand.
+-   ***Read Memory***: Finally, the CPU accesses the memory at the
+    obtained address to retrieve or store the operand.
 
 The Register Indirect Address Mode is indicated by placing square
 brackets \[ \] around the register name in the instruction. This
@@ -773,20 +785,21 @@ Register Indirect Address Mode provides flexibility by allowing dynamic
 access to memory locations through a pointer register, which is
 particularly useful for accessing elements of data structures. However,
 it has some limitations, such as requiring multiple memory operations to
-access the operand---one to read the instruction, one to read the
-pointer register, and one to access the memory at the computed
-address---making it slightly more complex than direct addressing modes.
+access the operand—one to read the instruction, one to read the pointer
+register, and one to access the memory at the computed address—making it
+slightly more complex than direct addressing modes.
 
 Below are a few examples:
 
-LDR R0, \[R1\] // Load the value from the address in R1 into R0
+```gnuassembler
+LDR R0, [R1]         // Load the value from the address in R1 into R0
+STR R0, [R1]       // Store the value in R0 into the address in R1
+```
 
-STR R0, \[R1\] // Store the value in R0 into the address in R1
-
-### **Registers Indirect with Offset Address Mode**
+### Registers Indirect with Offset Address Mode
 
 Register Indirect with Offset Address Mode is an extension of Register
-Indirect Address Mode that allows the operand\'s effective address to be
+Indirect Address Mode that allows the operand's effective address to be
 computed by adding a constant literal offset to the address stored in a
 register. This mode combines the flexibility of register-based
 addressing with the ability to specify a fixed offset directly.
@@ -801,14 +814,15 @@ brackets \[ \], with the offset specified using the \# symbol.
 
 Register Indirect with Offset Address Mode as outlined below:
 
-- ***Read the Instruction***: The CPU reads the instruction to determine
-  the pointer register and the literal offset.
+-   ***Read the Instruction***: The CPU reads the instruction to
+    determine the pointer register and the literal offset.
 
-- ***Compute the Effective Address***: The effective address is
-  calculated by adding the offset to the value in the pointer register.
+-   ***Compute the Effective Address***: The effective address is
+    calculated by adding the offset to the value in the pointer
+    register.
 
-- ***Access Memory***: The CPU then accesses the memory at the computed
-  effective address to retrieve or store the operand.
+-   ***Access Memory***: The CPU then accesses the memory at the
+    computed effective address to retrieve or store the operand.
 
 This addressing mode is useful for accessing elements in arrays or
 structures by adding a fixed offset to a base address.
@@ -823,9 +837,11 @@ instruction format may limit the range of the offset.
 
 Below are a few examples:
 
-LDR R0, \[R1, #4\] // Load the value from the address (R1 + 4) into R0
+```gnuassembler
+LDR R0, [R1, #4] // Load the value from the address (R1 + 4) into R0
+```
 
-### **Registers Indirect with Pre-Indexing Address Mode**
+### Registers Indirect with Pre-Indexing Address Mode
 
 Register Indirect with Pre-Indexing Address Mode is an extension of
 Register Indirect Address Mode that not only accesses memory using a
@@ -834,7 +850,7 @@ with a new address computed by adding a literal offset. This mode is
 useful for scenarios where you want to access data at a specific offset
 and update the register to reflect the new address.
 
-In this mode, the operand\'s effective address is computed by adding a
+In this mode, the operand's effective address is computed by adding a
 constant offset to the value in the base register. After accessing the
 memory at the computed address, the base register is updated to hold the
 new address, including the offset.
@@ -844,18 +860,18 @@ this addressing mode, followed by an exclamation mark!
 
 Register Indirect with Offset Address Mode as outlined below:
 
-- ***Read the Instruction***: The CPU reads the instruction to determine
-  the base register and the literal offset.
+-   ***Read the Instruction***: The CPU reads the instruction to
+    determine the base register and the literal offset.
 
-- ***Compute the Effective Address***: The effective address is
-  calculated by adding the offset to the value in the base register.
+-   ***Compute the Effective Address***: The effective address is
+    calculated by adding the offset to the value in the base register.
 
-- ***Access Memory***: The CPU then accesses the memory at the computed
-  effective address to retrieve or store the operand.
+-   ***Access Memory***: The CPU then accesses the memory at the
+    computed effective address to retrieve or store the operand.
 
-- ***Update the Base Register***: After the memory access, the base
-  register is updated with the new address, the original base address
-  plus the offset.
+-   ***Update the Base Register***: After the memory access, the base
+    register is updated with the new address, the original base address
+    plus the offset.
 
 Register Indirect with Pre-Indexing Address Mode efficiently combines
 memory access and register updates in a single instruction, simplifying
@@ -867,11 +883,12 @@ restrict addressable ranges.
 
 Below are a few examples:
 
-LDR R0, \[R1, #4\]! // Load the value from address (R1 + 4) into R0
+```gnuassembler
+LDR R0, [R1, #4]!     // Load the value from address (R1 + 4) into R0
+                 // and update R1 to be (R1 + 4)
+```
 
-// and update R1 to be (R1 + 4)
-
-### **Registers Indirect with Post-Indexing Address Mode**
+### Registers Indirect with Post-Indexing Address Mode
 
 Register Indirect with Post-Indexing Address Mode is a powerful
 addressing mode used in assembly language that combines memory access
@@ -896,11 +913,12 @@ which may restrict the range of addressable locations.
 
 Below are a few examples:
 
-LDR R0, \[R1\], #4 // Load the value from address R1 into R0
+```gnuassembler
+LDR R0, [R1], #4         // Load the value from address R1 into R0
+                 // and then update R1 to R1 + 4
+```
 
-// and then update R1 to R1 + 4
-
-### **PC Relative Address Mode**
+### PC Relative Address Mode
 
 PC Relative Address Mode is a specialized addressing mode where the
 operand is accessed relative to the current program counter (PC) value,
@@ -914,31 +932,33 @@ In ARM assembly language, this mode is identified through branch
 instructions such as B, BL, BEQ, BNE, etc., or when using the PC as a
 base register for memory access. The offset specified in the instruction
 is relative to the PC, allowing operations to be performed based on the
-current code\'s position.
+current code's position.
 
 Below are a few examples:
 
-B label // Branch to the address stored in \'label\'
-
-BNE loop // Branch to \'loop\' if not equal
-
-LDR R0, \[PC, #8\] // Load data from address (PC + 8 bytes) into R0
+```gnuassembler
+B label         // Branch to the address stored in 'label'
+BNE loop         // Branch to 'loop' if not equal
+LDR R0, [PC, #8]     // Load data from address (PC + 8 bytes) into R0
+```
 
 When dealing with constants or immediate values that are too large to
-fit directly within an instruction\'s encoding fields, ARM assembly uses
+fit directly within an instruction's encoding fields, ARM assembly uses
 PC-Relative Address Mode via what is known as Literal Pool Addressing.
-The assembler generates a literal pool---a block of memory that holds
-these large constants---offset from the current PC.
+The assembler generates a literal pool—a block of memory that holds
+these large constants—offset from the current PC.
 
 Below is an example using the Literal Pool.
 
+```gnuassembler
 LDR R0, =0x1234 // Load the constant 0x1234 into R0
+```
 
 This instruction uses a pseudo-instruction where = indicates that the
 value 0x1234 will be handled via a literal pool. The assembler creates a
 literal pool with this constant and generates code to load the value
 from this pool into R0. The LDR instruction cannot directly encode the
-constant 0x1234 because of the instruction format\'s size limitations.
+constant 0x1234 because of the instruction format's size limitations.
 Instead, the assembler places the constant in a literal pool (using the
 WORD directive) relative to the current PC. The instruction then loads
 the value from this literal pool.
@@ -960,11 +980,11 @@ can affect code layout and complexity
 In this example, we will write an ARM Cortex-M0+ assembly function named
 add_16bit_numbers that performs the following tasks.
 
-- Accept two 16-bit hexadecimal numbers as input parameters.
+-   Accept two 16-bit hexadecimal numbers as input parameters.
 
-- Add the two numbers together.
+-   Add the two numbers together.
 
-- Return the sum of the two parameters.
+-   Return the sum of the two parameters.
 
 The next section presents the complete assembly implementation of the
 function for the ARM Cortex-M0+ processor. Each line of code is labeled
@@ -975,16 +995,14 @@ and explained in the walkthrough that follows
 Below is the complete ARM Cortex-M0+ assembly function that performs
 this operation, followed by a detailed explanation of each part.
 
-.thumb // \[1\] Generate Thumb instructions
+```gnuassembler
+.thumb                          // [1] Generate Thumb instructions
+.global add_16bit_numbers       // [2] Make function visible to other modules
 
-.global add_16bit_numbers // \[2\] Make function visible to other
-modules
-
-add_16bit_numbers: // \[3\] Function entry point
-
-ADDS R0, R0, R1 // \[4\] Add the two parameters
-
-BX LR // \[5\] Return to the calling function
+add_16bit_numbers:              // [3] Function entry point
+    ADDS R0, R0, R1             // [4] Add the two parameters
+    BX   LR                     // [5] Return to the calling function
+```
 
 Listing 12.2: Example of Assembly Code for Adder
 
@@ -992,21 +1010,22 @@ Listing 12.2: Example of Assembly Code for Adder
 
 **\[1\] Thumb Directive**
 
-The .thumb directive instructs the assembler to generate Thumb
+The `.thumb` directive instructs the assembler to generate Thumb
 instructions. The Cortex-M0+ processor executes Thumb instructions,
 which provide a compact instruction format that helps reduce program
 memory requirements.
 
 **\[2\] Global Directive**
 
-The .global add_16bit_numbers directive makes the function visible
+The `.global add_16bit_numbers` directive makes the function visible
 outside the current source file. This allows the function to be called
 from C programs or other assembly modules.
 
 **\[3\] Function Label**
 
-The label add_16bit_numbers: marks the starting address of the function.
-When the function is called, execution begins at this location.
+The label `add_16bit_numbers:` marks the starting address of the
+function. When the function is called, execution begins at this
+location.
 
 **\[4\] Add the Parameters**
 
@@ -1022,23 +1041,29 @@ parameters, they are held in registers R0 and R1, respectively.
 
 The instruction
 
+```gnuassembler
 ADDS r0, r0, r1
+```
 
 adds the value in R1 to the value in R0 and stores the result in R0.
 
 For example:
 
-R0 = 0x1234\
+```text
+R0 = 0x1234
 R1 = 0x5678
+```
 
 After execution:
 
+```text
 R0 = 0x68AC
+```
 
 Because R0 is also the designated return value register, the result is
 already in the correct location when the function completes.
 
-The S suffix indicates that the instruction updates the processor\'s
+The S suffix indicates that the instruction updates the processor's
 condition flags (Negative, Zero, Carry, and Overflow) in the Program
 Status Register (PSR). These flags are used later by conditional branch
 instructions such as BEQ and BNE.
@@ -1055,16 +1080,16 @@ the calling code with the result of the addition in r0.
 #### Overview of Requirements
 
 In this example, we will write an ARM Cortex-M0+ assembly function named
-set_bits that performs the following tasks.
+`set_bits` that performs the following tasks.
 
-- Accept a 32-bit register value as the first input parameter.
+-   Accept a 32-bit register value as the first input parameter.
 
-- Accept a 32-bit bit mask as the second input parameter.
+-   Accept a 32-bit bit mask as the second input parameter.
 
-- Set one or more bits in the register value using a bitwise OR
-  operation.
+-   Set one or more bits in the register value using a bitwise OR
+    operation.
 
-- Return the modified register value.
+-   Return the modified register value.
 
 The assembly implementation of the set_bits function is shown below.
 
@@ -1073,15 +1098,14 @@ The assembly implementation of the set_bits function is shown below.
 Below is the complete ARM Cortex-M0+ assembly function that performs
 this operation.
 
-.thumb // \[1\] Generate Thumb instructions
+```gnuassembler
+.thumb                          // [1] Generate Thumb instructions
+.global set_bits                // [2] Make function visible to other modules
 
-.global set_bits // \[2\] Make function visible to other modules
-
-set_bits: // \[3\] Function entry point
-
-ORRS R0, R0, R1 // \[4\] Set bits specified by the mask
-
-BX LR // \[5\] Return to the calling function
+set_bits:                       // [3] Function entry point
+    ORRS R0, R0, R1             // [4] Set bits specified by the mask
+    BX   LR                     // [5] Return to the calling function
+```
 
 Listing 12.3: Example of Assembly Code for Setting Bits
 
@@ -1089,21 +1113,21 @@ Listing 12.3: Example of Assembly Code for Setting Bits
 
 **\[1\] Thumb Directive**
 
-The .thumb directive instructs the assembler to generate Thumb
+The `.thumb` directive instructs the assembler to generate Thumb
 instructions. The Cortex-M0+ processor executes Thumb instructions,
 which provide a compact instruction format that helps reduce program
 memory requirements.
 
 **\[2\] Global Directive**
 
-The .global set_bits directive makes the function visible outside the
+The `.global set_bits` directive makes the function visible outside the
 current source file. This allows the function to be called from C
 programs or other assembly modules.
 
 **\[3\] Function Label**
 
-The label set_bits: marks the starting address of the function. When the
-function is called, execution begins at this location.
+The label `set_bits:` marks the starting address of the function. When
+the function is called, execution begins at this location.
 
 **\[4\] Set Bits Using a Mask**
 
@@ -1116,42 +1140,49 @@ R1.
 
 If the function is called as:
 
+```c
 set_bits(reg_value, mask);
+```
 
-then reg_value is passed in R0 and mask is passed in R1.
+then `reg_value` is passed in R0 and `mask` is passed in R1.
 
 The instruction
 
+```gnuassembler
 ORRS R0, R0, R1
+```
 
 performs a bitwise OR operation between the values in R0 and R1 and
 stores the result back into R0.
 
 For example:
 
-R0 = 0x00000005 // Register value
-
-R1 = 0x00000002 // Bit mask
+```text
+R0 = 0x00000005    // Register value
+R1 = 0x00000002    // Bit mask
+```
 
 The binary representation of these values is:
 
+```text
 R0 = 00000101
-
 R1 = 00000010
+```
 
 The ORR instruction performs the following operation:
 
-00000101
-
-\| 00000010
-
-\-\-\-\-\-\-\--
-
-00000111
+```text
+  00000101
+| 00000010
+  --------
+  00000111
+```
 
 After execution:
 
+```text
 R0 = 0x00000007
+```
 
 Any bit that is set to 1 in the mask will also be set to 1 in the
 result. Bits that are already set remain unchanged.
@@ -1180,15 +1211,15 @@ the calling code with the result in r0.
 In this example, we will write an ARM Cortex-M0+ assembly function named
 compare that performs the following tasks.
 
-- Accept two values: Value A in register R0, Value B in register R1
+-   Accept two values: Value A in register R0, Value B in register R1
 
-- Return TRUE (1) if Value A is greater than Value B; Return FALSE (0)
-  otherwise.
+-   Return TRUE (1) if Value A is greater than Value B; Return FALSE (0)
+    otherwise.
 
 This example introduces comparison instructions, conditional branching,
 and function return values.
 
-The assembly implementation of the preserve_register function is shown
+The assembly implementation of the `preserve_register` function is shown
 below.
 
 #### Assembly Code Listing
@@ -1196,28 +1227,22 @@ below.
 Below is the complete ARM Cortex-M0+ assembly function that performs
 this operation.
 
-.thumb // \[1\] Generate Thumb instructions
+```gnuassembler
+.thumb                          // [1] Generate Thumb instructions
+.global compare                 // [2] Make function visible to other modules
+.equ TRUE,  1                   // [3] Create symbolic constant for TRUE
+.equ FALSE, 0                   // [4] Create symbolic constant for FALSE
 
-.global compare // \[2\] Make function visible to other modules
+compare:                        // [5] Function entry point
+    CMP  R0, R1                 // [6] Compare A and B
+    BLE  not_greater            // [7] if A <= B then branch to label
+    MOVS R0, #TRUE              // [8] Move TRUE into return register
+    BX   LR                     // [9] Return to the calling function
 
-.equ TRUE, 1 // \[3\] Create symbolic constant for TRUE
-
-.equ FALSE, 0 // \[4\] Create symbolic constant for FALSE
-
-compare: // \[5\] Function entry point
-
-CMP R0, R1 // \[6\] Compare A and B
-
-BLE not_greater // \[7\] if A \<= B then branch to label\
-MOVS R0, #TRUE // \[8\] Move TRUE into return register
-
-BX LR // \[9\] Return to the calling function
-
-not_greater: // \[10\] Branch target
-
-MOVS R0, #FALSE // \[11\] Move FALSE into return register
-
-BX LR // \[12\] Return to the calling function
+not_greater:                    // [10] Branch target
+    MOVS R0, #FALSE             // [11] Move FALSE into return register
+    BX   LR                     // [12] Return to the calling function
+```
 
 Listing 12.4: Example of Assembly Code Using CMP
 
@@ -1319,4 +1344,3 @@ instruction BX LR returns control to the calling function.
 This example demonstrates how the CMP instruction sets condition flags
 in the PSR, how a conditional branch uses those flags to make a
 decision, and how symbolic constants improve code readability.
-

@@ -84,4 +84,3 @@ At their core, embedded systems integrate computer science and
 electrical engineering, where software and hardware merge into cohesive
 solutions. This fusion is what makes embedded programming both
 challenging and exciting.
-

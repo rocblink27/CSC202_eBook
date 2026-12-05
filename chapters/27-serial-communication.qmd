@@ -14,16 +14,18 @@ microcontroller pins.
 
 ## Parallel Communication Review
 
-Before diving into serial communication, it's helpful to revisit
+Before diving into serial communication, it’s helpful to revisit
 parallel communication.
 
-In parallel communication, let\'s assume we want to send 8 bits of data
+In parallel communication, let's assume we want to send 8 bits of data
 (1 byte) from one device to another. As shown in the figure below, we
 could have 8 data lines, a clock line, and a ground reference line.
 
-![: Illustration of Parallel
-Communication](conversion/media/media/image184.png){alt="A diagram of a diagram Description automatically generated"
-width="2.817143482064742in" height="2.0194805336832897in"}
+![A diagram of a diagram Description automatically
+generated](../media/image184.png){width="2.817143482064742in"
+height="2.0194805336832897in"}
+
+Figure .: Illustration of Parallel Communication
 
 In this method, each line carries 1 bit of data. For example, a data bit
 value of 1 could be represented by +3.3V on the corresponding line, and
@@ -45,21 +47,23 @@ transmitter and receiver synchronized.
 Parallel communication is great for transmitting large quantities of
 data over short distances at high speeds. However, as more bytes need to
 be transmitted simultaneously, more wires and pins are required,
-increasing the interface\'s cost. Issues such as synchronization and
+increasing the interface's cost. Issues such as synchronization and
 crosstalk become more pronounced at longer transmission distances,
 making this method impractical.
 
 To illustrate the synchronization problem, imagine a group driving from
 Rochester, NY, to Los Angeles, CA. If everyone starts simultaneously,
-they\'ll likely encounter different delays and won\'t arrive at the same
+they'll likely encounter different delays and won't arrive at the same
 time. This mirrors the issue in parallel communication, where data must
 arrive simultaneously for accurate interpretation. This analogy
 illustrates the synchronization problem. In parallel communication, the
 data must arrive simultaneously for correct interpretation.
 
-![: Illustration of a Serial
-Communication](conversion/media/media/image185.png){alt="A diagram of a data and ground Description automatically generated"
-width="2.961038932633421in" height="0.8341852580927384in"}
+![A diagram of a data and ground Description automatically
+generated](../media/image185.png){width="2.961038932633421in"
+height="0.8341852580927384in"}
+
+Figure .: Illustration of a Serial Communication
 
 Therefore, serial communication becomes advantageous as it requires
 fewer wires, reducing costs and complexity. Serial communication also
@@ -106,7 +110,7 @@ important to consider how data flows between devices in serial
 communication. Data flow can be categorized into simplex, half-duplex,
 and full-duplex.
 
-### **Simplex Communication**
+### Simplex Communication
 
 In simplex communication, data flows in only one direction. The
 transmitter receives no feedback, and the receiver cannot return data to
@@ -116,11 +120,13 @@ the receiver. There is no return communication from the receiver to the
 broadcaster. The figure below illustrates the flow of data in a simplex
 communication system.
 
-![: Illustration of a Simplex
-Communication](conversion/media/media/image186.png){alt="A diagram of data flow Description automatically generated"
-width="2.6233770778652667in" height="0.9610389326334208in"}
+![A diagram of data flow Description automatically
+generated](../media/image186.png){width="2.631858048993876in"
+height="0.9641458880139983in"}
 
-### **Half-Duplex Communication**
+Figure .: Illustration of a Simplex Communication
+
+### Half-Duplex Communication
 
 In half-duplex communication, data can flow in both directions but not
 simultaneously. Devices can alternate between sending and receiving
@@ -129,11 +135,13 @@ of half-duplex communication is a walkie-talkie. One person speaks while
 the other listens, but both can switch roles when needed. The figure
 below illustrates the data flow in simplex communication.
 
-![: Illustration of a Half-Duplex
-Communication](conversion/media/media/image187.png){alt="A close-up of a data flow Description automatically generated"
-width="2.6233770778652667in" height="0.9651224846894139in"}
+![A close-up of a data flow Description automatically
+generated](../media/image187.png){width="2.632633420822397in"
+height="0.9685279965004374in"}
 
-### **Full-Duplex Communication**
+Figure .: Illustration of a Half-Duplex Communication
+
+### Full-Duplex Communication
 
 In full-duplex communication, data flows in both directions
 simultaneously. This enables real-time, two-way communication, as seen
@@ -147,10 +155,10 @@ full-duplex communication, showing how data flows bidirectionally
 simultaneously.
 
 ![A close-up of arrows Description automatically
-generated](conversion/media/media/image188.png){width="2.5in"
-height="0.8195374015748031in"}
+generated](../media/image188.png){width="2.5085509623797027in"
+height="0.8223403324584427in"}
 
-: Illustration of a full-duplex Communication
+Figure .: Illustration of a full-duplex Communication
 
 ## Universal Asynchronous Receiver Transmitter (UART)
 
@@ -175,9 +183,11 @@ The STOP bit indicates the end of the frame and returns the data line to
 a high (IDLE) state. Sometimes, a UART is configured to add a second
 STOP bit to give the receiver time to prepare for the next frame.
 
-![: Illustration of a Serial Communication
-Frame](conversion/media/media/image189.png){alt="A black line with purple numbers Description automatically generated"
-width="5.503066491688539in" height="0.7042618110236221in"}
+![A black line with purple numbers Description automatically
+generated](../media/image189.png){width="5.503066491688539in"
+height="0.7042618110236221in"}
+
+Figure .: Illustration of a Serial Communication Frame
 
 To detect transmission errors, UART communication can include a parity
 bit between the data bits and the stop bit. The parity bit allows the
@@ -203,9 +213,11 @@ than high reliability.
 Below is an example of a UART frame showing the placement of the parity
 bit within the serial data stream.
 
-![: Illustration of a Serial Communication Frame with
-Parity](conversion/media/media/image190.png){alt="A black line with purple numbers Description automatically generated"
-width="5.404907042869641in" height="0.6697156605424321in"}
+![A black line with purple numbers Description automatically
+generated](../media/image190.png){width="5.404907042869641in"
+height="0.6697156605424321in"}
+
+Figure .: Illustration of a Serial Communication Frame with Parity
 
 The transmitter calculates even parity for the 8-bit sequence 0100_1010
 shown in the figure. Since this sequence contains three logic 1s, a
@@ -246,12 +258,15 @@ receiver input is interpreted as logic 1, often referred to as a MARK
 state. In comparison, a voltage above +3 V is interpreted as a logic 0,
 known as a SPACE state. The figure below illustrates this.
 
-![: Illustration Waveform of
-RS-232](conversion/media/media/image191.png){alt="A diagram of numbers and lines Description automatically generated with medium confidence"
-width="5.766871172353456in" height="2.1402646544181976in"}
+![A diagram of numbers and lines Description automatically generated
+with medium
+confidence](../media/image191.png){width="5.766871172353456in"
+height="2.1402646544181976in"}
+
+Figure .: Illustration Waveform of RS-232
 
 At first glance, the bits in the figure above might appear incorrect
-because it shows both voltages and corresponding logic levels. It's
+because it shows both voltages and corresponding logic levels. It’s
 crucial to understand that in the RS-232 standard, negative voltages
 represent the logical high state (MARK), while positive voltages
 represent the logical low state (SPACE). This distinction is essential
@@ -270,7 +285,7 @@ now focus on the specific features and functionalities of the UART
 module in the MSPM0G3507 microcontroller. The UART (Universal
 Asynchronous Receiver/Transmitter) in this microcontroller supports a
 range of configuration options essential for serial communication in
-embedded systems. This section will delve into the details of the UART's
+embedded systems. This section will delve into the details of the UART’s
 data frame structure, configuration options, and how to use the
 transmitter and receiver components effectively.
 
@@ -280,33 +295,35 @@ transmission with various configurations, including data bit length,
 parity options, and baud rate settings. Specifically, the MSPM0G3507
 UART supports:
 
-- Data Bits: Transmission of 5 to 8 data bits per frame.
+-   Data Bits: Transmission of 5 to 8 data bits per frame.
 
-- Parity Options: Configurable for even parity, odd parity, or no
-  parity.
+-   Parity Options: Configurable for even parity, odd parity, or no
+    parity.
 
-- Baud Rate Generation: Programmable baud rate generation with 16, 8, or
-  3 oversampling rates.
+-   Baud Rate Generation: Programmable baud rate generation with 16, 8,
+    or 3 oversampling rates.
 
-- FIFO Buffers: Separate 4-deep FIFOs for both transmit and receive
-  operations.
+-   FIFO Buffers: Separate 4-deep FIFOs for both transmit and receive
+    operations.
 
-### **Transmitter Operation**
+### Transmitter Operation
 
 Now, let us focus on the transmitter portion of the UART. The UART
 transmitter section of the MSPM0G3507 is responsible for sending data
 frames from the microcontroller to an external device. The transmitter
 includes several key components, as illustrated in the figure below.
 
-![: Illustration of UART Transmitter
-Section](conversion/media/media/image192.png){alt="A diagram of a shift register Description automatically generated"
-width="3.8895702099737535in" height="1.611104549431321in"}
+![A diagram of a shift register Description automatically
+generated](../media/image192.png){width="3.9225688976377953in"
+height="1.6247725284339458in"}
+
+Figure .: Illustration of UART Transmitter Section
 
 The main components of the UART transmitter are as follows:
 
 **Data Output Pin**
 
-This pin acts as the transmitter\'s direct link to external devices. It
+This pin acts as the transmitter's direct link to external devices. It
 sends each bit of data as a digital signal, representing the 0s and 1s
 in a sequence that forms the complete message. Each bit is transmitted
 serially, one at a time, to ensure proper data transmission.
@@ -317,7 +334,7 @@ The FIFO (First In, First Out) buffer is a temporary storage queue for
 outgoing data. It can hold up to four bytes, giving the CPU breathing
 room to prepare data without being overwhelmed by constant
 interruptions. This buffer increases the efficiency of the transmission
-process and reduces the CPU's interrupt load, resulting in smoother and
+process and reduces the CPU’s interrupt load, resulting in smoother and
 more reliable data handling. By allowing multiple bytes to be
 transmitted in a single operation, the FIFO helps minimize the overhead
 on the CPU, reducing the frequency of interrupts and the need for
@@ -325,11 +342,11 @@ frequent data handling.
 
 The TX FIFO buffer includes the following flags:
 
-- TXFF (Transmit FIFO Full): Indicates when the FIFO is full and cannot
-  accept more data.
+-   TXFF (Transmit FIFO Full): Indicates when the FIFO is full and
+    cannot accept more data.
 
-- TXFE (Transmit FIFO Empty): Indicates when the FIFO is empty and no
-  data is waiting to be transmitted
+-   TXFE (Transmit FIFO Empty): Indicates when the FIFO is empty and no
+    data is waiting to be transmitted
 
 **10-Bit Shift Register**
 
@@ -365,22 +382,25 @@ technique called oversampling. This ensures accurate and reliable data
 transmission and helps maintain the integrity of the data by allowing
 the UART to sample at intervals suited for proper timing.
 
-### **Receiver Operation**
+### Receiver Operation
 
 Now, let us focus on the receiver portion of the UART. The UART receiver
 section in the MSPM0G3507 is responsible for receiving data frames from
 the microcontroller to an external device. The receiver includes several
 key components, as illustrated in the figure below.
 
-![: Illustration of UART Receiver
-Section](conversion/media/media/image193.png){alt="A diagram of a computer hardware system Description automatically generated with medium confidence"
-width="3.9509208223972005in" height="2.038957786526684in"}
+![A diagram of a computer hardware system Description automatically
+generated with medium
+confidence](../media/image193.png){width="3.969568022747157in"
+height="2.048581583552056in"}
+
+Figure .: Illustration of UART Receiver Section
 
 The main components of the UART receiver are as follows:
 
 **Data Input Pin**
 
-The data input pin serves as the receiver\'s connection to external
+The data input pin serves as the receiver's connection to external
 devices. It captures each bit as a digital signal, translating them one
 by one into a sequence that completes the incoming message.
 
@@ -390,18 +410,18 @@ The FIFO (First In, First Out) buffer is a temporary holding area for
 received data that can store up to 4 bytes before they must be processed
 by software. This buffer helps ensure that the CPU is not overwhelmed by
 interrupts for each byte, allowing it to handle multiple bytes in a
-single operation. By storing data, the FIFO reduces the CPU\'s interrupt
+single operation. By storing data, the FIFO reduces the CPU's interrupt
 load, helping maintain smoother, more reliable data reception. This
 ensures that data is not lost, even when the software is busy with other
 tasks, and minimizes the need to process individual bytes frequently.
 
 The RX FIFO buffer includes the following flags:
 
-- RXFE (Receive FIFO Empty): Indicates when the FIFO is empty and there
-  is no data to be read.
+-   RXFE (Receive FIFO Empty): Indicates when the FIFO is empty and
+    there is no data to be read.
 
-- RXFF (Receive FIFO Full): Indicates when the FIFO is full and cannot
-  accept more data.
+-   RXFF (Receive FIFO Full): Indicates when the FIFO is full and cannot
+    accept more data.
 
 **10-Bit Shift Register**
 
@@ -426,7 +446,7 @@ they were transmitted: from the Least Significant Bit (LSB) to the Most
 Significant Bit (MSB). The receiver uses the same clock as the
 transmitter, enabling oversampling to enhance data reliability.
 
-Upon detecting the start bit\'s high-to-low transition, the UART waits
+Upon detecting the start bit's high-to-low transition, the UART waits
 for a short interval, determined by the oversampling rate, before
 sampling the incoming bits. This ensures accurate detection of each bit.
 
@@ -437,64 +457,62 @@ received data byte in the FIFO buffer. These status bits include:
 
 **Overrun Error (OE)**
 
-- This bit is set when data is lost because the FIFO is full. It occurs
-  if the software is too slow to process incoming data.
+-   This bit is set when data is lost because the FIFO is full. It
+    occurs if the software is too slow to process incoming data.
 
 **Break Error (BE)**
 
-- This bit is set when the input is held low for longer than a frame
-  duration, indicating an abnormal break condition.
+-   This bit is set when the input is held low for longer than a frame
+    duration, indicating an abnormal break condition.
 
 **Parity Error (PE)**
 
-- This bit is set when a parity error is detected, indicating that the
-  received data does not match the expected parity.
+-   This bit is set when a parity error is detected, indicating that the
+    received data does not match the expected parity.
 
 **Framing Error (FE)**
 
-- This bit is set when the stop bit is incorrect, typically due to a
-  baud rate mismatch or data corruption.
+-   This bit is set when the stop bit is incorrect, typically due to a
+    baud rate mismatch or data corruption.
 
 These status bits and the received data byte are stored in the FIFO
 buffer, allowing the software to read and process them as needed.
 
-Now that we've explored the various UART flags and their functions, it's
+Now that we’ve explored the various UART flags and their functions, it’s
 useful to have a quick reference guide to consolidate the information.
 The table below summarizes the key UART flags, including the shorthand
 names and full descriptions. This table can help you easily recall each
-flag's role when working with UART communication in your code,
+flag’s role when working with UART communication in your code,
 especially when debugging or configuring the UART settings.
 
-  --------------------------------------------------------------
-  Flag     Full Name     Description
-  -------- ------------- ---------------------------------------
-  TXFF     Transmit FIFO Indicates when the FIFO is full and
-           Full          cannot accept more data.
+  -----------------------------------------------------------------------
+  Flag       Full Name       Description
+  ---------- --------------- --------------------------------------------
+  TXFF       Transmit FIFO   Indicates when the FIFO is full and cannot
+             Full            accept more data.
 
-  TXFE     Transmit FIFO Indicates when the FIFO is empty and no
-           Empty         data is waiting to be transmitted.
+  TXFE       Transmit FIFO   Indicates when the FIFO is empty and no data
+             Empty           is waiting to be transmitted.
 
-  RXFF     Receive FIFO  Indicates when the FIFO is full and
-           Full          cannot accept more data.
+  RXFF       Receive FIFO    Indicates when the FIFO is full and cannot
+             Full            accept more data.
 
-  RXFE     Receive FIFO  Indicates when the FIFO is empty and no
-           Empty         data can be read.
+  RXFE       Receive FIFO    Indicates when the FIFO is empty and no data
+             Empty           can be read.
 
-  OE       Overrun Error Set when data is lost because the FIFO
-                         is full.
+  OE         Overrun Error   Set when data is lost because the FIFO is
+                             full.
 
-  BE       Break Error   Set when the input is held low for
-                         longer than expected, indicating an
-                         abnormal break condition.
+  BE         Break Error     Set when the input is held low for longer
+                             than expected, indicating an abnormal break
+                             condition.
 
-  PE       Parity Error  Set when there's a mismatch between the
-                         received data and expected parity.
+  PE         Parity Error    Set when there’s a mismatch between the
+                             received data and expected parity.
 
-  FE       Framing Error Set when the stop bit is missing or
-                         incorrect.
-  --------------------------------------------------------------
-
-  : : Summary of Serial Communication Flags
+  FE         Framing Error   Set when the stop bit is missing or
+                             incorrect.
+  -----------------------------------------------------------------------
 
 ## Exploring the CSC202 SDK
 
@@ -511,18 +529,18 @@ hardware registers.
 
 Below is a table of functions useful for working with output devices.
 
-  ----------------------------------------------------------------------
+  -----------------------------------------------------------------------
   Function Prototype         General Description Overview
-  -------------------------- -------------------------------------------
+  -------------------------- --------------------------------------------
   void UART_init(uint32_t    This function initializes and enables the
-  baud_rate)                 UART0 peripheral for serial communication
-                             at a specified baud rate, with 8-bit data,
-                             no parity, and 1 stop bit.
+  baud_rate)                 UART0 peripheral for serial communication at
+                             a specified baud rate, with 8-bit data, no
+                             parity, and 1 stop bit.
 
   char UART_in_char(void)    This function reads a single character from
                              the UART0 receiver. It waits until there is
-                             data available in the receiver FIFO (RXFE
-                             is clear) and then returns the received
+                             data available in the receiver FIFO (RXFE is
+                             clear) and then returns the received
                              character.
 
   void UART_out_char(char    This function transmits a single character
@@ -530,9 +548,9 @@ Below is a table of functions useful for working with output devices.
                              available in the transmitter FIFO (TXFF is
                              clear) and then writes the character to the
                              UART0 transmitter data register
-  ----------------------------------------------------------------------
+  -----------------------------------------------------------------------
 
-### **Overview of Key Functions**
+### Overview of Key Functions
 
 The SDK provides a set of basic functions for serial communication using
 UART0. These functions allow the microcontroller to transmit and receive
@@ -601,8 +619,7 @@ manage communication across multiple interfaces.
 The code for this is shown below.
 
 ![A screenshot of a computer program Description automatically
-generated](conversion/media/media/image194.png){width="4.615999562554681in"
-height="6.252935258092738in"}
+generated](../media/image194.png){width="4.618684383202099in"
+height="6.256571522309711in"}
 
 Listing 27.1: Code Example Demostrate LCD and UART
-

@@ -31,21 +31,21 @@ of their software projects.
 
 Git offers several benefits:
 
-- Distributed Nature: No single point of failure, as every developer has
-  a full copy of the repository.
+-   Distributed Nature: No single point of failure, as every developer
+    has a full copy of the repository.
 
-- Local and Remote Repositories: Work locally and push changes to a
-  remote server when ready.
+-   Local and Remote Repositories: Work locally and push changes to a
+    remote server when ready.
 
-- Easy Branching and Merging: Create and manage branches effortlessly,
-  making it easier to work on different features simultaneously.
+-   Easy Branching and Merging: Create and manage branches effortlessly,
+    making it easier to work on different features simultaneously.
 
-- Collaborative Workflows: Facilitate collaboration with team members
-  through branching, merging, and pull requests.
+-   Collaborative Workflows: Facilitate collaboration with team members
+    through branching, merging, and pull requests.
 
-Understanding Git\'s key concepts and terminology is essential for
+Understanding Git's key concepts and terminology is essential for
 effective use. These foundational terms will help you navigate and
-utilize Git\'s powerful version control and collaboration features.
+utilize Git's powerful version control and collaboration features.
 
 **Repository (Repo)**
 
@@ -98,9 +98,9 @@ built around Git that offers additional features such as project
 hosting, code review, issue tracking, and collaboration tools. Founded
 in 2008, GitHub has become one of the most popular platforms for hosting
 Git repositories and facilitating collaborative software development
-workflows. It\'s important to note that Git and GitHub are different.
-Git is a version control system, while GitHub is a service built on Git
-that provides additional functionality and collaboration features.
+workflows. It's important to note that Git and GitHub are different. Git
+is a version control system, while GitHub is a service built on Git that
+provides additional functionality and collaboration features.
 
 In this course, we will use the CCS Theia IDE, which supports
 configuration management directly from the IDE. Git is pre-installed on
@@ -123,97 +123,109 @@ Within CCS, ensure that you have the proper workspace folder opened.
 Then, go to **Source Control** in the Activity Bar. If no local
 repository has been initiated for the workspace, it will say **SOURCE
 CONTROL: NO REPOSITORY FOUND**. To initialize a Git repository, click
-the \"**+**\" button at the top right corner of the Source Control view,
+the "**+**" button at the top right corner of the Source Control view,
 as shown below.
 
-![: Initialize Local
-Repository](conversion/media/media/image215.png){alt="A screenshot of a computer Description automatically generated"
-width="2.8571423884514435in" height="1.5136056430446194in"}
+![A screenshot of a computer Description automatically
+generated](../media/image215.png){width="2.8571423884514435in"
+height="1.5136056430446194in"}
 
-When you initialize a repository in Git, it creates a new .git
+Figure .: Initialize Local Repository
+
+When you initialize a repository in Git, it creates a new `.git`
 subdirectory in your current working directory and establishes a default
-branch named \'master\'. Any files not explicitly instructed to be
-ignored by the .gitignore file are considered potential changes to be
-tracked.
+branch named 'master'. Any files not explicitly instructed to be ignored
+by the `.gitignore` file are considered potential changes to be tracked.
 
-The .gitignore file is crucial for managing which files and directories
-Git should ignore in your repository. Typically, you should only include
-source code files, configuration files, and other necessary files under
-version control. Files such as compiled binaries, generated files, and
-temporary files should be excluded from SCM. A typical file might
-include patterns to ignore:
+The `.gitignore `file is crucial for managing which files and
+directories Git should ignore in your repository. Typically, you should
+only include source code files, configuration files, and other necessary
+files under version control. Files such as compiled binaries, generated
+files, and temporary files should be excluded from SCM. A typical file
+might include patterns to ignore:
 
-- Compiled object files (\*.o, \*.obj)
+-   Compiled object files (\*.o, \*.obj)
 
-- Executable files (\*.exe, \*.out)
+-   Executable files (\*.exe, \*.out)
 
-- Temporary files (\*.tmp)
+-   Temporary files (\*.tmp)
 
-- Build directories (/build/, /bin/)
+-   Build directories (/build/, /bin/)
 
-- IDE-specific files and directories
+-   IDE-specific files and directories
 
 Once the local repository has been initialized, you will see both the
 changes you have made and those staged for commit in the Source Control
 view. The Source Control icon displays the number of changes in your
 repository. The files in the view may be marked with different icons:
 
-- A \'**U**\' icon signifies unstaged changes.
+-   A '**U**' icon signifies unstaged changes.
 
-- An \'**A**\' icon indicates files added to the repository.
+-   An '**A**' icon indicates files added to the repository.
 
-- An \'**M**\' icon represents modified files.
+-   An '**M**' icon represents modified files.
 
 This is further illustrated in the figure below.
 
-![: View of Potential files to Add to the
-Repository](conversion/media/media/image216.png){alt="A screenshot of a computer Description automatically generated"
-width="2.636363735783027in" height="2.3987193788276464in"}
+![A screenshot of a computer Description automatically
+generated](../media/image216.png){width="2.642836832895888in"
+height="2.4046084864391952in"}
+
+Figure .: View of Potential files to Add to the Repository
 
 You can stage or discard each file listed under the CHANGES individually
 or together. To stage all the files listed, click the respective icon in
 the CHANGE header as shown below.
 
-![: Add All Files to the
-Repository](conversion/media/media/image217.png){width="3.259740813648294in"
-height="0.4074671916010499in"}
+![](../media/image217.png){width="3.308973097112861in"
+height="0.41362095363079615in"}
+
+Figure .: Add All Files to the Repository
 
 To stage the files individually, click the respective icon in the file
 as shown below.
 
-![: Add individual files to the
-Repository](conversion/media/media/image218.png){alt="A screenshot of a computer Description automatically generated"
-width="3.1038965441819775in" height="0.8416786964129483in"}
+![A screenshot of a computer Description automatically
+generated](../media/image218.png){width="3.1038965441819775in"
+height="0.8416786964129483in"}
+
+Figure .: Add individual files to the Repository
 
 Once the files are staged, you can unstage them or commit them by
 entering a message describing the changes, then clicking the checkmark
 at the top of the **Source Control** view, as shown below.
 
-![: Commit
-Repository](conversion/media/media/image219.png){alt="A black and red box with white text Description automatically generated"
-width="2.4870122484689414in" height="0.8720702099737533in"}
+![A black and red box with white text Description automatically
+generated](../media/image219.png){width="2.4983464566929134in"
+height="0.8760444006999125in"}
+
+Figure .: Commit Repository
 
 At the bottom of the CCS Theia window, in the status bar, you will see
 the branch you are currently on. Clicking the branch indicator lets you
 create a new branch or check out the current one.
 
-![: Local Repository Branch Status
-Bar](conversion/media/media/image220.png){alt="A screen shot of a computer Description automatically generated"
-width="3.1038965441819775in" height="0.702665135608049in"}
+![A screen shot of a computer Description automatically
+generated](../media/image220.png){width="3.1038965441819775in"
+height="0.702665135608049in"}
+
+Figure .: Local Repository Branch Status Bar
 
 If you open a Git repository folder and begin making changes, functional
 annotations will be added to the gutter (next to the line number), as
 shown in the figure below.
 
-- A red triangle indicates where lines have been deleted
+-   A red triangle indicates where lines have been deleted
 
-- A green bar indicates newly added lines
+-   A green bar indicates newly added lines
 
-- A blue bar indicates modified lines
+-   A blue bar indicates modified lines
 
-![: Gutter
-Indicators](conversion/media/media/image221.png){alt="A screen shot of a computer Description automatically generated"
-width="3.3831167979002625in" height="1.732318460192476in"}
+![A screen shot of a computer Description automatically
+generated](../media/image221.png){width="3.3924136045494313in"
+height="1.73707895888014in"}
+
+Figure .: Gutter Indicators
 
 Any time a file changes, it reappears under **CHANGES** in Source
 Control. At that point, you can either accept or reject the change. If
@@ -231,19 +243,20 @@ avoid these issues.
 ## Creating a Repository on GitHub
 
 Before you can publish to GitHub, you must create a repository on
-GitHub. If you don't already have a GitHub account, go to
+GitHub. If you don’t already have a GitHub account, go to
 <https://github.com/> and sign up for a free account. The basic account
 is free and provides all the features you need for this course.
 
 Now that you have a GitHub account, log into GitHub and click the
 Repositories tab in the upper left corner of the screen.
 
-![: GitHub Repositories
-Tab](conversion/media/media/image222.png){width="4.136363735783027in"
+![](../media/image222.png){width="4.136363735783027in"
 height="0.4452821522309711in"}
 
+Figure .: GitHub Repositories Tab
+
 Click the green New button
-![](conversion/media/media/image223.png){width="0.9063768591426071in"
+![](../media/image223.png){width="0.9063768591426071in"
 height="0.34379811898512685in"}on the right.
 
 The Create a new repository dialog appears, where you can name the
@@ -251,9 +264,11 @@ repository and define how you want it to behave. For simplicity, we will
 assign the name csc202_workspace and set the repository to private, as
 shown below.
 
-![: Creating a New Repository on
-GitHub](conversion/media/media/image224.png){alt="A screenshot of a computer Description automatically generated"
-width="3.8046981627296588in" height="2.5194805336832897in"}
+![A screenshot of a computer Description automatically
+generated](../media/image224.png){width="3.8046981627296588in"
+height="2.5194805336832897in"}
+
+Figure .: Creating a New Repository on GitHub
 
 Once you have named and configured the repository, click **Create
 Repository** at the bottom of the dialog.
@@ -270,9 +285,9 @@ TERMINAL menu item.
 
 In the window, type the following commands below.
 
-git config \--global user.email \"enter_your_github_user_email\"
+git config --global user.email "enter_your_github_user_email"
 
-git config \--global user.name \" enter_your_user_name\"
+git config --global user.name " enter_your_user_name"
 
 The username is purely for commit history. You can put your real name, a
 nickname, or even a team name.
@@ -281,17 +296,17 @@ For the email, it is recommended that you use your GitHub email (or one
 registered with GitHub) so GitHub can associate commits with your
 account.
 
-Now let\'s connect to the remote GitHub repository. While you can name
-the remote repository almost anything, it\'s common practice in the Git
-community to use \"origin\" as the default name, especially when working
-with GitHub. Replace \"github_user_name\" with your GitHub username and
-\"csc202_workspace\" with the name of your repository.
+Now let's connect to the remote GitHub repository. While you can name
+the remote repository almost anything, it's common practice in the Git
+community to use "origin" as the default name, especially when working
+with GitHub. Replace "github_user_name" with your GitHub username and
+"csc202_workspace" with the name of your repository.
 
 git remote add origin
 [https://github.com/**enter_your_github_user_name**/csc202_workspace.git](https://github.com/enter_your_github_user_name/csc202_workspace.git)
 
 Finally, use the following command to push the local repository to the
-remote repository on GitHub. The -u or \--set-upstream flag tells Git to
+remote repository on GitHub. The -u or --set-upstream flag tells Git to
 remember this relationship, so you can use Git push without specifying
 the remote and branch names each time.
 
@@ -300,57 +315,64 @@ git push -u origin master
 A GitHub sign-in window may appear when you run the push command, as
 shown below.
 
-![: Sign-on Pop for
-GitHub](conversion/media/media/image225.png){alt="A screenshot of a computer Description automatically generated"
-width="2.0875153105861766in" height="1.7922080052493439in"}
+![A screenshot of a computer Description automatically
+generated](../media/image225.png){width="2.0875153105861766in"
+height="1.7922080052493439in"}
 
-Click \"Sign in with your Browser\". If you\'re already logged into
-GitHub, authentication will occur automatically; otherwise, enter your
-GitHub credentials.
+Figure .: Sign-on Pop for GitHub
 
-If successful, you\'ll see \"Authentication Succeeded\" in the browser
-and a message in the CSS terminal window confirming that the repository
-was published to GitHub. Additionally, the cloud icon in the status bar
-will be replaced with a sync icon, as shown below.
+Click "Sign in with your Browser". If you're already logged into GitHub,
+authentication will occur automatically; otherwise, enter your GitHub
+credentials.
 
-![: Synchronization Icon to Remote
-Repository](conversion/media/media/image226.png){width="1.0486111111111112in"
-height="0.31543635170603673in"}
+If successful, you'll see "Authentication Succeeded" in the browser and
+a message in the CSS terminal window confirming that the repository was
+published to GitHub. Additionally, the cloud icon in the status bar will
+be replaced with a sync icon, as shown below.
+
+![](../media/image226.png){width="1.0499311023622047in"
+height="0.31583333333333335in"}
+
+Figure .: Synchronization Icon to Remote Repository
 
 If the connection to GitHub fails, verify that your username and email
-address are set properly using the command git config \--global \--list.
+address are set properly using the command git config --global --list.
 In addition, verify the GitHub URL is correct by clicking on it and
 ensuring it takes you to your repository.
 
 Lastly, the operating system may not save your username and password
 credentials. You can work around this by creating a personal access
-token on GitHub. From your GitHub account, go to Settings 🡪 Developer
-Settings 🡪 Personal Access Token 🡪 Token (Classic) 🡪 Generate New Token.
-Enter a name for your token, such as csc202_lab, and then click
-**Generate token**. Once the token is generated, copy it. Now, open the
+token on GitHub. From your GitHub account, go to Settings Developer
+Settings Personal Access Token Token (Classic) Generate New Token. Enter
+a name for your token, such as csc202_lab, and then click **Generate
+token**. Once the token is generated, copy it. Now, open the
 **Credential Manager** in Windows and then select ***Windows
-Credentials***. If you don't see git:https://github.com listed, click
+Credentials***. If you don’t see `git:https://github.com` listed, click
 Add a generic credential and set the Internet address to
-git:https://github.com, enter your GitHub username, and set the password
-to your personal token. You should see a new or updated token when you
-are done, as shown below.
+`git:https://github.com`, enter your GitHub username, and set the
+password to your personal token. You should see a new or updated token
+when you are done, as shown below.
 
-![: Windows Credential
-Manager](conversion/media/media/image227.png){alt="A white rectangular object with a black border Description automatically generated with medium confidence"
-width="5.138888888888889in" height="0.5342814960629921in"}
+![A white rectangular object with a black border Description
+automatically generated with medium
+confidence](../media/image227.png){width="5.203125546806649in"
+height="0.5409601924759405in"}
+
+Figure .: Windows Credential Manager
 
 From this point on, the local repository and remote repository are
 connected. Click the sync icon to push the local changes to the remote
 repository. For example, the icon below shows there is one change in the
 local repository that needs to be pushed to the remote repository.
 
-![: Local and Remote Repository Need to be
-Synced](conversion/media/media/image228.png){width="1.375in"
-height="0.2275863954505687in"}
+![](../media/image228.png){width="1.3809197287839021in"
+height="0.22856627296587925in"}
+
+Figure .: Local and Remote Repository Need to be Synced
 
 ## Danger of Improper Synchronization 
 
-### **Key Configuration Files for CCS Theia Projects**
+### Key Configuration Files for CCS Theia Projects
 
 TI CCS Theia relies on several key configuration files to determine
 whether a folder is a valid CCS project. If any of these files are
@@ -384,33 +406,33 @@ If these files are missing, CCS Theia will fail to identify the folder
 as a valid CCS project. This could prevent you from opening or
 building/debugging the project.
 
-### **Be Rigorous About Syncing**
+### Be Rigorous About Syncing
 
-It\'s crucial to sync with GitHub frequently to prevent issues when
+It's crucial to sync with GitHub frequently to prevent issues when
 switching between computers or environments. The more often you sync,
-the more backups you create of your work, ensuring you don\'t lose any
+the more backups you create of your work, ensuring you don't lose any
 work.
 
 Before starting on a new computer, always sync with GitHub to ensure
-you\'re working with the latest version of the project.
+you're working with the latest version of the project.
 
 Before taking a break or finishing a session, sync your changes with
 GitHub. This ensures that your latest modifications are available, so if
 you switch to another machine, you can pick up right where you left off.
 
-By making syncing a regular habit, you\'ll minimize the risk of file
+By making syncing a regular habit, you'll minimize the risk of file
 conflicts, merge issues, and project recognition problems, ensuring
 smooth transitions between machines and environments.
 
-### **Never Use Clone**
+### Never Use Clone
 
-Once you've initially cloned the repository, never clone it again on a
+Once you’ve initially cloned the repository, never clone it again on a
 different machine or workspace. Cloning creates a separate, unlinked
 copy of the repository, which can lead to problems such as merge
 conflicts and out-of-sync files.
 
-Instead of cloning, use git pull to fetch the latest changes from GitHub
-and git push to upload your local changes.
+Instead of cloning, use `git pull` to fetch the latest changes from
+GitHub and `git push` to upload your local changes.
 
 Cloning again resets the connection to the original repository, which
 may cause problems when switching between machines. Using push and pull
@@ -419,4 +441,3 @@ ensures your local changes stay synchronized with GitHub.
 Following this workflow will keep your project and changes properly
 synchronized, reducing the risk of errors when switching machines or
 collaborating with others.
-

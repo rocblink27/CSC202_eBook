@@ -2,7 +2,7 @@
 
 ## Overview
 
-Imagine you're designing a traffic light controller for a busy
+Imagine you’re designing a traffic light controller for a busy
 intersection. The lights must cycle through red, green, and yellow,
 sometimes based on timing, sometimes in response to sensor input.
 
@@ -21,72 +21,66 @@ structure, clarity, and reliability. They make system behavior explicit,
 easy to reason about, and easy to debug. Instead of scattered
 conditional logic, we have a clean model that says:
 
-**"If the system is in State A and Event X happens, move to State B."**
+**“If the system is in State A and Event X happens, move to State B.”**
 
 This structure also makes your code modular and scalable. Each state and
 transition can be designed and tested in isolation. Adding new modes or
-refining behavior later is straightforward---you define new states and
+refining behavior later is straightforward—you define new states and
 transitions without rewriting the rest of the logic.
 
-In this section, we'll explore how to design and implement a state
+In this section, we’ll explore how to design and implement a state
 machine in C for a microcontroller-based system.
 
 ## Understanding States and Transitions
 
-When you're programming embedded systems, one of the biggest challenges
+When you’re programming embedded systems, one of the biggest challenges
 is managing what the system is doing right now and how it should respond
 to what happens next.
 
 Think about your own day for a moment. You go through a sequence of
-"states": sleeping, waking up, working, relaxing, and sleeping again.
-You don't randomly jump between them. You move from one state to the
+“states”: sleeping, waking up, working, relaxing, and sleeping again.
+You don’t randomly jump between them. You move from one state to the
 next when something happens. For example, your alarm goes off in the
-morning to wake up, the workday ends, or it's time for bed.
+morning to wake up, the workday ends, or it’s time for bed.
 
 A state machine in software works in the same way. The system exists in
 a single state at a time, and when an event occurs, it may transition to
-another state. That's one state, one event, one transition at a time.
+another state. That’s one state, one event, one transition at a time.
 But from this simple idea, we can build complex, reliable systems.
 
-Let's start with something simple and concrete. Imagine you're building
+Let’s start with something simple and concrete. Imagine you’re building
 a system to control an LED on your development board. The LED has three
 modes:
 
-- OFF --- the LED is turned off.
+-   OFF — the LED is turned off.
 
-- ON --- the LED stays lit continuously.
+-   ON — the LED stays lit continuously.
 
-- FLASHING --- the LED blinks on and off every 25 milliseconds.
+-   FLASHING — the LED blinks on and off every 25 milliseconds.
 
 You have a button on your board, and each time you press it, the system
 cycles to the next mode. So, the sequence looks like this: OFF → ON →
-FLASHING → OFF → ON → \...
+FLASHING → OFF → ON → ...
 
 At first glance, this design may seem easy enough. You might think of
 writing something like this:
 
+```c
 if (button_pressed)
-
 {
-
-if (led_is_off)
-
-turn_on_led();
-
-else if (led_is_on)
-
-start_blinking();
-
-else if (led_is_flashing)
-
-turn_off_led();
-
+    if (led_is_off)
+        turn_on_led();
+    else if (led_is_on)
+        start_blinking();
+    else if (led_is_flashing)
+        turn_off_led();
 }
+```
 
 This works fine when there are only three modes and one button. But as
 soon as the design grows to include more LEDs, buttons, and timing
-rules, this approach quickly becomes unmanageable. You'll end up with
-deeply nested if statements and duplicated logic that's hard to debug
+rules, this approach quickly becomes unmanageable. You’ll end up with
+deeply nested if statements and duplicated logic that’s hard to debug
 and easy to break.
 
 This is exactly the kind of problem that state machines were invented to
@@ -94,22 +88,22 @@ solve. Let
 
 ### What Is a State?
 
-A state describes the current operating mode of your system. It's a
-snapshot in time---what the system is doing right now.
+A state describes the current operating mode of your system. It’s a
+snapshot in time—what the system is doing right now.
 
 For our LED controller, the possible states are:
 
-- The LED is off
+-   The LED is off
 
-- The LED is on
+-   The LED is on
 
-- The LED is FLASHING
+-   The LED is FLASHING
 
-Each of these is a distinct behavior. When you're in the LED_FLASHING
-state, the LED isn't just "on" or "off". Instead, it's cycling
+Each of these is a distinct behavior. When you’re in the LED_FLASHING
+state, the LED isn’t just “on” or “off”. Instead, it’s cycling
 repeatedly over time. That difference is what makes it its own state.
 
-You can think of states as different "modes" of existing. The system is
+You can think of states as different “modes” of existing. The system is
 in only one state at a time, and that state determines which actions are
 happening.
 
@@ -117,47 +111,44 @@ happening.
 
 So how does the system know when to move from one state to another?
 
-That's where events come in. An event is something that happens that the
+That’s where events come in. An event is something that happens that the
 program needs to respond to. Events can come from many sources:
 
-- A button being pressed by the user
+-   A button being pressed by the user
 
-- A timer expiring
+-   A timer expiring
 
-- A sensor value changing
+-   A sensor value changing
 
-- A communication message received from another device
+-   A communication message received from another device
 
-- Or even an internal flag set by software
+-   Or even an internal flag set by software
 
 In our LED controller example, the event is simple: pressing the button.
 
-Each time the button is pressed, the system says, "***Given my current
-state, what should I do next?***"
+Each time the button is pressed, the system says, “***Given my current
+state, what should I do next?***”
 
 ### What Is a Transition?
 
-A transition is the bridge between one state and another. It's the rule
-that says, "If I'm in State A and Event X happens, go to State B."
+A transition is the bridge between one state and another. It’s the rule
+that says, “If I’m in State A and Event X happens, go to State B.”
 
-Let's write out the transitions for our LED example:
+Let’s write out the transitions for our LED example:
 
-  --------------------------------------------
-  Current State     Event       Next State
-  ----------------- ----------- --------------
-  LED_OFF           Button      LED_ON
-                    Press       
+  -----------------------------------------------------------------------
+  Current State                Event              Next State
+  ---------------------------- ------------------ -----------------------
+  LED_OFF                      Button Press       LED_ON
 
-  LED_ON            Button      LED_FLASHING
-                    Press       
+  LED_ON                       Button Press       LED_FLASHING
 
-  LED_FLASHING      Button      LED_OFF
-                    Press       
-  --------------------------------------------
+  LED_FLASHING                 Button Press       LED_OFF
+  -----------------------------------------------------------------------
 
-  : Table 18.1: LED Transitions
+Table 18.1: LED Transitions
 
-These three simple rules completely describe the system's behavior. In
+These three simple rules completely describe the system’s behavior. In
 addition, the LED only changes state when the button is pressed, and it
 cycles through the modes in order.
 
@@ -166,14 +157,14 @@ the LED stays right where it is. The system *waits* patiently for the
 next event.
 
 This event-driven behavior makes state machines a natural fit for
-embedded systems. Your microcontroller isn't wasting CPU time running
-loops that don't do anything. Instead, it's sitting in a defined state,
+embedded systems. Your microcontroller isn’t wasting CPU time running
+loops that don’t do anything. Instead, it’s sitting in a defined state,
 doing exactly what it should, until something meaningful happens.
 
 ### What About Actions?
 
-Knowing what state you're in is only half of the story. You also need to
-decide what actions occur when you're in that state, or when you move
+Knowing what state you’re in is only half of the story. You also need to
+decide what actions occur when you’re in that state, or when you move
 between states.
 
 Actions can happen in three different contexts:
@@ -185,7 +176,7 @@ Exit actions are things you do when you leave a state. In our example,
 exit actions occur when leaving LED_FLASHING, you might stop a blinking
 timer.
 
-Internal (state) actions are things you keep doing while you're in a
+Internal (state) actions are things you keep doing while you’re in a
 state. For example, while in LED_FLASHING, we must keep toggling the LED
 on and off every 25 ms.
 
@@ -198,19 +189,19 @@ LED_FLASHING, the LED stops being constantly on and starts blinking.
 Now that we understand all states, events, transitions, and actions, we
 can combine them into a model or sequence of steps.
 
-- The system starts in an initial state (say, LED_OFF).
+-   The system starts in an initial state (say, LED_OFF).
 
-- It performs an action belonging to that state (keep LED off).
+-   It performs an action belonging to that state (keep LED off).
 
-- It waits for an event (button press).
+-   It waits for an event (button press).
 
-- When the event occurs, it looks up the appropriate transition rule.
+-   When the event occurs, it looks up the appropriate transition rule.
 
-- It changes to the next state (e.g., LED_ON).
+-   It changes to the next state (e.g., LED_ON).
 
-- It performs the actions for the new state.
+-   It performs the actions for the new state.
 
-- Then it goes back to waiting for the next event.
+-   Then it goes back to waiting for the next event.
 
 This loop continues indefinitely until the program ends.
 
@@ -220,10 +211,10 @@ This loop continues indefinitely until the program ends.
 
 At this point, we have discussed states, events, and transitions. Our
 example of flashing the LED is simple, and you can likely see the design
-in your mind. However, before diving into code, it's worth slowing down
-and drawing a state diagram to show what\'s happening visually.
+in your mind. However, before diving into code, it’s worth slowing down
+and drawing a state diagram to show what's happening visually.
 
-If you've worked with flowcharts before, you're already halfway to
+If you’ve worked with flowcharts before, you’re already halfway to
 understanding state machines. In fact, a state diagram is just a
 specialized kind of flowchart. However, unlike a typical flowchart that
 moves continuously from one step to the next, a state machine moves only
@@ -231,7 +222,7 @@ when triggered. It is in a specific state and waits for an event (e.g.,
 a button press) to determine its next action.
 
 Some students find it easier to think in terms of flowcharts at first.
-Let's compare them so you know when to use which.
+Let’s compare them so you know when to use which.
 
   -----------------------------------------------------------------------
   Concept       Flowchart                        State Diagram
@@ -239,8 +230,8 @@ Let's compare them so you know when to use which.
   Purpose       Describes a sequence of          Describes modes of
                 operations                       behavior
 
-  Flow          Continuous---moves from one step Event-driven---stays in
-                to the next                      a state until triggered
+  Flow          Continuous—moves from one step   Event-driven—stays in a
+                to the next                      state until triggered
 
   Good for      Algorithms and calculations      Mode control and
                                                  reactive systems
@@ -250,7 +241,7 @@ Let's compare them so you know when to use which.
                                                  handling
   -----------------------------------------------------------------------
 
-  : Table 18.2: Comparison between Flowchart and State Diagram
+Table 18.2: Comparison between Flowchart and State Diagram
 
 ### LED Example
 
@@ -260,7 +251,7 @@ TBD
 
 ### Overview
 
-Before we dive deeper into coding our state machine, let's take a moment
+Before we dive deeper into coding our state machine, let’s take a moment
 to revisit a handy C feature: the enum, short for enumeration.
 
 An enum lets you define a set of named constants. Instead of using raw
@@ -269,18 +260,20 @@ makes your code easier to read, write, and debug.
 
 We know the system can be in one of three states:
 
-- LED is off
+-   LED is off
 
-- LED is on
+-   LED is on
 
-- LED is flashing
+-   LED is flashing
 
 We could represent those states in code using numbers:
 
-int state = 0; // 0 = off, 1 = on, 2 = flashing
+```c
+int state = 0;          // 0 = off, 1 = on, 2 = flashing
+```
 
-But that gets confusing very quickly. A few days later, you'll look at
-your code and think: "What does 2 mean again?"
+But that gets confusing very quickly. A few days later, you’ll look at
+your code and think: “What does 2 mean again?”
 
 Using raw numbers to represent meaningful concepts makes code hard to
 read and easy to break.
@@ -289,65 +282,63 @@ read and easy to break.
 
 An enumeration (enum) lets us define a list of related named constants.
 Instead of using numbers like 0, 1, and 2, we can give each one a
-descriptive name. Here's what that looks like:
+descriptive name. Here’s what that looks like:
 
-  typedef enum {
+```c
+  typedef enum {
+    LED_OFF,
+    LED_ON,
+    LED_FLASHING
+  } LED_state_t;
+```
 
-    LED_OFF,
-
-    LED_ON,
-
-    LED_FLASHING
-
-} LED_state_t;
-
-Since we used typedef with the enum, we've created a new data type
-called LED_state_t. It's like telling the compiler to create a variable
+Since we used typedef with the enum, we’ve created a new data type
+called LED_state_t. It’s like telling the compiler to create a variable
 that can only hold one of these values: LED_OFF, LED_ON, or
 LED_FLASHING.
 
 Behind the scenes, the compiler still stores these as integers,
-typically 0, 1, and 2, but you don't need to remember the numbers
+typically 0, 1, and 2, but you don’t need to remember the numbers
 anymore. You use the names, and your code becomes easier to read
 instantly.
 
-Once we've defined the ***enum***, we can create variables of that new
+Once we’ve defined the ***enum***, we can create variables of that new
 type, just like you would with any other data type.
 
+```c
 LED_state_t current_state = LED_OFF;
+```
 
 Now, current_state can hold one of our three meaningful values, and we
 can use it in comparisons or switch statements:
 
+```c
 if (current_state == LED_FLASHING)
-
 {
-
-    // blink the LED
-
+    // blink the LED
 }
+```
 
 Notice how much easier the code using the enum above is compared to the
 code below.
 
+```c
 if (current_state == 2)
-
 {
-
-    // blink the LED
-
+    // blink the LED
 }
+```
 
 ### Enum vs #define
 
 At this stage, many new programmers might wonder why we would not simply
 use \# define as shown below.
 
-#define LED_OFF       0
-
-#define LED_ON        1
-
-#define LED_FLASHING  2
+```c
+#define LED_OFF       0
+#define LED_ON        1
+#define LED_FLASHING  2
+```
 
 Well, the short answer is that you can use #define, and your code will
 work fine. However, using an enum offers several important advantages,
@@ -371,14 +362,14 @@ interpret than bare numbers.
 
 Adding new states is simple and less error-prone.
 
-For example, if you later add a new mode, say ***LED_DIM***, it's just
+For example, if you later add a new mode, say ***LED_DIM***, it’s just
 one line in your enum, and all your code stays automatically consistent.
 
 ## Flashing LED Application (C code)
 
-Now that we've explored what a state machine is and how to describe it
-conceptually, it's time to see one in action.\
-In this example, we'll implement the LED controller we've been building
+Now that we’ve explored what a state machine is and how to describe it
+conceptually, it’s time to see one in action.\
+In this example, we’ll implement the LED controller we’ve been building
 toward throughout the chapter.
 
 The program runs on the **MSP LaunchPad** board and controls a single
@@ -389,129 +380,102 @@ LED (LD0). Two pushbuttons are used:
 
 **PB1** stops the program and exits.
 
-The first step in creating the program is to define the state machine\'s
+The first step in creating the program is to define the state machine's
 states. In this simple traffic light simulation, the states are named
 GREEN, YELLOW, and RED, corresponding to the lights in the traffic light
 system.
 
-![: Using Enum to define
-States](conversion/media/media/image95.png){alt="A white background with black text Description automatically generated"
-width="2.9840004374453195in" height="1.006479658792651in"}
+![A white background with black text Description automatically
+generated](../media/image95.png){width="2.9887642169728785in"
+height="1.008086176727909in"}
+
+Figure .: Using Enum to define States
 
 The run_LED_fsm() function is the core of our state machine. It
 continuously monitors inputs, decides when to change states, and
 performs the actions associated with the current state.
 
+```c
 void run_LED_fsm(void)
-
 {
+  LED_state_t present_state = LED_OFF;
+  LED_state_t next_state = LED_OFF;
+  bool done = false;
 
-  LED_state_t present_state = LED_OFF;
+  while (!done)
+  {
+    // Check for exit button (PB1)
+    if (is_pb_down(PB1_IDX))
+    {
+      done = true;
+      msec_delay(DEBOUNCE_DELAY);
+      wait_for_user_pb_released(PB1_IDX);
+    }
 
-  LED_state_t next_state = LED_OFF;
+    // Check for mode button (PB2)
+    if (is_pb_down(PB2_IDX))
+    {
+      present_state = update_state(present_state);
+      msec_delay(DEBOUNCE_DELAY);
+      wait_for_user_pb_released(PB2_IDX);
+    }
 
-  bool done = false;
+    // Perform the action for the current state
+    switch (present_state)
+    {
+      case LED_OFF:
+        led_off(LED_BAR_LD0_IDX);
+        break;
 
-  while (!done)
+      case LED_ON:
+        led_on(LED_BAR_LD0_IDX);
+        break;
 
-  {
+      case LED_FLASHING:
+        led_on(LED_BAR_LD0_IDX);
+        msec_delay(LED_BLINK_ON_TIME);
+        led_off(LED_BAR_LD0_IDX);
+        msec_delay(LED_BLINK_OFF_TIME);
+        break;
 
-    // Check for exit button (PB1)
-
-    if (is_pb_down(PB1_IDX))
-
-    {
-
-      done = true;
-
-      msec_delay(DEBOUNCE_DELAY);
-
-      wait_for_user_pb_released(PB1_IDX);
-
-    }
-
-    // Check for mode button (PB2)
-
-    if (is_pb_down(PB2_IDX))
-
-    {
-
-      present_state = update_state(present_state);
-
-      msec_delay(DEBOUNCE_DELAY);
-
-      wait_for_user_pb_released(PB2_IDX);
-
-    }
-
-    // Perform the action for the current state
-
-    switch (present_state)
-
-    {
-
-      case LED_OFF:
-
-        led_off(LED_BAR_LD0_IDX);
-
-        break;
-
-      case LED_ON:
-
-        led_on(LED_BAR_LD0_IDX);
-
-        break;
-
-      case LED_FLASHING:
-
-        led_on(LED_BAR_LD0_IDX);
-
-        msec_delay(LED_BLINK_ON_TIME);
-
-        led_off(LED_BAR_LD0_IDX);
-
-        msec_delay(LED_BLINK_OFF_TIME);
-
-        break;
-
-      default:
-
-        led_off(LED_BAR_LD0_IDX);
-
-        break;
-
-    }
-
-  }
-
+      default:
+        led_off(LED_BAR_LD0_IDX);
+        break;
+    }
+  }
 }
+```
 
 Listing 18.1: Code Example for the run_LED_fsm() function
 
 ## Traffic Light Application (C code)
 
 To illustrate how a state machine can be implemented in C using an enum
-for the states, let\'s consider a simple example of a traffic light
+for the states, let's consider a simple example of a traffic light
 system. This system controls the traffic lights at an intersection,
 cycling through the states: Green, Yellow, and Red. The traffic light
 remains in each state for a predetermined period before transitioning to
 the next.
 
-The first step in creating the program is to define the state machine\'s
+The first step in creating the program is to define the state machine's
 states. In this simple traffic light simulation, the states are named
 GREEN, YELLOW, and RED, corresponding to the lights in the traffic light
 system.
 
-![Listing 18.2: Code Example for Using Enum to define
-States](conversion/media/media/image95.png){alt="A white background with black text Description automatically generated"
-width="2.9840004374453195in" height="1.006479658792651in"}
+![A white background with black text Description automatically
+generated](../media/image95.png){width="2.9887642169728785in"
+height="1.008086176727909in"}
 
-Next, we create a C structure to manage the state machine\'s current
+Listing 18.2: Code Example for Using Enum to define States
+
+Next, we create a C structure to manage the state machine's current
 state and the duration each state should be active, as shown below.
 
-![Listing 18.3: Code Example for Using Struct to Keep Track of
-System](conversion/media/media/image96.png){alt="A white background with black text Description automatically generated"
-width="4.594595363079615in" height="1.2486209536307962in"}
+![A white background with black text Description automatically
+generated](../media/image96.png){width="4.614273840769903in"
+height="1.2539687226596676in"}
+
+Listing 18.3: Code Example for Using Struct to Keep Track of System
 
 Since the program simulates the cycling of traffic lights, we use a
 simple time delay to represent the duration of each light. In a more
@@ -522,31 +486,40 @@ As the state machine cycles through each state, the program calls a
 function (see below) that performs the processing for that state. In
 this simple case that consists of
 
-- Print a message to the I/O terminal indicating the current light.
+-   Print a message to the I/O terminal indicating the current light.
 
-- Invoke a delay function to wait for the specified duration.
+-   Invoke a delay function to wait for the specified duration.
 
-- Transition to the next state.
+-   Transition to the next state.
 
-![Listing 18.4: Code Example for Function to Handle Green
-State](conversion/media/media/image97.png){alt="A white background with black text Description automatically generated"
-width="5.897064741907261in" height="1.0079997812773402in"}
+![A white background with black text Description automatically
+generated](../media/image97.png){width="5.9075349956255465in"
+height="1.0097900262467192in"}
 
-![Listing 18.5: Code Example for Function to Handle Yellow
-State](conversion/media/media/image98.png){alt="A white background with black text Description automatically generated"
-width="5.986165791776028in" height="0.9679997812773403in"}
+Listing 18.4: Code Example for Function to Handle Green State
 
-![Listing 18.6: Code Example for Function to Handle Red
-State](conversion/media/media/image99.png){alt="A white background with black text Description automatically generated"
-width="5.869366797900263in" height="0.92in"}
+![A white background with black text Description automatically
+generated](../media/image98.png){width="6.013661417322835in"
+height="0.9724464129483814in"}
+
+Listing 18.5: Code Example for Function to Handle Yellow State
+
+![A white background with black text Description automatically
+generated](../media/image99.png){width="5.877081146106737in"
+height="0.9212095363079615in"}
+
+Listing 18.6: Code Example for Function to Handle Red State
 
 The main part of the code initializes an instance of the
 traffic_light_system structure named traffic_light as shown below.
 
-![Listing 18.7: Code Example for Initialization of the
-traffic_light_system
-structure](conversion/media/media/image100.png){alt="A math formula with numbers and symbols Description automatically generated with medium confidence"
-width="3.4720002187226595in" height="1.0921314523184602in"}
+![A math formula with numbers and symbols Description automatically
+generated with medium
+confidence](../media/image100.png){width="3.4778291776028in"
+height="1.0939654418197726in"}
+
+Listing 18.7: Code Example for Initialization of the
+traffic_light_system structure
 
 We use designated initializers (with dot member names) to explicitly set
 each struct member. This approach clarifies the code by explicitly
@@ -559,10 +532,11 @@ maintenance when struct members are added or removed.
 Furthermore, the main function initializes the MSPM0G3507 clock system
 to run at 40 MHz, which is necessary for accurate time delays. The
 program then enters an infinite loop to continuously manage the traffic
-light system. A switch statement monitors the state machine\'s state to
+light system. A switch statement monitors the state machine's state to
 execute the appropriate actions for each state, as shown below.
 
-![Listing 18.8: Code Example for Clock Initialization and State
-Processing](conversion/media/media/image101.png){alt="A screenshot of a computer code Description automatically generated"
-width="3.04in" height="3.1365080927384077in"}
-
+![A screenshot of a computer code Description automatically
+generated](../media/image101.png){width="3.044711286089239in"
+height="3.1413681102362205in"}
+
+Listing 18.8: Code Example for Clock Initialization and State Processing

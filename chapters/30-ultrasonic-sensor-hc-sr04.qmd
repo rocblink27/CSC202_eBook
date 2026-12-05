@@ -12,7 +12,7 @@ cost-effective solution for non-contact sensing tasks.
 The HC-SR04 operates by utilizing ultrasonic sound waves, much like bats
 use echolocation to navigate and hunt, or modern cars use backup sensors
 to detect obstacles when reversing. Bats emit high-frequency sound waves
-and listen for the echoes that bounce back, determining an object's
+and listen for the echoes that bounce back, determining an object’s
 distance by measuring the time it takes for the echo to return.
 Similarly, the HC-SR04 uses an ultrasonic transmitter to emit sound
 waves and a receiver to detect the reflected waves, calculating the
@@ -28,7 +28,7 @@ an object.
 The HC-SR04 calculates distance by measuring the time interval between
 the transmitted and received pulses.
 
-### **Key Features and Advantages**
+### Key Features and Advantages
 
 **[Distance Measurement]{.underline}**
 
@@ -69,26 +69,28 @@ popularity in educational and practical applications.
 While there are variations of the SR04 Ultrasonic Ranging Module, most
 share common specifications:
 
-- Operating Voltage: Typically, 5V
+-   Operating Voltage: Typically, 5V
 
-- Typical Working Current: 10 mA - 20 mA
+-   Typical Working Current: 10 mA - 20 mA
 
-- Measurement Range: 2 cm to 400 cm (4 m)
+-   Measurement Range: 2 cm to 400 cm (4 m)
 
-- Measurement Accuracy: Typically, ±3 mm
+-   Measurement Accuracy: Typically, ±3 mm
 
 However, always check the datasheet from your ultrasonic module
-manufacturer for your device\'s technical specifications.
+manufacturer for your device's technical specifications.
 
 Despite minor differences among various versions of the SR04, the basic
 interface remains consistent. The HC-SR04 Ultrasonic Ranging Module uses
 four main pins for operation: VCC, Trig, Echo, and GND, as shown below.
 
-![: HC-SR04 Ultrasonic Sensor
-Module](conversion/media/media/image206.png){alt="A close-up of a blue circuit board Description automatically generated"
-width="1.8775951443569554in" height="1.0552154418197726in"}
+![A close-up of a blue circuit board Description automatically
+generated](../media/image206.png){width="1.8775951443569554in"
+height="1.0552154418197726in"}
 
-The pin serves a specific role in the module\'s operation and must be
+Figure .: HC-SR04 Ultrasonic Sensor Module
+
+The pin serves a specific role in the module's operation and must be
 carefully understood to ensure proper integration with microcontrollers
 such as the MSPM0G3507. The following table outlines the pin functions
 and considerations.
@@ -105,7 +107,7 @@ and considerations.
   TRIG   Trigger    This pin initiates a measurement by sending a high
          input      pulse for at least 10 microseconds. It accepts 3.3V
                     logic from most microcontrollers, including the
-                    MSPM0G3507, and safely triggers the sensor\'s
+                    MSPM0G3507, and safely triggers the sensor's
                     operation when high.
 
   ECHO   Echo       This pin outputs a pulse whose duration is
@@ -114,7 +116,7 @@ and considerations.
                     Since the MSPM0G3507 microcontroller does not support
                     5V input signals, use a level shifter or voltage
                     divider to step the 5V signal down to 3.3V for safe
-                    interfacing with the microcontroller\'s input pins.
+                    interfacing with the microcontroller's input pins.
 
   GND    Ground Pin This pin provides a common ground reference between
                     the ultrasonic module and the microcontroller.
@@ -123,16 +125,14 @@ and considerations.
                     communication.
   -----------------------------------------------------------------------
 
-  : : Pin Description for the HC-SR04
-
 HC-SR04 ultrasonic sensors typically operate at 5 VDC. However, many
 microcontrollers, such as the MSPM0G3507, cannot tolerate 5V logic on
 their input pins. As a result, a level shifter or voltage divider is
 needed to step the 5V signal down to 3.3V. When connecting the ECHO pin
-to a microcontroller, it\'s safest to use an oscilloscope to measure the
+to a microcontroller, it's safest to use an oscilloscope to measure the
 return signal before connecting it.
 
-The HC-SR04\'s VCC pin should ideally be connected to 5V for optimal
+The HC-SR04's VCC pin should ideally be connected to 5V for optimal
 range and accuracy. However, newer sensor versions have a wider input
 voltage range and can operate with controllers that use 3.3V logic.
 
@@ -146,9 +146,11 @@ ultrasonic wave reflection, measuring distance by emitting sound waves
 and analyzing the time it takes for them to reflect off an object, as
 shown below.
 
-![: Illustration of
-Operation](conversion/media/media/image207.png){alt="A diagram of a signal Description automatically generated"
-width="2.9693252405949258in" height="2.0521784776902887in"}
+![A diagram of a signal Description automatically
+generated](../media/image207.png){width="2.9693252405949258in"
+height="2.0521784776902887in"}
+
+Figure .: Illustration of Operation
 
 On the left, the module emits an ultrasonic pulse (shown in red), which
 travels toward the object on the right. The pulse hits the object and is
@@ -158,10 +160,10 @@ crucial for distance measurement.
 
 The timing of the SR04 waveforms is in the diagram below. ![A barcode
 and a label Description automatically
-generated](conversion/media/media/image208.png){width="7.0in"
+generated](../media/image208.png){width="7.0in"
 height="1.6993055555555556in"}
 
-: Illustration of SR04 Timing Waveform
+Figure .: Illustration of SR04 Timing Waveform
 
 The Trig pin must be asserted high for at least 10 microseconds to
 initiate a measurement. This causes the HC-SR04 sensor to send out a
@@ -173,9 +175,9 @@ to the time it takes for the ultrasonic wave to travel to and from the
 object. The distance to the object can be calculated by measuring the
 duration of this pulse.
 
-The module's operating range is typically 2 cm to 400 cm, with an
+The module’s operating range is typically 2 cm to 400 cm, with an
 accuracy of about ±3 mm. To calculate the distance, divide the Echo
-pulse duration by 2 to account for the ultrasonic pulse\'s round-trip
+pulse duration by 2 to account for the ultrasonic pulse's round-trip
 travel. The basic formula for calculating the distance is.
 
 $$Distance = \left( \frac{EchoPulse}{2} \right)*Speed\_ of\_ Sound$$
@@ -196,8 +198,8 @@ sensor operation is described in abstract terms and supported by
 flowcharts illustrating the core software logic.
 
 The focus here is on the polling-based approach, in which the
-microcontroller continuously checks the sensor\'s signal to determine
-the timing. This method is straightforward and effective for
+microcontroller continuously checks the sensor's signal to determine the
+timing. This method is straightforward and effective for
 introductory-level applications. In the next section, we will explore an
 alternative implementation using interrupts and explain how it modifies
 key parts of the process, particularly the way echo signals are received
@@ -229,9 +231,11 @@ Below is an illustration of the circuit showing the connections. Note
 that the figure below includes an optional voltage divider circuit to
 shift the 5V signal to 3.3V.
 
-![: Illustration of
-Connections](conversion/media/media/image209.png){alt="A diagram of a device AI-generated content may be incorrect."
-width="4.205643044619422in" height="3.0223884514435695in"}
+![A diagram of a device AI-generated content may be
+incorrect.](../media/image209.png){width="4.221969597550307in"
+height="3.034121828521435in"}
+
+Figure .: Illustration of Connections
 
 Once everything is set up, the sensor is ready to make measurements.
 
@@ -246,9 +250,11 @@ not critical as long as the high pulse lasts at least 10 microseconds.
 The flowchart below illustrates the steps involved in triggering the
 sensor.
 
-![: Triggering
-Sequence](conversion/media/media/image210.png){alt="A diagram of a process flow AI-generated content may be incorrect."
-width="2.0069444444444446in" height="3.0582010061242344in"}
+![A diagram of a process flow AI-generated content may be
+incorrect.](../media/image210.png){width="2.011396544181977in"
+height="3.0649846894138233in"}
+
+Figure .: Triggering Sequence
 
 After 10 microseconds, the Trig pin should be returned to a low state.
 The HC-SR04 module will now emit an ultrasonic wave from its
@@ -268,13 +274,14 @@ corresponds to the distance between the HC-SR04 and the object.
 
 The flowchart below illustrates the steps involved in monitoring the
 ECHO signal. Note that this is a blocking function that continuously
-polls the ECHO pin\'s status. First, it waits for the ECHO pin to go
-high (e.g., rising edge), then waits for it to go low (e.g., falling
-edge).
+polls the ECHO pin's status. First, it waits for the ECHO pin to go high
+(e.g., rising edge), then waits for it to go low (e.g., falling edge).
 
-![: Monitoring Echo
-Sequence](conversion/media/media/image211.png){alt="A diagram of a flowchart AI-generated content may be incorrect."
-width="6.270833333333333in" height="3.225622265966754in"}
+![A diagram of a flowchart AI-generated content may be
+incorrect.](../media/image211.png){width="6.2775896762904635in"
+height="3.2290977690288716in"}
+
+Figure .: Monitoring Echo Sequence
 
 To prevent the polling loop from hanging indefinitely, a timeout period
 is used. The timeout represents the worst-case duration we should wait
@@ -292,7 +299,7 @@ slight timing variances in measurement.
 When connecting the Echo pin of the SR04 Ultrasonic Ranging Module to
 the microcontroller, ensure the input can accurately measure the
 duration of the high pulse. At a minimum, the microcontroller can poll
-the pin\'s status to approximate the rising and falling edges. However,
+the pin's status to approximate the rising and falling edges. However,
 the precision of this approach depends heavily on the polling frequency,
 and lower frequencies can reduce accuracy.
 
@@ -335,9 +342,11 @@ robotic navigation or object detection.
 The flowchart below illustrates the high-level process for taking
 multiple measurements.
 
-![: High-Level
-Process](conversion/media/media/image212.png){alt="A diagram of a process AI-generated content may be incorrect."
-width="4.549401793525809in" height="3.4305555555555554in"}
+![A diagram of a process AI-generated content may be
+incorrect.](../media/image212.png){width="4.551899606299212in"
+height="3.432438757655293in"}
+
+Figure .: High-Level Process
 
 However, there are a couple of important considerations.
 
@@ -354,9 +363,9 @@ cause overlapping signals, corrupting measurement results.
 
 The second condition concerns handling timeouts. Sometimes, the ECHO pin
 may never go high, indicating that no object was detected within the
-module\'s range. A timeout must be implemented to prevent the system
-from hanging indefinitely in such scenarios. The timeout sets a maximum
-duration to wait for the ECHO signal\'s rising edge. If this duration
+module's range. A timeout must be implemented to prevent the system from
+hanging indefinitely in such scenarios. The timeout sets a maximum
+duration to wait for the ECHO signal's rising edge. If this duration
 elapses without detecting a rising edge, the system can conclude that no
 object was detected. It can then reset and safely send a new TRIG pulse.
 
@@ -381,7 +390,7 @@ the units cancel properly to yield the desired final distance.
 
 In the previous section, we used a polling method to monitor the ECHO
 pin of the HC-SR04 sensor. While functional, polling continuously checks
-the pin's state, which can lead to timing inaccuracies and inefficient
+the pin’s state, which can lead to timing inaccuracies and inefficient
 CPU usage.
 
 To improve accuracy and efficiency, the ECHO pin should be connected to
@@ -392,10 +401,10 @@ on rising and falling edges.
 Instead of continuously polling, the microcontroller responds
 immediately when the ECHO signal changes state:
 
-- On the rising edge, an interrupt records the start time of the echo
-  pulse.
+-   On the rising edge, an interrupt records the start time of the echo
+    pulse.
 
-- On the falling edge, another interrupt records the end time.
+-   On the falling edge, another interrupt records the end time.
 
 Depending on the microcontroller and software library used, it may be
 possible to assign dedicated Interrupt Service Routines (ISRs) to the
@@ -407,18 +416,21 @@ In cases where only a single ISR is used for both edges, the current
 state of the ECHO pin may need to be read inside the same ISR to
 determine which edge triggered the interrupt:
 
-- If the ECHO pin is high in the ISR, then you can assume a rising edge
-  has occurred, so record the start time.
+-   If the ECHO pin is high in the ISR, then you can assume a rising
+    edge has occurred, so record the start time.
 
-- If the ECHO pin is low in the ISR, then you can assume a falling edge
-  has occurred, so record the end time and calculate the pulse width.
+-   If the ECHO pin is low in the ISR, then you can assume a falling
+    edge has occurred, so record the end time and calculate the pulse
+    width.
 
 The flowchart below illustrates the logic for handling both edges using
 a shared interrupt function.
 
-![: Flowchart with Edge
-Detection](conversion/media/media/image213.png){alt="A flowchart of a flowchart AI-generated content may be incorrect."
-width="4.414525371828521in" height="3.65873031496063in"}
+![A flowchart of a flowchart AI-generated content may be
+incorrect.](../media/image213.png){width="4.424321959755031in"
+height="3.6668503937007872in"}
+
+Figure .: Flowchart with Edge Detection
 
 A flag is set after detecting the falling edge, indicating that the
 pulse-width measurement is complete and ready for further processing.
@@ -466,15 +478,15 @@ software delays.
 
 Using timer hardware provides:
 
-- Improved timing accuracy
+-   Improved timing accuracy
 
-- Reduced CPU overhead
+-   Reduced CPU overhead
 
-- More reliable measurements
+-   More reliable measurements
 
-- Better scalability for real-time systems
+-   Better scalability for real-time systems
 
-The next section reviews MSPM0G3507\'s timer features for implementing
+The next section reviews MSPM0G3507's timer features for implementing
 these functions.
 
 ## MSPM0G3507 Timer Review
@@ -485,11 +497,11 @@ sound pulses and measures how long it takes for the pulse to return
 after bouncing off an object. To interface with this sensor using the
 MSPM0G3507, we need two functions.
 
-- **Trigger Signal (TRG)**: A pin configured in output compare mode to
-  generate a precise trigger pulse.
+-   **Trigger Signal (TRG)**: A pin configured in output compare mode to
+    generate a precise trigger pulse.
 
-- **Echo Signal (ECHO):** A pin configured in input capture mode to
-  record the duration of the echo pulse.
+-   **Echo Signal (ECHO):** A pin configured in input capture mode to
+    record the duration of the echo pulse.
 
 The trigger pin (TRG) generates a pulse of a specific width (e.g., 10
 microseconds) to initiate the ultrasonic signal. This pulse tells the
@@ -557,19 +569,20 @@ is required.
 
 This design has two important implications:
 
-- Only the falling edge of the ECHO pulse must be captured.
+-   Only the falling edge of the ECHO pulse must be captured.
 
-- Because the timer is reset by the ECHO rising edge, we must prevent
-  the TRIG output from being generated a second time when the counter
-  returns to zero.
+-   Because the timer is reset by the ECHO rising edge, we must prevent
+    the TRIG output from being generated a second time when the counter
+    returns to zero.
 
 Below is a high-level timing diagram illustrating how the Timer module
 is used to both generate the TRIG pulse and measure the width of the
 ECHO pulse.
 
-![: Timer Counter Relationship with TRIG and ECHO
-Signals](conversion/media/media/image214.png){width="7.0in"
+![](../media/image214.png){width="7.0in"
 height="2.3180555555555555in"}
+
+Figure .: Timer Counter Relationship with TRIG and ECHO Signals
 
 As shown in the figure above, the timer serves two purposes during a
 measurement cycle. First, it generates the 10 µs TRIG pulse required to
@@ -617,47 +630,36 @@ up the Timer A0 module. Second, it configures the IOMUX so that the
 selected pins are connected to the timer channels used for the TRIG and
 ECHO signals, shown below.
 
+```c
 void timerA0_init(void)
-
 {
+  // Reset TIMA0
+  TIMA0->GPRCM.RSTCTL = (GPTIMER_RSTCTL_KEY_UNLOCK_W |
+                         GPTIMER_RSTCTL_RESETSTKYCLR_CLR |
+                         GPTIMER_RSTCTL_RESETASSERT_ASSERT);
 
-  // Reset TIMA0
+  // Enable power to TIMA0
+  TIMA0->GPRCM.PWREN = (GPTIMER_PWREN_KEY_UNLOCK_W |
+                        GPTIMER_PWREN_ENABLE_ENABLE);
 
-  TIMA0-\>GPRCM.RSTCTL = (GPTIMER_RSTCTL_KEY_UNLOCK_W \|
+  // add small delay to allow the module to power up
+  clock_delay(24);
 
-                         GPTIMER_RSTCTL_RESETSTKYCLR_CLR \|
+  // Set PA28 (LED0) for the TRIGGER using TIMA0_C3
+  IOMUX->SECCFG.PINCM[LED0_IOMUX] = IOMUX_PINCM3_PF_TIMA0_CCP3 |
+                                    IOMUX_PINCM_PC_CONNECTED;
 
-                         GPTIMER_RSTCTL_RESETASSERT_ASSERT);
+  // Set PB20 (LED2) for the ECHO using TIMA0_C2
+  IOMUX->SECCFG.PINCM[LED2_IOMUX] = IOMUX_PINCM48_PF_TIMA0_CCP2 |
+                                    IOMUX_PINCM_INENA_ENABLE |
+                                    IOMUX_PINCM_PC_CONNECTED;
 
-  // Enable power to TIMA0
-
-  TIMA0-\>GPRCM.PWREN = (GPTIMER_PWREN_KEY_UNLOCK_W \|
-
-                        GPTIMER_PWREN_ENABLE_ENABLE);
-
-  // add small delay to allow the module to power up
-
-  clock_delay(24);
-
-  // Set PA28 (LED0) for the TRIGGER using TIMA0_C3
-
-  IOMUX-\>SECCFG.PINCM\[LED0_IOMUX\] = IOMUX_PINCM3_PF_TIMA0_CCP3 \|
-
-                                    IOMUX_PINCM_PC_CONNECTED;
-
-  // Set PB20 (LED2) for the ECHO using TIMA0_C2
-
-  IOMUX-\>SECCFG.PINCM\[LED2_IOMUX\] = IOMUX_PINCM48_PF_TIMA0_CCP2 \|
-
-                                    IOMUX_PINCM_INENA_ENABLE \|
-
-                            IOMUX_PINCM_PC_CONNECTED;
-
-} /\* timerA0_init \*/
+} /* timerA0_init */
+```
 
 Listing 30.1: Code Example to Power/Enable Timer A0 and Set IOMUX
 
-Notice that timerA0_init() does not configure the timer\'s operating
+Notice that timerA0_init() does not configure the timer's operating
 mode, clock source, or capture/compare functionality. Its purpose is
 only to make the module available and connect the external pins to the
 timer channels. The detailed timer configuration is performed later by
@@ -673,11 +675,11 @@ it measures the returned echo signal.
 Before selecting the timer clock (TIMCLK), it is important to understand
 the two timing requirements of the HC-SR04 interface.
 
-- Generate a 10-microsecond pulse on the TRIG pin to trigger the HC-SR04
-  sensor.
+-   Generate a 10-microsecond pulse on the TRIG pin to trigger the
+    HC-SR04 sensor.
 
-- Measure the pulse width of the ECHO pin, which is the reflected signal
-  from the sensor.
+-   Measure the pulse width of the ECHO pin, which is the reflected
+    signal from the sensor.
 
 These two requirements directly determine the required timer frequency
 and operating mode.
@@ -694,8 +696,7 @@ will be passed into the function as described below.
 
 **[load_value]{.underline}**
 
-This is a 32-bit value that specifies the timer\'s maximum counter
-value.
+This is a 32-bit value that specifies the timer's maximum counter value.
 
 It determines the total measurement window before the timer stops in
 one-shot mode.
@@ -709,9 +710,9 @@ This value determines the width of the trigger pulse (in timer ticks)
 
 Together, these parameters control:
 
-- The duration of the measurement cycle (i.e., the time-out period)
+-   The duration of the measurement cycle (i.e., the time-out period)
 
-- The width of the ultrasonic trigger pulse
+-   The width of the ultrasonic trigger pulse
 
 Therefore, the code below is encapsulated in the timerA0_config function
 that has the following prototype:
@@ -735,139 +736,98 @@ The timer configuration can be understood in four logical parts:
 The complete configuration of Timer A0 is shown in the listing below.
 However, each part is discussed in the subsections that follow.
 
+```c
 void timerA0_config(uint32_t load_value, uint32_t compare_value)
-
 {
+  // ---------- CLOCK CONFIGURATION ----------
+  // Select the clock source
+  TIMA0->CLKSEL = (GPTIMER_CLKSEL_BUSCLK_SEL_ENABLE |
+                   GPTIMER_CLKSEL_MFCLK_SEL_DISABLE |
+                   GPTIMER_CLKSEL_LFCLK_SEL_DISABLE);
 
-  // \-\-\-\-\-\-\-\-\-- CLOCK CONFIGURATION \-\-\-\-\-\-\-\-\--
+  // Set the clock divider and scaler
+  TIMA0->CLKDIV = TIMER_DIVIDE_BY;
+  TIMA0->COMMONREGS.CPS = GPTIMER_CPS_PCNT_MASK & TIMER_CPS_PCNT;
 
-  // Select the clock source
+  // Enable the timer module clock
+  TIMA0->COMMONREGS.CCLKCTL = GPTIMER_CCLKCTL_CLKEN_ENABLED;
 
-  TIMA0-\>CLKSEL = (GPTIMER_CLKSEL_BUSCLK_SEL_ENABLE \|
 
-                   GPTIMER_CLKSEL_MFCLK_SEL_DISABLE \|  
+  // ---------- TIMER OPERATING MODE ----------
 
-                   GPTIMER_CLKSEL_LFCLK_SEL_DISABLE);
+  // Set timer to start at 0, count up, and stop
+  TIMA0->COUNTERREGS.CTRCTL = GPTIMER_CTRCTL_CVAE_ZEROVAL |
+                              GPTIMER_CTRCTL_CZC_CCCTL2_ZCOND |
+                              GPTIMER_CTRCTL_REPEAT_REPEAT_0 |
+                              GPTIMER_CTRCTL_CM_UP;
 
-  // Set the clock divider and scaler
+  // Set timer reload value
+  TIMA0->COUNTERREGS.LOAD = GPTIMER_LOAD_LD_MASK & (load_value - 1);
 
-  TIMA0-\>CLKDIV = TIMER_DIVIDE_BY;
+  // Set timer compare value
+  TIMA0->COUNTERREGS.CC_23[1] = GPTIMER_CC_23_CCVAL_MASK & compare_value;
 
-  TIMA0-\>COMMONREGS.CPS = GPTIMER_CPS_PCNT_MASK & TIMER_CPS_PCNT;
+  // ---------- CHANNEL CONFIGURATION (TRIG and ECHO) ----------
 
-  // Enable the timer module clock
+  // Config C2 as input (Echo); C3 as output (Trig)
+  TIMA0->COMMONREGS.CCPD =(GPTIMER_CCPD_C0CCP3_OUTPUT |
+                  GPTIMER_CCPD_C0CCP2_INPUT | GPTIMER_CCPD_C0CCP1_INPUT |
+                  GPTIMER_CCPD_C0CCP0_INPUT);
 
-  TIMA0-\>COMMONREGS.CCLKCTL = GPTIMER_CCLKCTL_CLKEN_ENABLED;
+  // Disable all timer interrupts
+  TIMA0->CPU_INT.IMASK = 0x00000000;
 
-  // \-\-\-\-\-\-\-\-\-- TIMER OPERATING MODE \-\-\-\-\-\-\-\-\--
 
-// Set timer to start at 0, count up, and stop
+  // ---------- OUTPUT COMPARE BEHAVIOR (TRIG) ----------
 
-  TIMA0-\>COUNTERREGS.CTRCTL = GPTIMER_CTRCTL_CVAE_ZEROVAL \|
+  // Configures action for C3 (TRIG): High on Zero and Low on compare
+  TIMA0->COUNTERREGS.CCACT_23[1] = (GPTIMER_CCACT_23_FENACT_DISABLED |
+        GPTIMER_CCACT_23_CC2UACT_DISABLED | GPTIMER_CCACT_23_CC2DACT_DISABLED |
+        GPTIMER_CCACT_23_CUACT_CCP_LOW | GPTIMER_CCACT_23_CDACT_DISABLED |
+        GPTIMER_CCACT_23_LACT_DISABLED | GPTIMER_CCACT_23_ZACT_CCP_HIGH);
 
-                  GPTIMER_CTRCTL_CZC_CCCTL2_ZCOND \|
+  // Set output control for C3 (TRIG) to start initially low
+  TIMA0->COUNTERREGS.OCTL_23[1] = (GPTIMER_OCTL_23_CCPIV_LOW |
+                GPTIMER_OCTL_23_CCPOINV_NOINV | GPTIMER_OCTL_23_CCPO_FUNCVAL);
 
-                  GPTIMER_CTRCTL_REPEAT_REPEAT_0 \|
 
-GPTIMER_CTRCTL_CM_UP;
+  // ---------- INPUT CAPTURE BEHAVIOR (ECHO) ----------
 
-  // Set timer reload value
+  // Configure C2 (ECHO) to generate zero condition on the rising edge and
+  // capture condition falling edge
+  TIMA0->COUNTERREGS.CCCTL_23[0] = GPTIMER_CCCTL_23_COC_CAPTURE |
+                                   GPTIMER_CCCTL_23_CCUPD_IMMEDIATELY |
+                                   GPTIMER_CCCTL_23_ZCOND_CC_TRIG_RISE |
+                                   GPTIMER_CCCTL_23_CCOND_CC_TRIG_FALL;
 
-TIMA0-\>COUNTERREGS.LOAD = GPTIMER_LOAD_LD_MASK & (load_value - 1);
+  // Configure C3 (TRIG) to update the capture/compare register immediately
+  TIMA0->COUNTERREGS.CCCTL_23[1] = GPTIMER_CCCTL_23_COC_COMPARE |
+                                   GPTIMER_CCCTL_23_CCUPD_IMMEDIATELY;
 
-  // Set timer compare value
-
-  TIMA0-\>COUNTERREGS.CC_23\[1\] = GPTIMER_CC_23_CCVAL_MASK &
-compare_value;
-
-  // \-\-\-\-\-\-\-\-\-- CHANNEL CONFIGURATION (TRIG and ECHO)
-\-\-\-\-\-\-\-\-\--
-
-  // Config C2 as input (Echo); C3 as output (Trig)
-
-  TIMA0-\>COMMONREGS.CCPD =(GPTIMER_CCPD_C0CCP3_OUTPUT \|
-
-                  GPTIMER_CCPD_C0CCP2_INPUT \| GPTIMER_CCPD_C0CCP1_INPUT
-\|
-
-                  GPTIMER_CCPD_C0CCP0_INPUT);
-
-         
-
-  // Disable all timer interrupts
-
-  TIMA0-\>CPU_INT.IMASK = 0x00000000;
-
-  // \-\-\-\-\-\-\-\-\-- OUTPUT COMPARE BEHAVIOR (TRIG)
-\-\-\-\-\-\-\-\-\--
-
-  // Configures action for C3 (TRIG): High on Zero and Low on compare
-
-  TIMA0-\>COUNTERREGS.CCACT_23\[1\] = (GPTIMER_CCACT_23_FENACT_DISABLED
-\|
-
-        GPTIMER_CCACT_23_CC2UACT_DISABLED \|
-GPTIMER_CCACT_23_CC2DACT_DISABLED \|
-
-        GPTIMER_CCACT_23_CUACT_CCP_LOW \|
-GPTIMER_CCACT_23_CDACT_DISABLED \|
-
-        GPTIMER_CCACT_23_LACT_DISABLED \|
-GPTIMER_CCACT_23_ZACT_CCP_HIGH);
-
-  // Set output control for C3 (TRIG) to start initially low
-
-  TIMA0-\>COUNTERREGS.OCTL_23\[1\] = (GPTIMER_OCTL_23_CCPIV_LOW \|
-
-                GPTIMER_OCTL_23_CCPOINV_NOINV \|
-GPTIMER_OCTL_23_CCPO_FUNCVAL);
-
-  // \-\-\-\-\-\-\-\-\-- INPUT CAPTURE BEHAVIOR (ECHO)
-\-\-\-\-\-\-\-\-\--
-
-// Configure C2 (ECHO) to generate zero condition on the rising edge and
-
-  // capture condition falling edge
-
-  TIMA0-\>COUNTERREGS.CCCTL_23\[0\] = GPTIMER_CCCTL_23_COC_CAPTURE \|
-
-                                   GPTIMER_CCCTL_23_CCUPD_IMMEDIATELY \|
-
-                                   GPTIMER_CCCTL_23_ZCOND_CC_TRIG_RISE
-\|
-
-                                   GPTIMER_CCCTL_23_CCOND_CC_TRIG_FALL;
-
-  // Configure C3 (TRIG) to update the capture/compare register
-immediately
-
-  TIMA0-\>COUNTERREGS.CCCTL_23\[1\] = GPTIMER_CCCTL_23_COC_COMPARE \|
-
-                                   GPTIMER_CCCTL_23_CCUPD_IMMEDIATELY;
-
-} /\* timerA0_config \*/
+} /* timerA0_config */
+```
 
 Listing 30.2: Code Example to Configure Timer A0 and IOMUX
 
 #### Clock Configuration
 
-We don't need to be overly precise when generating the TRIG pulse, but
+We don’t need to be overly precise when generating the TRIG pulse, but
 we do need it to be at least 10 microseconds long. We have some
-flexibility here because the timer clock isn't as critical for this
+flexibility here because the timer clock isn’t as critical for this
 task.
 
-However, when measuring the ECHO pulse width, the timer\'s accuracy
-becomes much more important. If the timer's clock frequency is too low,
-the timer\'s resolution will be too coarse, leading to imprecise
-measurements. For example, suppose the timer\'s period is too long. In
-that case, we won't be able to accurately measure the pulse width,
+However, when measuring the ECHO pulse width, the timer's accuracy
+becomes much more important. If the timer’s clock frequency is too low,
+the timer's resolution will be too coarse, leading to imprecise
+measurements. For example, suppose the timer's period is too long. In
+that case, we won’t be able to accurately measure the pulse width,
 making it difficult to capture the small variations in the ECHO pulse
 necessary for precise distance calculations.
 
 With this in mind, we set the timer to operate with a 1 MHz clock. This
 gives us a clock period of 1 microsecond, 10 times faster than the
 10-microsecond pulse required for the TRIG signal. While the TRIG pulse
-doesn't require such high precision, the 1 MHz clock allows us to
+doesn’t require such high precision, the 1 MHz clock allows us to
 measure the ECHO pulse width with a measurement error of no more
 than +/- 1 microsecond. For many applications, this level of precision
 may be more than adequate, especially for demonstrating the HC-SR04
@@ -901,7 +861,7 @@ HC-SR04 sensor.
 
 #### Output Compare Behavior (TRIG)
 
-The TRIG signal is generated using the timer's output compare
+The TRIG signal is generated using the timer’s output compare
 functionality. In this mode, the timer hardware directly controls the
 output pin based on the counter value, eliminating the need for software
 delays.
@@ -916,10 +876,10 @@ The duration of this HIGH pulse is determined entirely by the compare
 value configured in the timer.
 
 The compare value is a function parameter derived directly from the
-HC-SR04 sensor\'s timing requirement. The sensor requires a trigger
-pulse of at least 10 microseconds. To generate this pulse reliably, we
-first consider the timer resolution. In this implementation, the timer
-is configured to run at 1 MHz, meaning each timer tick represents 1
+HC-SR04 sensor's timing requirement. The sensor requires a trigger pulse
+of at least 10 microseconds. To generate this pulse reliably, we first
+consider the timer resolution. In this implementation, the timer is
+configured to run at 1 MHz, meaning each timer tick represents 1
 microsecond.
 
 Therefore, generating a 10-microsecond pulse requires a compare value of
@@ -928,7 +888,7 @@ Therefore, generating a 10-microsecond pulse requires a compare value of
 However, because the timer starts counting from zero, the effective
 pulse width becomes one tick longer. Since the value is a parameter, an
 implementation may intentionally use a comparison value of 10 to ensure
-the pulse is never shorter than the sensor's minimum requirement.
+the pulse is never shorter than the sensor’s minimum requirement.
 
 The important concept is that the comparison value effectively serves as
 a software-defined time boundary implemented in hardware. Once the timer
@@ -941,7 +901,7 @@ software execution speed or interrupt latency.
 
 #### Input Capture Behavior (ECHO)
 
-The ECHO signal is measured using the timer's input capture
+The ECHO signal is measured using the timer’s input capture
 functionality. Unlike software-based timing methods that require storing
 timestamps for both rising and falling edges, this implementation uses a
 hardware-assisted approach that simplifies measurement.
@@ -955,16 +915,17 @@ As a result, the captured value directly represents the pulse width of
 the ECHO signal, eliminating the need for subtraction or software-based
 time difference calculations.
 
-Here's a high-level summary of how this works:
+Here’s a high-level summary of how this works:
 
-- When the TRIG output is asserted, the timer begins counting.
+-   When the TRIG output is asserted, the timer begins counting.
 
-- When the ECHO signal rises (i.e., is asserted), the timer resets to
-  zero and starts counting again.
+-   When the ECHO signal rises (i.e., is asserted), the timer resets to
+    zero and starts counting again.
 
-- When the ECHO signal falls (i.e., is de-asserted), the falling edge
-  triggers the capture of the timer count value into the Capture Compare
-  register. This value represents the ECHO pulse width in timer counts.
+-   When the ECHO signal falls (i.e., is de-asserted), the falling edge
+    triggers the capture of the timer count value into the Capture
+    Compare register. This value represents the ECHO pulse width in
+    timer counts.
 
 To convert the captured value into the pulse width in seconds, we
 multiply the captured count by the TIMCLK period (1 microsecond). This
@@ -974,9 +935,9 @@ This configuration shifts the timing burden from software to hardware.
 Instead of requiring the CPU to track edges and compute differences, the
 timer peripheral performs both:
 
-- Timing accumulation (between edges)
+-   Timing accumulation (between edges)
 
-- Final value capture (on falling edge)
+-   Final value capture (on falling edge)
 
 This reduces software complexity and improves measurement reliability,
 especially in systems where interrupt latency could otherwise introduce
@@ -1003,25 +964,22 @@ Channel 3 (TRIG) and then re-enables the timer.
 
 The code to trigger the HC-SR04 to start is shown below.
 
+```c
 void send_sr04_trigger(void)
-
 {
 
-  timerA0_disable();
+  timerA0_disable();
 
-  // set pulse width to (10+1) \* TimerA0 period = (11)(1uSecond) =
-11uSec
+  // set pulse width to (10+1) * TimerA0 period = (11)(1uSecond) = 11uSec
+  TIMA0->COUNTERREGS.CC_23[1] = GPTIMER_CC_23_CCVAL_MASK & (uint32_t)10;
 
-  TIMA0-\>COUNTERREGS.CC_23\[1\] = GPTIMER_CC_23_CCVAL_MASK &
-(uint32_t)10;
+  // Re-configure ZACT to set TRIG HIGH to allow TRIG to go out again
+  TIMA0->COUNTERREGS.CCACT_23[1] |= GPTIMER_CCACT_23_ZACT_CCP_HIGH;
 
-  // Re-configure ZACT to set TRIG HIGH to allow TRIG to go out again
+  timerA0_enable();
 
-  TIMA0-\>COUNTERREGS.CCACT_23\[1\] \|= GPTIMER_CCACT_23_ZACT_CCP_HIGH;
-
-  timerA0_enable();
-
-} /\* send_sr04_trigger \*/
+} /* send_sr04_trigger */
+```
 
 Listing 30.3: Code Example to Send Trigger to SR04
 
@@ -1034,7 +992,9 @@ directly represents the pulse width in timer ticks. Since the timer runs
 at 1 MHz, each tick corresponds to 1 microsecond, making the mapping
 straightforward, as shown below
 
+```text
 10 ticks → 10 µs TRIG pulse
+```
 
 This design can easily be extended by parameterizing the pulse width,
 allowing the same function to support different timing requirements or
@@ -1054,23 +1014,23 @@ completing the trigger pulse.
 The enable and disable operations are encapsulated in two helper
 functions shown below.
 
+```c
 void timerA0_disable(void)
-
 {
+    TIMA0->COUNTERREGS.CTRCTL &= ~(GPTIMER_CTRCTL_EN_ENABLED);
 
-    TIMA0-\>COUNTERREGS.CTRCTL &= \~(GPTIMER_CTRCTL_EN_ENABLED);
-
-} /\* timerA0_disable \*/
+} /* timerA0_disable */
+```
 
 Listing 30.4: Code Example to Disable Timer
 
+```c
 void timerA0_enable(void)
-
 {
+    TIMA0->COUNTERREGS.CTRCTL |= (GPTIMER_CTRCTL_EN_ENABLED);
 
-    TIMA0-\>COUNTERREGS.CTRCTL \|= (GPTIMER_CTRCTL_EN_ENABLED);
-
-} /\* timerA0_enable \*/
+} /* timerA0_enable */
+```
 
 Listing 30.5: Code Example to Enable Timer
 
@@ -1107,71 +1067,48 @@ debug.
 
 The timerA0_enable_interrupt function performs three tasks.
 
-- Clears any pending interrupt flags
+-   Clears any pending interrupt flags
 
-- Enables only the required interrupt sources
+-   Enables only the required interrupt sources
 
-- Enables the interrupt in the NVIC
+-   Enables the interrupt in the NVIC
 
 The code to configure the timer interrupts is shown below.
 
+```c
 void timerA0_enable_interrupt(void)
-
 {
+  // Clear all pre-existing interrupts that might be set
+  TIMA0->CPU_INT.ICLR = GPTIMER_CPU_INT_ICLR_DC_CLR |
+                        GPTIMER_CPU_INT_ICLR_REPC_CLR |
+                        GPTIMER_CPU_INT_ICLR_TOV_CLR |
+                        GPTIMER_CPU_INT_ICLR_F_CLR |
+                        GPTIMER_CPU_INT_ICLR_CCD0_CLR |
+                        GPTIMER_CPU_INT_ICLR_CCD1_CLR |
+                        GPTIMER_CPU_INT_ICLR_CCD2_CLR |
+                        GPTIMER_CPU_INT_ICLR_CCD3_CLR |
+                        GPTIMER_CPU_INT_ICLR_CCD4_CLR |
+                        GPTIMER_CPU_INT_ICLR_CCD5_CLR |
+                        GPTIMER_CPU_INT_ICLR_CCU0_CLR |
+                        GPTIMER_CPU_INT_ICLR_CCU1_CLR |
+                        GPTIMER_CPU_INT_ICLR_CCU2_CLR |
+                        GPTIMER_CPU_INT_ICLR_CCU3_CLR |
+                        GPTIMER_CPU_INT_ICLR_CCU4_CLR |
+                        GPTIMER_CPU_INT_ICLR_CCU5_CLR |
+                        GPTIMER_CPU_INT_ICLR_Z_CLR |
+                        GPTIMER_CPU_INT_ICLR_L_CLR;
 
-  // Clear all pre-existing interrupts that might be set
+  // Unmask conditions to allow interrupt
+  TIMA0->CPU_INT.IMASK = GPTIMER_CPU_INT_IMASK_L_SET |
+                         GPTIMER_CPU_INT_IMASK_CCU3_SET |
+                         GPTIMER_CPU_INT_IMASK_CCU2_SET;
 
-  TIMA0-\>CPU_INT.ICLR = GPTIMER_CPU_INT_ICLR_DC_CLR \|
+  // Set priority and enable
+  NVIC_SetPriority(TIMA0_INT_IRQn, 2);
+  NVIC_EnableIRQ(TIMA0_INT_IRQn);
 
-                        GPTIMER_CPU_INT_ICLR_REPC_CLR \|
-
-                        GPTIMER_CPU_INT_ICLR_TOV_CLR \|
-
-                        GPTIMER_CPU_INT_ICLR_F_CLR \|
-
-                        GPTIMER_CPU_INT_ICLR_CCD0_CLR \|
-
-                        GPTIMER_CPU_INT_ICLR_CCD1_CLR \|
-
-                        GPTIMER_CPU_INT_ICLR_CCD2_CLR \|
-
-                        GPTIMER_CPU_INT_ICLR_CCD3_CLR \|
-
-                        GPTIMER_CPU_INT_ICLR_CCD4_CLR \|
-
-                        GPTIMER_CPU_INT_ICLR_CCD5_CLR \|
-
-                        GPTIMER_CPU_INT_ICLR_CCU0_CLR \|
-
-                        GPTIMER_CPU_INT_ICLR_CCU1_CLR \|
-
-                        GPTIMER_CPU_INT_ICLR_CCU2_CLR \|
-
-                        GPTIMER_CPU_INT_ICLR_CCU3_CLR \|
-
-                        GPTIMER_CPU_INT_ICLR_CCU4_CLR \|
-
-                        GPTIMER_CPU_INT_ICLR_CCU5_CLR \|
-
-                        GPTIMER_CPU_INT_ICLR_Z_CLR \|
-
-                        GPTIMER_CPU_INT_ICLR_L_CLR;
-
-  // Unmask conditions to allow interrupt
-
-  TIMA0-\>CPU_INT.IMASK = GPTIMER_CPU_INT_IMASK_L_SET \|
-
-GPTIMER_CPU_INT_IMASK_CCU3_SET \|
-
-                         GPTIMER_CPU_INT_IMASK_CCU2_SET;
-
-  // Set priority and enable
-
-  NVIC_SetPriority(TIMA0_INT_IRQn, 2);
-
-  NVIC_EnableIRQ(TIMA0_INT_IRQn);
-
-} /\* timerA0_enable_interrupt \*/
+} /* timerA0_enable_interrupt */
+```
 
 Listing 30.6: Code Example Configure Timer Interrupts
 
@@ -1210,14 +1147,14 @@ as the interrupt vector table requires.
 Recall that there are three sources of interrupts enabled in the
 previous section, as listed below
 
-- **CCU2** --- indicates that the falling edge of the ECHO signal was
-  detected and the pulse width has been captured.
+-   **CCU2** — indicates that the falling edge of the ECHO signal was
+    detected and the pulse width has been captured.
 
-- **CCU3** --- indicates that the timer count value matches the Compare
-  Register value and the TRIG signal can be disabled.
+-   **CCU3** — indicates that the timer count value matches the Compare
+    Register value and the TRIG signal can be disabled.
 
-- **L** --- indicates that the timer reached its timeout period before a
-  valid measurement was completed.
+-   **L** — indicates that the timer reached its timeout period before a
+    valid measurement was completed.
 
 Since multiple interrupt sources can share the same ISR, the software
 must determine which event caused the interrupt. One common approach is
@@ -1230,84 +1167,54 @@ interrupt events until no further events remain pending.
 
 The code below illustrates the ISR implementation.
 
+```c
 void TIMA0_IRQHandler(void)
-
 {
+  uint32_t timer_iidx;
 
-  uint32_t timer_iidx;
+  do
+  {
+    timer_iidx = TIMA0->CPU_INT.IIDX;
+    switch (timer_iidx)
+    {
+      // Check if zero event
+      case (GPTIMER_CPU_INT_IIDX_STAT_Z):
+        break;
 
-  do
+      // Check if load event
+      case (GPTIMER_CPU_INT_IIDX_STAT_L):
+        timerA0_disable();
+        g_time_out = true;
+        break;
 
-  {
+      // Check if CC event on CCP2 (ECHO)
+      case (GPTIMER_CPU_INT_IIDX_STAT_CCU2):
+        // Add 1 count because counter is 0 based
+        g_echo_pulse_cnt_width = TIMA0->COUNTERREGS.CC_23[0] + 1;
+        timerA0_disable();
+        g_measurement_ready = true;
+        break;
 
-    timer_iidx = TIMA0-\>CPU_INT.IIDX;
+      // Check if overflow event
+      case (GPTIMER_CPU_INT_IIDX_STAT_TOV):
+        break;
 
-    switch (timer_iidx)
+      // Check if CC event on CCP3 (TRIGGER)
+      case (GPTIMER_CPU_INT_IIDX_STAT_CCU3):
+        // Clear the CC Value for channel 2 so TRIG does not go out again
+        TIMA0->COUNTERREGS.CC_23[1] &= ~GPTIMER_CC_23_CCVAL_MASK;
+        break;
 
-    {
+      // Check if unexpected event
+      default:
+        break;
 
-      // Check if zero event
+    } /* switch */
 
-      case (GPTIMER_CPU_INT_IIDX_STAT_Z):
+  } while (timer_iidx != 0);
 
-        break;
-
-     
-
-      // Check if load event
-
-      case (GPTIMER_CPU_INT_IIDX_STAT_L):        
-
-        timerA0_disable();
-
-        g_time_out = true;
-
-        break;
-
-      // Check if CC event on CCP2 (ECHO)
-
-      case (GPTIMER_CPU_INT_IIDX_STAT_CCU2):
-
-        // Add 1 count because counter is 0 based
-
-        g_echo_pulse_cnt_width = TIMA0-\>COUNTERREGS.CC_23\[0\] + 1;
-
-        timerA0_disable();
-
-        g_measurement_ready = true;
-
-        break;
-
-      // Check if overflow event
-
-      case (GPTIMER_CPU_INT_IIDX_STAT_TOV):        
-
-        break;
-
-       
-
-      // Check if CC event on CCP3 (TRIGGER)
-
-      case (GPTIMER_CPU_INT_IIDX_STAT_CCU3):
-
-        // Clear the CC Value for channel 2 so TRIG does not go out
-again
-
-        TIMA0-\>COUNTERREGS.CC_23\[1\] &= \~GPTIMER_CC_23_CCVAL_MASK;
-
-        break;
-
-      // Check if unexpected event
-
-      default:
-
-        break;
-
-    } /\* switch \*/    
-
-  } while (timer_iidx != 0);
-
-} /\* TIMA0_IRQHandler \*/
+} /* TIMA0_IRQHandler */
+```
 
 Listing 30.7: Code Example to Process Timer A0 Interrupts
 
@@ -1360,83 +1267,60 @@ a timeout occurs.
 
 The function below implements this measurement cycle.
 
+```c
 void detect_distance(void)
-
 {
+  uint16_t distance_in_mm = 0;
+  bool done = false;
 
-  uint16_t distance_in_mm = 0;
+  send_sr04_trigger();
 
-  bool done = false;
+  while (!done)
+  {
+    if (g_measurement_ready)
+    {
+      // calculate distance but WATCH the data type ranges
+      distance_in_mm = (uint16_t)((uint32_t)g_echo_pulse_cnt_width / 2 *
+                               SOUND_MM_PER_SEC * (float)(1/TIMER_TICKS_PER_SECOND));
 
-  send_sr04_trigger();
+      lcd_set_ddram_addr(LCD_LINE2_ADDR);
+      lcd_write_string("   ");
+      lcd_write_doublebyte(distance_in_mm);
+      lcd_write_string(" mm    ");
 
-  while (!done)
+      g_measurement_ready = false;
+      msec_delay(RETRIGGER_DELAY);
 
-  {
+      // re-trigger HC-SR04 and make another reading
+      send_sr04_trigger();
 
-    if (g_measurement_ready)
+    }/* if g_measurement_ready */
 
-    {
+    if (g_time_out)
+    {
+      uart_write_string("Timer Timer out detected.\n\r");
 
-      // calculate distance but WATCH the data type ranges              
-       
+      // re-trigger HC-SR04 and make another reading
+      send_sr04_trigger();
+    }/* if */
 
-      distance_in_mm = (uint16_t)((uint32_t)g_echo_pulse_cnt_width / 2
-\*
+    msec_delay(LOOP_DELAY);
 
-                               SOUND_MM_PER_SEC \*
-(float)(1/TIMER_TICKS_PER_SECOND));
-
-      lcd_set_ddram_addr(LCD_LINE2_ADDR);
-
-      lcd_write_string(\"   \");
-
-      lcd_write_doublebyte(distance_in_mm);
-
-      lcd_write_string(\" mm    \");
-
-      g_measurement_ready = false;
-
-      msec_delay(RETRIGGER_DELAY);
-
-      // re-trigger HC-SR04 and make another reading
-
-      send_sr04_trigger();
-
-     
-
-    }/\* if g_measurement_ready \*/  
-
-    if (g_time_out)
-
-    {
-
-      uart_write_string(\"Timer Timer out detected.\\n\\r\");
-
-      // re-trigger HC-SR04 and make another reading
-
-      send_sr04_trigger();  
-
-    }/\* if \*/
-
-    msec_delay(LOOP_DELAY);
-
-  } /\* while \*/
-
-} /\* detect_distance \*/
+  } /* while */
+} /* detect_distance */
+```
 
 Listing 30.8: Code Example to Interface to HC-SR04
 
 The measurement process is entirely interrupt-driven. The main loop does
 not directly measure time; instead, it waits for either:
 
-- g_measurement_ready (CCU2 interrupt)
+-   g_measurement_ready (CCU2 interrupt)
 
-- g_time_out (TOV interrupt)
+-   g_time_out (TOV interrupt)
 
 Once either flag is set, the system processes the result and immediately
 begins a new measurement cycle.
 
 This structure ensures the CPU remains idle between events rather than
 continuously polling the timer hardware.
-

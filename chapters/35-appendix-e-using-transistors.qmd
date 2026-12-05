@@ -9,8 +9,8 @@ current, which is insufficient for powering larger devices like motors,
 buzzers, or relays.
 
 This is where transistors are useful. You can think of a transistor as a
-switch controlled by a digital signal from the processor. When \"on,\"
-the transistor allows a much larger current to flow through it. The key
+switch controlled by a digital signal from the processor. When "on," the
+transistor allows a much larger current to flow through it. The key
 point is that the processor only needs to send a small control signal to
 activate it. In essence, a transistor uses a small input signal to
 control a larger current, which is why transistors are often described
@@ -19,11 +19,15 @@ as electronic switches or amplifiers.
 A transistor is a three-terminal semiconductor device. The terminals are
 commonly labeled as shown below
 
-![: Transistor and Schematic
-Symbols](conversion/media/media/image233.png){alt="A diagram of a circle with a circle with a circle with a circle with a circle with a circle with a circle with a circle with a circle with a circle with a circle with a circle with AI-generated content may be incorrect."
-width="3.8125in" height="1.698982939632546in"}
+![A diagram of a circle with a circle with a circle with a circle with a
+circle with a circle with a circle with a circle with a circle with a
+circle with a circle with a circle with AI-generated content may be
+incorrect.](../media/image233.png){width="3.827024278215223in"
+height="1.7054549431321084in"}
 
-However, in switching applications, we're usually less concerned with
+Figure .: Transistor and Schematic Symbols
+
+However, in switching applications, we’re usually less concerned with
 precise amplification and more focused on whether the transistor is
 fully on or fully off. When working with transistors, people often say
 the transistor is saturated when it is fully on, and in cutoff when it
@@ -38,9 +42,11 @@ the load and ground.
 
 The switching configuration is shown in the figure below.
 
-![: Low-Switching
-Configuration](conversion/media/media/image234.png){alt="A diagram of a load AI-generated content may be incorrect."
-width="2.489283683289589in" height="2.5277777777777777in"}
+![A diagram of a load AI-generated content may be
+incorrect.](../media/image234.png){width="2.493367235345582in"
+height="2.531923665791776in"}
+
+Figure .: Low-Switching Configuration
 
 When the GPIO pin goes high, a small current flows into the base, which
 turns on the transistor. The transistor then allows a much larger
@@ -48,7 +54,7 @@ current to flow from the collector to the emitter (i.e., from the load
 to ground), turning the load on.
 
 When using a transistor as a switch, especially in a low-side
-configuration, it\'s important to understand a few key parameters from
+configuration, it's important to understand a few key parameters from
 the datasheet. These values help you choose the right transistor and
 design the circuit, so it operates reliably and safely.
 
@@ -58,13 +64,13 @@ This is the maximum amount of current the transistor can safely pass
 from the collector to the emitter. If your load (like a motor or LED
 strip) draws more current than the transistor is rated for, you risk
 **overheating or damaging** the transistor. Always choose a transistor
-with a current rating comfortably above your load's requirement.
+with a current rating comfortably above your load’s requirement.
 
 **Saturation Voltage (V~CE(sat)~)**
 
-When the transistor is fully on (saturated), there\'s still a small
+When the transistor is fully on (saturated), there's still a small
 voltage drop between the collector and emitter, typically 0.2 to 0.3
-volts. This means your load won't get the full supply voltage. For most
+volts. This means your load won’t get the full supply voltage. For most
 applications, this drop is small and acceptable; however, for sensitive
 loads (e.g., precise motor control), it can affect performance.
 
@@ -74,7 +80,7 @@ This is the amount of current you need to send into the base to turn the
 transistor on fully. A common rule of thumb is that the base current
 should be about 1/10th of the collector current. This matters because
 your GPIO pin has limited current output (usually around 6 mA). If the
-required base current is too high, the GPIO pin can\'t fully turn on the
+required base current is too high, the GPIO pin can't fully turn on the
 transistor, which leads to the transistor overheating or failure to
 activate the load.
 
@@ -85,24 +91,25 @@ $$R_{B} = \frac{V_{GPIO} - \ V_{BE}}{I_{B}}$$
 
 Where:
 
-- V~GPIO~​ is the output voltage of the GPIO pin (typically 3.3 V or 5 V)
+-   V~GPIO~​ is the output voltage of the GPIO pin (typically 3.3 V or
+    5 V)
 
-- V~BE~​ is the base-emitter voltage (typically 0.7 V for silicon NPN
-  transistors)
+-   V~BE~​ is the base-emitter voltage (typically 0.7 V for silicon NPN
+    transistors)
 
-- I~B~​ is the required base current (about 1/10th of the collector
-  current)
+-   I~B~​ is the required base current (about 1/10th of the collector
+    current)
 
-For example, let\'s say we are using a 3.3 V GPIO pin to switch a 30 mA
+For example, let's say we are using a 3.3 V GPIO pin to switch a 30 mA
 load using an NPN transistor with a typical gain (β) of 100. Because the
-GPIO pin cannot supply 30 mA directly, we\'ll use the transistor in a
+GPIO pin cannot supply 30 mA directly, we'll use the transistor in a
 low-side switch configuration.
 
-To ensure the transistor is fully saturated (fully \"on\"), we don\'t
-rely on the actual gain value. Instead, we use a conservative rule of
-thumb: assume an effective gain of 10 (i.e., base current = collector
-current ÷ 10). This compensates for variation in β and guarantees
-reliable switching.
+To ensure the transistor is fully saturated (fully "on"), we don't rely
+on the actual gain value. Instead, we use a conservative rule of thumb:
+assume an effective gain of 10 (i.e., base current = collector current ÷
+10). This compensates for variation in β and guarantees reliable
+switching.
 
 $$I_{B} = \frac{I_{C}\ }{\frac{\beta}{10}} = \frac{30\ mA}{100/10} = 3\ mA$$
 
@@ -114,7 +121,7 @@ Now we calculate the base resistor as shown below.
 $$R_{B} = \frac{V_{GPIO} - \ V_{BE}}{I_{B}} = \ \frac{3.3V - \ 0.7V}{3\ mA} = 867\ \Omega\ $$
 
 You can use the nearest standard resistor value: 820 Ω or 1 kΩ. In this
-way, the GPIO only provides 2--3 mA, while the transistor handles the
+way, the GPIO only provides 2–3 mA, while the transistor handles the
 30mA load.
 
 ## High-Side Switch with PNP Transistor 
@@ -123,14 +130,16 @@ A PNP transistor works similarly to an NPN transistor but is often used
 in a high-side switch configuration. In this setup, the transistor is
 placed between the power supply and the load, rather than between the
 load and ground. This configuration is useful when the load needs to be
-grounded directly, or when you\'re switching power to multiple devices
+grounded directly, or when you're switching power to multiple devices
 that share a common ground.
 
 The switching configuration is shown in the figure below.
 
-![: High-Switching
-Configuration](conversion/media/media/image235.png){alt="A diagram of a circuit AI-generated content may be incorrect."
-width="2.6875in" height="2.8009569116360455in"}
+![A diagram of a circuit AI-generated content may be
+incorrect.](../media/image235.png){width="2.6897790901137357in"
+height="2.803332239720035in"}
+
+Figure .: High-Switching Configuration
 
 You still need a base resistor to limit the current going into the base
 (just like with NPN), and you can use the same resistor formula.
@@ -141,13 +150,14 @@ transistor.
 1\) The control Logic is Inverted.
 
 The first difference is that the logic is inverted compared to an NPN
-switch. This means if you\'re switching with a PNP transistor, your
+switch. This means if you're switching with a PNP transistor, your
 software logic is inverted.
 
-- Setting the GPIO pin LOW turns the PNP transistor ON (powers the load)
+-   Setting the GPIO pin LOW turns the PNP transistor ON (powers the
+    load)
 
-- Setting the GPIO pin HIGH turns the PNP transistor OFF (load is
-  disconnected)
+-   Setting the GPIO pin HIGH turns the PNP transistor OFF (load is
+    disconnected)
 
 This happens because a PNP transistor turns on when its base is at a
 lower voltage than its emitter. Therefore, when the base is pulled low
@@ -161,15 +171,15 @@ especially important when your load uses a different voltage than your
 microcontroller.
 
 Suppose your load runs at 5 V, and your GPIO runs at 3.3 V. In this
-case, you'll run into a problem:
+case, you’ll run into a problem:
 
-- The emitter of the PNP is connected to 5 V
+-   The emitter of the PNP is connected to 5 V
 
-- The GPIO pin can only output up to 3.3 V
+-   The GPIO pin can only output up to 3.3 V
 
-When the GPIO is \"high,\" it\'s still 1.7 V lower than the emitter,
-which means the transistor stays partially on, and the load never fully
-turns off.
+When the GPIO is "high," it's still 1.7 V lower than the emitter, which
+means the transistor stays partially on, and the load never fully turns
+off.
 
 ## N-Channel MOSFET
 
@@ -183,24 +193,25 @@ of current at the base to turn on.
 
 For microcontroller-based switching, the most common configuration is an
 N-channel MOSFET used as a low-side switch. While P-channel MOSFETs are
-used for high-side switching, we'll focus only on N-channel types here
+used for high-side switching, we’ll focus only on N-channel types here
 for simplicity.
 
 An N-channel is also a three-terminal semiconductor device. The
 terminals are commonly labeled as shown in the diagram below.
 
-![: N-Channel MOSFET and Schematic
-Symbols](conversion/media/media/image236.png){alt="A diagram of a transistor AI-generated content may be incorrect."
-width="3.326388888888889in" height="2.3748370516185475in"}
+![A diagram of a transistor AI-generated content may be
+incorrect.](../media/image236.png){width="3.326388888888889in"
+height="2.3748370516185475in"}
+
+Figure .: N-Channel MOSFET and Schematic Symbols
 
 When the GPIO outputs a high voltage, the MOSFET turns on, allowing
 current to flow from the drain to the source and powering the load.
 
 When using a MOSFET as a switch, especially in a low-side configuration
-driven by a processor, it\'s important to understand a few key
-parameters from the datasheet. These values help you choose a MOSFET
-that will turn on fully, handle the load safely, and operate
-efficiently.
+driven by a processor, it's important to understand a few key parameters
+from the datasheet. These values help you choose a MOSFET that will turn
+on fully, handle the load safely, and operate efficiently.
 
 **[Gate Threshold Voltage (VGS(th))]{.underline}**
 
@@ -232,27 +243,27 @@ Choose a MOSFET with a current rating at least 1.5 times higher than the
 current load you will draw, to provide a safety margin.
 
 Some MOSFETs are specially designed for microcontroller use and are
-labeled "logic-level MOSFETs." These are guaranteed to fully turn on at
+labeled “logic-level MOSFETs.” These are guaranteed to fully turn on at
 a gate voltage of 3.3 V or 5 V, making them ideal for GPIO control.
 
 In contrast, standard MOSFETs typically require gate voltages of 10 V or
 more to switch fully and will not function properly when driven directly
 by a microcontroller.
 
-Although MOSFETs don't draw continuous gate current, their gate acts
+Although MOSFETs don’t draw continuous gate current, their gate acts
 like a capacitor. This requires several practical design components to
 protect your circuit and minimize unwanted behavior.
 
-**[Add a Gate Resistor (100--330 Ω)]{.underline}**
+**[Add a Gate Resistor (100–330 Ω)]{.underline}**
 
 Although the gate draws almost no steady-state current, it behaves like
 a capacitor during switching. A resistor between the GPIO and the gate:
 
-- Limits inrush current
+-   Limits inrush current
 
-- Protects the microcontroller
+-   Protects the microcontroller
 
-- Reduces ringing or noise
+-   Reduces ringing or noise
 
 **[Use a Gate Pull-Down Resistor (10 kΩ)]{.underline}**
 
@@ -263,4 +274,3 @@ the MOSFET from turning on accidentally when the microcontroller is
 unpowered or during startup, use a pull-down resistor from the gate to
 ground. This keeps the gate voltage at 0 V unless the GPIO actively
 drives it high.
-

@@ -40,7 +40,7 @@ By the end of the Fall 2024 semester, we transitioned to the latest
 Texas Instruments Launchpad™ featuring MSP M0+ microcontrollers. This
 newer microcontroller is more common and supported by the Code Composer
 Studio™ IDE, which is also available on Windows, macOS, and Linux, thus
-enhancing students\' access to the tool.
+enhancing students' access to the tool.
 
 ##  Advantages of Texas Instruments Launchpad
 
@@ -136,10 +136,10 @@ Instruments, <https://www.ti.com/lit/pdf/slau846>
 MSPM0G350xMixed-Signal Microcontrollers with CAN-FD Interface datasheet;
 Texas Instruments, <https://www.ti.com/lit/gpn/mspm0g3507>
 
-MSPM0G3507 LaunchPad Development Kit User\'s Guide (LP-MSPM0G3507),
-Texas Instruments, <https://www.ti.com/lit/pdf/slau873>
+MSPM0G3507 LaunchPad Development Kit User's Guide (LP-MSPM0G3507), Texas
+Instruments, <https://www.ti.com/lit/pdf/slau873>
 
-MSPM0-SDK --- MSPM0 Software Development Kit (SDK) download, Texas
+MSPM0-SDK — MSPM0 Software Development Kit (SDK) download, Texas
 instruments, <https://www.ti.com/tool/MSPM0-SDK#downloads>
 
 Cortex-M0+ Technical Reference Manual, ARM Limited,
@@ -154,9 +154,8 @@ ARM® Compiler armclang Reference Guide, ARM Limited,
 Educational BoosterPack MKII (BOOSTXL-EDUMKII), Quick Start Guide, Texas
 Instruments, <https://www.ti.com/lit/pdf/slau600>
 
-BOOSTXL-EDUMKII Educational BoosterPack Plug-in Module Mark II User\'s
+BOOSTXL-EDUMKII Educational BoosterPack Plug-in Module Mark II User's
 Guide, Texas Instruments, <https://www.ti.com/lit/pdf/slau599>
 
-1.8\" TFT Display Breakout and Shield, Adafruit,
+1.8" TFT Display Breakout and Shield, Adafruit,
 <https://learn.adafruit.com/1-8-tft-display/downloads>
-

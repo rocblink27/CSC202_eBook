@@ -12,12 +12,12 @@ of the developers of the UNIX operating system.
 
 As C gained popularity, many derivative languages were introduced. One
 notable example is C++, developed by Bjarne Stroustrup between 1979 and
-1983, also at Bell Labs. C++ was originally called \"C with Classes.\"
-In 1999, a professional standard version of C, known as C99, was
-defined. When you download the MSPM0 SDK from Texas Instruments, you
-will notice that TI\'s example code for the MSPM0G3507 is written in
-C99. In this course, we will adhere to the C99 standard because it is
-widely used in industry.
+1983, also at Bell Labs. C++ was originally called "C with Classes." In
+1999, a professional standard version of C, known as C99, was defined.
+When you download the MSPM0 SDK from Texas Instruments, you will notice
+that TI's example code for the MSPM0G3507 is written in C99. In this
+course, we will adhere to the C99 standard because it is widely used in
+industry.
 
 Please note that this discussion will not be a detailed tutorial on C
 programming. Instead, it assumes you already have programming experience
@@ -30,7 +30,7 @@ to online tutorials, such as the C programming tutorial from
 ## Compilers, Assemblers, Linkers, and Loaders
 
 Understanding the tool chain is crucial when working with C and embedded
-systems. Here's a brief overview of the key components:
+systems. Here’s a brief overview of the key components:
 
 ### Compiler
 
@@ -41,11 +41,11 @@ organization and structure, which is important for complex systems.
 
 Example Conversion:
 
+```c
 C code: z = x + y;
-
 Assembly code: ADDS R4, R5, R6
-
 Machine code: 0x19AC
+```
 
 ### Assembler
 
@@ -54,7 +54,7 @@ program (a human-readable format) into object code (a machine-readable
 format). An interpreter, on the other hand, executes the high-level
 language directly. Although interpreters are interactive, they run
 slower than compiled code. Many languages can be either compiled or
-interpreted. For example, the original BASIC (Beginner\'s All-purpose
+interpreted. For example, the original BASIC (Beginner's All-purpose
 Symbolic Instruction Code) was interpreted, meaning the user typed the
 software into the computer, and the interpreter executed the commands as
 they were typed.
@@ -104,12 +104,12 @@ primary data types in C are:
 |          | floating-point number       |                            |
 +----------+-----------------------------+----------------------------+
 
-: Table 13.1: C Data Types
+Table 13.1: C Data Types
 
 In C, data types specify the type of data that a variable can hold. The
 size of a data type refers to the number of bits used to represent it.
 Additionally, C provides type qualifiers, such as signed and unsigned,
-that further define a variable\'s range of values. These qualifiers
+that further define a variable's range of values. These qualifiers
 specify whether a variable can hold signed (positive and negative) or
 unsigned (nonnegative) values.
 
@@ -126,9 +126,9 @@ To ensure portability and correctness across different compilers and
 platforms, it is recommended to explicitly specify signed or unsigned
 when defining variables of these types, like so:
 
-- signed char or unsigned char
+-   signed char or unsigned char
 
-- signed int or unsigned int
+-   signed int or unsigned int
 
 ## Typedef
 
@@ -142,7 +142,9 @@ enumerations.
 With typedef, you can define a new name for an existing data type. For
 example:
 
+```c
 typedef int my_integer;
+```
 
 Here, my_integer becomes an alias for the int data type. You can now use
 my_integer instead of int in your code.
@@ -151,7 +153,7 @@ By giving meaningful names to data types, typedef improves code
 readability. It makes the code clearer what each data type represents.
 
 In C, the size and behavior of integer data types are often influenced
-by the processor\'s hardware architecture. This causes confusion among
+by the processor's hardware architecture. This causes confusion among
 programmers when porting code from one processor to another. Therefore,
 the C99 standard introduced fixed-width integer types to ensure
 portability and consistency across platforms by guaranteeing specific
@@ -163,58 +165,57 @@ These types were created using the typedef keyword and are defined in
 the \`\<stdint.h\>\` header file. The definitions and meanings are shown
 below with the bit size for the Cortex M0+ processor.
 
-+-------------+----------------+-----------------------------+
-| C DATA TYPE | C99 TYPE DEF   | DESCRIPTION                 |
-|             | TYPE           |                             |
-+=============+================+=============================+
-| unsigned    | uint8_t        | Represents an 8-bit         |
-| char        |                | unsigned value.             |
-|             |                |                             |
-|             |                | Range 0 to 2^8^             |
-+-------------+----------------+-----------------------------+
-| char\       | int8_t         | Represents an 8-bit signed  |
-| signed char |                | value.                      |
-|             |                |                             |
-|             |                | Range -2^7^ to 2^7^-1       |
-+-------------+----------------+-----------------------------+
-| unsigned    | uint16_t       | Represents a 16-bit         |
-| short int   |                | unsigned value.             |
-|             |                |                             |
-|             |                | Range 0 to 2^16^            |
-+-------------+----------------+-----------------------------+
-| short int   | int16_t        | Represents a 16-bit signed  |
-|             |                | value.                      |
-| signed      |                |                             |
-| short int   |                | Range -2^15^ to 2^15^-1     |
-+-------------+----------------+-----------------------------+
-| unsigned    | uint32_t       | Represents a 32-bit         |
-| int         |                | unsigned value.             |
-|             |                |                             |
-|             |                | Range 0 to 2^32^-1          |
-+-------------+----------------+-----------------------------+
-| int         | int32_t        | Represents a 32-bit signed  |
-|             |                | value.                      |
-| signed int  |                |                             |
-|             |                | Range -2^31^ to 2^31^-1     |
-+-------------+----------------+-----------------------------+
-| unsigned    | uint64_t       | Represents a 64-bit         |
-| long int    |                | unsigned value.             |
-|             |                |                             |
-|             |                | Range 0 to 2^64^-1          |
-+-------------+----------------+-----------------------------+
-| long int    | int64_t        | Represents a 64-bit signed  |
-|             |                | value.                      |
-| signed long |                |                             |
-| int         |                | Range -2^63^ to 2^63^-1     |
-+-------------+----------------+-----------------------------+
++---------------+-------------------+----------------------------------+
+| C DATA TYPE   | C99 TYPE DEF TYPE | DESCRIPTION                      |
++===============+===================+==================================+
+| unsigned char | uint8_t           | Represents an 8-bit unsigned     |
+|               |                   | value.                           |
+|               |                   |                                  |
+|               |                   | Range 0 to 2^8^                  |
++---------------+-------------------+----------------------------------+
+| char\         | int8_t            | Represents an 8-bit signed       |
+| signed char   |                   | value.                           |
+|               |                   |                                  |
+|               |                   | Range -2^7^ to 2^7^-1            |
++---------------+-------------------+----------------------------------+
+| unsigned      | uint16_t          | Represents a 16-bit unsigned     |
+| short int     |                   | value.                           |
+|               |                   |                                  |
+|               |                   | Range 0 to 2^16^                 |
++---------------+-------------------+----------------------------------+
+| short int     | int16_t           | Represents a 16-bit signed       |
+|               |                   | value.                           |
+| signed short  |                   |                                  |
+| int           |                   | Range -2^15^ to 2^15^-1          |
++---------------+-------------------+----------------------------------+
+| unsigned int  | uint32_t          | Represents a 32-bit unsigned     |
+|               |                   | value.                           |
+|               |                   |                                  |
+|               |                   | Range 0 to 2^32^-1               |
++---------------+-------------------+----------------------------------+
+| int           | int32_t           | Represents a 32-bit signed       |
+|               |                   | value.                           |
+| signed int    |                   |                                  |
+|               |                   | Range -2^31^ to 2^31^-1          |
++---------------+-------------------+----------------------------------+
+| unsigned long | uint64_t          | Represents a 64-bit unsigned     |
+| int           |                   | value.                           |
+|               |                   |                                  |
+|               |                   | Range 0 to 2^64^-1               |
++---------------+-------------------+----------------------------------+
+| long int      | int64_t           | Represents a 64-bit signed       |
+|               |                   | value.                           |
+| signed long   |                   |                                  |
+| int           |                   | Range -2^63^ to 2^63^-1          |
++---------------+-------------------+----------------------------------+
 
-: Table 13.2: C99 Data Types
+Table 13.2: C99 Data Types
 
 These types ensure that variables are the same size across platforms,
 which is crucial for portability and embedded systems programming.
 
 A common convention is to add a \_t suffix to the new type names, which
-stands for "type" and helps distinguish typedefs from regular variable
+stands for “type” and helps distinguish typedefs from regular variable
 names. This convention helps indicate that the name is a type alias,
 which can improve code readability and maintainability. While this is a
 common practice, it is not a strict rule, and you may encounter
@@ -227,29 +228,28 @@ True or False. A Boolean is a data type like \`int\` or \`float\`, but
 it has only two possible values. The comparison operators for Boolean
 expressions are shown in the table below.
 
-  -----------------------------------------------------------
-  C Logical      Description
-  Operators      
-  -------------- --------------------------------------------
-  ==             Used to determine if two values are equal.
+  -----------------------------------------------------------------------
+  C Logical         Description
+  Operators         
+  ----------------- -----------------------------------------------------
+  ==                Used to determine if two values are equal.
 
-  !=             Used to determine if two values are not
-                 equal.
+  !=                Used to determine if two values are not equal.
 
-  \>             Used to determine if the first value is
-                 greater than the second.
+  \>                Used to determine if the first value is greater than
+                    the second.
 
-  \<             Used to determine if the first value is less
-                 than the second.
+  \<                Used to determine if the first value is less than the
+                    second.
 
-  \>=            Used to determine if the first value is
-                 greater than or equal to the second.
+  \>=               Used to determine if the first value is greater than
+                    or equal to the second.
 
-  \<=            Used to determine if the first value is less
-                 than or equal to the second.
-  -----------------------------------------------------------
+  \<=               Used to determine if the first value is less than or
+                    equal to the second.
+  -----------------------------------------------------------------------
 
-  : Table 13.3: Boolean Expression Operators in C
+Table 13.3: Boolean Expression Operators in C
 
 ## Conditional Structures
 
@@ -272,31 +272,31 @@ the next statement.
 The general format defines the syntax of an if statement, as shown
 below.
 
+```c
 if
-
 {
-
-// Code executes if the expression is TRUE
-
-} /\* if \*/
+    // Code executes if the expression is TRUE
+} /* if */
+```
 
 The flowchart illustrates the decision-making process.
 
-![: Flowchart for if
-Statement](conversion/media/media/image41.png){alt="A diagram of a state AI-generated content may be incorrect."
-width="2.8406594488188976in" height="1.52958552055993in"}
+![A diagram of a state AI-generated content may be
+incorrect.](../media/image41.png){width="2.845336832895888in"
+height="1.5321041119860017in"}
+
+Figure .: Flowchart for if Statement
 
 Below is an example of a small program that uses a simple if statement.
 
+```c
 uint8_t x = 3;
 
-if (x \< 9)
-
+if (x < 9)
 {
-
-x = x + 1;
-
-} /\* if \*/
+    x = x + 1;
+} /* if */
+```
 
 The above code evaluates the expression and increments the variable x if
 the result is TRUE. This process continues until the expression
@@ -323,47 +323,38 @@ The general format defines the syntax of an if-else statement, as shown
 below, followed by the flowchart that illustrates its decision-making
 process.
 
+```c
 if (expression)
-
 {
-
-// Code executes if the expression is TRUE
-
-} /\* if \*/
-
+    // Code executes if the expression is TRUE
+} /* if */
 else
-
 {
+    // Code executes if the expression is FALSE
+} /* else */
+```
 
-// Code executes if the expression is FALSE
+![Flowchart for if-else
+Statement](../media/image42.png){width="2.456043307086614in"
+height="1.8599693788276466in"}
 
-} /\* else \*/
-
-![: Flowchart for if-else
-Statement](conversion/media/media/image42.png){alt="Flowchart for if-else Statement"
-width="2.456043307086614in" height="1.8599693788276466in"}
+Figure .: Flowchart for if-else Statement
 
 Below is an example of a small program using the if-else statement.
 
+```c
 uint8_t z = 7;
-
 uint16_t v = 44;
 
 if (z == 12)
-
 {
-
-v = v \* 12;
-
-} /\* if \*/
-
+    v = v * 12;
+} /* if */
 else
-
 {
-
-v = v + (2 \* z);
-
-} /\* else \*/
+    v = v + (2 * z);
+} /* else */
+```
 
 In this example, if z equals 12, then v = v \* v executes. Otherwise,
 the statement v = v + (2 \* z) is executed.
@@ -379,79 +370,54 @@ The general format defines the syntax of an if-else if-else statement,
 as shown below, followed by the flowchart that illustrates its
 decision-making process.
 
+```c
 if (expression 1)
-
 {
-
-// Code executes if expression 1 is TRUE
-
-} /\* if \*/
-
+    // Code executes if expression 1 is TRUE
+} /* if */
 else if (expression 2)
-
 {
-
-// Code executes if expression 1 is FALSE and expression 2 is TRUE
-
-} /\* else if \*/
-
+    // Code executes if expression 1 is FALSE and expression 2 is TRUE
+} /* else if */
 else
-
 {
+    // Code executes if both expressions are FALSE
+} /* else */
+```
 
-// Code executes if both expressions are FALSE
+![Flowchart for if-else if -else
+Statement](../media/image43.png){width="2.4495909886264218in"
+height="2.7374573490813647in"}
 
-} /\* else \*/
-
-![: Flowchart for if-else if -else
-Statement](conversion/media/media/image43.png){alt="Flowchart for if-else if -else Statement"
-width="2.4450546806649167in" height="2.7323884514435695in"}
+Figure .: Flowchart for if-else if -else Statement
 
 Below is an example of a program using an if-else if-else structure.
 
+```c
 uint8_t n = 5;
-
 uint8_t v, r;
 
 if (n == 4)
-
 {
-
-v = 1;
-
-r = 23;
-
-} /\* if \*/
-
+    v = 1;
+    r = 23;
+} /* if */
 else if (n == 5)
-
 {
-
-v = 2;
-
-r = 25;
-
-} /\* else if \*/
-
+    v = 2;
+    r = 25;
+} /* else if */
 else if (n == 6)
-
 {
-
-v = 3;
-
-r = 29;
-
-} /\* else if \*/
-
+    v = 3;
+    r = 29;
+} /* else if */
 else
-
 {
-
-v = 0;
-
-r = 1;
-
-} /\* else \*/
+    v = 0;
+    r = 1;
+} /* else */
+```
 
 This construct works like a series of if statements, except that only
 the first condition that evaluates to TRUE executes. This optimization
@@ -472,8 +438,8 @@ between an input expression and a constant case value in C.
 
 When executing the switch statement, it evaluates the input expression
 and compares it against a series of constant case values. If a match is
-found, execution begins in that case condition. However, it\'s important
-to note that C\'s switch statement has fall-through behavior: unless
+found, execution begins in that case condition. However, it's important
+to note that C's switch statement has fall-through behavior: unless
 explicitly stopped with a break statement, all statements below the
 matching case will execute sequentially. This means the code will
 continue executing through subsequent cases until a break is encountered
@@ -481,9 +447,11 @@ or the switch block ends.
 
 The flowchart for a switch statement is shown below.
 
-![: Flowchart for Switch
-Statement](conversion/media/media/image44.png){alt="Flowchart for Switch Statement"
-width="2.3406594488188976in" height="3.377734033245844in"}
+![Flowchart for Switch
+Statement](../media/image44.png){width="2.3490529308836394in"
+height="3.3898468941382327in"}
+
+Figure .: Flowchart for Switch Statement
 
 It should be noted that the switch statement contains a special case
 called default. This case condition is similar to the else in an if-else
@@ -494,37 +462,25 @@ does not have to be
 Below is an example of a small program that shows the output of a switch
 statement.
 
-#include \<stdio.h\>
+```c
+#include <stdio.h>
 
 int main()
-
 {
-
-int num = 2;
-
-switch(num) {
-
-case 1:
-
-printf(\"One\\n\");
-
-case 2:
-
-printf(\"Two\\n\");
-
-case 3:
-
-printf(\"Three\\n\");
-
-default:
-
-printf(\"Default case\\n\");
-
+  int num = 2;
+  switch(num) {
+    case 1:
+      printf("One\n");
+    case 2:
+      printf("Two\n");
+    case 3:
+      printf("Three\n");
+    default:
+      printf("Default case\n");
+  }
+  return 0;
 }
-
-return 0;
-
-}
+```
 
 [Output]{.underline}
 
@@ -536,58 +492,42 @@ Default case
 
 In the code above, the variable num is set to 2. The switch statement
 checks the value of num and compares it with the corresponding case
-labels. Since num is 2, it matches case 2, and \"Two\" is printed.
+labels. Since num is 2, it matches case 2, and "Two" is printed.
 
-Due to C's fall-through behavior, after executing the
-printf(\"Two\\n\"); statement, execution continues through the following
-case labels, even though they are not explicitly matched. Therefore,
-\"Three\" is printed as execution falls through to case 3. Finally,
-because no break statement is used to stop execution, the code reaches
-the default case, and its condition is also printed.
+Due to C’s fall-through behavior, after executing the printf("Two\\n");
+statement, execution continues through the following case labels, even
+though they are not explicitly matched. Therefore, "Three" is printed as
+execution falls through to case 3. Finally, because no break statement
+is used to stop execution, the code reaches the default case, and its
+condition is also printed.
 
 To force the switch statement to behave more like an if-else if-else
 statement, a break statement is added to the program, as shown in the
 modified version below.
 
-#include \<stdio.h\>
+```c
+#include <stdio.h>
 
 int main()
-
 {
-
-int num = 2;
-
-switch(num) {
-
-case 1:
-
-printf(\"One\\n\");
-
-break;
-
-case 2:
-
-printf(\"Two\\n\");
-
-break;
-
-case 3:
-
-printf(\"Three\\n\");
-
-break;
-
-default:
-
-printf(\"Default case\\n\");
-
-break;
-
+  int num = 2;
+  switch(num) {
+    case 1:
+      printf("One\n");
+      break;
+    case 2:
+      printf("Two\n");
+      break;
+    case 3:
+      printf("Three\n");
+      break;
+    default:
+      printf("Default case\n");
+      break;
+  }
+  return 0;
 }
-
-return 0;
-
-}
+```
 
 [Output]{.underline}
 
@@ -595,9 +535,9 @@ Two
 
 The break statement ensures that only the code in the matched case is
 executed, preventing the fall-through behavior. In this updated version,
-when num is 2, the program matches case 2, prints \"Two\", and then
-exits the switch statement via the break statement. It no longer
-continues to the other cases or the default case.
+when num is 2, the program matches case 2, prints "Two", and then exits
+the switch statement via the break statement. It no longer continues to
+the other cases or the default case.
 
 Before leaving the switch statement, a few additional comments are in
 order. In the example above, note that each case statement must end with
@@ -614,32 +554,40 @@ to compare could be hexadecimal numbers (e.g., 0x4B).
 For example, if the input comes from the keyboard using the in_char0()
 function, the ASCII value of the character input is compared in the
 switch statement. Since ASCII values are 8-bit integers, you can use
-characters like \'t\' or \'E\' directly in the case statements.
+characters like 't' or 'E' directly in the case statements.
 
 ### **Boolean Comparison: TRUE and FALSE**
 
 In C, a Boolean condition evaluates as follows:
 
-- FALSE is equivalent to 0 (zero).
+-   FALSE is equivalent to 0 (zero).
 
-- Any nonzero value (positive or negative) is treated as TRUE.
+-   Any nonzero value (positive or negative) is treated as TRUE.
 
 There is no need to compare a Boolean expression to TRUE or FALSE
 explicitly. Instead of:
 
-**if (condition == TRUE) // Unnecessary**
+```c
+if (condition == TRUE)  // Unnecessary
+```
 
 or
 
-**if (condition == FALSE) // Unnecessary**
+```c
+if (condition == FALSE)  // Unnecessary
+```
 
 Write:
 
-**if (condition) // Evaluates as TRUE if nonzero**
+```c
+if (condition)  // Evaluates as TRUE if nonzero
+```
 
 or
 
-**if (!condition) // Evaluates as TRUE if zero (FALSE)**
+```c
+if (!condition)  // Evaluates as TRUE if zero (FALSE)
+```
 
 This keeps your code readable and avoids potential mistakes where TRUE
 might be defined as something other than 1.
@@ -657,31 +605,31 @@ change due to external input or programmatic updates within the loop.
 The general format defines the syntax of the while statement, as shown
 below.
 
+```c
 while (expression)
-
 {
-
-// Code executes if the expression is TRUE
-
-} /\* while \*/
+    // Code executes if the expression is TRUE
+} /* while */
+```
 
 The flowchart for the while loop is shown below.
 
-![: Flowchart for while
-Statement](conversion/media/media/image45.png){alt="Flowchart for while Statement"
-width="2.8626377952755906in" height="1.5788779527559056in"}
+![Flowchart for while
+Statement](../media/image45.png){width="2.8689982502187226in"
+height="1.5823862642169728in"}
+
+Figure .: Flowchart for while Statement
 
 Below is an example of a program using the while structure.
 
+```c
 uint8_t x = 0;
 
-while (x \< 100)
-
+while (x < 100)
 {
-
-    x = x + 1;
-
-} /\* while \*/
+    x = x + 1;
+} /* while */
+```
 
 The loop variable, x, is initialized to 0 when defined. The condition (x
 \< 100) is checked before each iteration. As long as x is less than 100,
@@ -695,13 +643,14 @@ terminates
 
 Key Points About the while-loop statement:
 
-- If the condition is FALSE at the start, the loop body never executes.
+-   If the condition is FALSE at the start, the loop body never
+    executes.
 
-- Be careful of infinite loops! If the condition never becomes FALSE,
-  the program will be stuck in the loop indefinitely.
+-   Be careful of infinite loops! If the condition never becomes FALSE,
+    the program will be stuck in the loop indefinitely.
 
-- The loop condition must eventually change due to external input,
-  variable updates, or calculations to ensure termination.
+-   The loop condition must eventually change due to external input,
+    variable updates, or calculations to ensure termination.
 
 ### **do-while Loops**
 
@@ -715,33 +664,33 @@ performed at least once before deciding whether to continue.
 The general format defines the syntax of the do-while statement, as
 shown below.
 
+```c
 do
-
 {
-
-// Code executes if the expression is TRUE
-
+    // Code executes if the expression is TRUE
 } while (expression);
+```
 
 The flowchart for the while loop is shown below.
 
-![: Flowchart for do-while
-Statement](conversion/media/media/image46.png){alt="Flowchart for do-while Statement"
-width="1.291208442694663in" height="1.8351640419947506in"}
+![Flowchart for do-while
+Statement](../media/image46.png){width="1.2946336395450568in"
+height="1.8400317147856518in"}
+
+Figure .: Flowchart for do-while Statement
 
 Below is an example of a program using the do-while structure.
 
-#include \<stdint.h\>
+```c
+#include <stdint.h>
 
-uint8_t x = 0;  
+uint8_t x = 0;
 
-do  
-
-{  
-
-    x = x + 1;  
-
-} while (x \< 5);
+do
+{
+    x = x + 1;
+} while (x < 5);
+```
 
 In this example, the loop executes five times, ensuring x reaches a
 value of 5 before exiting. This highlights the key characteristic of the
@@ -760,41 +709,37 @@ than while or do-while loops.
 The general format defines the syntax of the for-loop statement, as
 shown below.
 
+```c
 for (expression; condition; update)
-
 {
-
-    // Code executes if the condition is TRUE
-
-} /\* for \*/
+    // Code executes if the condition is TRUE
+} /* for */
+```
 
 The flowchart for the for-loop is shown below.
 
-![: Flowchart for the for-loop
-Statement](conversion/media/media/image47.png){alt="Flowchart for the for-loop Statement"
-width="2.9890113735783026in" height="2.203525809273841in"}
+![Flowchart for the for-loop
+Statement](../media/image47.png){width="2.9934448818897637in"
+height="2.2067946194225723in"}
+
+Figure .: Flowchart for the for-loop Statement
 
 Below is an example of a program using the do-while structure.
 
-#include \<stdint.h\>
+```c
+#include <stdint.h>
 
 void main(void)
-
 {
+    int8_t  snorkel;       // declare 8-bit signed integer
+    int16_t barnacle = 2;  // declare 16-bit signed integer
 
-    int8_t  snorkel;       // declare 8-bit signed integer
-
-    int16_t barnacle = 2;  // declare 16-bit signed integer
-
-    for (snorkel = 4; snorkel \< 17; snorkel++)
-
-    {
-
-        barnacle = barnacle \* barnacle;
-
-    } /\* for \*/
-
-} /\* main \*/
+    for (snorkel = 4; snorkel < 17; snorkel++)
+    {
+        barnacle = barnacle * barnacle;
+    } /* for */
+} /* main */
+```
 
 The loop starts with the variable snorkel equaling four (4) and
 increments up to but does not include 17.
@@ -823,16 +768,18 @@ To declare an array in C, you need to specify the data type of its
 elements and the number of elements it will hold. The syntax for
 declaring an array is as follows:
 
-data_type array_name\[array_size\];
+```c
+data_type array_name[array_size];
+```
 
 where
 
-- data_type: The type of data the array will hold (e.g., int, float,
-  char).
+-   data_type: The type of data the array will hold (e.g., int, float,
+    char).
 
-- array_name: The name you give to the array.
+-   array_name: The name you give to the array.
 
-- array_size: The number of elements the array can hold.
+-   array_size: The number of elements the array can hold.
 
 For example, to declare an array of 10 integers, you would write: int
 sensorReadings\[10\];
@@ -840,7 +787,9 @@ sensorReadings\[10\];
 You can initialize an array at the time of declaration by providing a
 list of values enclosed in curly braces {}. For example:
 
-int sensor_readings\[10\] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
+```c
+int sensor_readings[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
+```
 
 In C, you also have the option to declare an array without specifying
 its size explicitly. These are known as unconstrained arrays. The size
@@ -852,7 +801,9 @@ deployment.
 For example, you can declare and initialize an unconstrained array
 (i.e., an arrays with inferred size) as follows:
 
-int sensor_readings\[\] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
+```c
+int sensor_readings[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
+```
 
 In this case, the compiler automatically determines the array size based
 on the number of elements in the initializer list. Here, sensor_readings
@@ -864,7 +815,7 @@ your code more adaptable to changes, as you can easily adjust the number
 of elements in the array without needing to modify the array
 declaration.
 
-However, it\'s important to note that although unconstrained arrays
+However, it's important to note that although unconstrained arrays
 simplify initialization, they cannot be resized dynamically once
 defined. The array size remains fixed based on the initializers provided
 at compile time. For dynamic array management, other data structures,
@@ -874,12 +825,13 @@ allocation functions), are required.
 ### **Accessing Array Elements**
 
 You can access and modify individual elements of an array using the
-array name followed by the element\'s index in square brackets \[\]. For
+array name followed by the element's index in square brackets \[\]. For
 example:
 
-int firstReading = sensorReadings\[0\]; // Access the first element
-
-sensorReadings\[1\] = 10; // Modify the second element
+```c
+int firstReading = sensorReadings[0];  // Access the first element
+sensorReadings[1] = 10;  // Modify the second element
+```
 
 ### **Array Size and Memory Considerations**
 
@@ -902,11 +854,11 @@ following tasks:
 
 Declare and initialize an array containing five sensor readings.
 
-- Modify one of the readings.
+-   Modify one of the readings.
 
-- Search the array to find the largest reading.
+-   Search the array to find the largest reading.
 
-- Store the largest reading in a separate variable.
+-   Store the largest reading in a separate variable.
 
 The example demonstrates how arrays, loops, and conditional statements
 can be combined to solve a common embedded programming task.
@@ -916,25 +868,21 @@ can be combined to solve a common embedded programming task.
 Below is the complete code that performs this operation, followed by a
 detailed explanation of each part.
 
-uint8_t sensor_readings\[5\] = {100, 105, 110, 115, 120}; // \[1\]
+```c
+uint8_t sensor_readings[5] = {100, 105, 110, 115, 120};   // [1]
 
-sensor_readings\[2\] = 200; // \[2\]
+sensor_readings[2] = 200;                                 // [2]
 
-uint16_t maximum_reading = sensor_readings\[0\]; // \[3\]
+uint16_t maximum_reading = sensor_readings[0];            // [3]
 
-for (uint8_t i = 1; i \< 5; i++) // \[4\]
-
+for (uint8_t i = 1; i < 5; i++)                           // [4]
 {
-
-    if (sensor_readings\[i\] \> maximum_reading) // \[5\]
-
-    {
-
-        maximum_reading = sensor_readings\[i\]; // \[6\]
-
-    } /\* if \*/
-
-} /\* for \*/
+    if (sensor_readings[i] > maximum_reading)             // [5]
+    {
+        maximum_reading = sensor_readings[i];             // [6]
+    } /* if */
+} /* for */
+```
 
 Listing 13.1: Finding the Maximum Value in an Array
 
@@ -973,11 +921,11 @@ remaining element can be compared against a valid starting value.
 
 **\[4\] Iterate Through the Array**
 
-The for loop examines each remaining element of the array.
+The `for` loop examines each remaining element of the array.
 
-The loop variable i is declared as a uint8_t because only a small range
-of index values is required. The loop begins with i equal to 1 because
-index 0 was already used to initialize maximum_reading.
+The loop variable `i` is declared as a `uint8_t` because only a small
+range of index values is required. The loop begins with `i` equal to 1
+because index 0 was already used to initialize maximum_reading.
 
 During execution, the loop examines elements at indices 1, 2, 3, and 4.
 
@@ -1007,7 +955,7 @@ stored in the array.
 After execution completes, the variable maximum_reading contains the
 value 200.
 
-You can verify this result by examining the variable in the debugger\'s
+You can verify this result by examining the variable in the debugger's
 Watch, Variables, or Expressions window.
 
 ## Pointers 
@@ -1032,7 +980,9 @@ through the pointer.
 To declare a pointer, you specify the data type it points to, followed
 by an asterisk (\*):
 
-int \*ptr;
+```c
+int *ptr;
+```
 
 In this example, ptr is a pointer to an integer. Initially, it does not
 point to any valid memory location.
@@ -1043,9 +993,10 @@ is pointing to. It has value, but we programmers do not know where it
 is. Therefore, it is critical to always initialize the point. To make it
 point to a specific variable, you use the address-of operator (&):
 
+```c
 int value = 42;
-
-int ptr = &value;
+int ptr   = &value;
+```
 
 Here, we declare and initialize ptr to hold the address (not the value)
 of the variable value.
@@ -1055,28 +1006,27 @@ of the variable value.
 You can access or modify the value stored at the memory location pointed
 to by a pointer using the dereference operator (\*):
 
+```c
 int data = 42;
+int *ptr = &data;
 
-int \*ptr = &data;
-
-int def_data = \*ptr;        // Access value stored at the address in
-ptr
-
-\*ptr = 50;                  // Modify value stored at the address in
-ptr
+int def_data = *ptr;        // Access value stored at the address in ptr
+*ptr = 50;                  // Modify value stored at the address in ptr
+```
 
 In this example, we have a variable that holds the value 42. Then, we
 create a pointer ptr that points to the memory address of data using the
 address-of operator (&).
 
-- By dereferencing the pointer (\*ptr), we access the value stored at
-  the memory location pointed to by ptr and copy it into the variable
-  def_data. So, def_data will be 42.
+-   By dereferencing the pointer (\*ptr), we access the value stored at
+    the memory location pointed to by ptr and copy it into the variable
+    def_data. So, def_data will be 42.
 
-- Next, we use the pointer to modify the value stored at that memory
-  location. By assigning \*ptr = 50, we change the value of data to 50.
+-   Next, we use the pointer to modify the value stored at that memory
+    location. By assigning \*ptr = 50, we change the value of data to
+    50.
 
-This is analogous to directly accessing and modifying the variable\'s
+This is analogous to directly accessing and modifying the variable's
 data, but instead we use a pointer to access the variable and change its
 value indirectly.
 
@@ -1089,25 +1039,31 @@ points to understanding their relationship:
 
 When you declare an array, memory is allocated for all its elements.
 
-int array\[5\];               // Reserves memory for 5 integers
+```c
+int array[5];               // Reserves memory for 5 integers
+```
 
 However, when you declare a pointer, memory is allocated only for the
 pointer itself, not for the elements it may point to.
 
-int \*ptr;                   // Reserves memory for the pointer, not for
-integers
+```c
+int *ptr;                   // Reserves memory for the pointer, not for integers
+```
 
 You access array elements using the array name and an index.
 
-array\[2\] = 10; // Access the third element of the array
+```c
+array[2] = 10;              // Access the third element of the array
+```
 
 As we stated earlier, a pointer is simply an address. If we create a
 pointer and initialize it in our array, we can access elements using
 pointers with pointer arithmetic:
 
-ptr = array; // Point to the first element of the array
-
-\*(ptr + 2) = 10; // Take address ptr and add 2 elements
+```c
+ptr = array;           // Point to the first element of the array
+*(ptr + 2) = 10;            // Take address ptr and add 2 elements
+```
 
 When performing pointer arithmetic, we increment the pointer address by
 the number of bytes stored in each element. You can think of pointer
@@ -1116,25 +1072,23 @@ arithmetic as address + (element_index + sizeof(element)).
 Arrays are useful to reserve storage when the number of elements is
 fixed and known at compile time. They provide a simple syntax for
 accessing elements. In that sense, once memory for the array is
-reserved, the array is a pointer with a restricted address range. Let\'s
+reserved, the array is a pointer with a restricted address range. Let's
 see an example to illustrate the relationship between pointers and
 arrays:
 
-int array\[5\] = {0, 1, 2, 3, 4}; // Declare and initialize an array
-
-int \*ptr = array; // Initialize ptr to point to first element
+```c
+int array[5] = {0, 1, 2, 3, 4};  // Declare and initialize an array
+int *ptr = array;                   // Initialize ptr to point to first element
 
 // Accessing array elements using array syntax
-
-int value1 = array\[2\]; // value1 will be 2
+int value1 = array[2];           // value1 will be 2
 
 // Accessing array elements using pointer arithmetic
-
-int value2 = \*(ptr + 2); // value2 will also be 2
+int value2 = *(ptr + 2);         // value2 will also be 2
 
 // Modifying array elements using pointer
-
-\*(ptr + 3) = 10; // array\[3\] is now 10
+*(ptr + 3) = 10;                 // array[3] is now 10
+```
 
 This example highlights that an array name acts as a constant pointer to
 its first element, and you can use pointers to access and manipulate
@@ -1161,27 +1115,20 @@ To define a structure, you use the struct keyword followed by the
 structure name and a block of code that declares the member variables.
 Each member variable can be of a different data type:
 
+```c
 struct coord
-
 {
-
-    int x;
-
-    int y;
-
+    int x;
+    int y;
 };
 
 struct person
-
 {
-
-    char  name\[50\];
-
-    int   age;
-
-    float height;
-
+    char  name[50];
+    int   age;
+    float height;
 };
+```
 
 In these examples, struct coord has two integer members, x and y, while
 struct Person has a character array name, an integer age, and a float
@@ -1190,58 +1137,52 @@ height.
 You can use the typedef keyword to create an alias for a structure type.
 This alias makes it easier to declare variables of the structure type
 and can make your code more readable. Note again that a \_t suffix is
-added to the new type names, which stands for "type" and helps
+added to the new type names, which stands for “type” and helps
 distinguish typedefs from regular variable names.
 
 The typedef keyword allows you to define a new name for an existing data
 type:
 
+```c
 typedef struct coord {
-
-    int x;
-
-    int y;
-
+    int x;
+    int y;
 } coord_t;
 
 typedef struct person {
-
-    char name\[50\];
-
-    int age;
-
-    float height;
-
+    char name[50];
+    int age;
+    float height;
 } person_t;
+```
 
 In this example, coord_t is an alias for struct coord and person_t is an
 alias for struct person.
 
 ### **Declaring and Initializing Structure Variables** 
 
-Once you\'ve defined a structure, you can declare variables of that
+Once you've defined a structure, you can declare variables of that
 structure type and access its members using the dot (.) operator. For
 example:
 
-coord_t c1; // Declare a variable of type coord_t
-
+```c
+coord_t c1;  // Declare a variable of type coord_t
 c1.x = 10;
-
 c1.y = 20;
+```
 
 Here, c1 is a variable of type Coord_t, and person1 is a variable of
 type Person_t. You can access and modify the members of these variables
 using the dot (.) operator:
 
-int cx = c1.x;         // Access the x member of c1
+```c
+int cx = c1.x;                // Access the x member of c1
+int cy = c1.y;                // Access the y member of c1
 
-int cy = c1.y;         // Access the y member of c1
-
-char \*name = person1.name;     // Access the name member of person1
-
-int age = person1.age;         // Access the age member of person1
-
-float height = person1.height;   // Access the height member of person1
+char *name = person1.name;        // Access the name member of person1
+int age = person1.age;            // Access the age member of person1
+float height = person1.height;   // Access the height member of person1
+```
 
 ### **Using Pointers with Structures**
 
@@ -1259,12 +1200,12 @@ variable that points to a structure of the same type. You can then
 initialize this pointer to point to a structure variable or dynamically
 allocate memory for the structure.
 
-Here\'s how you can declare and initialize a pointer to a structure:
+Here's how you can declare and initialize a pointer to a structure:
 
-Coord_t c1; // Declare a structure variable of type Coord_t
-
-Coord_t \*p1 = &c1; // Declare a pointer to a structure and initialize
-it to point to c1
+```c
+Coord_t c1;         // Declare a structure variable of type Coord_t
+Coord_t *p1 = &c1;  // Declare a pointer to a structure and initialize it to point to c1
+```
 
 In this example, p1 is a pointer to a coord_t structure, and it is
 initialized to point to the c1 variable.
@@ -1272,15 +1213,13 @@ initialized to point to the c1 variable.
 To access or modify the members of a structure through a pointer, you
 use the arrow (-\>) operator:
 
-p1-\>x = 10; // Set the x member of the structure pointed to by p1
+```c
+p1->x = 10;          // Set the x member of the structure pointed to by p1
+p1->y = 20;          // Set the y member of the structure pointed to by p1
 
-p1-\>y = 20; // Set the y member of the structure pointed to by p1
-
-int cx = p1-\>x; // Access the x member of the structure pointed to by
-p1
-
-int cy = p1-\>y; // Access the y member of the structure pointed to by
-p1
+int cx = p1->x;      // Access the x member of the structure pointed to by p1
+int cy = p1->y;      // Access the y member of the structure pointed to by p1
+```
 
 In this example, p1-\>x is used to access the x member of the structure
 pointed to by p1, and p1-\>y is used to access the y member.
@@ -1307,34 +1246,30 @@ To define a union, you use the union keyword followed by the union name
 and a block of code that declares its members. Each member can be of a
 different type, just like in a structure.
 
+```c
 union temperature_data {
-
-float celsius;
-
-float fahrenheit;
-
-uint32_t raw_bits;
-
+    float celsius;
+    float fahrenheit;
+    uint32_t raw_bits;
 };
+```
 
 In this example:
 
-- Celsius and Fahrenheit store the temperature in two formats,
+-   Celsius and Fahrenheit store the temperature in two formats,
 
-- raw_bits holds the binary representation, useful for debugging or
-  transmission.
+-   raw_bits holds the binary representation, useful for debugging or
+    transmission.
 
 You can also use typedef to create an alias.
 
+```c
 typedef union temperature_data {
-
-float celsius;
-
-float fahrenheit;
-
-uint32_t raw_bits;
-
+    float celsius;
+    float fahrenheit;
+    uint32_t raw_bits;
 } temperature_data_t;
+```
 
 This makes it easier to declare union variables using
 temperature_data_t.
@@ -1347,53 +1282,52 @@ differently in memory:
 ### Declaring and Using Union Variables
 
 Once the union is defined, you can declare variables and access the
-members using the dot (.) operator:
+members using the dot (`.`) operator:
 
+```c
 temperature_data_t temp;
-
 temp.celsius = 25.0;
+```
 
 Now temp.celsius holds a value. However, writing to another member, like
 temp.raw_bits, will overwrite the current data in temp.celsius, because
 both occupy the same memory.
 
-temp.raw_bits = 0x41C80000; // Overwrites the celsius value
+```c
+temp.raw_bits = 0x41C80000;  // Overwrites the celsius value
+```
 
 You can only trust the value in the most recently written member.
 Reading from any other member may give incorrect results.
 
-  --------------------------------------------------------------------
-  Feature      Structure                     Union
-  ------------ ----------------------------- -------------------------
-  Memory Usage Total of all member sizes     Size of the largest
-                                             member
+  -----------------------------------------------------------------------
+  Feature       Structure                      Union
+  ------------- ------------------------------ --------------------------
+  Memory Usage  Total of all member sizes      Size of the largest member
 
-  Access       All members are accessible at Only one member is valid
-               once                          at a time
+  Access        All members are accessible at  Only one member is valid
+                once                           at a time
 
-  Use Case     Grouping related items, but   Save memory space by
-               data remains independent      reinterpreting data
-  --------------------------------------------------------------------
+  Use Case      Grouping related items, but    Save memory space by
+                data remains independent       reinterpreting data
+  -----------------------------------------------------------------------
 
-  : Table 13.4: Comparison of Structures and Unions
+Table 13.4: Comparison of Structures and Unions
 
 Below is a code fragment that further illustrates the differences.
 
+```c
 typedef struct {
-
-float celsius;
-
-float fahrenheit;
-
+    float celsius;
+    float fahrenheit;
 } temperature_struct_t;
 
+
 typedef union {
-
-float celsius;
-
-float fahrenheit;
-
+    float celsius;
+    float fahrenheit;
 } temperature_union_t;
+```
 
 In the example above, temperature_struct_t will use 8 bytes (assuming 4
 bytes for each float). In contrast, temperature_union_t will use only 4
@@ -1401,7 +1335,7 @@ bytes because both items share the same memory space.
 
 ### Important Considerations
 
-When working with unions, it\'s important to understand their unique
+When working with unions, it's important to understand their unique
 behavior to avoid subtle and confusing bugs. Unlike structures, where
 each member has its own dedicated memory, all members of a union share
 the same memory space. This means that only one member can safely hold a
@@ -1410,32 +1344,32 @@ to read from a different member, the result is unpredictable and often
 meaningless.
 
 For example, if you store a floating-point temperature value in one
-member and then read the raw byte representation from another, that's
+member and then read the raw byte representation from another, that’s
 fine, as long as you intend to interpret the data in that way. However,
 if you write a value to one member and accidentally access another
 without realizing it, your program may behave incorrectly and be
 difficult to debug.
 
-Because unions do not keep track of which member was last written, it's
+Because unions do not keep track of which member was last written, it’s
 entirely up to you as the programmer to manage which member is currently
-\"active\" or valid. There's no built-in safety mechanism in the C
+"active" or valid. There’s no built-in safety mechanism in the C
 language to enforce this.
 
 Another important detail to consider, especially in embedded systems, is
-the endianness of your target platform. Suppose you're accessing
+the endianness of your target platform. Suppose you’re accessing
 individual bytes within a larger data type using a union (for example,
 reading the byte-level representation of a 32-bit float). In that case,
 the order of those bytes in memory might differ between systems. On a
 little-endian system, the least significant byte comes first. On the
 other hand, in a big-endian system, the most significant byte comes
 first. This can affect data transmission or hardware interfacing if
-you\'re not careful
+you're not careful
 
 ## Enums
 
 In the C programming language, an enumeration, commonly called an
-\"enum,\" is a user-defined data type consisting of a set of named
-integer constants. Enums enhance code readability and maintainability by
+"enum," is a user-defined data type consisting of a set of named integer
+constants. Enums enhance code readability and maintainability by
 allowing programmers to define meaningful names for groups of related
 values. Instead of using arbitrary integers throughout the code, enums
 provide a way to represent these values with descriptive identifiers,
@@ -1446,17 +1380,14 @@ keyword followed by the name of the enumeration and a list of its
 possible values enclosed in curly braces. For example, consider the
 following enum definition:
 
+```c
 enum Color
-
 {
-
-RED,
-
-GREEN,
-
-BLUE
-
+    RED,
+    GREEN,
+    BLUE
 };
+```
 
 In this case, we have defined an enumeration named Color with three
 possible values: RED, GREEN, and BLUE. By default, the first value in an
@@ -1467,19 +1398,15 @@ BLUE to 2.
 However, it is also possible to explicitly assign values to the enum
 members if needed, as shown below:
 
+```c
 enum ErrorCode
-
 {
-
-SUCCESS = 0,
-
-ERROR_NOT_FOUND = 1,
-
-ERROR_TIMEOUT = 2,
-
-ERROR_UNKNOWN = -1
-
+    SUCCESS = 0,
+    ERROR_NOT_FOUND = 1,
+    ERROR_TIMEOUT = 2,
+    ERROR_UNKNOWN = -1
 };
+```
 
 One of the primary advantages of using enums is that they make the code
 less error-prone. When using raw integer constants, there is a risk of
@@ -1489,53 +1416,33 @@ easier to manage and understand the valid options within a specific
 context. Furthermore, when you use enums in switch-case statements, the
 code becomes cleaner and more organized:
 
+```c
 enum Color
-
 {
-
-RED,
-
-GREEN,
-
-BLUE
-
+    RED,
+    GREEN,
+    BLUE
 };
 
 void set_light (enum Color color)
-
 {
-
-switch (color)
-
-{
-
-case RED:
-
-// Set light to red
-
-break;
-
-case GREEN:
-
-// Set light to green
-
-break;
-
-case BLUE:
-
-// Set light to blue
-
-break;
-
-default:
-
-// Handle invalid color
-
-break;
-
-} /\* switch \*/
-
-} /\* set_light \*/
+    switch (color)
+    {
+        case RED:
+            // Set light to red
+            break;
+        case GREEN:
+            // Set light to green
+            break;
+        case BLUE:
+            // Set light to blue
+            break;
+        default:
+            // Handle invalid color
+            break;
+    } /* switch */
+} /* set_light */
+```
 
 In addition to the basic functionality provided by enums, C also allows
 using the typedef keyword to create a new type name for the enum. This
@@ -1543,33 +1450,34 @@ can be particularly useful for enhancing code clarity and making type
 declarations more concise. By using typedef, you can simplify the syntax
 required to declare enum type variables.
 
-Here's how you can combine typedef with the enum:
+Here’s how you can combine typedef with the enum:
 
+```c
 typedef enum
-
 {
-
-RED,
-
-GREEN,
-
-BLUE
-
+    RED,
+    GREEN,
+    BLUE
 } color_t;
+```
 
 In this example, we define an enumeration without a name and create a
 type alias called color_t. This allows you to declare variables of type
 color_t without prefixing them with the enum keyword. For instance, you
 can declare a variable like this:
 
+```c
 color_t myColor;
+```
 
 instead of this.
 
+```c
 enum color myColor;
+```
 
-Using typedef simplifies syntax and enhances code readability. It\'s a
-common convention in C programming to append '\_t' to the names of
+Using typedef simplifies syntax and enhances code readability. It's a
+common convention in C programming to append ‘\_t’ to the names of
 typedefs to indicate that they represent a type. This helps distinguish
 type names from other identifiers in your code, improving clarity and
 maintainability.
@@ -1580,19 +1488,19 @@ maintainability.
 
 Before the C compiler begins translating your code into machine
 instructions, the C Preprocessor steps in to perform a series of
-text-based transformations. It's not part of the compiler itself, but it
+text-based transformations. It’s not part of the compiler itself, but it
 plays a crucial role in preparing your code for compilation.
 
-The preprocessor handles directives that begin with #---which allow you
+The preprocessor handles directives that begin with #—which allow you
 to:
 
-- Define constants and macros
+-   Define constants and macros
 
-- Include external files
+-   Include external files
 
-- Conditionally compiled code
+-   Conditionally compiled code
 
-- Control compilation behavior
+-   Control compilation behavior
 
 In embedded programming systems, where memory is limited and hardware
 configurations vary, the preprocessor becomes a powerful tool for
@@ -1604,9 +1512,9 @@ The #include directive tells the preprocessor to insert the contents of
 another file into your source code before compilation. This is essential
 for organizing large programs and reusing code across multiple projects.
 
-It tells the compiler, "Hey, go grab the contents of this other file and
-paste it right here." This is how you bring in external code, whether
-it's your own or part of the standard library.
+It tells the compiler, “Hey, go grab the contents of this other file and
+paste it right here.” This is how you bring in external code, whether
+it’s your own or part of the standard library.
 
 There are two ways to use it:
 
@@ -1617,15 +1525,15 @@ There are two ways to use it:
 In this example, we will develop a simple embedded-style data processing
 function that performs the following tasks:
 
-- Store multiple sensor readings in an array.
+-   Store multiple sensor readings in an array.
 
-- Calculate the maximum value from the dataset.
+-   Calculate the maximum value from the dataset.
 
-- Calculate the average value of all readings.
+-   Calculate the average value of all readings.
 
-- Determine whether a predefined threshold has been exceeded.
+-   Determine whether a predefined threshold has been exceeded.
 
-- Return the results using a structured data type.
+-   Return the results using a structured data type.
 
 This example demonstrates how arrays, loops, conditional statements,
 functions, and structures can be combined to process real-world embedded
@@ -1636,107 +1544,72 @@ data.
 Below is the complete code that performs this operation, followed by a
 detailed explanation of each part.
 
-#include \<stdint.h\>
-
-#include \<stdbool.h\>
+```c
+#include <stdint.h>
+#include <stdbool.h>
 
 typedef struct
-
 {
-
-    uint16_t maximum;
-
-    uint16_t average;
-
-    bool threshold_exceeded;
-
-} sensor_statistics_t;                                 // \[1\]
+    uint16_t maximum;
+    uint16_t average;
+    bool threshold_exceeded;
+} sensor_statistics_t;                                 // [1]
 
 sensor_statistics_t analyze_sensor_data(
-
-    const uint16_t readings\[\],
-
-    uint8_t number_of_readings)
-
+    const uint16_t readings[],
+    uint8_t number_of_readings)
 {
+    sensor_statistics_t statistics;                     // [2]
 
-    sensor_statistics_t statistics;                     // \[2\]
+    uint32_t total = 0;                                 // [3]
 
-    uint32_t total = 0;                                 // \[3\]
+    statistics.maximum = readings[0];                   // [4]
 
-    statistics.maximum = readings\[0\];                   // \[4\]
+    for (uint8_t index = 0;
+         index < number_of_readings;
+         index++)
+    {
+        total += readings[index];
 
-    for (uint8_t index = 0;
+        if (readings[index] > statistics.maximum)
+        {
+            statistics.maximum = readings[index];
+        } /* if */
+    } /* for */
 
-         index \< number_of_readings;
+    statistics.average =
+        (uint16_t)(total / number_of_readings);
 
-         index++)
+    if (statistics.maximum > 500)
+    {
+        statistics.threshold_exceeded = true;
+    } /* if */
+    else
+    {
+        statistics.threshold_exceeded = false;
+    } /* else */
 
-    {
-
-        total += readings\[index\];
-
-        if (readings\[index\] \> statistics.maximum)
-
-        {
-
-            statistics.maximum = readings\[index\];
-
-        } /\* if \*/
-
-    } /\* for \*/
-
-    statistics.average =
-
-        (uint16_t)(total / number_of_readings);
-
-    if (statistics.maximum \> 500)
-
-    {
-
-        statistics.threshold_exceeded = true;
-
-    } /\* if \*/
-
-    else
-
-    {
-
-        statistics.threshold_exceeded = false;
-
-    } /\* else \*/
-
-    return statistics;
-
-} /\* analyze_sensor_data \*/
+    return statistics;
+} /* analyze_sensor_data */
 
 int main(void)
-
 {
+    uint16_t sensor_readings[8] =
+    {
+        412, 398, 421, 515,
+        430, 402, 418, 425
+    };                                                  // [5]
 
-    uint16_t sensor_readings\[8\] =
+    sensor_statistics_t results;                        // [6]
 
-    {
+    results = analyze_sensor_data(sensor_readings, 8);  // [7]
 
-        412, 398, 421, 515,
-
-        430, 402, 418, 425
-
-    };                                                  // \[5\]
-
-    sensor_statistics_t results;                       // \[6\]
-
-    results = analyze_sensor_data(sensor_readings, 8); // \[7\]
-
-    while (1)
-
-    {
-
-        // Main loop (idle loop)
-
-    } /\* while \*/
-
-} /\* main \*/
+    while (1)
+    {
+        // Main loop (idle loop)
+    } /* while */
+} /* main */
+```
 
 Listing 13.2: Sensor Monitoring System Using Arrays, Loops, and
 Structures
@@ -1748,11 +1621,11 @@ Structures
 This structure defines a container for storing processed sensor results.
 It groups together:
 
-- the maximum value
+-   the maximum value
 
-- the average value
+-   the average value
 
-- a threshold flag
+-   a threshold flag
 
 Grouping related values into a structure allows the function to return
 multiple results as a single object.
@@ -1794,9 +1667,9 @@ This variable will store the output of the analysis function.
 
 The function analyze_sensor_data() is called with:
 
-- the sensor array
+-   the sensor array
 
-- the number of elements in the array
+-   the number of elements in the array
 
 The returned structure is stored in results.
 
@@ -1844,9 +1717,8 @@ global variables.
 
 **\[14\] Program Execution (Main)**
 
-The main function initializes the sensor dataset and calls the
+The `main` function initializes the sensor dataset and calls the
 processing function.
 
 After execution, the program enters an infinite loop, which is typical
 for embedded systems.
-

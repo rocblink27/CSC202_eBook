@@ -13,23 +13,23 @@ balance of computational power and low heat generation, making them
 particularly well-suited for embedded applications in devices such as
 smartphones, tablets, and smart appliances.
 
-It\'s important to note that ARM Ltd. does not manufacture processors
+It's important to note that ARM Ltd. does not manufacture processors
 directly. Instead, it licenses its ARM CPU cores to other companies,
 such as Texas Instruments and Broadcom, which then fabricate the
 processor chips.
 
-At the heart of ARM\'s success lies its expertise in developing Reduced
+At the heart of ARM's success lies its expertise in developing Reduced
 Instruction Set Computing (RISC) architecture. This architectural
 approach emphasizes simplicity and efficiency in instruction execution,
 a philosophy that has propelled ARM to the forefront of embedded
 computing and mobile devices.
 
-The company\'s influence on the digital landscape is profound, from the
-inception of ARM\'s groundbreaking ARM architecture to the widespread
+The company's influence on the digital landscape is profound, from the
+inception of ARM's groundbreaking ARM architecture to the widespread
 adoption of its processor designs across smartphones, tablets,
 wearables, and IoT devices. With a diverse portfolio of processor cores
-tailored to varying performance and power requirements, ARM\'s
-technology forms the backbone of modern life\'s devices and systems.
+tailored to varying performance and power requirements, ARM's technology
+forms the backbone of modern life's devices and systems.
 
 This section is not intended to provide an in-depth review of the ARM
 M0+ processor. Readers are encouraged to consult the Cortex-M0+
@@ -47,14 +47,16 @@ At the heart of this series lie three distinct variants: Cortex-A,
 Cortex-M, and Cortex-R, each catering to specific use cases and
 industries.
 
-![: ARM Processors
-Roadmap](conversion/media/media/image17.png){alt="ARM Processors Roadmap"
-width="5.575757874015748in" height="3.168999343832021in"}
+![ARM Processors
+Roadmap](../media/image17.png){width="5.575757874015748in"
+height="3.168999343832021in"}
+
+Figure .: ARM Processors Roadmap
 
 **Cortex-A: Powering Performance-Driven Computing**
 
 The first ARM Cortex processor, the Cortex-A8, was introduced in 2005.
-It marked a significant milestone in ARM\'s architecture evolution,
+It marked a significant milestone in ARM's architecture evolution,
 introducing features that significantly enhanced performance and
 multimedia capabilities compared to previous ARM architectures. The
 Cortex-A8 was designed primarily for high-performance applications such
@@ -63,7 +65,7 @@ groundwork for subsequent generations of Cortex processors.
 
 **Cortex-M: Empowering Embedded Systems**
 
-The introduction of the ARM Cortex-M series in 2004 marked ARM\'s entry
+The introduction of the ARM Cortex-M series in 2004 marked ARM's entry
 into the microcontroller market. Engineered with a focus on efficiency
 and scalability, Cortex-M processors are optimized for embedded systems
 where power consumption, real-time responsiveness, and
@@ -92,20 +94,20 @@ The introduction of the ARM Cortex-M0+ processor in 2011 addressed the
 rising demand for ultra-low-power microcontroller applications, striking
 an optimal balance between energy efficiency and performance for
 embedded systems. Building on the success of its predecessor, the
-Cortex-M0+ architecture further solidified ARM\'s position as a leader
-in embedded computing.
+Cortex-M0+ architecture further solidified ARM's position as a leader in
+embedded computing.
 
 The ARM Cortex M0+ series processors are 32-bit processors and follow
-the ARM architecture\'s convention, where:
+the ARM architecture's convention, where:
 
-- **Byte** means 8 bits.
+-   **Byte** means 8 bits.
 
-- **Halfword** means 16 bits (two bytes).
+-   **Halfword** means 16 bits (two bytes).
 
-- **Word** means 32 bits (four bytes).
+-   **Word** means 32 bits (four bytes).
 
 The Instruction Set Architecture (ISA) is a formal specification that
-describes the behavior of a computer\'s processor from a programmer\'s
+describes the behavior of a computer's processor from a programmer's
 perspective. It defines the instructions the processor can execute, the
 data types, the registers, the addressing modes, the memory
 architecture, and the input/output model. Essentially, the ISA serves as
@@ -124,13 +126,13 @@ of operations and greater programming flexibility.
 
 Key features include:
 
-- Comprehensive Functionality: Supports complex arithmetic operations,
-  data manipulation, control flow instructions, and more.
+-   Comprehensive Functionality: Supports complex arithmetic operations,
+    data manipulation, control flow instructions, and more.
 
-- Efficiency for Complex Operations: 32-bit instructions can be more
-  efficient for certain operations that require complex addressing modes
-  or immediate values, as they can encode more information in a single
-  instruction.
+-   Efficiency for Complex Operations: 32-bit instructions can be more
+    efficient for certain operations that require complex addressing
+    modes or immediate values, as they can encode more information in a
+    single instruction.
 
 **16-bit Thumb Instruction Set**
 
@@ -138,13 +140,13 @@ The 16-bit Thumb instruction set is a compressed version of the ARM
 instruction set. Each Thumb instruction is 16 bits wide, reducing code
 size. This smaller instruction size offers several benefits:
 
-- Improved Code Density: More instructions can fit into the same memory
-  space, which is particularly beneficial for embedded systems with
-  limited memory.
+-   Improved Code Density: More instructions can fit into the same
+    memory space, which is particularly beneficial for embedded systems
+    with limited memory.
 
-- Enhanced Memory Utilization: The reduced code size allows for better
-  memory utilization, improving performance in memory-constrained
-  environments.
+-   Enhanced Memory Utilization: The reduced code size allows for better
+    memory utilization, improving performance in memory-constrained
+    environments.
 
 Thumb-2 Technology
 
@@ -154,21 +156,21 @@ specifically leveraging Thumb-2 technology. Thumb-2 technology allows
 the interleaving of 16-bit and 32-bit instructions, combining the
 benefits of both:
 
-- Mix of Dense Code and High Performance: Thumb-2 enables a mix of
-  high-density 16-bit and more powerful 32-bit instructions, optimizing
-  code size and execution efficiency.
+-   Mix of Dense Code and High Performance: Thumb-2 enables a mix of
+    high-density 16-bit and more powerful 32-bit instructions,
+    optimizing code size and execution efficiency.
 
-- Flexibility and Efficiency: This interleaving provides the flexibility
-  to choose the most appropriate instruction size for a given task,
-  improving overall system performance and efficiency.
+-   Flexibility and Efficiency: This interleaving provides the
+    flexibility to choose the most appropriate instruction size for a
+    given task, improving overall system performance and efficiency.
 
 ## ARM M0+ Programming Model
 
-Before delving into programming a microcontroller, it\'s essential to
+Before delving into programming a microcontroller, it's essential to
 grasp the programming model. This model comprises a set of rules,
 conventions, and architectural features that dictate how software
-interacts with the microcontroller\'s hardware components. Key aspects
-of the programming model include:
+interacts with the microcontroller's hardware components. Key aspects of
+the programming model include:
 
 **Registers**
 
@@ -221,17 +223,19 @@ instructions. This architecture supports 16-bit Thumb instructions,
 optimized for reduced code size and increased efficiency in embedded
 systems. Therefore, understanding the programming model guides
 developers in writing efficient code optimally utilizing the
-microcontroller\'s hardware capabilities.
+microcontroller's hardware capabilities.
 
 We will first look at the M0+ registers. As stated earlier, the
 Registers are high-speed storage inside the CPU. The registers for M0+
 are depicted in the figure below.
 
-![: MSP M0+
-Registers](conversion/media/media/image18.png){alt="A diagram of the MSP M0+ Registers. R0 to R15 and PSR, PRIMASK and Control"
-width="3.390812554680665in" height="2.921211723534558in"}
+![A diagram of the MSP M0+ Registers. R0 to R15 and PSR, PRIMASK and
+Control](../media/image18.png){width="3.390812554680665in"
+height="2.921211723534558in"}
 
-R0 -- R12
+Figure .: MSP M0+ Registers
+
+R0 – R12
 
 R0 to R12 are general-purpose registers that contain either data or
 addresses.
@@ -240,7 +244,7 @@ According to the ARM Architecture Procedure Call Standard (AAPCS), R0-R3
 are commonly used to pass function parameters in C programming. The
 AAPCS also states that we place the return parameter in Register R0.
 
-R13 -- R15
+R13 – R15
 
 Registers R13 through R15 are special-purpose registers.
 
@@ -261,10 +265,10 @@ information about the results of previous ALU operations and play a
 crucial role in program execution.
 
 ![MSP M0+ Program status
-Register](conversion/media/media/image19.png){width="4.345750218722659in"
+Register](../media/image19.png){width="4.345750218722659in"
 height="1.3541666666666667in"} 
 
-: MSP M0+ Program Status Register
+Figure .: MSP M0+ Program Status Register
 
 These registers can be accessed individually or combined via the
 **Program Status Register** (PSR). The N, Z, V, and C bits indicate the
@@ -289,4 +293,3 @@ State) instruction, which provides a mechanism to modify the interrupt
 mask status as needed during program execution. Thus, the PRIMASK
 register and its PM bit offer a simple yet powerful way to control
 global interrupt behavior in embedded systems.
-

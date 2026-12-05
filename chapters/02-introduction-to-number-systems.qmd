@@ -3,52 +3,55 @@
 ## Introduction
 
 Before we delve into the world of embedded systems and microcontrollers,
-it\'s essential to establish a strong understanding of the Number
-Systems that form the backbone of digital electronics. While this
-concept has been introduced in several other courses, a thorough
-understanding will be critical in this course. These number systems are
-vital for programming and interfacing with embedded devices as they
-bridge the gap between the decimal number system we use daily and the
-binary number system used in computers.
+it's essential to establish a strong understanding of the Number Systems
+that form the backbone of digital electronics. While this concept has
+been introduced in several other courses, a thorough understanding will
+be critical in this course. These number systems are vital for
+programming and interfacing with embedded devices as they bridge the gap
+between the decimal number system we use daily and the binary number
+system used in computers.
 
 ## **Decimal (Base 10)**
 
 The decimal number system, which we use every day, is known as Base 10.
 It is the standard for representing both integer and non-integer
 numbers. It is based on 10 symbols: 0, 1, 2, 3, 4, 5, 6, 7, 8, and 9.
-Each digit's position is assigned a weight of 10^n^, where n is the
-digit's position, with the rightmost position being position 0. The
+Each digit’s position is assigned a weight of 10^n^, where n is the
+digit’s position, with the rightmost position being position 0. The
 value of the number is the sum of all the digits multiplied by their
 respective positional weights. For example, the decimal 345 is
 equivalent to the power sequence below.
 
-![: Decimal Number 345 Expanded
-out](conversion/media/media/image3.png){alt="Decimal Number 345 Expanded out"
-width="4.855492125984252in" height="0.5327559055118111in"}
+![Decimal Number 345 Expanded
+out](../media/image3.png){width="4.855492125984252in"
+height="0.5327559055118111in"}
+
+Figure .: Decimal Number 345 Expanded out
 
 Let us take a moment to review what these numbers represent. When we
 write decimal numbers (Base 10), we use positional notation, where each
 digit is multiplied by a power of 10. For example, the decimal number
 953.625 can be decomposed into its position notation, as shown below.
 
-  -----------------------------------------------------------------
-  Digits 🡺 9        5        3        6        2         5
-  -------- -------- -------- -------- -------- --------- ----------
-  Power of 10^2^ =  10^1^ =  10^0^ =  10^-1^ = 10^-2^ =  10^-3^ =
-  10       100      10       1        0.1      0.01      0.001
+  --------------------------------------------------------------------------
+  Digits     9          5         3         6         2          5
+  ---------- ---------- --------- --------- --------- ---------- -----------
+  Power of   10^2^ =    10^1^ =   10^0^ = 1 10^-1^ =  10^-2^ =   10^-3^ =
+  10         100        10                  0.1       0.01       0.001
 
-  -----------------------------------------------------------------
+  --------------------------------------------------------------------------
 
-  : Table 2.1: Example of Decimal Positional Power with Fractions
+  : Table 25.: Frequencies for Musical Notes
+
+Table 2.1: Example of Decimal Positional Power with Fractions
 
 We can write the table above as an equation: (9 x 10*^2^*) + (5 x
 10*^1^*) + (3 x 10*^0^*) + (2 x 10*^-1^*) + (5 x 10*^-2^*) + (5 x
 10*^-3^*) = 953.625
 
 Any positive integer R (where R \> 1) can be chosen as the radix or base
-of a number system. If the base is RR, then RR digits (0, 1, ..., R−1)
-are used. For example, in base 10, R is 10, and the digits are 0 through
-9.
+of a number system. If the base is RR, then RR digits (0, 1, …, R−1) are
+used. For example, in base 10, R is 10, and the digits are 0 through 9.
 
 Any number written in positional notation can be expanded into a power
 series of R. For example, the equation above for 953.625 is the power
@@ -59,8 +62,8 @@ NOTE: The decimal point separates the positive and negative powers.
 In mathematics, 10*^3^* represents 10 raised to the power of 3, where 10
 is the base, and 3 is the exponent. It represents shorthand for the
 number multiplied by itself a certain number of times. In other words,
-we say 10*^3^* represents "10 to the third power", "10 to the power 3,"
-or "10 cubed". Mathematically 10*^3^* means 10 x 10 x 10 = 1,000.
+we say 10*^3^* represents “10 to the third power”, “10 to the power 3,”
+or “10 cubed”. Mathematically 10*^3^* means 10 x 10 x 10 = 1,000.
 
 Above, we introduced negative exponents such as 10*^-1^*. A negative
 exponent means the inverse. If 10*^3^* means 10 x 10 x 10 = 1,000 then
@@ -79,18 +82,20 @@ one of two values, 0 and 1.
 
 Like decimal numbers, each digit position in a binary number is
 represented by a weight. However, in binary, that weight is a power of
-2. Each digit\'s position is numbered 0 to N from right to left. For
+2. Each digit's position is numbered 0 to N from right to left. For
 example, in the binary number 1101:
 
-  ------------------------------------------------
-  Digits 🡺     1        1        0        1
-  ------------ -------- -------- -------- --------
-  Positional   2^3^ = 8 2^2^ = 4 2^1^ = 2 2^0^ = 1
-  Power                                   
+  ------------------------------------------------------------------------
+  Digits          1              1             0             1
+  --------------- -------------- ------------- ------------- -------------
+  Positional      2^3^ = 8       2^2^ = 4      2^1^ = 2      2^0^ = 1
+  Power                                                      
 
-  ------------------------------------------------
+  ------------------------------------------------------------------------
 
-  : Table 2.2: Example of Decimal Positional Power with
+  : Table 27.: Summary of Serial Communication Flags
+
+Table 2.2: Example of Decimal Positional Power with
 
 We can write the binary number 1101 as an equation:
 
@@ -114,18 +119,19 @@ of computer science. It is based on 8 symbols: 0-7.
 
 Like decimal numbers, each digit position in a binary number is
 represented by a weight. However, in binary, that weight is a power of
-2. Each digit\'s position is numbered 0 to N from right to left. For
+2. Each digit's position is numbered 0 to N from right to left. For
 example, in the octal number 157:
 
-  ---------------------------------------
-  Digits 🡺     1        5        7
-  ------------ -------- -------- --------
-  Positional   8^2^ = 4 8^1^ = 2 8^0^ = 1
-  Power                          
+  -------------------------------------------------------------------------
+  Digits              1                 5                 7
+  ------------------- ----------------- ----------------- -----------------
+  Positional Power    8^2^ = 4          8^1^ = 2          8^0^ = 1
 
-  ---------------------------------------
+  -------------------------------------------------------------------------
 
-  : Table 2.3: Example of Octal Positional Power
+  : Table 28.: Summary of SPI Modes (SPOL and SPHA)
+
+Table 2.3: Example of Octal Positional Power
 
 We can write the octal number 157 as an equation:
 
@@ -144,7 +150,7 @@ complete group.
 For example, to convert the binary number 100110010011001111111111 to
 octal, we can make groups of 3 bits as shown below.
 
-100110010011001111111111 🡺 100_110_010_011_001_111_111_111
+100110010011001111111111 100_110_010_011_001_111_111_111
 
 Starting on the right side and working towards the left is critical. The
 underscore was used to help show the grouping and tell the reader that
@@ -168,18 +174,19 @@ Each digit position in a hexadecimal number represents a power of 16.
 
 Like the previous number systems, each digit position in a hexadecimal
 number is represented by a weight. However, in hexadecimal, that weight
-is a power of 16. Each digit\'s position is numbered 0 to N from right
-to left. For example, in the hexadecimal number 2A3:
+is a power of 16. Each digit's position is numbered 0 to N from right to
+left. For example, in the hexadecimal number 2A3:
 
-  ---------------------------------------
-  Digits 🡺     2        A        3
-  ------------ -------- -------- --------
-  Positional   16^2^ =  16^1^ =  16^0^ =
-  Power        256      16       1
+  -------------------------------------------------------------------------
+  Digits              2                 A                 3
+  ------------------- ----------------- ----------------- -----------------
+  Positional Power    16^2^ = 256       16^1^ = 16        16^0^ = 1
 
-  ---------------------------------------
+  -------------------------------------------------------------------------
 
-  : Table 2.4: Example of Hexadecimal Positional Power
+  : Table 29.: Key Specification for 5 VDC Passive **Buzzer**
+
+Table 2.4: Example of Hexadecimal Positional Power
 
 We can write the hexadecimal number 2A3 as an equation:
 
@@ -198,11 +205,11 @@ used to identify the base or radix of the number system.
 
 For example:
 
-- 10~2~​ is binary 10
+-   10~2~​ is binary 10
 
-- 10~10~​ is decimal 10
+-   10~10~​ is decimal 10
 
-- 10~16~​ is hexadecimal 10
+-   10~16~​ is hexadecimal 10
 
 You may see a 0x prefix added to the number when representing
 hexadecimal numbers. This prefix originates from the C programming
@@ -221,7 +228,7 @@ When converting from decimal to binary, it is worth reviewing the
 process of long division. For example, say you want to divide the number
 27 by 2. The long division process is illustrated below.
 
-![](conversion/media/media/image4.wmf)
+![](../media/image4.wmf)
 
 The result of 27 divided by 2 is 13, with a remainder of 1. This can
 also be written as a mixed number: 13½ or a decimal (13.5), which
@@ -242,7 +249,7 @@ by 2 is 13 with a remainder of 1.
 This document uses the notation $\frac{27}{2}\  = \ 13\ r\ 1$ to
 represent the long division.
 
-Let's assume we want to convert the number 53~10~ to binary or base 2.
+Let’s assume we want to convert the number 53~10~ to binary or base 2.
 The division method requires dividing 5310 by 2 repeatedly until the
 quotient is 0. The remainder of each division is the binary bit, where
 **the first division is the least significant bit**.
@@ -268,7 +275,7 @@ underscore is added to clearly show the 4-bit grouping.
 ## Decimal to Base N conversion
 
 Using our desired base system, we can convert any decimal number to any
-base by successive division. For example, let's assume we have the
+base by successive division. For example, let’s assume we have the
 number 53~10~ and want to convert it to octal or base 8. In this case,
 we divide the number repeatedly by 8, as shown below.
 
@@ -278,7 +285,7 @@ $$\frac{6}{8}\  = \ 0\ r\ 6$$
 
 Therefore, 53~10~ to octal or base 8 is 65~8~.
 
-We can convert the number 53~10~ into any base. For example, let\'s
+We can convert the number 53~10~ into any base. For example, let's
 assume we have a ternary or base 3, as shown below.
 
 $$\frac{53}{3}\  = \ 17\ r\ 2$$
@@ -294,21 +301,20 @@ Therefore, 53~10~ to ternary or base 3 is 1222~3~.
 ## Using Prefix Notation
 
 In mathematics and science, prefix notation is often used to represent
-large and small quantities more succinctly. Prefixes like \'kilo-\',
-\'mega-\', and \'giga-\' are combined with units to denote
-multiplication by powers of 10. For instance, the prefix \'kilo-\'
-(symbol \'k\') means 1,000 (10\^3), \'mega-\' (symbol \'M\') means
-1,000,000 (10\^6), and \'giga-\' (symbol \'G\') means 1,000,000,000
-(10\^9). This system enables a more straightforward expression and
-understanding of large values without requiring lengthy numerical
-strings.
+large and small quantities more succinctly. Prefixes like 'kilo-',
+'mega-', and 'giga-' are combined with units to denote multiplication by
+powers of 10. For instance, the prefix 'kilo-' (symbol 'k') means 1,000
+(10\^3), 'mega-' (symbol 'M') means 1,000,000 (10\^6), and 'giga-'
+(symbol 'G') means 1,000,000,000 (10\^9). This system enables a more
+straightforward expression and understanding of large values without
+requiring lengthy numerical strings.
 
 Significant confusion exists over the abbreviations used for large
-numbers, especially in computing. Historically, the prefixes \'k\',
-\'M\', and \'G\' were used to represent 1,000, 1,000,000, and
-1,000,000,000, respectively, based on powers of 10. The confusion arises
-because the mainstream computer industry continued to use these prefixes
-but applied them to powers of 2 instead of powers of 10.
+numbers, especially in computing. Historically, the prefixes 'k', 'M',
+and 'G' were used to represent 1,000, 1,000,000, and 1,000,000,000,
+respectively, based on powers of 10. The confusion arises because the
+mainstream computer industry continued to use these prefixes but applied
+them to powers of 2 instead of powers of 10.
 
 For example, 1 GHz (gigahertz) is correctly stated as 1,000,000,000 Hz
 (hertz) when referring to frequency. However, due to binary multiples, 1
@@ -322,45 +328,51 @@ terms, endorsed by the Institute of Electrical and Electronics Engineers
 provide clarity by distinguishing binary prefixes from their decimal
 counterparts.
 
-+---------+---------+---------+---+---------+--------+--------+
-| Value   | SI      | SI      |   | Value   | IEC    | IEC    |
-|         | Decimal | Decimal |   |         | Binary | Binary |
-|         |         |         |   |         | Prefix | Term   |
-|         | Prefix  | Term    |   |         |        |        |
-+=========+=========+=========+===+=========+========+========+
-| 1000^1^ | k       | kilo-   |   | 1024^1^ | Ki     | Kibi-  |
-+---------+---------+---------+---+---------+--------+--------+
-| 1000^2^ | M       | mega-   |   | 1024^2^ | Mi     | mebi-  |
-+---------+---------+---------+---+---------+--------+--------+
-| 1000^3^ | G       | gigi-   |   | 1024^3^ | Gi     | gibi-  |
-+---------+---------+---------+---+---------+--------+--------+
-| 1000^4^ | T       | tera-   |   | 1024^4^ | Ti     | tebi-  |
-+---------+---------+---------+---+---------+--------+--------+
-| 1000^5^ | P       | peta-   |   | 1024^5^ | Pi     | pebi-  |
-+---------+---------+---------+---+---------+--------+--------+
-| 1000^6^ | E       | exa-    |   | 1024^6^ | Ei     | exbi-  |
-+---------+---------+---------+---+---------+--------+--------+
++-------+------------+------------+---+-------+------------+------------+
+| Value | SI Decimal | SI Decimal |   | Value | IEC Binary | IEC Binary |
+|       |            |            |   |       | Prefix     | Term       |
+|       | Prefix     | Term       |   |       |            |            |
++=======+============+============+===+=======+============+============+
+| 10    | k          | kilo-      |   | 10    | Ki         | Kibi-      |
+| 00^1^ |            |            |   | 24^1^ |            |            |
++-------+------------+------------+---+-------+------------+------------+
+| 10    | M          | mega-      |   | 10    | Mi         | mebi-      |
+| 00^2^ |            |            |   | 24^2^ |            |            |
++-------+------------+------------+---+-------+------------+------------+
+| 10    | G          | gigi-      |   | 10    | Gi         | gibi-      |
+| 00^3^ |            |            |   | 24^3^ |            |            |
++-------+------------+------------+---+-------+------------+------------+
+| 10    | T          | tera-      |   | 10    | Ti         | tebi-      |
+| 00^4^ |            |            |   | 24^4^ |            |            |
++-------+------------+------------+---+-------+------------+------------+
+| 10    | P          | peta-      |   | 10    | Pi         | pebi-      |
+| 00^5^ |            |            |   | 24^5^ |            |            |
++-------+------------+------------+---+-------+------------+------------+
+| 10    | E          | exa-       |   | 10    | Ei         | exbi-      |
+| 00^6^ |            |            |   | 24^6^ |            |            |
++-------+------------+------------+---+-------+------------+------------+
 
-: Table 2.5: Abbreviation for Larger Numbers
+: Table 30.: Pin Description for the HC-SR04
+
+Table 2.5: Abbreviation for Larger Numbers
 
 In scientific terms, 2 kilovolts mean 2000 volts, but 2 kibibytes (KiB)
 correctly specifies 2048 bytes. The term kibibyte is a contraction of
-\"kilo binary byte\" and is a unit of information or computer storage,
+"kilo binary byte" and is a unit of information or computer storage,
 abbreviated as KiB.
 
-- 1 KiB = 2^10^ bytes = 1024 bytes
+-   1 KiB = 2^10^ bytes = 1024 bytes
 
-- 1 MiB = 2^20^ bytes = 1,048,576 bytes
+-   1 MiB = 2^20^ bytes = 1,048,576 bytes
 
-- 1 GiB = 2^30^ bytes = 1,073,741,824 bytes
+-   1 GiB = 2^30^ bytes = 1,073,741,824 bytes
 
 These abbreviations can also specify the number of binary bits. The term
-kibibit (Kibit) is a contraction of \"kilo binary bit.\"
+kibibit (Kibit) is a contraction of "kilo binary bit."
 
 These standardized terms can reduce confusion and ensure clear
 communication, especially in engineering and technical contexts.
-However, it\'s important to note that the use of \'k,\' \'M,\' and \'G\'
-in computing is still common. Therefore, you should be familiar with
-both sets of prefixes. When discussing computer memory, remember it is
-based on powers of 2.
-
+However, it's important to note that the use of 'k,' 'M,' and 'G' in
+computing is still common. Therefore, you should be familiar with both
+sets of prefixes. When discussing computer memory, remember it is based
+on powers of 2.

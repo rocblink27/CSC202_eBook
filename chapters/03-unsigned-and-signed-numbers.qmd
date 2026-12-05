@@ -14,10 +14,10 @@ positions are available, the number line extends to positive infinity,
 as shown below.
 
  ![Number line go to positive
-infinity](conversion/media/media/image5.png){width="4.236363735783027in"
-height="0.4578007436570429in"}
+infinity](../media/image5.png){width="4.252804024496938in"
+height="0.45957786526684163in"}
 
-: Illustration Unbound Unsigned number
+Figure .: Illustration Unbound Unsigned number
 
 In practical terms, this means there is no upper limit to the magnitude
 of the number that can be represented. In the decimal system, numbers
@@ -38,9 +38,11 @@ from 0, as illustrated by the figure below. This finite range is
 inherent to the representation and limits the precision and magnitude of
 the values that can be handled.
 
-![: Illustration Bounded Unsigned
-number](conversion/media/media/image6.png){alt="Number line go positive wrapped around into a circle because of limited digits"
-width="1.8577996500437446in" height="1.575757874015748in"}
+![Number line go positive wrapped around into a circle because of
+limited digits](../media/image6.png){width="1.8577996500437446in"
+height="1.575757874015748in"}
+
+Figure .: Illustration Bounded Unsigned number
 
 ## Range of Signed Numbers
 
@@ -63,10 +65,10 @@ available, the number line extends from negative infinity to positive
 infinity, as shown below.
 
  ![Number line going to negative and positive
-infinity](conversion/media/media/image7.png){width="3.4935061242344707in"
+infinity](../media/image7.png){width="3.4935061242344707in"
 height="0.3906474190726159in"}
 
-: Illustration Unbound Signed number
+Figure .: Illustration Unbound Signed number
 
 Like unsigned numbers, this means there is no lower or upper limit to
 the magnitude of the number that can be represented. As we add more
@@ -84,15 +86,17 @@ For example, in an 8-bit binary system, the signed numbers range from
 -2^7^ to 2^7^− 1 or -128 to 127. Beyond 127, overflow occurs as the
 count wraps into negative numbers, as illustrated in the figure below.
 
-![: Illustration Bounded Signed
-number](conversion/media/media/image8.png){alt="Number line wrapped around due to limited digits"
-width="1.971846019247594in" height="1.7630063429571303in"}
+![Number line wrapped around due to limited
+digits](../media/image8.png){width="1.971846019247594in"
+height="1.7630063429571303in"}
+
+Figure .: Illustration Bounded Signed number
 
 ## Convert a Signed Decimal to Binary
 
 To convert a signed decimal to binary, we first treat the number as an
 unsigned number and perform the conversion to a binary number as usual.
-Then, we take the two\'s complement of the number by inverting all the
+Then, we take the two's complement of the number by inverting all the
 bits and adding 1 to it.
 
 For example, suppose we want to convert the decimal number -13 to its
@@ -111,11 +115,10 @@ Therefore, from long division, we know that 13 is 0000_1101 in binary.
 Since the problem states that we are working with an 8-bit signed
 number, we must add leading 0s to show all 8 digits.
 
-Next, we complement the bits and add 1 to determine the two's
+Next, we complement the bits and add 1 to determine the two’s
 complement. The resulting number is the binary representation of the
 decimal number -13. The figure below illustrates the conversion process.
 
-![Illustration of conversion of 13 to -13 using 2\'s
-complement.](conversion/media/media/image9.png){width="3.050559930008749in"
+![Illustration of conversion of 13 to -13 using 2's
+complement.](../media/image9.png){width="3.050559930008749in"
 height="1.2638035870516184in"}
-

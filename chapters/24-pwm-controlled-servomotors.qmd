@@ -1,6 +1,6 @@
 # PWM Controlled Servomotors
 
-## **Overview**
+## Overview
 
 Up to this point, we have used Pulse Width Modulation (PWM) to control
 the speed of DC motors by adjusting the average voltage applied to the
@@ -19,13 +19,13 @@ requiring complex external control circuitry.
 Internally, a typical hobby servomotor contains the following
 components.
 
-- A Small DC motor
+-   A Small DC motor
 
-- A gearbox that reduces speed and increases torque
+-   A gearbox that reduces speed and increases torque
 
-- A feedback mechanism (usually a potentiometer)
+-   A feedback mechanism (usually a potentiometer)
 
-- A small control circuit
+-   A small control circuit
 
 These components work together so that when the servo receives a PWM
 signal, it automatically rotates to the commanded angle and actively
@@ -37,19 +37,19 @@ Although both DC motors and servomotors use signals commonly described
 as PWM, they do not use those signals in the same way. The key
 difference lies in what the device measures and responds to.
 
-### **DC Motor PWM**
+### DC Motor PWM
 
 A DC motor responds to the average amount of electrical power delivered
-to it. When PWM is used with a DC motor, the motor does not "interpret"
-the pulses as commands. Instead, the motor's inertia causes it to
+to it. When PWM is used with a DC motor, the motor does not “interpret”
+the pulses as commands. Instead, the motor’s inertia causes it to
 respond to the average voltage over time.
 
 For a DC motor:
 
-- PWM controls average power
+-   PWM controls average power
 
-- The duty cycle determines how long the motor receives power during
-  each cycle
+-   The duty cycle determines how long the motor receives power during
+    each cycle
 
 Therefore, a higher duty cycle results in a higher average voltage,
 which causes the motor to spin faster. The exact PWM frequency is
@@ -65,16 +65,16 @@ signal as a position command.
 
 For a servomotor:
 
-- The servo measures the width of each pulse
+-   The servo measures the width of each pulse
 
-- That pulse width represents a desired shaft position
+-   That pulse width represents a desired shaft position
 
 The servo does not respond to duty cycle in the same way a DC motor does
 because the shaft of the servo does not spin. Instead, the servo shaft
 moves to an angular position and holds it there using internal feedback.
 
 In short, the PWM frequency is critical and must remain near a specific
-value. Rather than responding to average voltage, the servo's internal
+value. Rather than responding to average voltage, the servo’s internal
 control circuit actively times each pulse and compares the commanded
 position to the current position.
 
@@ -90,36 +90,40 @@ Servomotors expect a repeating digital signal with a fixed period,
 typically 20 milliseconds, which corresponds to a frequency of 50 Hz, as
 shown in the figure below.
 
-![: Pulse Width Modulation Signal for
-Servo](conversion/media/media/image172.png){alt="A diagram of a line AI-generated content may be incorrect."
-width="5.587837926509186in" height="1.5037609361329833in"}
+![A diagram of a line AI-generated content may be
+incorrect.](../media/image172.png){width="5.596134076990376in"
+height="1.5059930008748907in"}
+
+Figure .: Pulse Width Modulation Signal for Servo
 
 Each cycle of this signal consists of a brief HIGH pulse followed by a
 longer LOW time. What matters to the servo is not how often the signal
 switches, but how long the signal stays HIGH during each cycle. This
 duration is called the pulse width, and it directly determines the
-position of the servo's output shaft. Each cycle of this signal consists
+position of the servo’s output shaft. Each cycle of this signal consists
 of a brief HIGH pulse followed by a longer LOW time.
 
 **[Pulse Width and Servo Position]{.underline}**
 
 In most hobby servos:
 
-- A pulse width of approximately 1.0 ms commands the servo to move to
-  one end of its rotation (often near 0°)
+-   A pulse width of approximately 1.0 ms commands the servo to move to
+    one end of its rotation (often near 0°)
 
-- A pulse width of approximately 1.5 ms commands the servo to move to
-  the center position (often near 90°)
+-   A pulse width of approximately 1.5 ms commands the servo to move to
+    the center position (often near 90°)
 
-- A pulse width of approximately 2.0 ms commands the servo to move to
-  the opposite end of its rotation (often near 180°)
+-   A pulse width of approximately 2.0 ms commands the servo to move to
+    the opposite end of its rotation (often near 180°)
 
 These relationships are illustrated in the figure below, which shows how
-changing the pulse width changes the servo's angular position.
+changing the pulse width changes the servo’s angular position.
 
-![: Illustration Pulse Width Modulation Signal and
-Rotations](conversion/media/media/image173.png){alt="A screenshot of a computer game AI-generated content may be incorrect."
-width="3.5748501749781276in" height="2.3683377077865266in"}
+![A screenshot of a computer game AI-generated content may be
+incorrect.](../media/image173.png){width="3.5748501749781276in"
+height="2.3683377077865266in"}
+
+Figure .: Illustration Pulse Width Modulation Signal and Rotations
 
 Some servos, including the popular SG90, may respond to a slightly wider
 pulse-width range (e.g., 0.5 ms to 2.5 ms). However, this range varies
@@ -131,19 +135,19 @@ the internal mechanism.
 
 Inside the servo, a small control circuit measures the width of each
 incoming pulse and interprets it as a desired position. This desired
-position is continuously compared to the servo's current position using
+position is continuously compared to the servo’s current position using
 a feedback mechanism, typically a potentiometer attached to the output
 shaft.
 
 If the current position does not match the commanded position:
 
-- The control circuit drives the internal DC motor
+-   The control circuit drives the internal DC motor
 
-- The gearbox rotates the shaft toward the desired angle
+-   The gearbox rotates the shaft toward the desired angle
 
-- Once the positions match, the motor stops
+-   Once the positions match, the motor stops
 
-- The servo continues to monitor incoming pulses to hold that position
+-   The servo continues to monitor incoming pulses to hold that position
 
 This closed-loop process allows the servo to move accurately to a
 specific angle and actively maintain that position, even if external
@@ -159,7 +163,7 @@ Unlike DC motors, servomotors expect their position command to arrive at
 regular, predictable intervals. A typical hobby servo is designed to
 assume that a control pulse arrives approximately every 20 milliseconds.
 
-The servo's internal control circuit uses this fixed timing to interpret
+The servo’s internal control circuit uses this fixed timing to interpret
 the command signal. Each pulse tells the servo where to move, and the
 regular repetition of those pulses tells the servo that the command is
 still valid.
@@ -168,15 +172,15 @@ still valid.
 
 Inside the servo, the control circuit operates on a repeating cycle:
 
-- It waits for a pulse to arrive
+-   It waits for a pulse to arrive
 
-- It measures the width of that pulse
+-   It measures the width of that pulse
 
-- It compares the commanded position to the current position
+-   It compares the commanded position to the current position
 
-- It drives the motor as needed
+-   It drives the motor as needed
 
-- It then waits for the next pulse
+-   It then waits for the next pulse
 
 This process assumes that the next pulse will arrive after roughly the
 same amount of time as the previous one. For most servos, that time is
@@ -186,17 +190,17 @@ about 20 ms.
 
 If the pulses arrive too quickly (higher-than-expected frequency), too
 slowly (lower-than-expected frequency), or at irregular intervals, then
-the servo's internal timing assumptions are violated.
+the servo’s internal timing assumptions are violated.
 
 As a result, the servo may:
 
-- jitter or vibrate as it repeatedly reinterprets the command
+-   jitter or vibrate as it repeatedly reinterprets the command
 
-- fail to reach the correct position
+-   fail to reach the correct position
 
-- overshoot or undershoot the target angle
+-   overshoot or undershoot the target angle
 
-- or behave unpredictably
+-   or behave unpredictably
 
 In extreme cases, improper timing can cause excessive current draw or
 mechanical stress.
@@ -205,7 +209,7 @@ mechanical stress.
 
 The key point is that the servo not only measures pulse width but also
 relies on consistent timing between pulses. The fixed period allows the
-servo's control circuit to reliably decode the position command and
+servo’s control circuit to reliably decode the position command and
 apply corrective motion smoothly.
 
 This is why servos are an excellent example of a device that depends on
@@ -214,14 +218,14 @@ precise and consistent timing, not just correct signal levels.
 **[Hardware PWM vs. Software PWM]{.underline}**
 
 Because timing consistency is so important, servos are best controlled
-using hardware-based PWM, which is generated by a microcontroller's
+using hardware-based PWM, which is generated by a microcontroller’s
 timer module. Hardware PWM provides:
 
-- stable frequency,
+-   stable frequency,
 
-- consistent pulse spacing,
+-   consistent pulse spacing,
 
-- and minimal timing jitter.
+-   and minimal timing jitter.
 
 Software-based PWM, which relies on code execution and delays, can
 introduce small timing variations due to interruptions or other tasks.
@@ -262,9 +266,14 @@ joints, steering mechanisms, and control surfaces.
 A typical hobby servomotor, such as the SG90, uses three wires for
 operation, as shown in the figure below.
 
-![: SG90 Servomotor and Signal
-Assignment](conversion/media/media/image174.png){alt="Photograph of a Tower Pro Micro Servo motor with a three-wire cable labeled by function and color: red for +5V, brown for ground (GND), and orange for pulse-width modulation (PWM) signal. The image highlights wiring details for proper servo connection and operation."
-width="2.717791994750656in" height="1.9422779965004375in"}
+![Photograph of a Tower Pro Micro Servo motor with a three-wire cable
+labeled by function and color: red for +5V, brown for ground (GND), and
+orange for pulse-width modulation (PWM) signal. The image highlights
+wiring details for proper servo connection and
+operation.](../media/image174.png){width="2.717791994750656in"
+height="1.9422779965004375in"}
+
+Figure .: SG90 Servomotor and Signal Assignment
 
 The power wire is typically red and should be connected to 5 Volts. The
 ground wire is typically brown or black, while the control signal is
@@ -278,7 +287,7 @@ processor. This signal carries position information only.
 Most hobby servos, including the SG90, are designed to operate from a
 supply of approximately 5 V (typically 4.8 V to 6.0 V). While the PWM
 control signal can often be driven by a 3.3 V or 5 V microcontroller
-output, the servo's power pin must be supplied with the correct voltage.
+output, the servo’s power pin must be supplied with the correct voltage.
 
 Supplying only 3.3 V to the power pin will usually result in unreliable
 operation or no movement at all.
@@ -291,16 +300,16 @@ position under load.
 
 These current spikes can be large enough to cause a processor to reset
 or behave unpredictably if the servo is powered directly from the
-microcontroller's voltage regulator or I/O pins.
+microcontroller’s voltage regulator or I/O pins.
 
 For this reason, the processor should provide control commands rather
 than power. The servo is often powered from a separate 5 V supply, and
 all grounds must be connected together to ensure a common reference.
 
 The processor and the servo must share a common reference point for the
-control signal to make sense. This is a common pitfall that doesn\'t
+control signal to make sense. This is a common pitfall that doesn't
 occur with simple DC motors, which respond only to voltage differences
-and don't interpret a control signal.
+and don’t interpret a control signal.
 
 **[Servos vs DC Motors]{.underline}**
 
@@ -309,8 +318,8 @@ current because it only runs the internal motor when position correction
 is needed. However, servos still produce short, high-current spikes that
 must be accounted for in power system design.
 
-Understanding this difference helps explain why servos can appear "low
-power" while still causing power-related issues if improperly wired.
+Understanding this difference helps explain why servos can appear “low
+power” while still causing power-related issues if improperly wired.
 
 ## Servomotor Application (C code)
 
@@ -320,7 +329,7 @@ In this example, we will demonstrate how to control an SG90 micro servo
 motor using the LP_MSPM0G3507 LaunchPad and the CSC202 Expansion board.
 The demonstration uses a 4×4 keypad to select a target servo position
 and a 1602 LCD module to display the results. Beyond the servomotor,
-this example ties together several concepts we've learned: input
+this example ties together several concepts we’ve learned: input
 handling, mapping numeric ranges, and updating the LCD module.
 
 The program leverages the Expansion board setup. However, it leverages
@@ -331,7 +340,7 @@ functions are used.
 What the Program Does
 
 The goal of this program is to let you select a servo position using a
-keypad key in the range 0--15. Each key is mapped to a specific servo
+keypad key in the range 0–15. Each key is mapped to a specific servo
 angle between −90° and +90°. When a key is pressed:
 
 1.  The keypad value is converted to a PWM count, which represents the
@@ -355,35 +364,28 @@ is critical.
 The first two #defines are for the software d**ebounce and LCD** as
 shown below.
 
+```c
 #define DEBOUNCE_DELAY (10)
-
 #define LCD_DEGREE_SYMBOL (0xDF)
+```
 
 The DEBOUNCE_DELAY ensures that keypad presses are stable before
 processing. The LCD_DEGREE_SYMBOL is the character code for displaying
 the ° symbol.
 
-The group of #defines are related to PWM timing that is required for the
-servomotor.
-
+```c
+The group of #defines are related to PWM timing that is required for the servomotor.
 #define MSPM0_TIMER_CLOCK_FREQ (200E3)
-
-#define PWM_PERIOD (20E-3) // 20 ms period (50 Hz)
-
-#define PWM_COUNT_50HZ (MSPM0_TIMER_CLOCK_FREQ \* PWM_PERIOD)
-
-#define SERVO_MIN_PULSE (0.5E-3) // 0.5 ms pulse = -90°
-
-#define SERVO_MAX_PULSE (2.5E-3) // 2.5 ms pulse = +90°
-
-#define SERVO_MIN_COUNT ((SERVO_MIN_PULSE / PWM_PERIOD) \*
-PWM_COUNT_50HZ)
-
-#define SERVO_MAX_COUNT ((SERVO_MAX_PULSE / PWM_PERIOD) \*
-PWM_COUNT_50HZ)
+#define PWM_PERIOD             (20E-3)           // 20 ms period (50 Hz)
+#define PWM_COUNT_50HZ         (MSPM0_TIMER_CLOCK_FREQ * PWM_PERIOD)
+#define SERVO_MIN_PULSE        (0.5E-3)          // 0.5 ms pulse = -90°
+#define SERVO_MAX_PULSE        (2.5E-3)          // 2.5 ms pulse = +90°
+#define SERVO_MIN_COUNT        ((SERVO_MIN_PULSE / PWM_PERIOD) * PWM_COUNT_50HZ)
+#define SERVO_MAX_COUNT        ((SERVO_MAX_PULSE / PWM_PERIOD) * PWM_COUNT_50HZ)
+```
 
 The motor0_pwm_init() function configures the Timer module clock to 200
-kHz. This value is determined by the microcontroller\'s clock and timer
+kHz. This value is determined by the microcontroller's clock and timer
 prescaler settings. The servo expects a 50 Hz PWM signal (20 ms period).
 The SG90 servo module has a pulse width of 0.5 ms, corresponding to 90°,
 2.5 ms, corresponding to +90°.
@@ -395,9 +397,10 @@ A servo motor requires a 1-millisecond PWM signal. This means we cannot
 continuously change the PWM signal. Therefore, we use the two #define
 statements below to determine how often we change the PWM signal.
 
+```c
 #define SERVO_PWM_UPDATE_COUNT (5)
-
-#define SERVO_PWM_UPDATE_DELAY (SERVO_PWM_UPDATE_COUNT \* PWM_PERIOD)
+#define SERVO_PWM_UPDATE_DELAY (SERVO_PWM_UPDATE_COUNT * PWM_PERIOD)
+```
 
 For example, the #define statements indicate that we must drive at least
 5 PWM cycles to the servo before we can change it. The update delay
@@ -407,13 +410,12 @@ The next group of #defines specifies the servo limits and the keypad
 value range. These will become more important later when we perform the
 mapping.
 
+```c
 #define SERVO_MIN_ANGLE (-90)
-
 #define SERVO_MAX_ANGLE (90)
-
 #define MIN_KEY_VALUE (0)
-
 #define MAX_KEY_VALUE (15)
+```
 
 Now that we have all the constants defined, we can set up the mapping
 function. A mapping function takes one range of numbers and maps it to
@@ -423,7 +425,7 @@ following formula.
 $$\text{Output} = \text{Min\_Output} + \frac{\left( \text{Input} - \text{Min\_Input}) \times (\text{Max\_Output} - \text{Min\_Output} \right)}{\text{Max\_Input} - \text{Min\_Input}}
 $$
 
-In our case, we map keypad values (0--15) to PWM counts corresponding to
+In our case, we map keypad values (0–15) to PWM counts corresponding to
 the formula:
 
 $$\text{PWM Count} = \text{SERVO\_MIN\_COUNT} + \frac{\left( \text{Key}\text{\_value} - 0) \times (\text{SERVO\_MAX\_COUNT} - \text{SERVO\_MIN\_COUNT} \right)}{15 - 0}
@@ -432,21 +434,21 @@ $$
 We can embed this formula as a C macro. The first macro converts the
 keypad value to a PWM count as shown below.
 
-#define ConvertKey2Count(x) (SERVO_MIN_COUNT + (x - MIN_KEY_VALUE) \* \\
+```c
+#define ConvertKey2Count(x) (SERVO_MIN_COUNT + (x - MIN_KEY_VALUE) * \
+  ((SERVO_MAX_COUNT - SERVO_MIN_COUNT) / (MAX_KEY_VALUE - MIN_KEY_VALUE)))
+```
 
-((SERVO_MAX_COUNT - SERVO_MIN_COUNT) / (MAX_KEY_VALUE - MIN_KEY_VALUE)))
-
-This formula linearly maps a keypad value (0--15) to a PWM count
+This formula linearly maps a keypad value (0–15) to a PWM count
 (corresponding to −90° to +90°). It ensures each key moves the servo by
 the same incremental angle.
 
 The second macro converts the PWM count to servo angle as shown below.
 
-#define ConvertCount2Angle(x) (SERVO_MIN_ANGLE + (x - SERVO_MIN_COUNT)
-\* \\
-
-((SERVO_MAX_ANGLE - SERVO_MIN_ANGLE) / (SERVO_MAX_COUNT -
-SERVO_MIN_COUNT)))
+```c
+#define ConvertCount2Angle(x) (SERVO_MIN_ANGLE + (x - SERVO_MIN_COUNT) * \
+  ((SERVO_MAX_ANGLE - SERVO_MIN_ANGLE) / (SERVO_MAX_COUNT - SERVO_MIN_COUNT)))
+```
 
 This macro allows us to show the current servo angle to the user, which
 is particularly useful for visual feedback in the demo.
@@ -454,9 +456,9 @@ is particularly useful for visual feedback in the demo.
 ### Servo Demo Code
 
 For demonstration purposes, we encapsulate the servo control logic into
-a function called run_servo_demo(). This function combines reading input
-from the keypad, updating the servo via PWM, and showing results on the
-LCD.
+a function called `run_servo_demo()`. This function combines reading
+input from the keypad, updating the servo via PWM, and showing results
+on the LCD.
 
 We assume that the CSC202 Expansion board has already been properly
 initialized before this function is called. This includes configuring
@@ -466,24 +468,25 @@ The code for the function is shown below with line numbers added.
 Following the code, a discussion explains the purpose of each block and
 references specific lines so you can see exactly how the program works.
 
-![Listing 24.1: Code Example to Control the
-Servomotor](conversion/media/media/image175.png){width="3.675353237095363in"
+![](../media/image175.png){width="3.675353237095363in"
 height="8.263803587051619in"}
+
+Listing 24.1: Code Example to Control the Servomotor
 
 The first line, line 1, declares the run_servo_demo() function that
 encapsulates the servo demonstration code.
 
-At lines 3--6, we set up a few important variables:
+At lines 3–6, we set up a few important variables:
 
-- done controls the main loop
+-   done controls the main loop
 
-- servo_count holds the PWM value that drives the servo
+-   servo_count holds the PWM value that drives the servo
 
-- key_value stores the keypad input
+-   key_value stores the keypad input
 
-- servo_angle keeps track of the servo's current rotational angle
+-   servo_angle keeps track of the servo’s current rotational angle
 
-Next, lines 8--9 move the servo to its starting position using
+Next, lines 8–9 move the servo to its starting position using
 motor0_set_pwm_count() and enable the PWM signal with
 motor0_pwm_enable(). This ensures the servo starts in a known, safe
 position before we begin reading inputs.
@@ -497,29 +500,29 @@ Line 15 checks whether a key was pressed. If no key is detected, the
 program skips the key-processing section, checks PB1 to determine
 whether the demo should stop, and then loops back to the top.
 
-If a key is pressed, lines 17--21 handle the core processing:
+If a key is pressed, lines 17–21 handle the core processing:
 
-- Line 17 converts the keypad value into a PWM count for the servo using
-  a macro.
+-   Line 17 converts the keypad value into a PWM count for the servo
+    using a macro.
 
-- Line 18 converts that PWM count into the actual rotational angle (−90°
-  to +90°) for user feedback.
+-   Line 18 converts that PWM count into the actual rotational angle
+    (−90° to +90°) for user feedback.
 
-- Line 21 updates the servo PWM with the new count so the servo moves to
-  the correct position.
+-   Line 21 updates the servo PWM with the new count so the servo moves
+    to the correct position.
 
-Lines 24--32 update the LCD with the new servo count and rotational
+Lines 24–32 update the LCD with the new servo count and rotational
 angle. Since lcd_write_byte() only supports unsigned values, we output
 the absolute value of the angle. This works because our servo is
 centered around 0°, so the sign can be handled separately.
 
-Line 35 checks whether the servo angle is negative, and lines 38--45
+Line 35 checks whether the servo angle is negative, and lines 38–45
 calculate the correct character position for displaying the negative
 sign. While the order may seem unusual, we first print the number (with
 padding) and then overlay the negative sign at line 47, so the output
 looks correct on the LCD.
 
-Lines 51 -- 53 handle the software debounce. It is critical that we
+Lines 51 – 53 handle the software debounce. It is critical that we
 debounce the button press and then ensure the user releases the button
 before performing a second debounce.
 
@@ -531,4 +534,3 @@ the loop and clearing the PB1 flag for future use..
 At line 67, after exiting the loop, we disable the PWM using
 motor0_pwm_disable(). This stops the servo from holding its last
 position and ensures the hardware is left in a safe state.
-

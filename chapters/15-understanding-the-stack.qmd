@@ -20,9 +20,11 @@ in Thread mode, the value of the CONTROL.SPSEL bit.
 The stack pointer always points to the top of the stack, the most
 recently added item, as shown below.
 
-![: Stack Growing Down to Lower
-Addresses](conversion/media/media/image51.png){alt="Memory map Showing that the Stack Growing Down to Lower Addresses"
-width="2.6958333333333333in" height="2.8766469816272964in"}
+![Memory map Showing that the Stack Growing Down to Lower
+Addresses](../media/image51.png){width="2.6958333333333333in"
+height="2.8766469816272964in"}
+
+Figure .: Stack Growing Down to Lower Addresses
 
 When data is pushed onto the stack, the stack pointer is decremented
 first by the size of the data (4 bytes since the stack is 32-bit wide),
@@ -38,14 +40,15 @@ In microcontroller architectures like ARM Cortex-M0+, the stack grows
 downwards in memory, meaning that the stack starts at a high memory
 address and grows towards lower addresses. This convention implies that
 the most recently added item is at the lowest address, even though it is
-referred to as being at the \"top\" of the stack. This growth direction
+referred to as being at the "top" of the stack. This growth direction
 affects how stack operations are performed:
 
-- **Push Operation:** The stack pointer is first decremented by 4, and
-  then the 32-bit data is stored at the new address.
+-   **Push Operation:** The stack pointer is first decremented by 4, and
+    then the 32-bit data is stored at the new address.
 
-- **Pop Operation:** The 32-bit data is read from the address pointed to
-  by the stack pointer, and then the stack pointer is incremented by 4.
+-   **Pop Operation:** The 32-bit data is read from the address pointed
+    to by the stack pointer, and then the stack pointer is incremented
+    by 4.
 
 ## Assembly Language Instructions
 
@@ -59,41 +62,41 @@ always stored at the lowest memory address.
 
 ## Stack Management Rules
 
-When writing assembly functions, it\'s essential to follow specific
-rules to ensure proper stack management:
+When writing assembly functions, it's essential to follow specific rules
+to ensure proper stack management:
 
-- **Balanced Stack Operations:** Each PUSH operation should have a
-  corresponding POP operation. Imbalances can lead to crashes due to
-  incorrect data retrieval.
+-   **Balanced Stack Operations:** Each PUSH operation should have a
+    corresponding POP operation. Imbalances can lead to crashes due to
+    incorrect data retrieval.
 
-- **Correct Stack Allocation:** Stack access should only occur within
-  the allocated stack space. Reading from or writing to unallocated or
-  free memory areas can cause undefined behavior.
+-   **Correct Stack Allocation:** Stack access should only occur within
+    the allocated stack space. Reading from or writing to unallocated or
+    free memory areas can cause undefined behavior.
 
-- **Proper Stack Pointer Management:** Stack pushes should first
-  decrement the stack pointer before storing data, and stack pops read
-  the data before incrementing the stack pointer.
+-   **Proper Stack Pointer Management:** Stack pushes should first
+    decrement the stack pointer before storing data, and stack pops read
+    the data before incrementing the stack pointer.
 
-- **Stack Alignment**: During processor reset, the stack pointer should
-  be initialized to ensure it is aligned to a 4-byte boundary. This
-  alignment is crucial to prevent misaligned memory access issues. Once
-  properly aligned at initialization, the stack remains aligned
-  throughout its usage as long as stack operations are performed
-  correctly.
+-   **Stack Alignment**: During processor reset, the stack pointer
+    should be initialized to ensure it is aligned to a 4-byte boundary.
+    This alignment is crucial to prevent misaligned memory access
+    issues. Once properly aligned at initialization, the stack remains
+    aligned throughout its usage as long as stack operations are
+    performed correctly.
 
 Violations of these rules can lead to severe issues:
 
-- **Stack Overflow:** This occurs when the number of pushed elements
-  exceeds the allocated stack space. This can result from improper stack
-  size configuration or excessive recursion.
+-   **Stack Overflow:** This occurs when the number of pushed elements
+    exceeds the allocated stack space. This can result from improper
+    stack size configuration or excessive recursion.
 
-- **Stack Underflow:** This happens when more pops than pushes occur,
-  and software bugs typically cause it. It occurs when the stack pointer
-  attempts to access memory outside the allocated stack space.
+-   **Stack Underflow:** This happens when more pops than pushes occur,
+    and software bugs typically cause it. It occurs when the stack
+    pointer attempts to access memory outside the allocated stack space.
 
-- **Stack Pointer Corruption:** Incorrect stack operations can corrupt
-  the stack pointer, leading to unpredictable program behavior or
-  crashes.
+-   **Stack Pointer Corruption:** Incorrect stack operations can corrupt
+    the stack pointer, leading to unpredictable program behavior or
+    crashes.
 
 ## Function Calls & Stack Operations
 
@@ -107,11 +110,11 @@ On the ARM Cortex-M0+ microcontroller, this is managed using a defined
 set of rules known as the ARM Architecture Procedure Call Standard
 (AAPCS). Specifically, the rules define
 
-- How parameters are passed into functions
+-   How parameters are passed into functions
 
-- How return values are handled
+-   How return values are handled
 
-- How registers are used during function execution
+-   How registers are used during function execution
 
 In general, function arguments are passed using registers for
 efficiency. However, the stack is used when registers are not
@@ -125,21 +128,21 @@ machine level.
 
 These rules ensure that:
 
-- Code generated by different compilers is compatible
+-   Code generated by different compilers is compatible
 
-- C and assembly functions can call each other correctly
+-   C and assembly functions can call each other correctly
 
-- Register and stack usage follow a consistent pattern
+-   Register and stack usage follow a consistent pattern
 
 #### Parameter Passing Rules
 
 The AAPCS defines a simple rule for parameter passing:
 
-- The first four parameters of a function are typically passed in
-  registers R0 through R3.
+-   The first four parameters of a function are typically passed in
+    registers R0 through R3.
 
-- The additional parameters are passed on the stack if a function
-  requires more than four parameters.
+-   The additional parameters are passed on the stack if a function
+    requires more than four parameters.
 
 If a function has more than four parameters, the excess parameters are
 pushed onto the stack. This is necessary because ARM Cortex-M0+
@@ -161,11 +164,11 @@ Register R0 may also be used by the function to return a value.
 
 The stack is used for:
 
-- Additional function parameters (beyond 4)
+-   Additional function parameters (beyond 4)
 
-- Temporary storage inside functions
+-   Temporary storage inside functions
 
-- Preserving registers when required
+-   Preserving registers when required
 
 The stack grows downward in memory and is managed using the stack
 pointer (SP).
@@ -187,18 +190,22 @@ the updated stack pointer. For example, suppose we call a function with
 seven parameters: (a, b, c, d, e, f, g). The arguments are transferred
 to the function as shown below.
 
-![: Passing Arguments to a
-Function](conversion/media/media/image52.png){alt="Breakd own for how a functions passes arguments to a Function"
-width="5.935064523184602in" height="0.7383497375328084in"}
+![Breakd own for how a functions passes arguments to a
+Function](../media/image52.png){width="5.944120734908137in"
+height="0.7394761592300962in"}
+
+Figure .: Passing Arguments to a Function
 
 The parameters a, b, c, and d are placed in R0, R1, R2, and R3,
 respectively, and variables e, f, and g are pushed on the stack in the
 order they are listed. The figure below shows the stack before and after
 the function call.
 
-![: Stack Before (left) and After (right) the
-Function](conversion/media/media/image53.png){alt="Comparision of a Stack Before (left) and After (right) the Function"
-width="4.805970034995625in" height="2.259472878390201in"}
+![Comparision of a Stack Before (left) and After (right) the
+Function](../media/image53.png){width="4.805970034995625in"
+height="2.259472878390201in"}
+
+Figure .: Stack Before (left) and After (right) the Function
 
 The stack memory in the ARM Cortex-M0+ core, on which the MSPM0G3507
 microcontroller is based, is 32 bits wide. This means that each stack
@@ -278,72 +285,56 @@ Below is a simple example of a function func with six parameters:
 func(a, b, c, d, e, f) and allocated 16 bytes of space for local
 variables.
 
-// This example assumes parameters are passed in registers R0-R5:
+```gnuassembler
+  // This example assumes parameters are passed in registers R0-R5:
+  // R0: a; R1: b; R2: c; R3: d; R4: e; R5: f
+  // Parameters e and f are on the stack in the order listed
+  func:
+      // Prologue
+      PUSH {R4-R7, LR}      // Save callee-saved registers R4-R7 and link register
+      SUB SP, SP, #16       // Allocate 16 bytes on the stack for local variables
 
-// R0: a; R1: b; R2: c; R3: d; R4: e; R5: f
+      // Local variables are set up at specific offsets from the stack pointer.
+      // Example offsets used are SP+0, SP+4, SP+8, and SP+12 for local variables
 
-// Parameters e and f are on the stack in the order listed
+      // Parameters are pushed onto the stack by the caller:
+      // Stack grows downwards, so the last pushed parameter (f) is at lower address
+      // Accessing parameters e and f from the stack for demonstration
+      LDR R6, [SP, #8]       // Load 'e' from stack (address is SP + 8 bytes)
+      LDR R7, [SP, #12]      // Load 'f' from stack (address is SP + 12 bytes)
 
-func:
+      // Function body:
+      // Local variable operations, computations, etc.
 
-// Prologue
+      // Epilogue
+      ADD SP, SP, #16       // Deallocate the 16 bytes of local variable space
+      POP {R4-R7, LR}       // Restore callee-saved registers R4-R7 and link register
 
-PUSH {R4-R7, LR} // Save callee-saved registers R4-R7 and link register
-
-SUB SP, SP, #16 // Allocate 16 bytes on the stack for local variables
-
-// Local variables are set up at specific offsets from the stack
-pointer.
-
-// Example offsets used are SP+0, SP+4, SP+8, and SP+12 for local
-variables
-
-// Parameters are pushed onto the stack by the caller:
-
-// Stack grows downwards, so the last pushed parameter (f) is at lower
-address
-
-// Accessing parameters e and f from the stack for demonstration
-
-LDR R6, \[SP, #8\] // Load \'e\' from stack (address is SP + 8 bytes)
-
-LDR R7, \[SP, #12\] // Load \'f\' from stack (address is SP + 12 bytes)
-
-// Function body:
-
-// Local variable operations, computations, etc.
-
-// Epilogue
-
-ADD SP, SP, #16 // Deallocate the 16 bytes of local variable space
-
-POP {R4-R7, LR} // Restore callee-saved registers R4-R7 and link
-register
-
-BX LR // Return to the calling function
+      BX LR                 // Return to the calling function
+```
 
 ### Register Preservation Example
 
 #### Overview of Requirements
 
 In this example, we will write an ARM Cortex-M0+ assembly function named
-preserve_register that performs the following tasks.
+`preserve_register` that performs the following tasks.
 
-- Accept a value in register R0.
+-   Accept a value in register R0.
 
-- Copy the value into register R4.
+-   Copy the value into register R4.
 
-- Perform a simple operation on R5.
+-   Perform a simple operation on R5.
 
-- Ensure that the original values of R4 and R5 are preserved using the
-  stack.
+-   Ensure that the original values of R4 and R5 are preserved using the
+    stack.
 
-- Return the result in R0.
+-   Return the result in R0.
 
 This example introduces the concept of register preservation using the
 stack and the PUSH and POP instructions.
 
-The assembly implementation of the preserve_register function is shown
+The assembly implementation of the `preserve_register` function is shown
 below.
 
 #### Assembly Code Listing
@@ -351,21 +342,18 @@ below.
 Below is the complete ARM Cortex-M0+ assembly function that performs
 this operation.
 
-.thumb // \[1\] Generate Thumb instructions
+```gnuassembler
+.thumb                          // [1] Generate Thumb instructions
+.global preserve_register       // [2] Make function visible to other modules
 
-.global preserve_register // \[2\] Make function visible to other
-modules
+preserve_register:              // [3] Function entry point
+    PUSH {R4:R5, LR}            // [4] Save R4, R5, and LR on stack
+    MOV  R4, R0                 // Copy input value into R4
+    ADDS R5, R4, #1             // Simple operation: increment R4 and store in R5
+    MOV  R0, R5                 // Move result back into return register
 
-preserve_register: // \[3\] Function entry point
-
-PUSH {R4:R5, LR} // \[4\] Save R4, R5, and LR on stack
-
-MOV R4, R0 // Copy input value into R4
-
-ADDS R5, R4, #1 // Simple operation: increment R4 and store in R5\
-MOV R0, R5 // Move result back into return register
-
-POP {R4:R5, PC} // \[5\] Restore R4 and R5 and return to caller
+    POP  {R4:R5, PC}           // [5] Restore R4 and R5 and return to caller
+```
 
 Listing 15.1: Example of Assembly Code Using PUSH and POP
 
@@ -451,4 +439,3 @@ applications remain stable and reliable, even within the constraints of
 limited stack memory. Proper stack management and careful consideration
 of data handling are essential for optimizing performance and
 maintaining the robustness of embedded systems.
-

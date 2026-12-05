@@ -13,21 +13,21 @@ data.
 I²C sends data in byte packets, with each target device on the bus
 identified by a unique address. This allows the master controller to
 communicate with any connected slave devices using their respective
-addresses. The protocol\'s simplicity is one of its key strengths, as it
+addresses. The protocol's simplicity is one of its key strengths, as it
 requires only two lines for communication: one for data and one for the
 clock signal.
 
-I²C, often pronounced as \"I-two-C,\" stands out for its efficiency and
+I²C, often pronounced as "I-two-C," stands out for its efficiency and
 ease of implementation. It is particularly valued for its low-speed
 communication capabilities, making it suitable for connecting
 microcontrollers and processors to various module devices such as data
 converters. Since 2006, the I²C protocol has been royalty-free, leading
 to widespread adoption by semiconductor manufacturers, including Texas
 Instruments (TI). This has resulted in a broad range of I²C-compatible
-devices being available, enhancing the protocol\'s versatility and
+devices being available, enhancing the protocol's versatility and
 popularity.
 
-The I²C protocol\'s minimalist hardware requirements and its ability to
+The I²C protocol's minimalist hardware requirements and its ability to
 connect multiple devices with just two lines make it economical and
 simple to implement, contributing to its widespread use in embedded
 systems and electronic designs.
@@ -35,55 +35,53 @@ systems and electronic designs.
 ## IIC Modes
 
 I²C supports several speed modes designed to accommodate different data
-transfer rates and application requirements. The protocol\'s versatility
+transfer rates and application requirements. The protocol's versatility
 allows for various configurations, from low-speed communication to
-ultra-fast data transfer. Here's an overview of the different I²C speed
+ultra-fast data transfer. Here’s an overview of the different I²C speed
 modes:
 
-- Standard mode (Sm): Operating at up to 100 kilobits per second (kbps),
-  this mode is the most basic and widely supported. It is suitable for
-  applications where lower data rates are sufficient.
+-   Standard mode (Sm): Operating at up to 100 kilobits per second
+    (kbps), this mode is the most basic and widely supported. It is
+    suitable for applications where lower data rates are sufficient.
 
-- Fast mode (Fm): This mode increases the speed to 400 kilobits per
-  second (kbps). Fast mode is useful when the bus capacitance and drive
-  capability can support higher speeds, offering improved performance
-  over Standard Mode.
+-   Fast mode (Fm): This mode increases the speed to 400 kilobits per
+    second (kbps). Fast mode is useful when the bus capacitance and
+    drive capability can support higher speeds, offering improved
+    performance over Standard Mode.
 
-- Fast mode Plus (Fm+): With a maximum data rate of 1 megabit per second
-  (Mbps), Fast mode Plus requires enhanced drivers to manage faster rise
-  and fall times. This mode allows for more rapid data transfer while
-  maintaining the protocol\'s fundamental structure.
+-   Fast mode Plus (Fm+): With a maximum data rate of 1 megabit per
+    second (Mbps), Fast mode Plus requires enhanced drivers to manage
+    faster rise and fall times. This mode allows for more rapid data
+    transfer while maintaining the protocol's fundamental structure.
 
-- High-speed mode (Hs-mode): This mode achieves data rates up to 3.4
-  megabits per second (Mbps) and requires a special controller code to
-  activate high-speed data transfer. It may also necessitate an active
-  pull-up scheme to ensure reliable communication at higher speeds.
+-   High-speed mode (Hs-mode): This mode achieves data rates up to 3.4
+    megabits per second (Mbps) and requires a special controller code to
+    activate high-speed data transfer. It may also necessitate an active
+    pull-up scheme to ensure reliable communication at higher speeds.
 
-- Ultra-Fast mode (UFm): The fastest of the I²C modes, Ultra-Fast mode
-  supports data rates up to 5 megabits per second (Mbps). This mode is
-  write-only and omits some standard I²C features to achieve high
-  transfer rates.
+-   Ultra-Fast mode (UFm): The fastest of the I²C modes, Ultra-Fast mode
+    supports data rates up to 5 megabits per second (Mbps). This mode is
+    write-only and omits some standard I²C features to achieve high
+    transfer rates.
 
 Each mode has specific timing specifications and hardware requirements,
 reflecting the need for different implementations to handle varying data
 rates. The following table summarizes the maximum transmission rates for
 the different I²C modes:
 
-  -------------------------------------
-  I2C Mode Name       Maximum Bit Rate
-  ------------------- -----------------
-  Standard-mode       100 kbps
+  -----------------------------------------------------------------------
+  I2C Mode Name                         Maximum Bit Rate
+  ------------------------------------- ---------------------------------
+  Standard-mode                         100 kbps
 
-  Fast-mode           400 kbps
+  Fast-mode                             400 kbps
 
-  Fast-mode Plus      1 Mbps
+  Fast-mode Plus                        1 Mbps
 
-  High-speed mode     3.4 Mbps
+  High-speed mode                       3.4 Mbps
 
-  Ultra-Fast mode     5 Mbps
-  -------------------------------------
-
-  : : Maximum Transmission Rates for Different I²C Modes
+  Ultra-Fast mode                       5 Mbps
+  -----------------------------------------------------------------------
 
 ## Physical Layer
 
@@ -99,22 +97,24 @@ all devices on the bus. These lines facilitate bidirectional,
 half-duplex communication, simplifying hardware requirements and
 reducing system complexity. The two lines are:
 
-- SCL (Serial Clock Line): This line is primarily controlled by the
-  controller (aka master) device and synchronizes data transfer between
-  the controller and the target devices. It generates a clock signal
-  that coordinates the timing of data transmission.
+-   SCL (Serial Clock Line): This line is primarily controlled by the
+    controller (aka master) device and synchronizes data transfer
+    between the controller and the target devices. It generates a clock
+    signal that coordinates the timing of data transmission.
 
-- SDA (Serial Data Line): This line transmits data between devices. It
-  carries data to or from target devices, allowing configuration
-  settings, commands, or data transfer.
+-   SDA (Serial Data Line): This line transmits data between devices. It
+    carries data to or from target devices, allowing configuration
+    settings, commands, or data transfer.
 
 The figure below illustrates the physical layer of I²C, showing how
 multiple devices, including controllers and peripherals, are connected
 through the SDA and SCL lines.
 
-![: Illustrates a typical I2C
-Implementation](conversion/media/media/image229.png){alt="A diagram of a computer Description automatically generated"
-width="4.604166666666667in" height="1.695959098862642in"}
+![A diagram of a computer Description automatically
+generated](../media/image229.png){width="4.604166666666667in"
+height="1.695959098862642in"}
+
+Figure .: Illustrates a typical I2C Implementation
 
 One of the advantages of I²C is its use of only two communication lines,
 which makes the protocol straightforward and cost-effective. The SDA and
@@ -144,22 +144,25 @@ signaling a STOP condition. This sequence allows other controllers to
 use the bus or for the same controller to communicate with another
 device.
 
-![: I2C START and STOP
-sequence](conversion/media/media/image230.png){width="1.9722222222222223in"
+![](../media/image230.png){width="1.9722222222222223in"
 height="1.3579232283464566in"}
+
+Figure .: I2C START and STOP sequence
 
 I2C communication involves sending a sequence of logical ones and zeros.
 The SDA line carries the data bits, while the SCL line provides the
 clock timing. A logical one is represented when SDA is released,
 allowing the pull-up resistor to pull the line to a high level. A
 logical zero is indicated when SDA pulls the line low. For valid data
-transmission, SDA should remain stable between SCL\'s rising and falling
+transmission, SDA should remain stable between SCL's rising and falling
 edges. This ensures that data read from the SDA line is accurate when
 SCL is high.
 
-![: Logic
-Representations](conversion/media/media/image231.png){alt="A diagram of a graph Description automatically generated"
-width="2.6512653105861768in" height="1.3388888888888888in"}
+![A diagram of a graph Description automatically
+generated](../media/image231.png){width="2.6609569116360454in"
+height="1.34378280839895in"}
+
+Figure .: Logic Representations
 
 The I2C protocol organizes communication into frames. The controller
 device sends an address frame after initiating a START condition. This
@@ -169,9 +172,12 @@ a single byte of information. Each frame includes an acknowledgment
 has successfully received the data. The figure below shows the
 transmission of the address frame followed by the data frame.
 
-![: Illustration of Address and Data
-frames](conversion/media/media/image232.png){alt="A diagram of a number of objects Description automatically generated with medium confidence"
-width="6.090277777777778in" height="1.373938101487314in"}
+![A diagram of a number of objects Description automatically generated
+with medium
+confidence](../media/image232.png){width="6.090277777777778in"
+height="1.373938101487314in"}
+
+Figure .: Illustration of Address and Data frames
 
 Every device has a unique address. The controller or master starts a
 transmission with an address frame with the I2C address of the target it
@@ -190,4 +196,3 @@ acknowledgment. This condition is known as a NACK (No ACK).
 ## Sample Application (C code)
 
 [\*\*\* PLACE HOLDER FOR FUTURE CODE \*\*\*]{.mark}
-
