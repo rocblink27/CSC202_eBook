@@ -21,11 +21,12 @@ commonly found in general-purpose computers and are known for their
 versatility, which enables them to run a wide range of software
 applications.
 
-![A diagram of a microprocessor's
-CPU](../media/image10.png){width="2.5117574365704285in"
-height="2.506492782152231in"}
-
-Figure .: Illustration of Microprocessor
+![Illustration of Microprocessor](../media/image10.png){
+  #fig-microprocessor
+  fig-alt="A microprocessor diagram identifies the CPU as the central processing component."
+  width="4.276in"
+  fig-align="center"
+}
 
 **Microcontroller (MCU)**
 
@@ -37,11 +38,13 @@ Microcontrollers are commonly used in applications that require
 dedicated control functions, such as home appliances, automotive
 systems, and industrial machinery.
 
-![A diagram of a microcontroller's
-CPU](../media/image11.png){width="3.0303029308836393in"
-height="2.1309208223972003in"}
-
-Figure .: Illustration of Microcontroller
+![Illustration of Microcontroller](../media/image11.png){
+  #fig-microcontroller
+  fig-alt="A microcontroller diagram shows the CPU integrated with other
+  components on one chip."
+  width="5.276in"
+  fig-align="center"
+}
 
 The table below summarizes some differences between a microprocessor and
 a microcontroller.
@@ -113,11 +116,13 @@ as 3D rendering, video playback, and gaming.
 
 Within the CPU, there are three main components:
 
-![A detailed diagram of a CPU showing ALU, CU, and
-registers](../media/image12.png){width="3.1757567804024496in"
-height="2.596685258092738in"}
-
-Figure .: Illustration of Simplified CPU Blocks
+![Illustration of Simplified CPU Blocks](../media/image12.png){
+  #fig-cpu-blocks
+  fig-alt="A simplified CPU block diagram shows the ALU, control unit, and
+  registers."
+  width="5.276in"
+  fig-align="center"
+}
 
 Arithmetic Logic Unit (ALU):
 
@@ -315,11 +320,13 @@ program and data memory due to the shared pathway. As a result,
 accessing instructions and data sequentially may create a performance
 bottleneck.
 
-![A diagram of a system Description automatically
-generated](../media/image13.png){width="5.557492344706912in"
-height="2.1562860892388453in"}
-
-Figure .: Illustration of Von Neumann Architecture
+![Illustration of Von Neumann Architecture](../media/image13.png){
+  #fig-von-neumann
+  fig-alt="A Von Neumann architecture diagram shows the CPU, memory, and shared
+  pathways for instructions and data."
+  width="5.276in"
+  fig-align="center"
+}
 
 ### **Harvard Architecture**
 
@@ -332,11 +339,13 @@ the shared memory pathway. By providing independent access to
 instruction and data memory, the Harvard Architecture enables more
 efficient instruction and data processing.
 
-![A close-up of a diagram Description automatically
-generated](../media/image14.png){width="7.0in"
-height="1.9756944444444444in"}
-
-Figure .: Illustration of Harvard Architecture
+![Illustration of Harvard Architecture](../media/image14.png){
+  #fig-harvard
+  fig-alt="A Harvard architecture diagram shows separate instruction and data
+  memories and pathways."
+  width="6.276in"
+  fig-align="center"
+}
 
 ## CISC vs. RISC Architecture
 
@@ -505,11 +514,13 @@ significant digit of the number, or "big end," comes first. For example,
 consider storing the 32-bit hexadecimal number 0x12345678 in big-endian
 format. The bytes are stored in memory, as shown below.
 
-![Illustration of Byte Stored in memory using Big Endian
-Format](../media/image15.png){width="4.05186789151356in"
-height="0.6034700349956256in"}
-
-Figure .: Illustration of Byte Stored using Big Endian Format
+![Illustration of Byte Stored using Big Endian Format](../media/image15.png){
+  #fig-big-endian
+  fig-alt="A memory layout shows a multi-byte value stored with its most
+  significant byte first."
+  width="5.276in"
+  fig-align="center"
+}
 
 **Little Endian**
 
@@ -519,11 +530,13 @@ In contrast, the little-endian format stores the least significant byte
 0x12345678, it would be stored in the little-endian format as shown
 below.
 
-![Illustration of Byte Stored in memory using Little Endian
-Format](../media/image16.png){width="3.4554352580927383in"
-height="0.6085050306211723in"}
-
-Figure .: Illustration of Byte Stored using Little Endian Format
+![Illustration of Byte Stored using Little Endian Format](../media/image16.png){
+  #fig-little-endian
+  fig-alt="A memory layout shows a multi-byte value stored with its least
+  significant byte first."
+  width="5.50in"
+  fig-align="center"
+}
 
 It’s essential to note that endianness only affects how the bytes are
 arranged in memory. The bits within each byte remain unchanged and are

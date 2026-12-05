@@ -98,12 +98,14 @@ the connected devices. In SPI, the Master/Controller device controls the
 communication process. Below is a diagram illustrating the master
 connected to a single slave.
 
-![A group of black and brown lines Description automatically
-generated](../media/image195.png){width="4.276073928258968in"
-height="0.9572255030621173in"}
-
-Figure .: Illustration of SPI Master/Controller with Single
-Slave/Peripheral
+![Illustration of SPI Master/Controller with Single
+Slave/Peripheral](../media/image195.png){
+  #fig-spi
+  fig-alt="Diagram showing SPI connections between a master and
+  slave, including SCLK, MOSI, MISO, and CS signals."
+  width="5.276in"
+  fig-align="center"
+}
 
 The master/controller generates the clock signal (SCLK) that
 synchronizes device data transfer. This device also communicates by
@@ -126,12 +128,14 @@ in the figure below. This requires careful management of the SS/CS lines
 to prevent bus conflicts, ensuring that only one slave is active at any
 given time.
 
-![A diagram of a computer component Description automatically
-generated](../media/image196.png){width="3.4901367016622924in"
-height="2.288343175853018in"}
-
-Figure .: Illustration of SPI Master/Controller with Multiple
-Slave/Peripheral
+![Illustration of SPI Master/Controller with Multiple
+Slave/Peripheral](../media/image196.png){
+  #fig-spi
+  fig-alt="Diagram showing SPI connections between a master and
+  multiple slaves, including SCLK, MOSI, MISO, and CS signals."
+  width="5.276in"
+  fig-align="center"
+}
 
 Another configuration is daisy-chaining, where multiple slaves are
 connected in series, with the output of one slave feeding into the input
@@ -191,12 +195,12 @@ height="1.1296959755030622in"}
 The figure below illustrates all four SPI modes at once, which may make
 it seem more complex than it actually is.
 
-![A diagram of a number and number Description automatically generated
-with medium
-confidence](../media/image198.png){width="6.752189413823272in"
-height="3.2883442694663167in"}
-
-Figure .: Illustration of Timing Diagram for SPI Modes
+![Illustration of Timing Diagram for SPI Modes](../media/image198.png){
+  #fig-spi
+  fig-alt="Diagram showing SPI timing characteristics for each mode."
+  width="7.276in"
+  fig-align="center"
+}
 
 At the top of the waveform, we see the SPI clock. Depending on how the
 clock polarity (CPOL) is configured, there are two possible clock
@@ -275,11 +279,12 @@ peripheral, depending on the system design.
 
 A block diagram of the SPI module is shown below.
 
-![A diagram of a computer Description automatically
-generated](../media/image199.png){width="5.028220691163605in"
-height="4.190183727034121in"}
-
-Figure .: SPI Function Block Diagram
+![SPI Function Block Diagram](../media/image199.png){
+  #fig-spi-function-block
+  fig-alt="Block diagram of the MSPM0G3507 SPI peripheral, showing its internal functional sections and connections."
+  width="7.276in"
+  fig-align="center"
+}
 
 Key features of the SPI module include:
 
@@ -329,10 +334,12 @@ showing the various SPI Modes.
 Below is a simplified block diagram of the SPI module with the
 MSPM0G3507.
 
-![](../media/image200.png){width="4.824675196850394in"
-height="3.2341754155730533in"}
-
-Figure .: SPI Simplified Block Diagram
+![SPI Simplified Block Diagram](../media/image200.png){
+  #fig-spi-simplified-block
+  fig-alt="Simplified block diagram showing the main functional components and signal flow of the MSPM0G3507 SPI module."
+  width="7.276in"
+  fig-align="center"
+}
 
 Like many modules in the MSPM0G3507, the SPI module lets you select the
 clock source (SYSCLK, MFCLK, or LFCLK) that drives the module. After
@@ -373,11 +380,12 @@ step is to reset and activate the SPI module we wish to use. The reset
 should only be done once. We refer to the RSTCTL register within the SPI
 module.
 
-![A table with text and numbers Description automatically
-generated](../media/image72.png){width="5.3100229658792655in"
-height="2.060267935258093in"}
-
-Figure .: RSTCTL Register within the SPI Module
+![RSTCTL Register within the SPI Module](../media/image72.png){
+  #fig-rstctl-register
+  fig-alt="Register diagram showing the RSTCTL reset control fields, including the unlock key and reset control bits."
+  width="7.276in"
+  fig-align="center"
+}
 
 For the reset operation, bits 31-24 of the RSTCLR are the unlock key and
 must be 0xB1. The RESETSTKYCLR bit (bit 1) clears the RESETSTKY bit in
@@ -394,11 +402,12 @@ Listing 28.1: Code Example to Reset the SPI Modules
 The next step is to activate both ports, which is done via the PWREN
 register (shown below) within the SPI module.
 
-![A table with text and numbers Description automatically
-generated](../media/image74.png){width="5.263657042869641in"
-height="1.9446292650918635in"}
-
-Figure .: PWEN Register within the SPI Module
+![PWEN Register within the SPI Module](../media/image74.png){
+  #fig-pwren-register
+  fig-alt="Register diagram showing the PWREN power enable fields, including the unlock key and port enable bit."
+  width="7.276in"
+  fig-align="center"
+}
 
 To activate the SPI, bits 31-24 of the PWREN are the unlock key and must
 be 0x26. Setting bit 0 applies power to the port, and then we wait about
