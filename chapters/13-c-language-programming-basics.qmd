@@ -260,7 +260,7 @@ provided programmatically (fixed in the code or calculated with an
 increment) or through external input such as a keyboard or, in our case,
 hardware attached to a microcontroller.
 
-### **IF Statements**
+### IF Statements
 
 The if statement is one of the most fundamental control structures in C.
 It allows the program to make decisions by evaluating a Boolean
@@ -313,7 +313,7 @@ scope. While extra spaces in expressions are optional, using spaces
 between operators and operands is a good coding practice for
 readability.
 
-### **IF-ELSE Statements**
+### IF-ELSE Statements
 
 The else statement provides an alternative execution path when the if
 condition evaluates to FALSE. This ensures that one of the two code
@@ -359,7 +359,7 @@ else
 In this example, if z equals 12, then v = v \* v executes. Otherwise,
 the statement v = v + (2 \* z) is executed.
 
-### **IF-ELSE IF-ELSE Statements**
+### IF-ELSE IF-ELSE Statements
 
 When multiple conditions must be checked, an if-else if-else chain
 allows the program to evaluate them sequentially. The first condition
@@ -427,7 +427,7 @@ processing, sensor data evaluation, or real-time control systems.
 NOTE: The \`if\` command is required, but the \`else\` and \`else-if\`
 commands are optional.
 
-### **Switch Statements (Case Structure)**
+### Switch Statements (Case Structure)
 
 The switch statement, also known as a case structure, provides an
 efficient way to execute different actions based on the value of an
@@ -556,7 +556,7 @@ function, the ASCII value of the character input is compared in the
 switch statement. Since ASCII values are 8-bit integers, you can use
 characters like 't' or 'E' directly in the case statements.
 
-### **Boolean Comparison: TRUE and FALSE**
+### Boolean Comparison: TRUE and FALSE
 
 In C, a Boolean condition evaluates as follows:
 
@@ -594,7 +594,7 @@ might be defined as something other than 1.
 
 ## Loop Structures
 
-### **WHILE Loops**
+### WHILE Loops
 
 The while loop is a fundamental control structure that allows code to
 execute repeatedly as long as a specified condition evaluates to TRUE.
@@ -652,7 +652,7 @@ Key Points About the while-loop statement:
 -   The loop condition must eventually change due to external input,
     variable updates, or calculations to ensure termination.
 
-### **do-while Loops**
+### do-while Loops
 
 The do-while loop is a control structure that repeatedly executes a code
 block if a specified condition remains true. Unlike the while loop,
@@ -697,7 +697,7 @@ value of 5 before exiting. This highlights the key characteristic of the
 do-while loop: it always executes at least once, regardless of the
 initial condition.
 
-### **FOR Loops**
+### FOR Loops
 
 The for loop is a control structure that executes a block of code a
 specific number of times. It is particularly useful when the number of
@@ -746,7 +746,7 @@ increments up to but does not include 17.
 
 ## Array
 
-### **Overview**
+### Overview
 
 An array is a fundamental data structure in C that allows you to store
 multiple values of the same data type in a single, contiguous block of
@@ -762,7 +762,7 @@ Because arrays are stored in contiguous memory, each element is located
 directly after the previous one. This makes arrays highly efficient for
 both reading and writing operations in embedded applications.
 
-### **Declaring an Array**
+### Declaring an Array
 
 To declare an array in C, you need to specify the data type of its
 elements and the number of elements it will hold. The syntax for
@@ -822,7 +822,7 @@ at compile time. For dynamic array management, other data structures,
 such as linked lists or dynamic arrays (using pointers and memory
 allocation functions), are required.
 
-### **Accessing Array Elements**
+### Accessing Array Elements
 
 You can access and modify individual elements of an array using the
 array name followed by the element's index in square brackets \[\]. For
@@ -833,7 +833,7 @@ int firstReading = sensorReadings[0];  // Access the first element
 sensorReadings[1] = 10;  // Modify the second element
 ```
 
-### **Array Size and Memory Considerations**
+### Array Size and Memory Considerations
 
 The size of an array determines how much memory it will consume. Each
 array element occupies memory space equal to the size of its data type.
@@ -960,7 +960,7 @@ Watch, Variables, or Expressions window.
 
 ## Pointers 
 
-### **Overview**
+### Overview
 
 Pointers are among the most powerful and complex features of the C
 programming language. They provide a way to directly access and
@@ -975,7 +975,7 @@ character, a pointer holds the address in memory where the value is
 stored. This allows you to access and manipulate the value indirectly
 through the pointer.
 
-### **Declaring** **a Pointer**
+### Declaring** **a Pointer
 
 To declare a pointer, you specify the data type it points to, followed
 by an asterisk (\*):
@@ -1001,7 +1001,7 @@ int ptr   = &value;
 Here, we declare and initialize ptr to hold the address (not the value)
 of the variable value.
 
-### **Accessing Values through Pointers**
+### Accessing Values through Pointers
 
 You can access or modify the value stored at the memory location pointed
 to by a pointer using the dereference operator (\*):
@@ -1030,7 +1030,7 @@ This is analogous to directly accessing and modifying the variable's
 data, but instead we use a pointer to access the variable and change its
 value indirectly.
 
-### **Comparing Pointers and Arrays**
+### Comparing Pointers and Arrays
 
 While pointers and arrays are different concepts, they are closely
 related in C. An array reserves memory for all its elements, while a
@@ -1109,7 +1109,7 @@ hold multiple elements of different data types. This makes structures
 highly versatile and useful for representing complex data in a more
 natural way.
 
-### **Defining Structures**
+### Defining Structures
 
 To define a structure, you use the struct keyword followed by the
 structure name and a block of code that declares the member variables.
@@ -1159,7 +1159,7 @@ typedef struct person {
 In this example, coord_t is an alias for struct coord and person_t is an
 alias for struct person.
 
-### **Declaring and Initializing Structure Variables** 
+### Declaring and Initializing Structure Variables
 
 Once you've defined a structure, you can declare variables of that
 structure type and access its members using the dot (.) operator. For
@@ -1184,7 +1184,7 @@ int age = person1.age;            // Access the age member of person1
 float height = person1.height;   // Access the height member of person1
 ```
 
-### **Using Pointers with Structures**
+### Using Pointers with Structures
 
 Pointers to structures provide a powerful way to access and manipulate
 structure data. Using pointers, you can modify structure data, pass
@@ -1226,7 +1226,7 @@ pointed to by p1, and p1-\>y is used to access the y member.
 
 ## Unions
 
-### **Overview**
+### Overview
 
 A union in C is a special data type that, like a structure, allows you
 to store different types of data in a single variable. However, unlike
