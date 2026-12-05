@@ -1,0 +1,6 @@
+# Number Systems
+
+## Binary, hex, and bit numbering
+
+Bit 0 is the least significant bit (LSB). Registers in this book are drawn
+with bit 7 on the left and bit 0 on the right.

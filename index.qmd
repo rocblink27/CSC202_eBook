@@ -1,0 +1,5 @@
+# Preface {.unnumbered}
+
+Welcome. These notes accompany the course labs.
+
+How to use this book: read the chapter, then work the lab.

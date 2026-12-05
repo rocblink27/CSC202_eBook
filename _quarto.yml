@@ -1,0 +1,32 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Course Notes"
+  author: "Your Name"
+  repo-url: https://github.com/YOUR-USER/class-notes
+  repo-actions: [edit, issue]
+  chapters:
+    - index.qmd
+    - chapters/01-number-systems.qmd
+    - chapters/02-gpio-registers.qmd
+
+lang: en
+
+format:
+  html:
+    theme: [cosmo, styles/theme.scss]
+    toc: true
+    number-sections: true
+    code-copy: true
+    highlight-style: a11y   # accessible, high-contrast syntax colors
+  typst:
+    toc: true
+    number-sections: true
+    papersize: us-letter
+    mainfont: "Libertinus Serif"
+    monofont: "DejaVu Sans Mono"   # verify option name against your Quarto version
+  epub:
+    toc: true
+    highlight-style: a11y
