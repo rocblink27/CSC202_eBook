@@ -146,7 +146,7 @@ Let’s write out the transitions for our LED example:
   LED_FLASHING                 Button Press       LED_OFF
   -----------------------------------------------------------------------
 
-Table 18.1: LED Transitions
+: LED Transitions {#tbl-led-transitions}
 
 These three simple rules completely describe the system’s behavior. In
 addition, the LED only changes state when the button is pressed, and it
@@ -241,7 +241,7 @@ Let’s compare them so you know when to use which.
                                                  handling
   -----------------------------------------------------------------------
 
-Table 18.2: Comparison between Flowchart and State Diagram
+: Comparison between Flowchart and State Diagram {#tbl-comparison-between-flowchart-and-state}
 
 ### LED Example
 
@@ -396,7 +396,7 @@ The run_LED_fsm() function is the core of our state machine. It
 continuously monitors inputs, decides when to change states, and
 performs the actions associated with the current state.
 
-```c
+```{.c #lst-the-run-led-fsm-function lst-cap="Code Example for the run_LED_fsm() function"}
 void run_LED_fsm(void)
 {
   LED_state_t present_state = LED_OFF;
@@ -447,8 +447,6 @@ void run_LED_fsm(void)
 }
 ```
 
-Listing 18.1: Code Example for the run_LED_fsm() function
-
 ## Traffic Light Application (C code)
 
 To illustrate how a state machine can be implemented in C using an enum
@@ -463,20 +461,29 @@ states. In this simple traffic light simulation, the states are named
 GREEN, YELLOW, and RED, corresponding to the lights in the traffic light
 system.
 
-![A white background with black text Description automatically
-generated](../media/image95.png){width="2.9887642169728785in"
-height="1.008086176727909in"}
-
-Listing 18.2: Code Example for Using Enum to define States
+```{.c #lst-using-enum-to-define-states lst-cap="Code Example for Using Enum to define States"}
+// Define the states of the traffic light
+typedef enum
+{
+    GREEN,
+    YELLOW,
+    RED
+} traffic_light_state;
+```
 
 Next, we create a C structure to manage the state machine's current
 state and the duration each state should be active, as shown below.
 
-![A white background with black text Description automatically
-generated](../media/image96.png){width="4.614273840769903in"
-height="1.2539687226596676in"}
-
-Listing 18.3: Code Example for Using Struct to Keep Track of System
+```{.c #lst-using-struct-to-keep-track-of-system lst-cap="Code Example for Using Struct to Keep Track of System"}
+// Define the traffic light system structure
+typedef struct
+{
+  traffic_light_state current_state;
+  int grn_duration;           // Duration in milliseconds
+  int yel_duration;           // Duration in milliseconds
+  int red_duration;           // Duration in milliseconds
+} traffic_light_system;
+```
 
 Since the program simulates the cycling of traffic lights, we use a
 simple time delay to represent the duration of each light. In a more
@@ -493,34 +500,45 @@ this simple case that consists of
 
 -   Transition to the next state.
 
-![A white background with black text Description automatically
-generated](../media/image97.png){width="5.9075349956255465in"
-height="1.0097900262467192in"}
+```{.c #lst-function-to-handle-green-state lst-cap="Code Example for Function to Handle Green State"}
+void handle_green(traffic_light_system *system)
+{
+    printf("Green Light ON\n");
+    msec_delay(system->grn_duration);   // Simulate the light being on
+    system->current_state = YELLOW;     // Transition to yellow
+} /* handle_green */
+```
 
-Listing 18.4: Code Example for Function to Handle Green State
+```{.c #lst-function-to-handle-yellow-state lst-cap="Code Example for Function to Handle Yellow State"}
+void handle_yellow(traffic_light_system *system)
+{
+    printf("Yellow Light ON\n");
+    msec_delay(system->yel_duration);   // Simulate the light being on
+    system->current_state = RED;        // Transition to red
+} /* handle_yellow */
+```
 
-![A white background with black text Description automatically
-generated](../media/image98.png){width="6.013661417322835in"
-height="0.9724464129483814in"}
-
-Listing 18.5: Code Example for Function to Handle Yellow State
-
-![A white background with black text Description automatically
-generated](../media/image99.png){width="5.877081146106737in"
-height="0.9212095363079615in"}
-
-Listing 18.6: Code Example for Function to Handle Red State
+```{.c #lst-function-to-handle-red-state lst-cap="Code Example for Function to Handle Red State"}
+void handle_red(traffic_light_system *system)
+{
+    printf("Red Light ON\n");
+    msec_delay(system->red_duration);     // Simulate the light being on
+    system->current_state = GREEN;        // Transition to green
+} /* handle_red */
+```
 
 The main part of the code initializes an instance of the
 traffic_light_system structure named traffic_light as shown below.
 
-![A math formula with numbers and symbols Description automatically
-generated with medium
-confidence](../media/image100.png){width="3.4778291776028in"
-height="1.0939654418197726in"}
-
-Listing 18.7: Code Example for Initialization of the
-traffic_light_system structure
+```{.c #lst-initialization-of-the-traffic-light-system lst-cap="Code Example for Initialization of the traffic_light_system structure"}
+traffic_light_system traffic_light =
+{
+    .current_state = GREEN,
+    .grn_duration = 8000,
+    .yel_duration = 2000,
+    .red_duration = 4000
+};
+```
 
 We use designated initializers (with dot member names) to explicitly set
 each struct member. This approach clarifies the code by explicitly
@@ -536,8 +554,25 @@ program then enters an infinite loop to continuously manage the traffic
 light system. A switch statement monitors the state machine's state to
 execute the appropriate actions for each state, as shown below.
 
-![A screenshot of a computer code Description automatically
-generated](../media/image101.png){width="3.044711286089239in"
-height="3.1413681102362205in"}
+```{.c #lst-clock-initialization-and-state-processing lst-cap="Code Example for Clock Initialization and State Processing"}
+clock_init_40mhz();
 
-Listing 18.8: Code Example for Clock Initialization and State Processing
+// Run the traffic light system
+while (1)
+{
+  switch (traffic_light.current_state)
+  {
+    case GREEN:
+      handle_green(&traffic_light);
+      break;
+    case YELLOW:
+      handle_yellow(&traffic_light);
+      break;
+    case RED:
+      handle_red(&traffic_light);
+      break;
+    default:
+      printf("Invalid State\n");
+  } /* switch */
+} /* while */
+```

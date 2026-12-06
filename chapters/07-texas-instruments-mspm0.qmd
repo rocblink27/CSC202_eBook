@@ -70,7 +70,7 @@ The figure below organizes the MSPM0G and MSPM0L devices according to:
 ![Texas Instruments MSPM0+ Portfolio](../media/image20.png){
   #fig-texasinstrumentsmspm0-1
   fig-alt="Diagram illustrating texas instruments mspm0+ portfolio."
-  width="5.276in"
+  width="6.276in"
   fig-align="center"
 }
 
@@ -123,7 +123,7 @@ The meaning of each field is summarized in the table below.
   Packages            PM                 Physical package type
   -----------------------------------------------------------------------
 
-Table 7.1: MSPM0 Device Configuration Matrix
+: MSPM0 Device Configuration Matrix {#tbl-mspm0-device-configuration-matrix}
 
 The MSPM0 part number can be interpreted by decoding each field;
 however, the valid combinations of these fields are constrained by the
@@ -152,7 +152,7 @@ device configuration matrix shown in the table below.
               combinations                                                   
   -------------------------------------------------------------------------------------
 
-Table 7.2: MSPM0 Device Naming Constraints
+: MSPM0 Device Naming Constraints {#tbl-mspm0-device-naming-constraints}
 
 Using the table above, the MSPM0G3507SPM part number can be decoded to
 identify the device's key characteristics. The decoding process is shown
@@ -178,11 +178,13 @@ Therefore, MSPM0G3507SPM is a high-performance MSPM0 device with CAN
 support, advanced analog peripherals, 128 kB of Flash memory, an
 industrial temperature range, and QFP packaging.
 
-NOTE: Not all combinations shown in the table above represent valid
+::: {.callout-important}
+Not all combinations shown in the table above represent valid
 MSPM0 devices. The MSPM0 part number encodes a constrained set of valid
 device configurations in which CPU class, peripheral set, memory size,
 temperature rating, and package type must follow predefined combinations
 defined by Texas Instruments.
+:::
 
 ## MSPM0G350x Device Family
 

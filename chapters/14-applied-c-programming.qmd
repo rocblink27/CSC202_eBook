@@ -169,7 +169,7 @@ Write the new value back
 This is known as a read-modify-write (RMW) operation. Therefore, to set
 a specific bit in a register, follow these steps shown below.
 
-```c
+```{.c #lst-sample-code-to-set-a-bit-using-rmw-operation lst-cap="Sample Code to Set a Bit using RMW Operation"}
 #include <stdint.h>
 
 uint8_t reg_value = 0x00; // Example register initialized to 0
@@ -183,8 +183,6 @@ temp |= (1 << 3);
 // Write the new value back to the register
 reg_value = temp;
 ```
-
-Listing 14.1: Sample Code to Set a Bit using RMW Operation
 
 These three steps can be combined into one line of code:
 
@@ -219,7 +217,7 @@ written back.
 
 Therefore, the code sequence to clear a specific bit is shown below.
 
-```c
+```{.c #lst-sample-code-to-clear-a-bit-using-rmw lst-cap="Sample Code to Clear a Bit using RMW Operation"}
 #include <stdint.h>
 
 uint8_t reg_value = 0xFF; // Example register initialized to 255 (all bits set)
@@ -233,8 +231,6 @@ temp &= ~(1 << 3);
 // Write the new value back to the register
 reg_value = temp;
 ```
-
-Listing 14.2: Sample Code to Clear a Bit using RMW Operation
 
 These three steps can be combined into one line of code:
 
@@ -269,7 +265,7 @@ unchanged.
 Therefore, to toggle a specific bit in a register, follow the same
 read-modify-write pattern:
 
-```c
+```{.c #lst-sample-code-to-toggle-a-bit-using-rmw lst-cap="Sample Code to Toggle a Bit using RMW Operation"}
 #include <stdint.h>
 
 uint8_t reg_value = 0x08; // Example register with bit 3 set
@@ -283,8 +279,6 @@ temp ^= (1 << 3);
 // Write the new value back to the register
 reg_value = temp;
 ```
-
-Listing 14.3: Sample Code to Toggle a Bit using RMW Operation
 
 These three steps can be combined into one line of code:
 
@@ -468,8 +462,8 @@ originally written using a shift or a hexadecimal value.
 When testing bits, always make intent explicit.
 
 ```c
-if ((reg & MASK) != 0U)       // Recommended
-if (reg & MASK)         // avoid
+if ((reg & MASK) != 0U)     // Recommended
+if (reg & MASK)             // avoid
 ```
 
 Both are valid C, but the explicit form improves readability and
@@ -480,8 +474,8 @@ prevents misinterpretation in complex expressions.
 A critical distinction in embedded systems.
 
 ```c
-if ((reg & MASK) != 0U)       // All bits set
-if (reg & MASK)         // Any bit set
+if ((reg & MASK) != 0U)     // All bits set
+if (reg & MASK)             // Any bit set
 ```
 
 Incorrect assumptions here are a common source of firmware defects.
@@ -522,12 +516,14 @@ In C, a string is simply an array of characters with a special property:
 it is null-terminated, meaning that the last character in the array is
 always the null character ('\\0'). This marks the end of the string.
 
-NOTE: The null character ('\\0') is a character with the numeric value
+::: {.callout-important}
+The null character ('\\0') is a character with the numeric value
 zero and is used to indicate the end of a string. It should not be
 confused with NULL, which is a null pointer constant indicating that a
 pointer does not reference a valid object. Although both are commonly
 defined in a way that evaluates to zero, they are used in different
 contexts: '\\0' is a character, whereas NULL is a pointer value
+:::
 
 Please note that single quotes (' ') are used to represent a single
 character, while double quotes (" ") are used to create a string in C.
@@ -594,17 +590,19 @@ value.
 
 #### Array Notation
 
-NOTE: The following examples are intentionally simplified to demonstrate
+::: {.callout-important}
+The following examples are intentionally simplified to demonstrate
 string traversal and conversion using arrays and pointers. They assume
 that the input string is a valid, null-terminated string consisting only
 of numeric digits and that the resulting value fits within a uint16_t.
 Error conditions such as invalid characters and integer overflow are not
 handled. A more robust implementation will be presented later.
+:::
 
 Below is the implementation of the string_to_uint16 function using array
 notation.
 
-```c
+```{.c #lst-converting-a-numeric-string-to-a-uint16-t lst-cap="Converting a Numeric String to a uint16_t Integer"}
 #include <stdint.h>
 
 uint16_t string_to_uint16(const char string[])
@@ -622,8 +620,6 @@ uint16_t string_to_uint16(const char string[])
     return result;
 } /* string_to_uint16 */
 ```
-
-Listing 14.4: Converting a Numeric String to a uint16_t Integer
 
 In the function above, string\[index\] is used to access each character
 within the string in sequence. A loop is used to cycle through each
@@ -652,7 +648,7 @@ string one character at a time.
 
 Below is the same function but expressed in pointer notation.
 
-```c
+```{.c #lst-converting-a-numeric-string-to-a-uint16-t-ch14 lst-cap="Converting a Numeric String to a uint16_t Integer Using Pointer Notation"}
 #include <stdint.h>
 
 uint16_t string_to_uint16(const char *string)
@@ -669,9 +665,6 @@ uint16_t string_to_uint16(const char *string)
     return result;
 } /* string_to_uint16 */
 ```
-
-Listing 14.5: Converting a Numeric String to a uint16_t Integer Using
-Pointer Notation
 
 In this function, string is a pointer to a character, pointing to the
 string's first character. The pointer is dereferenced (\*string) to
@@ -701,7 +694,7 @@ whether the conversion succeeded and use an output parameter to return
 the converted value. This allows the calling function to distinguish
 between a successful conversion and an invalid input string.
 
-```c
+```{.c #lst-converting-a-numeric-string-with-input lst-cap="Converting a Numeric String with Input Validation"}
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -728,8 +721,6 @@ bool string_to_uint16(const char *string, uint16_t *value)
 } /* string_to_uint16 */
 ```
 
-Listing 14.6: Converting a Numeric String with Input Validation
-
 In this version of the function, each character is checked to ensure
 that it is a valid numeric digit before being incorporated into the
 result. If a non-numeric character is encountered, the function
@@ -740,7 +731,7 @@ parameter and the function returns true.
 The calling function can then determine whether the conversion succeeded
 by examining the return value as shown below.
 
-```c
+```{.c #lst-check-for-a-numeric-string-conversion lst-cap="Check for a Numeric String Conversion Success"}
 uint16_t value;
 
 if (string_to_uint16("243", &value))
@@ -752,8 +743,6 @@ else
   /* Conversion failed due to invalid input. */
 } /* else */
 ```
-
-Listing 14.7: Check for a Numeric String Conversion Success
 
 A future enhancement to this function would be to detect overflow
 conditions and return an error if the converted value exceeds the range
@@ -786,7 +775,7 @@ buffer[4] = '\0';
 Let’s walk through how we can convert an unsigned 32-bit integer into a
 null-terminated string of ASCII characters in C. Below is the function.
 
-```c
+```{.c #lst-converting-a-uint-integer-to-a-numeric lst-cap="Converting a uint Integer to a Numeric String Integer"}
 void uint_to_string(uint32_t number, char *buffer)
 {
     #define MAX_UINT32_STR_LEN              (11)
@@ -825,8 +814,6 @@ void uint_to_string(uint32_t number, char *buffer)
     } /* else */
 } /* uint_to_string */
 ```
-
-Listing 14.8: Converting a uint Integer to a Numeric String Integer
 
 The first thing to note is that the function requires two parameters:
 

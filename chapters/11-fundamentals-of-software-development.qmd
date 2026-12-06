@@ -165,8 +165,10 @@ Additionally, Git will be used in conjunction with GitHub, a cloud-based
 platform for hosting Git repositories, which will facilitate
 collaboration and version control.
 
-NOTE: Refer to the appendix for instructions on setting up Git and using
+::: {.callout-important}
+Refer to the appendix for instructions on setting up Git and using
 GitHub to create a remote repository for this course.
+:::
 
 While Git and GitHub are central to the course, this section will also
 briefly introduce two other version control systems, Subversion (SVN)
@@ -239,7 +241,7 @@ SVN is typically used in environments where a centralized model is
 preferred, such as projects that require strong access control and where
 managing a central server is feasible.
 
-### **Perforce (Helix Core)**
+### Perforce (Helix Core)
 
 Perforce, or Helix Core, is a centralized version control system
 designed for large-scale projects. It is commonly used across industries

@@ -43,12 +43,14 @@ In addition, this approach strengthens your understanding of
 microcontroller architecture and programming and equips you with
 essential skills for troubleshooting and optimizing embedded systems.
 
-NOTE: While SDKs can expedite development, our focus on direct hardware
+::: {.callout-important}
+While SDKs can expedite development, our focus on direct hardware
 interaction ensures you build a robust foundation in embedded
 programming, preparing you for real-world challenges. In this course,
 unless explicitly stated, you are encouraged to solve programming
 assignments using direct hardware access, even if SDKs may offer more
 convenient implementations.
+:::
 
 ## MSPM0+ SDK
 

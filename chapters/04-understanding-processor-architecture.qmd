@@ -23,7 +23,8 @@ applications.
 
 ![Illustration of Microprocessor](../media/image10.png){
   #fig-microprocessor
-  fig-alt="A microprocessor diagram identifies the CPU as the central processing component."
+  fig-alt="A microprocessor diagram identifies the CPU as the central 
+  processing component."
   width="4.276in"
   fig-align="center"
 }
@@ -82,9 +83,7 @@ a microcontroller.
   building a powerful CPU          peripherals around the CPU
   -----------------------------------------------------------------------
 
-  : Table 34.: Maximum Transmission Rates for Different I²C Modes
-
-Table 4.1: Differences Between Microprocessor and Microcontroller
+: Differences Between Microprocessor and Microcontroller {#tbl-differences-between-microprocessor}
 
 **Central Processing Unit (CPU)**
 
@@ -477,7 +476,7 @@ architectures, highlighting their key differences.
   processors                                     
   -----------------------------------------------------------------------
 
-Table 4.2: Comparison of CISC and RISC Processor Architectures
+: Comparison of CISC and RISC Processor Architectures {#tbl-comparison-of-cisc-and-risc-processor}
 
 In the end, the distinction between CISC and RISC architectures has
 significantly diminished in recent years, as both have adopted features

@@ -93,8 +93,7 @@ states.
 
 ![Example of DIP Switch with 8 Switches](../media/image80.jpeg){
   #fig-interfacingwithinputdevices-1
-  fig-alt="Image identifying the physical components and layout of the
-  example of dip switch with 8 switches."
+  fig-alt="Image identifying the physical components and layout of the example of dip switch with 8 switches."
   width="3.5in"
   fig-align="center"
 }
@@ -122,8 +121,7 @@ rail, resulting in a logic high (1) reading.
 
 ![Active High Switched Configuration and Logic](../media/image81.png){
   #fig-interfacingwithinputdevices-2
-  fig-alt="Schematic showing the wiring, signals, and connections for active
-  high switched configuration and logic."
+  fig-alt="Schematic showing the wiring, signals, and connections for active high switched configuration and logic."
   width="7.0in"
   fig-align="center"
 }
@@ -138,8 +136,7 @@ a logic low (0) reading.
 
 ![Active Low Switched Configuration and Logic](../media/image82.png){
   #fig-interfacingwithinputdevices-3
-  fig-alt="Schematic showing the wiring, signals, and connections for active
-  low switched configuration and logic."
+  fig-alt="Schematic showing the wiring, signals, and connections for active low switched configuration and logic."
   width="7.0in"
   fig-align="center"
 }
@@ -186,8 +183,7 @@ the figure below.
 
 ![CSC202 Expansion Board Switches and Pushbuttons](../media/image83.png){
   #fig-interfacingwithinputdevices-4
-  fig-alt="Image identifying the physical components and layout of the CSC202
-  expansion board switches and pushbuttons."
+  fig-alt="Image identifying the physical components and layout of the CSC202 expansion board switches and pushbuttons."
   width="6.0in"
   fig-align="center"
 }
@@ -212,8 +208,7 @@ transition, causing intermittent electrical connections, as shown below.
 
 ![Signal Transition due to Switch Bounce](../media/image84.png){
   #fig-interfacingwithinputdevices-5
-  fig-alt="Timing diagram illustrating the signal behavior for the signal 
-  transition due to switch bounce."
+  fig-alt="Timing diagram illustrating the signal behavior for the signal transition due to switch bounce."
   width="4.0in"
   fig-align="center"
 }
@@ -247,7 +242,7 @@ effectively filtering out bounce noise.
 Here is a simple example of pseudocode that illustrates how to implement
 software debouncing when reading a pushbutton:
 
-```c
+```{.c #lst-software-debouncing-of-a-pushbutton lst-cap="Code Example for Software Debouncing of a Pushbutton"}
 if (is_pb_down(SW_ID))
 {
     // Service the switch
@@ -421,8 +416,7 @@ bit number for each switch in the schematic shown below.
 
 ![SW1 and SW2 on LaunchPad](../media/image86.png){
   #fig-interfacingwithinputdevices-7
-  fig-alt="Image identifying the physical components and layout of the SW1
-  and SW2 on launchpad."
+  fig-alt="Image identifying the physical components and layout of the SW1 and SW2 on launchpad."
   width="3.6in"
   fig-align="center"
 }
@@ -437,7 +431,7 @@ The details from the schematic are shown in the table below.
   SW2       PB21      GPIOB     21       48        IOMUX_PINCM49   Active Low
   -----------------------------------------------------------------------------
 
-Table 17.1: Pin IO Assignments for SW1 and SW2
+: Pin IO Assignments for SW1 and SW2 {#tbl-pin-io-assignments-for-sw1-and-sw2}
 
 From the schematic, we can see that SW1 is pulled high, so when the
 button is pressed, PA18 goes high. We say this is an active high switch.
@@ -447,10 +441,159 @@ active-low because PB21 goes low when SW2 is pressed.
 The first step is to reset and activate the GPIO modules if they have
 not already been done. The code to reset the two ports is shown below.
 
-![4x4 Keypad and Row/Column Layout](../media/image73.png){
+```{.c #lst-reset-the-gpio-peripherals-ch17 lst-cap="Code Example to Reset the GPIO peripherals"}
+GPIOA->GPRCM.RSTCTL = (GPIO_RSTCTL_KEY_UNLOCK_W |
+                       GPIO_RSTCTL_RESETSTKYCLR_CLR |
+                       GPIO_RSTCTL_RESETASSERT_ASSERT);
+
+GPIOB->GPRCM.RSTCTL = (GPIO_RSTCTL_KEY_UNLOCK_W |
+                       GPIO_RSTCTL_RESETSTKYCLR_CLR |
+                       GPIO_RSTCTL_RESETASSERT_ASSERT);
+```
+
+Then, we configure the IOMUX for SW1 and SW2 as GPIO inputs, as shown in
+the code snippet below.
+
+```{.c #lst-configure-iomux-for-sw1-and-sw2-on-launchpad lst-cap="Code Example to Configure IOMUX for SW1 and SW2 on LaunchPad"}
+// configure IOMUX for SW1 as GPIO input
+IOMUX->SECCFG.PINCM[IOMUX_PINCM40] = IOMUX_PINCM_INENA_ENABLE |
+                                     IOMUX_PINCM_PC_CONNECTED |  PINCM_GPIO_PIN_FUNC;
+
+// configure IOMUX for SW2 as GPIO input
+IOMUX->SECCFG.PINCM[IOMUX_PINCM49] = IOMUX_PINCM_INENA_ENABLE |
+                                     IOMUX_PINCM_PC_CONNECTED | IOMUX_PINCM_PIPU_ENABLE |
+                                     PINCM_GPIO_PIN_FUNC;
+```
+
+Configuring the IOMUX for input is similar to configuring for output,
+except you need to set the Input Enable Control Selection (bit 18) to 1.
+This enables the pin to be used as an IOMUX input. The IOMUX also
+includes a Data Inversion Selection (Bit 26), which can invert the input
+before forwarding it. This is useful for handling active low signals
+like SW2, making them appear as active high. In this configuration, the
+Inversion Selection bit is not enabled, so the code should account for a
+logic 0.
+
+Since the pins are inputs, the corresponding DOE bits are not set. To
+read the pin status, simply read the DIN register of the GPIO module.
+For example, the code snippet below creates a function that returns TRUE
+if SW1 is pressed.
+
+```{.c #lst-check-if-sw1-on-launchpad-is-pressed lst-cap="Code Example to Check if SW1 on LaunchPad is Pressed"}
+bool is_lpsw1_down(void)
+{
+  if ((GPIOA->DIN31_0 & LP_SW1_MASK) == LP_SW1_MASK)
+  {
+    return (true);
+  } /* if */
+  else
+  {
+    return (false);
+  } /* else */
+} /* is_lpsw1_down */
+```
+
+The GPIOA-\>DIN31_0 reads the inputs on GPIOA. Recall that if SW1 is
+active high, meaning when the switch is not pressed, the bit within DIN
+is 0, and when SW1 is pressed, the bit is 1. Therefore, we can perform a
+bitwise AND with the mask that represents the bit location within DIN.
+If the bitwise operation returns the mask, then the bit is set, and SW1
+was pressed, so return TRUE. Otherwise, it was not pressed, so return
+FALSE.
+
+For SW2, an active low switch, we need to account for the fact that the
+Inversion Selection bit was not enabled in the IOMUX configuration. As a
+result, when SW2 is not pressed, the bit within DIN is 1, and when SW2
+is pressed, the bit is 0. To determine if SW2 is pressed, perform a
+bitwise AND operation with the mask representing the bit location for
+SW2 within DIN. If the result is 0 (indicating that the bit is 0), SW2
+is pressed, and the function should return TRUE. If the result is the
+mask (indicating that the bit is 1), then SW2 is not pressed, and the
+function should return FALSE. The code for this function is shown below.
+
+```{.c #lst-check-if-sw2-on-launchpad-is-pressed lst-cap="Code Example to Check if SW2 on LaunchPad is Pressed"}
+bool is_lpsw2_down(void)
+{
+  if ((GPIOB->DIN31_0 & LP_SW2_MASK) == LP_SW2_MASK)
+  {
+    // SW2 is not pressed
+    return (false);
+  } /* if */
+  else
+  {
+    // SW2 is pressed
+    return (true);
+  } /* else */
+} /* is_lpsw2_down */
+```
+
+We could use these functions with a task to check the switches' status.
+In this case, a simple loop polls the switches, as shown in the code
+snippet below.
+
+```{.c #lst-primary-task-for-monitoring-launchpad lst-cap="Code Example for Primary Task for Monitoring LaunchPad Switches"}
+while (1)
+{
+  if (is_lpsw1_down())
+  {
+    printf("SW1 detected\n");
+  } /* if */
+
+  if (is_lpsw2_down())
+  {
+    printf("SW2 detected\n");
+  } /* if */
+} /* while */
+```
+
+To confirm that a switch is not pressed, we could create two additional
+functions—one for SW1 (is_sw1_up) and one for SW2 (is_sw2_up). These
+functions would check whether each switch has been released (i.e., in
+the up position). Implementing these functions ensures the program waits
+for the switch to return to its unpressed state before detecting a new
+press. Without this check, the program might falsely register multiple
+presses if the button has not been released.
+
+Interfacing a 4x4 Matrix Keypad
+
+In many microcontroller-based projects, especially those involving user
+interfaces, efficient input methods are crucial. One common input device
+is the keypad, which offers a compact and organized way to gather user
+input. To understand how to interface a 4x4 matrix keypad with a
+microcontroller, it's helpful first to consider the simpler approach of
+interfacing individual switches.
+
+Initially, interfacing switches with a microcontroller typically
+involves connecting each switch to a separate GPIO (General Purpose
+Input/Output) pin. This method is straightforward: each switch is wired
+to its pin, and the microcontroller reads the state of each pin to
+determine if a switch is pressed. A setup with 16 switches would require
+16 GPIO pins—one for each switch.
+
+While this approach is simple, it quickly becomes impractical as the
+number of switches increases. For instance, using 16 GPIO pins for 16
+switches might leave few pins available for other functions, which can
+be a significant limitation in more complex projects.
+
+To address this limitation, the 4x4 matrix keypad provides a more
+efficient way to interface with multiple switches. Instead of dedicating
+16 GPIO pins, the matrix keypad uses only 8 GPIO pins—4 for the rows and
+4 for the columns. This grid layout drastically reduces the required
+GPIO pins while managing all 16 switches. The matrix keypad simplifies
+wiring and makes the overall board layout more compact and organized by
+requiring only 8 connections instead of 16.
+
+The matrix design is scalable, allowing it to handle more switches by
+adding rows and columns, with a predictable increase in the required
+GPIO pins. For example, a 5x5 keypad would require 10 GPIO pins (5 rows
+and 5 columns), demonstrating the flexibility of this approach.
+
+The 4x4 matrix keypad is arranged similarly to a telephone keypad,
+making it intuitive and user-friendly. Its layout is shown below.
+
+![4x4 Keypad and Row/Column Layout](../media/image91.png){
   #fig-interfacingwithinputdevices-8
-  fig-alt="Image identifying the physical components and layout of the
-  4x4 keypad and row/column layout."
+  fig-alt="Image identifying the physical components and layout of the 4x4 keypad and row/column layout."
   width="6.0in"
   fig-align="center"
 }
@@ -491,8 +634,7 @@ pressed, rows 1 and columns are connected as shown below.
 
 ![4x4 Key 5 Pressed – Columns 1 and Row 1 Connected](../media/image92.png){
   #fig-interfacingwithinputdevices-9
-  fig-alt="Diagram illustrating 4x4 key 5 pressed – columns 1 and row 1
-  connected."
+  fig-alt="Diagram illustrating 4x4 key 5 pressed – columns 1 and row 1 connected."
   width="6.0in"
   fig-align="center"
 }
@@ -611,12 +753,12 @@ Below is a table of functions useful for working with input devices.
                               key is pressed.
   ---------------------------------------------------------------------------
 
-Table 17.2: CSC202 Support Functions for Switches and Keypad
+: CSC202 Support Functions for Switches and Keypad {#tbl-csc202-support-functions-for-switches}
 
 The following sections provide a high-level overview of key SDK
 functions. Refer to the source code for specific implementation details.
 
-### **Overview of Key Functions**
+### Overview of Key Functions
 
 This section provides a high-level overview of some of the SDK’s key
 functions. Refer to the source code for specific implementation details.
@@ -700,7 +842,7 @@ The application repeatedly performs the following steps:
 
 The complete application is shown below.
 
-```c
+```{.c #lst-read-dip-switches lst-cap="Code Example to Read DIP Switches"}
 //-----------------------------------------------------------------------------
 // MSP launchpad board support macros and definitions
 //-----------------------------------------------------------------------------
@@ -758,8 +900,6 @@ int main(void)
   return 0;
 } /* main */
 ```
-
-Listing 17.6: Code Example to Read DIP Switches
 
 ### Design Explanation
 

@@ -28,13 +28,12 @@ available on the market: those equipped with an I2C daughter board on
 the back of the module and those with integrated I2C functionality, as
 shown below.
 
-![Two pictures of the back of the LCD Module with I2C Daughter Board
-(left) and Integrated I2C
-(right).](../media/image102.png){width="5.902984470691163in"
-height="1.209877515310586in"}
-
-Figure .: LCD Module with I2C Daughter Board (left) and Integrated I2C
-(right)
+![LCD Module with I2C Daughter Board (left) and Integrated I2C (right)](../media/image102.png){
+  #fig-lcd-module-with-i2c-daughter-board-left
+  fig-alt="Photographs of the backs of two 1602 LCD modules: one with a separate I2C daughter board attached (left) and one with the I2C circuitry built into the module (right)."
+  width="7.276in"
+  fig-align="center"
+}
 
 The version with an I2C daughter board utilizes a separate PCF8574 or
 similar I/O expander chip mounted on the module. This allows for easy
@@ -74,11 +73,13 @@ The HD44780 has its own instruction set, shown in the table below. (For
 a complete data sheet, visit
 <https://www.crystalfontz.com/controllers/Hitachi/HD44780/>.)
 
-![HD44780 Instructions Set and pins setting for RS, RW,
-DB\[7:0\]](../media/image103.png){width="6.782050524934383in"
-height="4.951300306211723in"}
+::: {#tbl-hd44780-instructions-set}
 
-Table 19.1: HD44780 Instructions Set
+![](../media/image103.png){fig-alt="Table of the HD44780 instruction set listing each instruction with its RS, R/W and DB7 to DB0 pin settings and a short description of what it does." width="7.276in" fig-align="center"}
+
+HD44780 Instructions Set
+
+:::
 
 The first eight are instruction codes written to the LCD control
 register with RS = 0 and R/W = 0, as shown in the table. The last entry
@@ -95,11 +96,12 @@ automatically for the next character.
 
 The figure below illustrates how the 1602 LCD screen overlays the DDRAM.
 
-![An illustrates for how the 1602 LCD screen overlays the
-DDRAM.](../media/image104.png){width="5.212163167104112in"
-height="0.8997178477690289in"}
-
-Figure .: Illustration of How 1602 LCD Screen Overlays DDRAM
+![Illustration of How 1602 LCD Screen Overlays DDRAM](../media/image104.png){
+  #fig-illustration-of-how-1602-lcd-screen
+  fig-alt="Diagram showing how the 16-character by 2-line LCD screen overlays the larger DDRAM address space of the HD44780 controller."
+  width="7.240in"
+  fig-align="center"
+}
 
 The DDRAM within the HD44780 is designed to support LCD screens of
 various sizes, but the 1602 LCD screen does not fully utilize the entire
@@ -144,11 +146,12 @@ with the processor with the fewest pins, we leverage the PCF8574 IC, a
 general-purpose I/O expander that the microcontroller communicates with
 over I2C. A high-level block diagram of PCF8574 is shown below.
 
-![A Block Diagram of I/O for the PCF8574
-IC.](../media/image105.png){width="3.837661854768154in"
-height="2.2241688538932634in"}
-
-Figure .: PCF8574 Block Diagram
+![PCF8574 Block Diagram](../media/image105.png){
+  #fig-pcf8574-block-diagram
+  fig-alt="Block diagram of the PCF8574 I/O expander showing its I2C interface on one side and its eight parallel I/O pins on the other."
+  width="5.000in"
+  fig-align="center"
+}
 
 Two pins need to be configured for the I2C interface on the PROCESSOR.
 The LCD's parallel interface connects to the I/O side of the PCF8574.
@@ -170,11 +173,12 @@ Since the PCF8574 has only 8 I/O bits, the LCD is configured to use a
 
 A schematic diagram showing these connections is provided below.
 
-![A schematic diagram showing PCF8574 Connections to LCD
-Module.](../media/image106.png){width="3.938837489063867in"
-height="2.5528226159230094in"}
-
-Figure .: PCF8574 Connections to LCD Module
+![PCF8574 Connections to LCD Module](../media/image106.png){
+  #fig-pcf8574-connections-to-lcd-module
+  fig-alt="Schematic showing how the PCF8574 pins connect to the control and data lines of the LCD module."
+  width="5.5in"
+  fig-align="center"
+}
 
 ## LCD Module Configuration
 
@@ -192,11 +196,12 @@ with the LCD using fewer data lines. The initialization sequence
 involves sending a series of commands to configure the LCD's operating
 mode, display settings, and entry mode, as shown below.
 
-![A flow chart illustrating Configuration Procedure for a LCD1602 in
-4-bit mode.](../media/image107.png){width="7.0in"
-height="3.229861111111111in"}
-
-Figure .: LCD1602 4-bit Configuration Procedure
+![LCD1602 4-bit Configuration Procedure](../media/image107.png){
+  #fig-lcd1602-4-bit-configuration-procedure
+  fig-alt="Flowchart of the six-step procedure for configuring the LCD1602 in 4-bit mode."
+  width="7.6in"
+  fig-align="center"
+}
 
 While the procedure may appear intimidating, it comprises 6 sets
 required to configure the LCD. These steps are defined as follows.
@@ -352,17 +357,19 @@ follow the timing constraints outlined in its datasheet. The figures
 below are taken from the Tinsharp TC1602B-01 datasheet, commonly
 included with the Freenove RFID kit.
 
-![Sample LCD1602 Write Mode Timing Diagram for a LCD1602 module.
-](../media/image108.png){width="5.104166666666667in"
-height="1.949507874015748in"}
+![LCD1602 Write Mode Timing Diagram](../media/image108.png){
+  #fig-lcd1602-write-mode-timing-diagram
+  fig-alt="Timing diagram for a write to the LCD1602 showing the relationships among the RS, R/W, enable and data signals."
+  width="7.276in"
+  fig-align="center"
+}
 
-Figure .: LCD1602 Write Mode Timing Diagram
-
-![Sample AC Timing Characteristics for a LCD1602 module.
-](../media/image109.png){width="5.152777777777778in"
-height="1.5795713035870516in"}
-
-Figure .: LCD1602 AC Timing Characteristics
+![LCD1602 AC Timing Characteristics](../media/image109.png){
+  #fig-lcd1602-ac-timing-characteristics
+  fig-alt="Table of AC timing characteristics for the LCD1602 listing the minimum and maximum times for write operations."
+  width="7.276in"
+  fig-align="center"
+}
 
 From these timing diagrams, we learn that specific delays and signal
 relationships must be respected when writing to the LCD. These include:
@@ -407,11 +414,12 @@ module in software.
 The I2C transfer of a single byte to the LCD is shown in the flowchart
 below.
 
-![A high-level flowchart that illustrates the steps to Write a Byte to
-LCD Module](../media/image110.png){width="4.9270647419072615in"
-height="3.9431178915135607in"}
-
-Figure .: Software Steps to Write a Byte to LCD Module
+![Software Steps to Write a Byte to LCD Module](../media/image110.png){
+  #fig-software-steps-to-write-a-byte-to-lcd-module
+  fig-alt="Flowchart of the software steps that write one byte to the LCD module over I2C."
+  width="7.276in"
+  fig-align="center"
+}
 
 The flowchart above outlines the software steps required to transfer a
 single byte to the LCD. The core of this process involves extracting and
@@ -449,11 +457,12 @@ shows six transactions. This sixth transfer may optionally be used to
 de-assert the RS and R/W lines or may represent the start of the next
 command sequence.
 
-![Illustration of Waveform Created via I2C
-Transfers](../media/image111.png){width="5.82781605424322in"
-height="2.277357830271216in"}
-
-Figure .: Illustration of Waveform Created via I2C Transfers
+![Illustration of Waveform Created via I2C Transfers](../media/image111.png){
+  #fig-illustration-of-waveform-created-via-i2c
+  fig-alt="Illustration of the waveform produced when one byte is written to the LCD through six I2C transfers."
+  width="7.276in"
+  fig-align="center"
+}
 
 The critical takeaway is that even a single-byte transfer involves
 multiple I2C messages, each with specific timing and control-line
@@ -464,7 +473,7 @@ display operation.
 ## Sample Application (C code)
 
 The SDK creates a C struct in the file
-.\\source\\ti\\devices\\msp\\peripheral\\hw_i2c.h to overlay the I2C
+`.\source\ti\devices\\msp\peripheral\hw_i2c.h` to overlay the I2C
 registers. In addition, the file creates #defines for all the bits.
 
 The MSPM0G3507 has two separate I2C modules: I2C0 and I2C1. The first
@@ -472,11 +481,13 @@ step is to reset and activate the I2C module we wish to use. The reset
 should only be done once. We refer to the RSTCTL register within the I2C
 module.
 
-![The bit definition for the MSPM)G3507 RSTCTL
-register.](../media/image72.png){width="5.3100229658792655in"
-height="2.060267935258093in"}
-
-Figure .: RSTCTL Register within the I2C Module
+![RSTCTL Register within the I2C Module](../media/image72.png){
+  #fig-rstctl-register-within-the-i2c-module
+  fig-alt="Register diagram of RSTCTL in the I2C module: bits 31 to 24 hold
+  the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT."
+  width="7.276in"
+  fig-align="center"
+}
 
 For the reset operation, bits 31-24 of the RSTCLR are the unlock key and
 must be 0xB1. The RESETSTKYCLR bit (bit 1) clears the RESETSTKY bit in
@@ -484,40 +495,43 @@ the STAT register, indicating whether the port has been reset. Setting
 bit 0 will perform the reset operation. The code to reset the I2C module
 is shown below.
 
-![](../media/image112.png){width="5.813311461067366in"
-height="0.6667596237970254in"}
-
-Figure .: Code to Reset the I2C Peripherals
+```{.c}
+// Resets I2C peripheral
+I2C_INST->GPRCM.RSTCTL = (I2C_RSTCTL_KEY_UNLOCK_W |
+                          I2C_RSTCTL_RESETSTKYCLR_CLR | I2C_RSTCTL_RESETASSERT_ASSERT);
+```
 
 The next step is activating both ports, which is done with the PWREN
 register (shown below) within the I2C module.
 
-![The bit definition for the MSPM)G3507 PWEN
-register.](../media/image74.png){width="5.263657042869641in"
-height="1.9446292650918635in"}
-
-Figure .: PWEN Register within the I2C Module
+![PWEN Register within the I2C Module](../media/image74.png){
+  #fig-pwen-register-within-the-i2c-module
+  fig-alt="Register diagram of PWREN in the I2C module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit."
+  width="7.276in"
+  fig-align="center"
+}
 
 To activate the I2C, bits 31-24 of the PWREN are the unlock key and must
 be 0x26. Setting bit 0 applies power to the port, and then we wait about
 24 bus cycles.
 
-![A black background with white text Description automatically
-generated](../media/image113.png){width="5.719548337707787in"
-height="0.531324365704287in"}
 
-Figure .: Code to Activate the I2C Peripherals
+```{.c}
+// Enable power to I2C peripheral
+I2C_INST->GPRCM.PWREN = (I2C_PWREN_KEY_UNLOCK_W | I2C_PWREN_ENABLE_ENABLE);
+```
 
 Since the I2C requires two outputs, we configure the pins we want to use
 as I2C outputs. Referring to Appendix A's MSPM0G3507 Pin Function Table,
 we set the PF to mode to select the I2C functionality for the desired
 pins. The code for this is below.
 
-![A black screen with white text Description automatically
-generated](../media/image114.png){width="5.167387357830271in"
-height="0.7501049868766404in"}
+```{.c }
+config_data = (IOMUX_PINCM_HIZ1_ENABLE | IOMUX_PINCM_INENA_ENABLE |
+               IOMUX_PINCM_PC_MASK | iic_config_data[idx].io_func);
 
-Figure .: Code to Configure I2C Pins in IOMUX Module
+IOMUX->SECCFG.PINCM[i2c_pin_cm] = config_data;
+```
 
 At this point, we have reset and powered on the I2C module. We have also
 identified the pins to serve as the I2C pins. Now, we can configure the
@@ -605,7 +619,7 @@ devices.
 |                         | spaces.                                    |
 +-------------------------+--------------------------------------------+
 
-Table 19.2: CSC202 Support Functions for LCD
+: CSC202 Support Functions for LCD {#tbl-csc202-support-functions-for-lcd}
 
 ### Overview of Key Functions
 
@@ -676,11 +690,44 @@ spaces, while the value 42,949,672,295 would be displayed as
 The following example illustrates a C program that utilizes the
 LaunchPad support files to display a message on the LCD module.
 
-![A screenshot of a computer program Description automatically
-generated](../media/image115.png){width="3.9942607174103237in"
-height="5.341559492563429in"}
+```{.c #lst-write-a-string-to-the-lcd-module lst-cap="Code Example to Write a String to the LCD Module"}
+#include <ti/devices/msp/msp.h>
+#include "clock.h"
+#include "LaunchPad.h"
+#include "lcd1602.h"
 
-Listing 19.1: Code Example to Write a String to the LCD Module
+int main(void)
+{
+  // Creates and initializes an arrays to a string
+  char  msg1[] = "Microcontrollers";
+  char  msg2[] = "are fun!";
+
+  // Configure the launchpad boards
+  clock_init_40mhz();
+  launchpad_gpio_init();
+
+  // Configure I2C interface
+  I2C_mstr_init();
+
+  // Configure LCD
+  lcd1602_init();
+
+  // Clear LCD and set LCD position to line 1 character 1
+  lcd_clear();
+
+  // Write LCD message out
+  lcd_write_string(msg1);
+
+  // Set LCD position to line 2 character 4
+  lcd_set_ddram_addr(LCD_LINE2_ADDR + LCD_CHAR_POSITION_4);
+
+  // Write LCD message out
+  lcd_write_string(msg2);
+
+  while(1);
+
+} /* main */
+```
 
 In this program, two arrays (msg1 and msg2) are created to hold the
 strings displayed on the LCD. When defining these arrays, square
@@ -727,11 +774,45 @@ LCD module.
 The following example illustrates a C program that writes integers to
 the LCD.
 
-![A screenshot of a computer program Description automatically
-generated](../media/image116.png){width="4.024195100612423in"
-height="6.312617016622922in"}
+```{.c #lst-write-integers-to-the-lcd-module lst-cap="Code Example to Write Integers to the LCD Module"}
+#include <ti/devices/msp/msp.h>
+#include "clock.h"
+#include "LaunchPad.h"
+#include "lcd1602.h"
 
-Listing 19.2: Code Example to Write Integers to the LCD Module
+
+int main(void)
+{
+  // Creates and initializes two integer variables
+  uint16_t  value_16bit = 54321;
+  uint32_t  value_32bit = 1234567890;
+
+  // Configure the launchpad boards
+  clock_init_40mhz();
+  launchpad_gpio_init();
+
+  // Configure I2C interface
+  I2C_mstr_init();
+
+  // Configure LCD
+  lcd1602_init();
+
+  // Clear LCD and set LCD position to line 1 character 1
+  lcd_clear();
+
+  // Write integer to LCD
+  lcd_write_doublebyte(value_16bit);
+
+  // Set LCD position to line 2, character 1
+  lcd_set_ddram_addr(LCD_LINE2_ADDR);
+
+  // Write integer to LCD
+  lcd_write_quadbyte(value_32bit);
+
+  while(1);
+
+} /* main */
+```
 
 The program begins by creating and initializing two integer variables.
 The first variable, value_16bit, is defined as a uint16_t and

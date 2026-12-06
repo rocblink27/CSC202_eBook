@@ -77,7 +77,9 @@ the following details:
 On the left side of the board, headers labeled J1 to J4 replicate the
 BoosterPack header connectors, allowing the LaunchPad to connect.
 
-NOTE: Pin one on the headers is identified with a square.
+::: {.callout-important}
+Pin one on the headers is identified with a square pad.
+:::
 
 On the protoboard, the connectors are reversed relative to the
 breadboard because of the use of ribbon cables. When connecting the
@@ -186,11 +188,13 @@ summarized by function in the table below.
 |                 | SPI_CS2         | J2-12          | PB0           |
 +-----------------+-----------------+----------------+---------------+
 
-Table 10.1: CSC202 BoosterPack Connector Assignments
+: CSC202 BoosterPack Connector Assignments {#tbl-csc202-boosterpack-connector-assignments}
 
+::: {.callout-important}
 ^\*^By default, J18 is installed, routing OPA0_IN0+ for the light sensor
 circuit to the BoosterPack connector. Therefore, to use PA26 for DIG2
 Enable, jumper J18 must be removed.
+:::
 
 ## Keypad Connector header
 
@@ -293,7 +297,7 @@ various applications. This design allows the SPI bus to be connected
 directly to external devices.
 
 ![SPI Header Signal Assignment](../media/image40.png){
-  #fig-csc202expansionboard-7
+  #fig-csc202expansionboard-7-2
   fig-alt="Schematic showing the wiring, signals, and connections for SPI
   header signal assignment."
   width="3.276in"

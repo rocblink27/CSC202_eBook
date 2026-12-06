@@ -43,9 +43,7 @@ digit is multiplied by a power of 10. For example, the decimal number
 
   --------------------------------------------------------------------------
 
-  : Table 25.: Frequencies for Musical Notes
-
-Table 2.1: Example of Decimal Positional Power with Fractions
+: Example of Decimal Positional Power with Fractions {#tbl-example-of-decimal-positional-power}
 
 We can write the table above as an equation: (9 x 10*^2^*) + (5 x
 10*^1^*) + (3 x 10*^0^*) + (2 x 10*^-1^*) + (5 x 10*^-2^*) + (5 x
@@ -59,7 +57,9 @@ Any number written in positional notation can be expanded into a power
 series of R. For example, the equation above for 953.625 is the power
 series with R = 10.
 
-NOTE: The decimal point separates the positive and negative powers.
+::: {.callout-important}
+The decimal point separates the positive and negative powers.
+:::
 
 In mathematics, 10*^3^* represents 10 raised to the power of 3, where 10
 is the base, and 3 is the exponent. It represents shorthand for the
@@ -88,16 +88,14 @@ represented by a weight. However, in binary, that weight is a power of
 example, in the binary number 1101:
 
   ------------------------------------------------------------------------
-  Digits          1              1             0             1
+  Digits          3              2             1             0
   --------------- -------------- ------------- ------------- -------------
   Positional      2^3^ = 8       2^2^ = 4      2^1^ = 2      2^0^ = 1
   Power                                                      
 
   ------------------------------------------------------------------------
 
-  : Table 27.: Summary of Serial Communication Flags
-
-Table 2.2: Example of Decimal Positional Power with
+: Example of Positional Power for Base 2 Numbers {#tbl-example-of-decimal-positional-power-ch2}
 
 We can write the binary number 1101 as an equation:
 
@@ -125,15 +123,13 @@ represented by a weight. However, in binary, that weight is a power of
 example, in the octal number 157:
 
   -------------------------------------------------------------------------
-  Digits              1                 5                 7
+  Digits              2                 1                 0
   ------------------- ----------------- ----------------- -----------------
   Positional Power    8^2^ = 4          8^1^ = 2          8^0^ = 1
 
   -------------------------------------------------------------------------
 
-  : Table 28.: Summary of SPI Modes (SPOL and SPHA)
-
-Table 2.3: Example of Octal Positional Power
+: Example of Positional Power for Base 8 Numbers {#tbl-example-of-octal-positional-power}
 
 We can write the octal number 157 as an equation:
 
@@ -180,15 +176,13 @@ is a power of 16. Each digit's position is numbered 0 to N from right to
 left. For example, in the hexadecimal number 2A3:
 
   -------------------------------------------------------------------------
-  Digits              2                 A                 3
+  Digits              2                 1                 0
   ------------------- ----------------- ----------------- -----------------
   Positional Power    16^2^ = 256       16^1^ = 16        16^0^ = 1
 
   -------------------------------------------------------------------------
 
-  : Table 29.: Key Specification for 5 VDC Passive **Buzzer**
-
-Table 2.4: Example of Hexadecimal Positional Power
+: Example of Positional Power for Base 16 Numbers {#tbl-example-of-hexadecimal-positional-power}
 
 We can write the hexadecimal number 2A3 as an equation:
 
@@ -359,9 +353,7 @@ counterparts.
 | 00^6^ |            |            |   | 24^6^ |            |            |
 +-------+------------+------------+---+-------+------------+------------+
 
-: Table 30.: Pin Description for the HC-SR04
-
-Table 2.5: Abbreviation for Larger Numbers
+: Abbreviation for Larger Numbers {#tbl-abbreviation-for-larger-numbers}
 
 In scientific terms, 2 kilovolts mean 2000 volts, but 2 kibibytes (KiB)
 correctly specifies 2048 bytes. The term kibibyte is a contraction of

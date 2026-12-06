@@ -37,9 +37,8 @@ the LED symbol below.
 
 ![LED Schematic Symbol](../media/image54.png){
   #fig-interfacingwithoutputdevices-1
-  fig-alt="Schematic showing the wiring, signals, and connections for 
-  LED schematic symbol."
-  width="1.5in"
+  fig-alt="Schematic showing the wiring, signals, and connections for LED schematic symbol."
+  width="1.0in"
   fig-align="center"
 }
 
@@ -80,15 +79,16 @@ The two configurations are summarized in the figure below.
 
 ![Comparison of Sourcing and Sinking Configurations](../media/image56.png){
   #fig-interfacingwithoutputdevices-3
-  fig-alt="Schematic showing the wiring, signals, and connections for
-  comparison of sourcing and sinking configurations."
+  fig-alt="Schematic showing the wiring, signals, and connections for comparison of sourcing and sinking configurations."
   width="7.276in"
   fig-align="center"
 }
 
-NOTE: VCC is often used generically to refer to a positive supply
+::: {.callout-important}
+VCC is often used generically to refer to a positive supply
 voltage, typically +5V or +3.3V, depending on the specific requirements
 of the circuit or component in use.
+:::
 
 In both configurations, the microcontroller's output pin controls the
 LED's state by providing the necessary current for illumination
@@ -119,9 +119,8 @@ in a figure-eight pattern, as shown below.
 
 ![Seven Segment Display Segments](../media/image57.png){
   #fig-interfacingwithoutputdevices-4
-  fig-alt="Image identifying the physical components and layout of the
-  seven segment display segments."
-  width=2.5in"
+  fig-alt="Image identifying the physical components and layout of the seven segment display segments."
+  width="1.5in"
   fig-align="center"
 }
 
@@ -130,8 +129,7 @@ decimal or hexadecimal values, as shown below.
 
 ![Seven-Segment Display and Patterns](../media/image58.png){
   #fig-interfacingwithoutputdevices-5
-  fig-alt="Image identifying the physical components and layout of the
-  seven-segment display and patterns."
+  fig-alt="Image identifying the physical components and layout of the seven-segment display and patterns."
   width="7.276in"
   fig-align="center"
 }
@@ -144,8 +142,7 @@ typically tied to the ground, as shown below.
 
 ![Seven-Segment Display – Common Cathode](../media/image59.png){
   #fig-interfacingwithoutputdevices-6
-  fig-alt="Image identifying the physical components and layout of the 
-  seven-segment display – common cathode."
+  fig-alt="Image identifying the physical components and layout of the seven-segment display – common cathode."
   width="2.5in"
   fig-align="center"
 }
@@ -160,8 +157,7 @@ connected to VCC, ensuring they share the same voltage, as shown below.
 
 ![Seven-Segment Display – Common Anode](../media/image60.png){
   #fig-interfacingwithoutputdevices-7
-  fig-alt="Image identifying the physical components and layout of the
-  seven-segment display – common anode."
+  fig-alt="Image identifying the physical components and layout of the seven-segment display – common anode."
   width="2.5in"
   fig-align="center"
 }
@@ -182,8 +178,7 @@ Manufacturers offer multi-digit seven-segment displays, as shown below.
 
 ![Four Digit Seven-Segment Display](../media/image61.png){
   #fig-interfacingwithoutputdevices-8
-  fig-alt="Image identifying the physical components and layout of the
-  four digit seven-segment display."
+  fig-alt="Image identifying the physical components and layout of the four digit seven-segment display."
   width="3.5in"
   fig-align="center"
 }
@@ -234,18 +229,57 @@ all four characters appear to be displayed simultaneously.
 The simple C code below shows how to implement multiplexing to display
 the number "1234" on a four-digit, seven-segment display.
 
-![Schematic for LED1 LED](../media/image63.png){
+```{.c #lst-multiplexing-to-display-1234 lst-cap="Code Example of Multiplexing to Display '1234'"}
+const char letters[] =
+{
+  0x39,   // Segments for a letter C
+  0x77,   // Segments for a letter A
+  0x71,   // Segments for a letter F
+  0x79    // Segments for a letter E
+};
+
+int seg7_digit = 0;
+
+led_disable();
+seg7_enable();
+
+while (1)
+{
+  for (seg7_digit = 0; seg7_digit < 4; seg7_digit++)
+  {
+    seg7_on(letters[seg7_digit], seg7_digit);
+    ms_delay(5);
+  } /* for */
+} /* while */
+```
+
+## Launchpad MSPM0G3507
+
+The LP-MSPM0G3507 LaunchPad Development Kit includes a red LED labeled
+LED1 and an RGB LED labeled LED2. For this discussion, we will focus on
+configuring the MSPM0G3507 microcontroller to control the LEDs
+effectively. By understanding the MSPM0G3507 microcontroller, we can
+harness the full potential of the onboard components, enabling us to
+create dynamic and interactive applications.
+
+Before proceeding with any LED tasks, it's essential to identify the
+pins to which the LEDs are connected. To accomplish this, we need to
+refer to the schematic diagram for the LaunchPad board, which provides
+detailed information about the device connections. By locating the LEDs
+on the schematic, we can pinpoint the specific pins associated with
+them. This step is crucial for accurately configuring the MSPM0G3507
+microcontroller to control the LEDs effectively.
+
+![Schematic for LED1 LED](../media/image64.png){
   #fig-interfacingwithoutputdevices-10
-  fig-alt="Schematic showing the wiring, signals, and connections for
-  schematic for led1 led."
+  fig-alt="Schematic showing the wiring, signals, and connections for schematic for led1 led."
   width="7.276in"
   fig-align="center"
 }
 
 ![Schematic for LED2 (RGB LED)](../media/image65.png){
   #fig-interfacingwithoutputdevices-11
-  fig-alt="Schematic showing the wiring, signals, and connections for
-  schematic for led2 (rgb led)."
+  fig-alt="Schematic showing the wiring, signals, and connections for schematic for led2 (rgb led)."
   width="7.276in"
   fig-align="center"
 }
@@ -265,7 +299,7 @@ connections.
   LED2-BLUE           PA22                   Port B, Bit 22
   -----------------------------------------------------------------------
 
-Table 16.1: Pin IO Assignments for LED1 and LED2
+: Pin IO Assignments for LED1 and LED2 {#tbl-pin-io-assignments-for-led1-and-led2}
 
 Now that we know which pins of the MSPM0G3507 LEDs are connected to, we
 need to examine the register details to properly configure the pins.
@@ -295,8 +329,7 @@ header, as shown below.
 
 ![Illustration of LED Bar Graph Connections](../media/image66.png){
   #fig-interfacingwithoutputdevices-12
-  fig-alt="Schematic showing the wiring, signals, and connections for 
-  illustration of led bar graph connections."
+  fig-alt="Schematic showing the wiring, signals, and connections for illustration of led bar graph connections."
   width="7.276in"
   fig-align="center"
 }
@@ -315,11 +348,9 @@ the segments (A to G and the decimal point) are shared across all digits
 and connected to the same GPIO pins used by the LED bar graph (LD7 to
 LD0), as shown in the figure below.
 
-![Illustration of LED Bar Graph and Seven Segment 
-Display Connections](../media/image67.png){
+![Illustration of LED Bar Graph and Seven Segment Display Connections](../media/image67.png){
   #fig-interfacingwithoutputdevices-13
-  fig-alt="Schematic showing the wiring, signals, and connections for 
-  illustration of led bar graph and seven segment display connections."
+  fig-alt="Schematic showing the wiring, signals, and connections for illustration of led bar graph and seven segment display connections."
   width="7.276in"
   fig-align="center"
 }
@@ -350,8 +381,7 @@ on which features are available for each pin.
 
 ![Schematic Illustration of MSPM0 IO Pin](../media/image68.png){
   #fig-interfacingwithoutputdevices-14
-  fig-alt="Schematic showing the wiring, signals, and connections fors
-  chematic illustration of mspm0 io pin."
+  fig-alt="Schematic showing the wiring, signals, and connections fors chematic illustration of mspm0 io pin."
   width="7.276in"
   fig-align="center"
 }
@@ -463,7 +493,7 @@ within the PINCM register to the desired value.
 |     |             | 0h = Reserved as unconnected                    |
 +-----+-------------+-------------------------------------------------+
 
-Table 16.2: PINCM Bit Descriptions
+: PINCM Bit Descriptions {#tbl-pincm-bit-descriptions}
 
 Each digital IO on the device features a dedicated 32-bit PINCM register
 within the IOMUX peripheral register space. This register is used to
@@ -512,8 +542,7 @@ GPIO peripheral.
 
 ![Primary GPIO Registers](../media/image70.png){
   #fig-interfacingwithoutputdevices-16
-  fig-alt="Diagram showing the organization and labeled components of the
-  primary gpio registers."
+  fig-alt="Diagram showing the organization and labeled components of the primary gpio registers."
   width="4.5in"
   fig-align="center"
 }
@@ -589,7 +618,7 @@ is summarized below.
   LED2-BLUE     PB22         Port B, Bit 22    49        IOMUX_PINC50
   -------------------------------------------------------------------------
 
-Table 16.3: Pin IO Assignments for LED1 and LED2
+: Pin IO Assignments for LED1 and LED2 {#tbl-pin-io-assignments-for-led1-and-led2-ch16}
 
 Now we're ready to begin coding to configure MSPM0. In CCS Theia, you
 can start with a new project folder or use the **Duplicate** and
@@ -598,7 +627,41 @@ can start with a new project folder or use the **Duplicate** and
 is assigned. In your source code file, ensure you start with the
 following code.
 
-![RSTCTL Register within the GPIO Module](../media/image71.png){
+```{.c #lst-template-for-c-programming lst-cap="Code Template for C Programming"}
+//-----------------------------------------------------------------------------
+// Loads standard C include files
+//-----------------------------------------------------------------------------
+#include <stdint.h>
+#include <ti/devices/msp/msp.h>
+
+//-----------------------------------------------------------------------------
+// Loads MSP launchpad board support macros and definitions
+//-----------------------------------------------------------------------------
+#include "Clock.h"
+#include "ti/devices/msp/m0p/mspm0g350x.h"
+#include "ti/devices/msp/peripherals/hw_gpio.h"
+
+
+int main(void)
+{
+
+  // ADD YOUR CODE HERE
+
+  return (0);
+
+} /* main */
+```
+
+The SDK creates a C struct in the file
+.\\source\\ti\\devices\\msp\\peripheral\\hw_gpio.h to overlay the GPIO
+registers. In addition, the file creates #defines for all the bits.
+
+Since the program uses Ports A and B in this example, the first step is
+to reset and activate both GPIO modules at the start of our project. The
+reset should only be done once. We refer to the RSTCTL register within
+the GPIO peripheral.
+
+![RSTCTL Register within the GPIO Module](../media/image72.png){
   #fig-interfacingwithoutputdevices-17
   fig-alt="Diagram showing the organization and labeled components of the rstctl register within the gpio module."
   width="7.276in"
@@ -611,7 +674,20 @@ the STAT register, indicating whether the port has been reset. Setting
 bit 0 will perform the reset operation. The code to reset the two ports
 is shown below.
 
-![PWEN Register within the GPIO Module](../media/image73.png){
+```{.c #lst-reset-the-gpio-peripherals lst-cap="Code Example to Reset the GPIO peripherals"}
+GPIOA->GPRCM.RSTCTL = (GPIO_RSTCTL_KEY_UNLOCK_W |
+                       GPIO_RSTCTL_RESETSTKYCLR_CLR |
+                       GPIO_RSTCTL_RESETASSERT_ASSERT);
+
+GPIOB->GPRCM.RSTCTL = (GPIO_RSTCTL_KEY_UNLOCK_W |
+                       GPIO_RSTCTL_RESETSTKYCLR_CLR |
+                       GPIO_RSTCTL_RESETASSERT_ASSERT);
+```
+
+The next step is to activate both ports, which is done using the PWREN
+register (shown below) in the GPIO peripheral.
+
+![PWEN Register within the GPIO Module](../media/image74.png){
   #fig-interfacingwithoutputdevices-18
   fig-alt="Diagram showing the organization and labeled components of the pwen register within the gpio module."
   width="7.276in"
@@ -622,7 +698,45 @@ To activate the ports, bits 31-24 of the PWREN are the unlock key and
 must be 0x26. Setting bit 0 applies power to the port, and then we wait
 about 24 bus cycles.
 
-![GPIO DOE Register](../media/image75.png){
+```{.c #lst-activate-the-gpio-peripherals lst-cap="Code Example to Activate the GPIO peripherals"}
+// Enable power to two GPIO peripherals
+GPIOA->GPRCM.PWREN = (GPIO_PWREN_KEY_UNLOCK_W | GPIO_PWREN_ENABLE_ENABLE);
+GPIOB->GPRCM.PWREN = (GPIO_PWREN_KEY_UNLOCK_W | GPIO_PWREN_ENABLE_ENABLE);
+```
+
+At this point, we are ready to start configuring the pins for GPIO use.
+A C structure is created in the SDK
+`.\source\ti\devices\msp\peripheral\hw_iomux.`h to overlay the IOMUX
+registers. Ensure you take a moment to familiarize yourself with this
+file as we use these structures.
+
+Since the LEDs only require outputs, we configure PA0, PB22, PB26, and
+PB27 as outputs. Referring to the PINCM register figure above, we set
+the PF to mode 1 for the GPIO and the PC bit to 1. The code for this is
+below.
+
+```{.c #lst-configure-led-pins-in-iomux-module lst-cap="Code Example to Configure LED Pins in IOMUX Module"}
+// Configure IOMUX function for PA0 (LED1) as GPIO output
+IOMUX->SECCFG.PINCM[IOMUX_PINCM1] = (IOMUX_PINCM_PC_CONNECTED |
+                                     IOMUX_PINCM1_PF_GPIOA_DIO00);
+
+// Configure IOMUX function for P26 (LED2-R) as GPIO output
+IOMUX->SECCFG.PINCM[IOMUX_PINCM57] = (IOMUX_PINCM_PC_CONNECTED |
+                                      IOMUX_PINCM57_PF_GPIOB_DIO26);
+
+// Configure IOMUX function for P27 (LED2-G) as GPIO output
+IOMUX->SECCFG.PINCM[IOMUX_PINCM58] = (IOMUX_PINCM_PC_CONNECTED |
+                                      IOMUX_PINCM58_PF_GPIOB_DIO27);
+
+// Configure IOMUX function for P22 (LED2-G) as GPIO output
+IOMUX->SECCFG.PINCM[IOMUX_PINCM50] = (IOMUX_PINCM_PC_CONNECTED |
+                                      IOMUX_PINCM50_PF_GPIOB_DIO22);
+```
+
+Since the pin to LED1 is an output pin, we need to enable the output
+buffer using the DOE31_0 register shown below.
+
+![GPIO DOE Register](../media/image77.png){
   #fig-interfacingwithoutputdevices-19
   fig-alt="Diagram showing the organization and labeled components of the gpio doe register."
   width="7.276in"
@@ -638,11 +752,13 @@ GPIO_DOE31_0_DIO0_ENABLE.
 This needs to be done for each GPIO output. The code to enable the
 output for all the pins is shown below.
 
-![A screenshot of a computer Description automatically
-generated](../media/image78.png){width="3.8064752843394576in"
-height="1.0042213473315835in"}
-
-Listing 16.6: Code Example to Enable GPIO Pins as Output
+```{.c #lst-enable-gpio-pins-as-output lst-cap="Code Example to Enable GPIO Pins as Output"}
+// Enable the output driver for each GPIO output
+GPIOA->DOE31_0 |= GPIO_DOE31_0_DIO0_ENABLE;
+GPIOB->DOE31_0 |= GPIO_DOE31_0_DIO26_ENABLE;
+GPIOB->DOE31_0 |= GPIO_DOE31_0_DIO27_ENABLE;
+GPIOB->DOE31_0 |= GPIO_DOE31_0_DIO22_ENABLE;
+```
 
 The initialization code above for setting up the IOMUX and GPIO
 peripherals runs once.
@@ -652,11 +768,16 @@ outputs. We could create a loop to flash LED1 several times. Within the
 loop, utilize bitwise manipulation, and the DOUT register to set and
 clear the bit for LED1.
 
-![A screen shot of a computer Description automatically
-generated](../media/image79.png){width="5.115297462817148in"
-height="1.7398261154855643in"}
-
-Listing 16.7: Code Example to Flash LED1 10 Times
+```{.c #lst-flash-led1-10-times lst-cap="Code Example to Flash LED1 10 Times"}
+// flash LED 10 times; 500 mseconds on and 500 mseconds off
+for (uint8_t loop_cntr = 0; loop_cntr < 10; loop_cntr++)
+{
+  GPIOA->DOUT31_0 |= GPIO_DOUT31_0_DIO0_MASK;
+  msec_delay(500);
+  GPIOA->DOUT31_0 &= ~GPIO_DOUT31_0_DIO0_MASK;
+  msec_delay(500);
+} /* for */
+```
 
 Things to think about:
 
@@ -745,7 +866,7 @@ Below is a table of functions useful for working with output devices.
                               Board.
   ---------------------------------------------------------------------------
 
-Table 16.4: CSC202 Support Functions for LEDs asnd Seg7 Displays
+: CSC202 Support Functions for LEDs asnd Seg7 Displays {#tbl-csc202-support-functions-for-leds-asnd-seg7}
 
 ### **Overview of Key Functions**
 
@@ -793,7 +914,7 @@ intend to use either of these components
 Consider the C program shown below, which first turns on LEDs 0, 2, and
 4 on the LED bar and then turns some off after a brief delay.
 
-```{.c #lst-led-example lst-cap="Code Example to Turn LEDs On"}
+```{.c #lst-turn-leds lst-cap="Code Example to Turn LEDs on"}
 // Loads MSP launchpad board support macros and definitions
 #include "LaunchPad.h"
 #include "clock.h"
@@ -832,5 +953,3 @@ int main(void)
 
 } /* main */
 ```
-
-Listing 16.8: Code Example to Turn LEDs on

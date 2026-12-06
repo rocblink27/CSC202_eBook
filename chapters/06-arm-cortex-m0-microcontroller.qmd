@@ -47,10 +47,228 @@ At the heart of this series lie three distinct variants: Cortex-A,
 Cortex-M, and Cortex-R, each catering to specific use cases and
 industries.
 
-![MSP M0+ Program Status Register](../media/image17.png){
+![ARM Processors Roadmap](../media/image17.png){
+  #fig-arm-processors-roadmap
+  fig-alt="Roadmap of ARM processors showing the Cortex-A, Cortex-M and Cortex-R families over time."
+  width="7.276in"
+  fig-align="center"
+}
+
+**Cortex-A: Powering Performance-Driven Computing**
+
+The first ARM Cortex processor, the Cortex-A8, was introduced in 2005.
+It marked a significant milestone in ARM's architecture evolution,
+introducing features that significantly enhanced performance and
+multimedia capabilities compared to previous ARM architectures. The
+Cortex-A8 was designed primarily for high-performance applications such
+as smartphones, tablets, and automotive infotainment systems, laying the
+groundwork for subsequent generations of Cortex processors.
+
+**Cortex-M: Empowering Embedded Systems**
+
+The introduction of the ARM Cortex-M series in 2004 marked ARM's entry
+into the microcontroller market. Engineered with a focus on efficiency
+and scalability, Cortex-M processors are optimized for embedded systems
+where power consumption, real-time responsiveness, and
+cost-effectiveness reign supreme. Widely adopted across diverse
+applications, from IoT devices and wearables to automotive control
+systems and industrial automation, Cortex-M processors boast ultra-low
+power consumption, deterministic real-time operation, and extensive
+peripheral integration, offering unmatched performance for
+resource-constrained embedded environments.
+
+**Cortex-R: Redefining Real-Time Processing**
+
+Compared with the Cortex-M series, Cortex-R processors are designed for
+applications requiring high-performance real-time processing. Tailored
+to meet the stringent demands of real-time applications in domains such
+as automotive safety systems, industrial control, and telecommunications
+infrastructure, Cortex-R processors excel in delivering deterministic
+execution and rapid response times. Equipped with features such as
+advanced memory management, error detection, and fault tolerance,
+Cortex-R processors ensure robust, reliable operation in
+mission-critical environments where failure is not an option.
+
+## ARM Cortex M0+ Series
+
+The introduction of the ARM Cortex-M0+ processor in 2011 addressed the
+rising demand for ultra-low-power microcontroller applications, striking
+an optimal balance between energy efficiency and performance for
+embedded systems. Building on the success of its predecessor, the
+Cortex-M0+ architecture further solidified ARM's position as a leader in
+embedded computing.
+
+The ARM Cortex M0+ series processors are 32-bit processors and follow
+the ARM architecture's convention, where:
+
+-   **Byte** means 8 bits.
+
+-   **Halfword** means 16 bits (two bytes).
+
+-   **Word** means 32 bits (four bytes).
+
+The Instruction Set Architecture (ISA) is a formal specification that
+describes the behavior of a computer's processor from a programmer's
+perspective. It defines the instructions the processor can execute, the
+data types, the registers, the addressing modes, the memory
+architecture, and the input/output model. Essentially, the ISA serves as
+the interface between software and hardware.
+
+The ARM Cortex series processors are designed for efficiency,
+scalability, and performance. Within this series, the Cortex-M0+ core
+stands out for implementing two instruction sets that enhance its
+versatility and efficiency.
+
+**32-bit ARM Instruction Set**
+
+The 32-bit ARM instruction set is the original instruction set used in
+ARM processors. Each instruction is 32-bit wide, enabling a wide range
+of operations and greater programming flexibility.
+
+Key features include:
+
+-   Comprehensive Functionality: Supports complex arithmetic operations,
+    data manipulation, control flow instructions, and more.
+
+-   Efficiency for Complex Operations: 32-bit instructions can be more
+    efficient for certain operations that require complex addressing
+    modes or immediate values, as they can encode more information in a
+    single instruction.
+
+**16-bit Thumb Instruction Set**
+
+The 16-bit Thumb instruction set is a compressed version of the ARM
+instruction set. Each Thumb instruction is 16 bits wide, reducing code
+size. This smaller instruction size offers several benefits:
+
+-   Improved Code Density: More instructions can fit into the same
+    memory space, which is particularly beneficial for embedded systems
+    with limited memory.
+
+-   Enhanced Memory Utilization: The reduced code size allows for better
+    memory utilization, improving performance in memory-constrained
+    environments.
+
+Thumb-2 Technology
+
+The Cortex-M0+ core can execute both 32-bit ARM and 16-bit Thumb
+instructions. However, it primarily utilizes the Thumb instruction set,
+specifically leveraging Thumb-2 technology. Thumb-2 technology allows
+the interleaving of 16-bit and 32-bit instructions, combining the
+benefits of both:
+
+-   Mix of Dense Code and High Performance: Thumb-2 enables a mix of
+    high-density 16-bit and more powerful 32-bit instructions,
+    optimizing code size and execution efficiency.
+
+-   Flexibility and Efficiency: This interleaving provides the
+    flexibility to choose the most appropriate instruction size for a
+    given task, improving overall system performance and efficiency.
+
+## ARM M0+ Programming Model
+
+Before delving into programming a microcontroller, it's essential to
+grasp the programming model. This model comprises a set of rules,
+conventions, and architectural features that dictate how software
+interacts with the microcontroller's hardware components. Key aspects of
+the programming model include:
+
+**Registers**
+
+Microcontrollers have a set of registers that control various aspects,
+such as peripheral configuration settings, status flags, and data
+transfer. These registers are essential for software to access and
+manipulate hardware functionalities effectively.
+
+**Instruction Set Architecture (ISA**)
+
+The ISA defines the instructions a microcontroller can execute,
+including arithmetic and logic operations, data movement, control flow,
+and peripheral interactions.
+
+**Input/Output Operations**
+
+Microcontrollers communicate with external devices through input/output
+(I/O) operations. This involves transferring data via communication
+protocols such as SPI, I2C, and UART to interface with external
+components.
+
+**Memory Organization**
+
+The programming model defines how memory is organized within the
+microcontroller, including program memory (e.g., Flash), data memory
+(e.g., RAM), and special function registers (SFRs) used to control
+peripherals.
+
+**Interrupts and Interrupt Handling**
+
+Microcontrollers handle interrupts that require immediate attention,
+such as external signals or timer overflows. The programming model
+specifies how interrupts are prioritized, serviced, and managed by
+interrupt service routines (ISRs).
+
+It is worth mentioning here that Traps are another mechanism for
+handling exceptional conditions, such as division by zero or invalid
+memory access. They are synchronous and occur at specific points during
+program execution. Although traps are important for managing critical
+errors and exceptions in more complex systems, for this course, we will
+keep the focus on interrupts. This approach simplifies our study by
+concentrating on handling routine events that are more relevant to
+bare-metal programming with the MSPM0G3507.
+
+The ARM Cortex-M0+ processor features a simplified instruction set to
+improve efficiency and reduce power consumption. It supports the ARMv6-M
+architecture, which includes a subset of the ARMv7-M architecture
+instructions. Specifically, the Cortex-M0+ supports around 56
+instructions. This architecture supports 16-bit Thumb instructions,
+optimized for reduced code size and increased efficiency in embedded
+systems. Therefore, understanding the programming model guides
+developers in writing efficient code optimally utilizing the
+microcontroller's hardware capabilities.
+
+We will first look at the M0+ registers. As stated earlier, the
+Registers are high-speed storage inside the CPU. The registers for M0+
+are depicted in the figure below.
+
+![MSP M0+ Registers](../media/image18.png){
+  #fig-msp-m0-registers
+  fig-alt="Diagram of the MSP M0+ registers R0 to R15 along with the PSR, PRIMASK and CONTROL registers."
+  width="5.312in"
+  fig-align="center"
+}
+
+R0 – R12
+
+R0 to R12 are general-purpose registers that contain either data or
+addresses.
+
+According to the ARM Architecture Procedure Call Standard (AAPCS), R0-R3
+are commonly used to pass function parameters in C programming. The
+AAPCS also states that we place the return parameter in Register R0.
+
+R13 – R15
+
+Registers R13 through R15 are special-purpose registers.
+
+R13 is the stack pointer (SP) that points to the top element on the
+stack. The stack is a LIFO data structure used to store temporary data.
+The stack is accessible only by 32-bit, so the SP is also word-aligned.
+
+R14 is the link register (LR) that stores the return address when a
+function is called or an interrupt occurs. This allows the program to
+return to the exact memory location where the program execution changed.
+
+R15 is the Program Counter (PC), which points to the next instruction to
+be fetched from memory, advancing each time an instruction is fetched.
+
+Additionally, there are three status registers: APSR, IPSR, and EPSR,
+which collectively form the Program Status Register (PSR). They provide
+information about the results of previous ALU operations and play a
+crucial role in program execution.
+
+![MSP M0+ Program Status Register](../media/image19.png){
   #fig-armcortexm0-3
-  fig-alt="Diagram showing the MSP M0+ program status register 
-  and its individual status fields."
+  fig-alt="Diagram showing the MSP M0+ program status register and its individual status fields."
   width="7.276in"
   fig-align="center"
 }

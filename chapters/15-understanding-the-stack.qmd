@@ -289,7 +289,7 @@ Below is a simple example of a function func with six parameters:
 func(a, b, c, d, e, f) and allocated 16 bytes of space for local
 variables.
 
-```gnuassembler
+```{.gnuassembler #lst-assembly-code-example-of-a-function lst-cap="Assembly Code Example of a Function with Six Parameters and Local Variables"}
   // This example assumes parameters are passed in registers R0-R5:
   // R0: a; R1: b; R2: c; R3: d; R4: e; R5: f
   // Parameters e and f are on the stack in the order listed
@@ -346,7 +346,7 @@ below.
 Below is the complete ARM Cortex-M0+ assembly function that performs
 this operation.
 
-```gnuassembler
+```{.gnuassembler #lst-example-of-assembly-code-using-push-and-pop lst-cap="Example of Assembly Code Using PUSH and POP"}
 .thumb                          // [1] Generate Thumb instructions
 .global preserve_register       // [2] Make function visible to other modules
 
@@ -356,10 +356,8 @@ preserve_register:              // [3] Function entry point
     ADDS R5, R4, #1             // Simple operation: increment R4 and store in R5
     MOV  R0, R5                 // Move result back into return register
 
-    POP  {R4:R5, PC}           // [5] Restore R4 and R5 and return to caller
+    POP  {R4:R5, PC}            // [5] Restore R4 and R5 and return to caller
 ```
-
-Listing 15.1: Example of Assembly Code Using PUSH and POP
 
 #### Code Walkthrough
 

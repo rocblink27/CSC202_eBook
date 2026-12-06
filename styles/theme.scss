@@ -29,11 +29,13 @@ pre.sourceCode code { font-size: 0.85rem; line-height: 1.45; }
 
 
 // Center figure captions
-figcaption {
-    text-align: center;
-}
+//figcaption {
+//    text-align: center;
+//}
 
-
+figcaption, .quarto-float-caption, .listing-caption, caption {
+   text-align: center; 
+  }
 
 
 // General table styling

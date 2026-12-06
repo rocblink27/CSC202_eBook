@@ -129,11 +129,8 @@ decimal number -13. The figure below illustrates the conversion process.
 
 ![Illustration of conversion of 13 to -13 using 2's
 complement](../media/image9.png){
-  #fig-signed-bounded
+  #fig-signed-bounded-2
   fig-alt="An illustration of the conversion of 13 to -13 using 2's complement."
   width="5.276in"
   fig-align="center"
 }
-
-
-
