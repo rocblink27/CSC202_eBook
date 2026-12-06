@@ -1,58 +1,198 @@
 /*-- scss:defaults --*/
-// Typography tokens: change here, the whole book follows.
+
+// =====================================================================
+// CSC202 eBook theme (Quarto, HTML output only)
+//
+// This file has two parts:
+//   1. defaults: variables (colors, fonts, sizes). Change values here.
+//   2. rules:    the CSS that uses those variables.
+//
+// Accessibility target: WCAG 2.1 AA (4.5:1 for text, 3:1 for interface
+// parts such as focus outlines). Contrast ratios are noted next to the
+// colors that matter.
+// =====================================================================
+
+
+// ---------------------------------------------------------------------
+// 1. Colors
+// ---------------------------------------------------------------------
+
+// MCC brand colors (official college colors).
+$mcc-gold:  #C99700;   // PMS 117C. Use on black, or as a decorative border only.
+$mcc-black: #000000;
+$mcc-white: #ffffff;
+$mcc-gray:  #888B8D;   // PMS Cool Gray 8C. Not used for text (3.4:1 on white).
+
+// Text colors on a light page.
+$text-main:  #1a1a1a;  // body and code text, 17.4:1 on white
+$text-muted: #595959;  // section numbers, 7.0:1 on white
+$link-blue:  #0b5394;  // links and keyboard focus, 7.8:1 on white
+
+// Text colors on the black sidebar.
+$on-dark-muted: #cfd1d2;  // chapter numbers, 13.7:1 on black
+$dark-hover-bg: #262626;  // hovered sidebar link; white on it is 15.1:1
+
+// Surfaces and borders.
+$code-border:    #c8c8c8;
+$table-border:   #b5b5b5;
+$table-head-bg:  #eeeeee;  // table header row, #1a1a1a text on it is 15.0:1
+$table-stripe-bg: #f8f8f8; // every second table row
+$reg-border:     #555555;  // register / bit-field tables
+
+// Colors Quarto and Bootstrap read directly.
+$body-color: $text-main;
+$link-color: $link-blue;
+$code-color: $text-main;
+
+
+// ---------------------------------------------------------------------
+// 2. Typography
+//    Registers and code need a monospace font where 0/O and 1/l/I look
+//    different. Fonts that are not installed fall back to the next one.
+// ---------------------------------------------------------------------
+
 $font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !default;
 $font-family-monospace: "JetBrains Mono", "Source Code Pro", Consolas, monospace !default;
-$font-size-base: 1.05rem;
+$font-size-base:   1.05rem;
 $line-height-base: 1.6;
-$body-color: #1a1a1a;
-$link-color: #0b5394;     // keep 4.5:1 contrast or better on the page background
-$code-color: #1a1a1a;
+
 
 /*-- scss:rules --*/
+
+// =====================================================================
+// A. Text and keyboard focus
+// =====================================================================
+
+// Inline code is slightly smaller than the surrounding text.
 code { font-size: 0.9em; }
 
-// Register / bit-field tables
-.reg-table table { width: auto; }
-.reg-table th,
-.reg-table td {
-  font-family: $font-family-monospace;
-  text-align: center;
-  padding: 0.35rem 0.7rem;
-  border: 1px solid #555;
+// Visible keyboard focus on the white page (3:1 or better is required).
+:focus-visible {
+  outline: 3px solid $link-blue;
+  outline-offset: 2px;
 }
 
-// Visible keyboard focus
-:focus-visible { outline: 3px solid #0b5394; outline-offset: 2px; }
 
-div.sourceCode { border: 1px solid #c8c8c8; border-radius: 4px; }
-pre.sourceCode code { font-size: 0.85rem; line-height: 1.45; }
+// =====================================================================
+// B. Code blocks
+// =====================================================================
+
+// Thin gray frame with a gold left edge (the edge is decoration only).
+div.sourceCode {
+  border: 1px solid $code-border;
+  border-left: 4px solid $mcc-gold;
+  border-radius: 4px;
+}
+pre.sourceCode code {
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
 
 
-// Center figure captions
-//figcaption {
-//    text-align: center;
-//}
+// =====================================================================
+// C. Captions (figures, tables and code listings)
+// =====================================================================
 
-figcaption, .quarto-float-caption, .listing-caption, caption {
-   text-align: center; 
-  }
+figcaption,
+.quarto-float-caption,
+.listing-caption,
+caption {
+  text-align: center;
+}
 
 
-// General table styling
+// =====================================================================
+// D. Tables
+// =====================================================================
+
+// All tables: centered, bordered, light header row, striped rows.
 table.table {
   margin: 1.25rem auto;
   border-collapse: collapse;
 }
 table.table th,
 table.table td {
-  border: 1px solid #b5b5b5;
+  border: 1px solid $table-border;
   padding: 0.45rem 0.75rem;
   vertical-align: top;
 }
 table.table thead th {
-  background: #eeeeee;
-  color: #1a1a1a;
+  background: $table-head-bg;
+  color: $text-main;
   font-weight: 700;
 }
-table.table tbody tr:nth-child(even) { background: #f8f8f8; }
-table caption { text-align: center; }
+table.table tbody tr:nth-child(even) { background: $table-stripe-bg; }
+
+// Register and bit-field tables. Add the class to a table's caption line:
+//   : DDR register layout {.reg-table}
+.reg-table table { width: auto; }
+.reg-table th,
+.reg-table td {
+  font-family: $font-family-monospace;
+  text-align: center;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid $reg-border;
+}
+
+
+// =====================================================================
+// E. MCC black and gold page design
+//    Rules: gold is never used as text on white, and white is never used
+//    as text on gold (both are 2.65:1). Gold text appears only on black.
+// =====================================================================
+
+// ---- Left sidebar: black, white text, gold marks the current chapter ----
+#quarto-sidebar {
+  background-color: $mcc-black;
+  border-right: 4px solid $mcc-gold;      // decorative edge
+}
+#quarto-sidebar .sidebar-title,
+#quarto-sidebar .sidebar-title a,
+#quarto-sidebar .sidebar-link,
+#quarto-sidebar .sidebar-item-text,
+#quarto-sidebar .menu-text {
+  color: $mcc-white;                      // 21:1 on black
+}
+#quarto-sidebar .chapter-number { color: $on-dark-muted; }
+
+#quarto-sidebar .sidebar-link:hover {
+  background-color: $dark-hover-bg;
+  color: $mcc-white;
+  text-decoration: underline;             // hover is not shown by color alone
+}
+#quarto-sidebar .sidebar-link.active,
+#quarto-sidebar .sidebar-link.active .menu-text {
+  color: $mcc-gold;                       // 7.9:1 on black
+  font-weight: 700;                       // bold, so it is not color alone
+}
+
+// Keyboard focus on the black sidebar (blue would be too dark here).
+#quarto-sidebar :focus-visible {
+  outline: 3px solid $mcc-gold;
+  outline-offset: 2px;
+}
+
+// The college logo keeps its own colors on a white chip.
+#quarto-sidebar .sidebar-logo {
+  background-color: $mcc-white;
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
+// ---- Page: gold bar across the top, gold rules under headings ----
+body { border-top: 6px solid $mcc-gold; }
+
+h1,
+h2 {
+  border-bottom: 3px solid $mcc-gold;
+  padding-bottom: 0.25rem;
+}
+.header-section-number { color: $text-muted; }
+
+// ---- Right-hand "Table of contents": black bold text, gold marker ----
+#TOC a.active,
+nav[role="doc-toc"] a.active {
+  color: $mcc-black;
+  font-weight: 700;
+  border-left: 3px solid $mcc-gold;
+}
