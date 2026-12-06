@@ -35,11 +35,12 @@ motors. The name "H-Bridge" derives from the typical graphical
 representation of the circuit, which resembles the letter "H." as shown
 below.
 
-![Illustration of H-Bridge and
-Motor](../media/image165.png){width="2.2960575240594925in"
-height="3.115384951881015in"}
-
-Figure .: Illustration of H-Bridge and Motor
+![Illustration of H-Bridge and Motor](../media/image165.png){
+  #fig-illustration-of-h-bridge-and-motor
+  fig-alt="Illustration of an H-bridge circuit with four switches arranged around a DC motor in the shape of the letter H."
+  width="4.0in"
+  fig-align="center"
+}
 
 An H-bridge typically consists of four switches (transistors or relays)
 arranged in a bridge configuration. The switches are labeled S1, S2, S3,
@@ -52,12 +53,12 @@ keeping S2 and S3 open allows current to flow from the positive supply
 through S1 into one motor terminal, then out through S4 to ground. This
 configuration makes the motor spin forward.
 
-![Illustration of H-Bridge and Motor with Switches S1 and S4
-closed](../media/image166.png){width="2.6385115923009623in"
-height="3.2820516185476816in"}
-
-Figure .: Illustration of S1 & S4 Closed (Motor spin in the forward
-direction)
+![Illustration of S1 & S4 Closed (Motor spin in the forward direction)](../media/image166.png){
+  #fig-illustration-of-s1-s4-closed-motor-spin
+  fig-alt="H-bridge diagram with switches S1 and S4 closed so that current flows through the motor in the forward direction."
+  width="4.0in"
+  fig-align="center"
+}
 
 S2 and S3 can be closed to reverse the motor's direction while S1 and S4
 remain open. In this case, current flows from the positive supply
@@ -65,12 +66,12 @@ through S2, into the other terminal of the motor, and out through S3 to
 the ground. This configuration reverses the polarity across the motor,
 causing it to spin in the opposite direction.
 
-![Illustration of H-Bridge and Motor with Switches S3 and S2
-closed](../media/image167.png){width="2.705290901137358in"
-height="3.384615048118985in"}
-
-Figure .: Illustration of S2 & S3 Closed (Motor spins in the reverse
-direction)
+![Illustration of S2 & S3 Closed (Motor spins in the reverse direction)](../media/image167.png){
+  #fig-illustration-of-s2-s3-closed-motor-spins
+  fig-alt="H-bridge diagram with switches S2 and S3 closed so that current flows through the motor in the reverse direction."
+  width="4.0in"
+  fig-align="center"
+}
 
 To stop the motor, open all switches to allow it to coast.
 Alternatively, closing S1 and S3 or S2 and S4 applies a short circuit
@@ -85,11 +86,12 @@ simultaneously.
 
 Each side of the IC supports a DC motor connection, as shown below.
 
-![A illustration of the L293D Motor Driver IC
-package.](../media/image168.png){width="2.0793700787401574in"
-height="2.216418416447944in"}
-
-Figure .: L293D Motor Driver IC
+![L293D Motor Driver IC](../media/image168.png){
+  #fig-l293d-motor-driver-ic
+  fig-alt="Pin diagram of the L293D motor driver IC package."
+  width="3.260in"
+  fig-align="center"
+}
 
 The key input pins are defined below.
 
@@ -132,11 +134,12 @@ Using the L293D's two H-bridges enables it to control the speed and
 direction of two motors simultaneously, as illustrated in the figure
 below.
 
-![Illustration of L293D Configuration connected to two
-motors](../media/image169.png){width="3.798700787401575in"
-height="2.4623720472440946in"}
-
-Figure .: Illustration of L293D Configuration
+![Illustration of L293D Configuration](../media/image169.png){
+  #fig-illustration-of-l293d-configuration
+  fig-alt="Diagram of an L293D motor driver connected to two DC motors."
+  width="7.276in"
+  fig-align="center"
+}
 
 ## Exploring the CSC202 SDK
 
@@ -196,7 +199,7 @@ Below is a table of functions useful for working with output devices.
 | otor0_pwm_disable(void); |                                           |
 +--------------------------+-------------------------------------------+
 
-Table 23.1: CSC202 Support Functions for Motors (PWM)
+: CSC202 Support Functions for Motors (PWM) {#tbl-csc202-support-functions-for-motors-pwm}
 
 The following sections provide a high-level overview of key SDK
 functions. We will revisit the implementation details later in the Timer
@@ -388,14 +391,80 @@ adjust the potentiometer or switch at any time.
 
 The code for this is shown below.
 
-![A screenshot of a computer program Description automatically
-generated](../media/image170.png){width="4.780717410323709in"
-height="4.059816272965879in"}
+```{.c #lst-drive-the-dc-motor-1-of-2 lst-cap="Code Example to Drive the DC Motor (1 of 2)"}
+#include <ti/devices/msp/msp.h>
+#include "clock.h"
+#include "LaunchPad.h"
+#include "adc.h"
+#include "lcd1602.h"
 
-Listing 23.1: Code Example to Drive the DC Motor (1 of 2)
+int main(void)
+{
+  uint16_t adc_pot_value = 0;
+  uint8_t  switch_value  = 0;
+  uint8_t  duty_cycle    = 0;
 
-![A screenshot of a computer program Description automatically
-generated](../media/image171.png){width="4.716988188976378in"
-height="6.0894663167104115in"}
+  // Configure the launchpad boards
+  clock_init_40mhz();
+  launchpad_gpio_init();
+  dipsw_init();
+  led_init();
+  led_enable();
+  I2C_init();
+  lcd1602_init();
 
-Listing 23.2: Code Example to Drive the DC Motor (2 of 2)
+  // configure ADC
+  ADC0_init(ADC12_MEMCTL_VRSEL_INTREF_VSSA);
+
+  // Configure motor0 with 50kHz PWM, 0% duty cycle
+  motor0_init();
+  motor0_pwm_init(4000, 0);
+  motor0_pwm_enable();
+```
+
+```{.c #lst-drive-the-dc-motor-2-of-2 lst-cap="Code Example to Drive the DC Motor (2 of 2)"}
+// Create an endless loop for demotration purposes
+while (1)
+{
+  // Read SW1 to determine motor direction
+  switch_value = dipsw_read();
+
+  // read potentiometer; ADC ranges from 0 to 1023
+  adc_pot_value = ADC0_in(7);
+
+  // shift right by 2 to reduce noise; ADC ranges from 0 to 1023
+  adc_pot_value >>= 2;
+
+  // Scale ADC value to duty cycle percentage
+  duty_cycle = (adc_pot_value * 100) / 1024;
+
+  motor0_set_pwm_dc(duty_cycle);
+
+  // Write duty cycle to LCD
+  lcd_set_ddram_addr(0x00);
+  lcd_write_byte(duty_cycle);
+
+  // if SW1 = "xx01" then spin motor CCW
+  if ((switch_value & 0x3) == 0x1)
+  {
+    led_on(LED_BAR_LD1_IDX);
+    led_off(LED_BAR_LD2_IDX);
+  } /* if */
+
+  // if SW1 = "xx10" then spin motor CW
+  else if ((switch_value & 0x3) == 0x2)
+  {
+    led_off(LED_BAR_LD1_IDX);
+    led_on(LED_BAR_LD2_IDX);
+  } /* else if */
+
+  // else do not enable motor
+  else
+  {
+    led_off(LED_BAR_LD1_IDX);
+    led_off(LED_BAR_LD2_IDX);
+  } /* else */
+
+} /* while */
+} /* main */
+```

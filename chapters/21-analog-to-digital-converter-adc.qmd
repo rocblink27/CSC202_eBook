@@ -166,12 +166,12 @@ output.
 
 Consider an ideal 3-bit ADC with an input voltage Vin, as shown below.
 
-![A graph with a line graph Description automatically generated with
-medium
-confidence](../media/image127.png){width="2.3305063429571304in"
-height="2.1779144794400698in"}
-
-Figure .: Ideal transfer function of a 3-bit ADC
+![Ideal transfer function of a 3-bit ADC](../media/image127.png){
+  #fig-ideal-transfer-function-of-a-3-bit-adc
+  fig-alt="Graph of the ideal transfer function of a 3-bit ADC with the analog input voltage on the horizontal axis and a stair-step 3-bit digital output on the vertical axis."
+  width="3.656in"
+  fig-align="center"
+}
 
 This graph illustrates how the analog input voltage (on the x-axis) is
 converted to a 3-bit digital value (on the y-axis). The dashed diagonal
@@ -225,7 +225,7 @@ below.
   4.375 to 5                    111
   -----------------------------------------------------------------------
 
-Table 21.1: Mapping from Voltage to Digital Code
+: Mapping from Voltage to Digital Code {#tbl-mapping-from-voltage-to-digital-code}
 
 This table shows the ADC's transfer function or the mapping between the
 analog input voltage and the corresponding digital output code. In other
@@ -356,11 +356,12 @@ The visual representation below shows the connections between the input
 voltage, SAR, DAC, and Comparator, helping you see how they interact
 step by step during the conversion.
 
-![Successive Approximation ADC \| Encyclopedia
-MDPI](../media/image128.png){width="3.6119411636045493in"
-height="2.901735564304462in"}
-
-Figure .: Block Diagram of a SAR ADC
+![Block Diagram of a SAR ADC](../media/image128.png){
+  #fig-block-diagram-of-a-sar-adc
+  fig-alt="Block diagram of a successive-approximation ADC showing how the input voltage, SAR register, DAC and comparator connect in a loop."
+  width="4.5in"
+  fig-align="center"
+}
 
 The SAR ADC performs the conversion process through the following steps:
 
@@ -480,11 +481,12 @@ without burdening the processor.
 
 The figure below shows the functional block diagram of the ADC module.
 
-![A diagram of a computer system Description automatically
-generated](../media/image129.png){width="4.760749125109362in"
-height="3.8397714348206473in"}
-
-Figure .: Supper Set of MSPM0 IO Pin
+![Supper Set of MSPM0 IO Pin](../media/image129.png){
+  #fig-supper-set-of-mspm0-io-pin
+  fig-alt="Functional block diagram of the ADC module showing how its input channels feed the conversion logic and result registers."
+  width="7.276in"
+  fig-align="center"
+}
 
 The table below shows how the GPIO pins are connected to the ADC's
 analog channels.
@@ -509,7 +511,7 @@ analog channels.
   7                               PB22                  PA21
   ------------------------------------------------------------------------
 
-Table 21.2: Analog Pins on the MSPM0G3507 ADC
+: Analog Pins on the MSPM0G3507 ADC {#tbl-analog-pins-on-the-mspm0g3507-adc}
 
 Within the SDK for MSPM0+ microcontrollers, TI provides the file
 hw_adc12.h to simplify working with the ADC. This file provides
@@ -548,7 +550,7 @@ Below is a table of functions useful for working with output devices.
   raw_ADC)                          obtained from the TMP61 thermistor sensor.
   ------------------------------------------------------------------------------
 
-Table 21.3:
+: CSC202 Support Functions for the ADC {#tbl-csc202-support-functions-for-the-adc}
 
 ### Overview of Key Functions
 
@@ -617,10 +619,12 @@ position for the header is on pins 1 and 2, which connects this circuit
 directly to the ADC. In this mode, the output voltage is approximately
 1.6 volts at room temperature.
 
-![](../media/image130.png){width="3.582821522309711in"
-height="1.6090857392825897in"}
-
-Figure .: ADC Connectors for Thermometer Pins on the MSPM0G3507
+![ADC Connectors for Thermometer Pins on the MSPM0G3507](../media/image130.png){
+  #fig-adc-connectors-for-thermometer-pins
+  fig-alt="Schematic of the thermistor circuit and its header, with jumper J9 connecting the thermistor to PB24, which is channel 5 on ADC0."
+  width="5.615in"
+  fig-align="center"
+}
 
 By default, jumper J9 is installed over pins 1 and 2 to connect the
 thermistor sensor to PB24, which is channel 5 on ADC0.
@@ -630,11 +634,12 @@ our project. The reset should only be done once. The RSTCTL register
 within the ADC0 module controls the reset and activation of the ADC
 module, as shown below.
 
-![A table with text and numbers Description automatically
-generated](../media/image72.png){width="5.3100229658792655in"
-height="2.060267935258093in"}
-
-Figure .: ADC RSTCTL Register
+![ADC RSTCTL Register](../media/image72.png){
+  #fig-adc-rstctl-register
+  fig-alt="Register diagram of RSTCTL in the ADC module: bits 31 to 24 hold the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT."
+  width="7.276in"
+  fig-align="center"
+}
 
 For the reset operation, bits 31-24 of the RSTCLR are the unlock key and
 must be 0xB1. The RESETSTKYCLR bit (bit 1) clears the RESETSTKY bit in
@@ -642,44 +647,50 @@ the STAT register, which lets us know if the ADC module has been reset.
 Setting bit 0 will perform the reset operation. The code to reset and
 activate ADC0 is shown below.
 
-![A black screen with white text Description automatically
-generated](../media/image131.png){width="5.198641732283464in"
-height="0.6771773840769904in"}
+```c
+ADC0->ULLMEM.GPRCM.RSTCTL = (ADC12_RSTCTL_KEY_UNLOCK_W |
+                              ADC12_RSTCTL_RESETSTKYCLR_CLR |
+                              ADC12_RSTCTL_RESETASSERT_ASSERT);
+```
 
-Figure .: Code to Reset the ADC Module
-
-NOTE: If we also use ADC1, we must do the same reset and activation on
+::: {.callout-important}
+If we also use ADC1, we must do the same reset and activation on
 ADC1. For the remainder of the discussion, we will focus on ADC0.
 However, if we are also using ADC1, we could have to perform the same
 operations on ADC1.
+:::
 
 The next step is activating both ports, which is done with the PWREN
 register (shown below) within the ADC module.
 
-![A table with text and numbers Description automatically
-generated](../media/image74.png){width="5.263657042869641in"
-height="1.9446292650918635in"}
-
-Figure .: ADC PWEN Register
+![ADC PWEN Register](../media/image74.png){
+  #fig-adc-pwen-register
+  fig-alt="Register diagram of PWREN in the ADC module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit."
+  width="7.276in"
+  fig-align="center"
+}
 
 To activate the ports, bits 31-24 of the PWREN are the unlock key and
 must be 0x26. Setting bit 0 applies power to the ADC, and then we wait
 about 24 bus cycles.
 
-![A screenshot of a computer program Description automatically
-generated](../media/image132.png){width="4.208588145231846in"
-height="1.0215726159230096in"}
+```c 
+// Enable power ADC and VREF
+ADC0->ULLMEM.GPRCM.PWREN = (ADC12_PWREN_KEY_UNLOCK_W |
+                            ADC12_PWREN_ENABLE_ENABLE);
 
-Figure .: Code to Activate the ADC Module
+clock_delay(24); // time for ADC and VREF to power up
+```
 
 We are ready to start configuring the ADC clock configuration using the
 CLKCFG register, as shown below.
 
-![A screenshot of a computer Description automatically
-generated](../media/image133.png){width="5.037382983377078in"
-height="1.8650306211723535in"}
-
-Figure .: ADC CLKCFG Register
+![ADC CLKCFG Register](../media/image133.png){
+  #fig-adc-clkcfg-register
+  fig-alt="Register diagram of the CLKCFG register in the ADC module showing its clock configuration fields."
+  width="7.276in"
+  fig-align="center"
+}
 
 The CLKCFG Field Descriptions are shown below.
 
@@ -726,17 +737,18 @@ The CLKCFG Field Descriptions are shown below.
 |    |            | 2h = HFCLK clock is the source of ADC sample clock |
 +----+------------+----------------------------------------------------+
 
-Table 21.4: ADC CLKCFG Field Descriptions
+: ADC CLKCFG Field Descriptions {#tbl-adc-clkcfg-field-descriptions}
 
 Before configuring the ADC clock, we must assume that the clock has been
 initialized. This is done by calling the function clock_init_40mhz() as
 soon as main starts. This function configures the bus clock to be 40MHz.
 
-![A black screen with white text Description automatically
-generated](../media/image134.png){width="1.742331583552056in"
-height="0.7055129046369204in"}
+```{.c }
+int main(void)
+{
 
-Listing 21.1: Code Example to Code to Configure the Clock
+  clock_init_40mhz();
+```
 
 In the ADC CLKCFG register, we want to set SAMCLK to 00 to select the
 ULPCLK, the fastest available clock. We set CCONRUN to 0 so the ADC
@@ -746,62 +758,61 @@ when we want a new sample.
 
 This code is shown below using the #defines created in the SDK.
 
-![A black screen with white text Description automatically
-generated](../media/image135.png){width="4.343083989501312in"
-height="0.7178641732283465in"}
-
-Listing 21.2: Code Example to Configure Clock
+```{.c }
+ADC0->ULLMEM.GPRCM.CLKCFG = (ADC12_CLKCFG_KEY_UNLOCK_W |
+                             ADC12_CLKCFG_CCONSTOP_DISABLE |
+                             ADC12_CLKCFG_CCONRUN_DISABLE |
+                             ADC12_CLKCFG_SAMPCLK_ULPCLK);
+```
 
 Next, we tell the ADC how fast the ADC clock is using the CLKFREQ
 register shown below.
 
-![A screenshot of a computer Description automatically
-generated](../media/image136.png){width="5.789318678915135in"
-height="1.079753937007874in"}
-
-Figure .: ADC CLKFREQ Register
+![ADC CLKFREQ Register](../media/image136.png){
+  #fig-adc-clkfreq-register
+  fig-alt="Register diagram of the CLKFREQ register in the ADC module, which tells the ADC the frequency range of its clock."
+  width="7.276in"
+  fig-align="center"
+}
 
 The CLKFREQ Field Descriptions are shown below.
 
-+---+-----------+-----------------------------------------------------+
-| B | FIELD     | DESCRIPTION                                         |
-| I |           |                                                     |
-| T |           |                                                     |
-+===+===========+=====================================================+
-| 3 | RESERVED  | Not used                                            |
-| 1 |           |                                                     |
-| - |           |                                                     |
-| 3 |           |                                                     |
-+---+-----------+-----------------------------------------------------+
-| 2 | FRANGE    | Frequency Range.                                    |
-| - |           |                                                     |
-| 0 |           | 0h = 1 to 4 MHz                                     |
-|   |           |                                                     |
-|   |           | 1h = \>4 to 8 MHz                                   |
-|   |           |                                                     |
-|   |           | 2h = \>8 to 16 MHz                                  |
-|   |           |                                                     |
-|   |           | 3h = \>16 to 20 MHz                                 |
-|   |           |                                                     |
-|   |           | 4h = \>20 to 24 MHz                                 |
-|   |           |                                                     |
-|   |           | 5h = \>24 to 32 MHz                                 |
-|   |           |                                                     |
-|   |           | 6h = \>32 to 40 MHz                                 |
-|   |           |                                                     |
-|   |           | 7h = \>40 to 48 MHz                                 |
-+---+-----------+-----------------------------------------------------+
++--------+-----------+-----------------------------------------------+
+| B      | FIELD     | DESCRIPTION                                   |
+| I      |           |                                               |
+| T      |           |                                               |
++========+===========+===============================================+
+| 31 - 3 | RESERVED  | Not used                                      |
++--------+-----------+-----------------------------------------------+
+| 2 - 0  | FRANGE    | Frequency Range.                              |
+|        |           |                                               |
+|        |           | 0h = 1 to 4 MHz                               |
+|        |           |                                               |
+|        |           | 1h = \>4 to 8 MHz                             |
+|        |           |                                               |
+|        |           | 2h = \>8 to 16 MHz                            |
+|        |           |                                               |
+|        |           | 3h = \>16 to 20 MHz                           |
+|        |           |                                               |
+|        |           | 4h = \>20 to 24 MHz                           |
+|        |           |                                               |
+|        |           | 5h = \>24 to 32 MHz                           |
+|        |           |                                               |
+|        |           | 6h = \>32 to 40 MHz                           |
+|        |           |                                               |
+|        |           | 7h = \>40 to 48 MHz                           |
++--------+-----------+-----------------------------------------------+
 
-Table 21.5: ADC CLKFREQ Field Descriptions
+: ADC CLKFREQ Field Descriptions {#tbl-adc-clkfreq-field-descriptions}
 
 For this example, the FRANGE field is set to match the frequency of the
 SAMCLK selection. We set FRANGE to 7 because the bus clock (ULPCLK)
 exceeds 32 MHz. The code for this is shown below.
 
-![](../media/image137.png){width="4.667318460192476in"
-height="0.41672462817147854in"}
-
-Listing 21.3: Code Example to Set Clock Frequency
+```{.c }
+// Set sampling clock frequency range
+ADC0->ULLMEM.CLKFREQ = ADC12_CLKFREQ_FRANGE_RANGE40TO48;
+```
 
 Generally, the slower we clock the ADC, the less noise we will have.
 Conversely, the faster we clock the ADC, the faster we can sample, but
@@ -809,11 +820,12 @@ there will be more noise in the sample. As shown below, we manage the
 trade-off between speed and accuracy by setting the sample clock divider
 (SCLKDIV) within Control Register 0.
 
-![A screenshot of a computer Description automatically
-generated](../media/image138.png){width="5.214723315835521in"
-height="1.9255161854768155in"}
-
-Figure .: ADC CTL0 Register
+![ADC CTL0 Register](../media/image138.png){
+  #fig-adc-ctl0-register
+  fig-alt="Register diagram of control register 0 (CTL0) in the ADC module, including the sample clock divider (SCLKDIV) field."
+  width="7.276in"
+  fig-align="center"
+}
 
 The CTL0 Field Descriptions are shown below.
 
@@ -867,7 +879,7 @@ The CTL0 Field Descriptions are shown below.
 |    |          | valid trigger (software or hardware).                |
 +----+----------+------------------------------------------------------+
 
-Table 21.6: ADC CTL0 Field Descriptions
+: ADC CTL0 Field Descriptions {#tbl-adc-ctl0-field-descriptions}
 
 We set the SCLKDIV field to 3 to select a divide-by-8, resulting in an
 ADC clock of 40 MHz/8 = 5 MHz. This setting allows the ADC to perform
@@ -877,20 +889,21 @@ power but will increase the sampling time. During initialization, we
 cleared the ENC bit to disable the ADC. We then set ENC to enable ADC
 sampling. The code below performs this.
 
-![A black screen with white text Description automatically
-generated](../media/image139.png){width="4.976896325459317in"
-height="0.5850317147856517in"}
-
-Listing 21.4: Code Example to Configure Control Register 0
+```{.c #lst-configure-control-register-0 lst-cap="Code Example to Configure Control Register 0"}
+// Configure ADC Control Register 0
+ADC0->ULLMEM.CTL0 = ADC12_CTL0_SCLKDIV_DIV_BY_8 | ADC12_CTL0_PWRDN_MANUAL |
+                    ADC12_CTL0_ENC_OFF;
+```
 
 We use Control Register 1, shown below, we can determine how many
 samples to take and how the samples are processed.
 
-![A table with text and numbers Description automatically
-generated](../media/image140.png){width="4.932515310586177in"
-height="1.8276727909011374in"}
-
-Figure .: ADC CTL1 Register
+![ADC CTL1 Register](../media/image140.png){
+  #fig-adc-ctl1-register
+  fig-alt="Register diagram of control register 1 (CTL1) in the ADC module, which sets how many samples are taken and how they are processed."
+  width="7.276in"
+  fig-align="center"
+}
 
 The CTL1 Field Descriptions are shown below.
 
@@ -1007,7 +1020,7 @@ The CTL1 Field Descriptions are shown below.
 |    |          | 1h = Hardware event trigger                          |
 +----+----------+------------------------------------------------------+
 
-Table 21.7: ADC CTL1 Field Descriptions
+: ADC CTL1 Field Descriptions {#tbl-adc-ctl1-field-descriptions}
 
 These three fields are cleared in this example, so an ADC trigger causes
 one sample to be taken. We set SMPMODE to 0 so the sample timer samples
@@ -1017,20 +1030,22 @@ We clear TRIGSRC to select software as the method to trigger the ADC.
 
 The code below performs this.
 
-![A screenshot of a computer program Description automatically
-generated](../media/image141.png){width="4.787716535433071in"
-height="0.6770516185476816in"}
-
-Listing 21.5: Code Example to Configure Control Register 1
+```{.c #lst-configure-control-register-1 lst-cap="Code Example to Configure Control Register 1"}
+// Configure ADC Control Register 1
+ADC0->ULLMEM.CTL1 = (ADC12_CTL1_AVGD_SHIFT0 | ADC12_CTL1_AVGN_DISABLE |
+                     ADC12_CTL1_SAMPMODE_AUTO | ADC12_CTL1_CONSEQ_SINGLE |
+                     ADC12_CTL1_SC_STOP | ADC12_CTL1_TRIGSRC_SOFTWARE);
+```
 
 If the ADC takes multiple samples, we must tell it where to store them.
 We configured the Control Register 2, as shown below.
 
-![A screenshot of a computer Description automatically
-generated](../media/image142.png){width="5.520880358705162in"
-height="2.0429451006124233in"}
-
-Figure .: ADC CTL2 Register
+![ADC CTL2 Register](../media/image142.png){
+  #fig-adc-ctl2-register
+  fig-alt="Register diagram of control register 2 (CTL2) in the ADC module, which sets where multiple samples are stored."
+  width="7.276in"
+  fig-align="center"
+}
 
 The CTL2 Field Descriptions are shown below.
 
@@ -1101,7 +1116,7 @@ The CTL2 Field Descriptions are shown below.
 |    |          | complement), left aligned.                           |
 +----+----------+------------------------------------------------------+
 
-Table 21.8: CTL2 Field Descriptions
+: CTL2 Field Descriptions {#tbl-ctl2-field-descriptions}
 
 We set STRTADD and ENDADD to 0 to tell the ADC to use MEMCTR\[0\] for
 control and MEMRES\[0\] for data. We clear the SAMPCNT FIFOEN and DMAEN
@@ -1110,20 +1125,23 @@ conversion mode. Remember that running in 8-bit or 10-bit mode would
 improve speed at the expense of resolution. Finally, we clear the DF
 field, so the digital output is unsigned binary, i.e., 0 to 4095.
 
-![A screenshot of a computer program Description automatically
-generated](../media/image143.png){width="5.532988845144357in"
-height="0.8670428696412948in"}
-
-Listing 21.6: Code Example to Configure Control Register 2
+```{.c #lst-configure-control-register-2 lst-cap="Code Example to Configure Control Register 2"}
+// Configure ADC Control Register 2
+ADC0->ULLMEM.CTL2 = (ADC12_CTL2_ENDADD_ADDR_00 | ADC12_CTL2_STARTADD_ADDR_00 |
+                     ADC12_CTL2_SAMPCNT_MIN | ADC12_CTL2_FIFOEN_DISABLE |
+                     ADC12_CTL2_DMAEN_DISABLE | ADC12_CTL2_RES_BIT_12 |
+                     ADC12_CTL2_DF_UNSIGNED);
+```
 
 We configured the Conversion Memory Control Register 0, as shown in the
 figure below.
 
-![A screenshot of a computer Description automatically
-generated](../media/image144.png){width="5.355827865266842in"
-height="1.9818689851268592in"}
-
-Figure .: ADC MEMCTL\[y\]Register
+![ADC MEMCTL\[y\]Register](../media/image144.png){
+  #fig-adc-memctl-y-register
+  fig-alt="Register diagram of the conversion memory control register MEMCTL[y] in the ADC module."
+  width="7.276in"
+  fig-align="center"
+}
 
 The CTL2 Field Descriptions are shown below.
 
@@ -1206,7 +1224,7 @@ The CTL2 Field Descriptions are shown below.
 | -0 |          | select channel 1, …                                  |
 +----+----------+------------------------------------------------------+
 
-Table 21.9: ADC MEMCTL\[y\]Register
+: ADC MEMCTL\[y\]Register {#tbl-adc-memctl-y-register}
 
 We set CHANSEL to the channel number to select which pin to sample. In
 this case, the channel is 5 for the PTC sensor. We clear WNDCMP to
@@ -1221,11 +1239,13 @@ sensor's voltage reference is 3.3 V, so we configure the ADC input range
 to 0 to 3.3 V. Therefore, we set VRSEL to select the 3.3 V internal
 power line as the ADC reference.
 
-![A screen shot of a computer program Description automatically
-generated](../media/image145.png){width="6.386307961504812in"
-height="1.0313943569553805in"}
-
-Listing 21.7: Code Example to Configure MEMCTL\[0\] Register
+```{.c #lst-configure-memctl-0-register lst-cap="Code Example to Configure MEMCTL[0] Register"}
+// Configure Conversion Memory Control Register
+ADC0->ULLMEM.MEMCTL[0] =  ADC12_MEMCTL_WINCOMP_DISABLE |
+                          ADC12_MEMCTL_TRIG_AUTO_NEXT | ADC12_MEMCTL_BCSEN_DISABLE |
+                          ADC12_MEMCTL_AVGEN_DISABLE | ADC12_MEMCTL_STIME_SEL_SCOMP0 |
+                          ADC12_MEMCTL_VRSEL_VDDA | channel;
+```
 
 The last step is configuring the Sample Time Compare 0 (SCOMP0)
 register, which defines the duration of the sampling period by the VAL
@@ -1235,21 +1255,33 @@ this example, so the sampling rate is 8 clocks. Note that the longer
 sampling times result in less noise at the expense of slower conversion
 time.
 
-![](../media/image146.png){width="3.291999125109361in"
-height="0.4426213910761155in"}
-
-Listing 21.8: Code Example to Configure SCOMP0 Register
+```{.c #lst-configure-scomp0-register lst-cap="Code Example to Configure SCOMP0 Register"}
+// Configure Sample Time Compare 0 Register
+ADC0->ULLMEM.SCOMP0 = 0; // 8 sample clocks
+```
 
 At this point, the ADC is initialized. We can now create a function that
 triggers the ADC to take a single measurement, wait for the conversion,
 and return the ADC value. When the conversion is complete, the sample is
 stored in the MEMRES\[0\] register. The function below can be used.
 
-![A computer screen with text Description automatically
-generated](../media/image147.png){width="3.601227034120735in"
-height="1.7143219597550305in"}
+```{.c #lst-take-an-adc-sample lst-cap="Code Example to Take an ADC Sample"}
+uint32_t ADC0_in(void)
+{
+  ADC0->ULLMEM.CTL0 |= ADC12_CTL0_ENC_ON;
+  ADC0->ULLMEM.CTL1 |= ADC12_CTL1_SC_START;
 
-Listing 21.9: Code Example to Take an ADC Sample
+  clock_delay(2); // TODO: required for 80Mhz clock to work TBR TODO:
+
+  volatile uint32_t *status_reg = (volatile uint32_t *)&(ADC0->ULLMEM.STATUS);
+
+  // wait here until the conversion completes
+  while((*status_reg & ADC12_STATUS_BUSY_MASK) == ADC12_STATUS_BUSY_ACTIVE);
+
+  return ADC0->ULLMEM.MEMRES[0];
+
+} /* ADC0_in */
+```
 
 The temperature in Celsius can be calculated from the ADC value obtained
 from Texas Instrument’s TMP61 using a 4th-order polynomial regression.
@@ -1260,21 +1292,78 @@ Tool to calculate the polynomials based on the design.
 The following coefficients and code can be used for the TMP61 on the
 MSPM0G3507 Launchpad.
 
-![A screenshot of a computer program Description automatically
-generated](../media/image148.png){width="3.779141513560805in"
-height="3.423889982502187in"}
+```{.c #lst-calculate-the-temperature-for-tmp61 lst-cap="Code Example to Calculate the Temperature for TMP61"}
+float thermistor_calc_temperature(int raw_ADC)
+{
+  #define THRM_A0    -4.232811E+02
+  #define THRM_A1     4.728797E+02
+  #define THRM_A2    -1.988841E+02
+  #define THRM_A3     4.869521E+01
+  #define THRM_A4    -1.158754E+00
 
-Listing 21.10: Code Example to Calculate the Temperature for TMP61
+  #define ADC_BITS   4096     // ADC (2^# of ADC Bit Value)
+
+  // set the VBIAS voltage
+  float VBias                               = 3.30;
+
+  // set up the variable for the measured voltage
+  float VTEMP     = 0;
+  float THRM_TEMP = 0;  // setup the variable for the calculated temperature
+
+  // calculate volts per bit then multiply that times the ADV value
+  VTEMP = (VBias / ADC_BITS) * raw_ADC;
+
+  // 4th order regression to get temperature
+  THRM_TEMP = (THRM_A4 * powf(VTEMP, 4)) + (THRM_A3 * powf(VTEMP, 3)) +
+              (THRM_A2 * powf(VTEMP, 2)) + (THRM_A1 * VTEMP) +
+              THRM_A0;
+
+  return (THRM_TEMP);
+
+} /* thermistor_calc_temperature */
+```
 
 Now that we have the code to configure the ADC, we can create a loop
 that repeatedly calls ADC0_in() to take a temperature sample and print
 it, as shown below.
 
-![A screen shot of a computer program Description automatically
-generated](../media/image149.png){width="4.232666229221348in"
-height="4.718712817147857in"}
+```{.c #lst-read-and-display-temperature lst-cap="Code Example to Read and Display Temperature"}
+#include <stdio.h>
+#include <stdint.h>
+#include <ti/devices/msp/msp.h>
 
-Listing 21.11: Code Example to Read and Display Temperature
+//-----------------------------------------------------------------------------
+// Loads MSP launchpad board support macros and definitions
+//-----------------------------------------------------------------------------
+#include "Clock.h"
+#include "adc.h"
+
+int main(void)
+{
+  uint32_t adc_result = 0;
+  uint16_t celcius_reading = 0;
+
+  clock_init_40mhz();
+
+  ADC0_init(5, ADC12_MEMCTL_VRSEL_INTREF);
+
+  while (1)
+  {
+    adc_result = ADC0_in();
+    printf("ADC Result = 0x%X\n", adc_result);
+
+    celcius_reading = (uint16_t) thermistor_calc_temperature(adc_result);
+
+    printf("Temp = %d deg C or %d deg F\n", celcius_reading,
+           (celcius_reading*9/5+32));
+
+    msec_delay(2000);
+  } /* while */
+
+  return (0);
+
+} /* main */
+```
 
 The function thermistor_calc_temperature() returns a 32-bit value, but
 the variable celcius_reading is a 16-bit value. Therefore, we need to
@@ -1291,11 +1380,12 @@ on the CIO console.
 In addition, the LaunchPad includes a light-sensor circuit that uses a
 photodiode, as shown in the figure below.
 
-![A diagram of a light sensor circuit Description automatically
-generated](../media/image150.png){width="2.723927165354331in"
-height="2.5748075240594925in"}
-
-Figure .: Light Sensors Connections on the MSPM0G3507
+![Light Sensors Connections on the MSPM0G3507](../media/image150.png){
+  #fig-light-sensors-connections-on-the-mspm0g3507
+  fig-alt="Schematic of the photodiode light-sensor circuit on the LaunchPad and its jumper connections to the MSPM0G3507."
+  width="4.5in"
+  fig-align="center"
+}
 
 The jumper connections between this circuit and the MSPM0
 microcontroller are populated by default, which means the photodiode is
@@ -1310,11 +1400,12 @@ generated by the photodiode into a corresponding voltage signal. The OPA
 output is then connected to an ADC channel for sampling the light
 intensity. This process is illustrated in the figure below.
 
-![A diagram of a diagram Description automatically
-generated](../media/image151.png){width="5.165644138232721in"
-height="1.292435476815398in"}
-
-Figure .: Illustration of Transimpedance Configuration
+![Illustration of Transimpedance Configuration](../media/image151.png){
+  #fig-illustration-of-transimpedance-configuration
+  fig-alt="Diagram of the transimpedance configuration in which an operational amplifier converts the photodiode current into a voltage."
+  width="7.276in"
+  fig-align="center"
+}
 
 From the schematics, we determine that photodiode is using ADC0 and OPA0
 with the following connections.
@@ -1332,70 +1423,76 @@ with the following connections.
   Photodiode                         OPA0_OUT
   -----------------------------------------------------------------------
 
-Table 21.10: Pin IO Assignments for Photodiode Sensor
+: Pin IO Assignments for Photodiode Sensor {#tbl-pin-io-assignments-for-photodiode-sensor}
 
 The first step is to reset and activate the OPA0 module at the start of
 our project. The reset should only be done once. The reset and
 activation of the OPA module is controlled by the RSTCTL register within
 the OPA0 module as shown below.
 
-![A table with text and numbers Description automatically
-generated](../media/image72.png){width="5.3100229658792655in"
-height="2.060267935258093in"}
-
-Figure .: OPA RSTCTL Register
+![OPA RSTCTL Register](../media/image72.png){
+  #fig-opa-rstctl-register
+  fig-alt="Register diagram of RSTCTL in the OPA module: bits 31 to 24 hold the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT."
+  width="7.276in"
+  fig-align="center"
+}
 
 For the reset operation, bits 31-24 of the RSTCLR are the unlock key and
 must be 0xB1. The RESETSTKYCLR bit (bit 1) clears the RESETSTKY bit in
 the STAT register, which lets us know if the OPA module has been reset.
 Setting bit 0 will perform the reset operation.
 
-![](../media/image152.png){width="6.230036089238845in"
-height="0.44797900262467194in"}
+```{.c #lst-reset-the-opa-module lst-cap="Code Example to Reset the OPA Module"}
+OPA0->GPRCM.RSTCTL = (OA_RSTCTL_KEY_UNLOCK_W | OA_RSTCTL_RESETSTKYCLR_CLR |
+                      OA_RSTCTL_RESETASSERT_ASSERT);
+```
 
-Listing 21.12: Code Example to Reset the OPA Module
-
-NOTE: If we are also using ADC1, we would need to perform the same reset
+::: {.callout-important}
+If we are also using ADC1, we would need to perform the same reset
 and then activate ADC1. For the remainder of the discussion, we will
 focus on ADC1. However, if we are also using ADC1, then we would have to
 perform the same operations on ADC1.
+:::
 
 The next step is to activate both ports, which is done using the PWREN
 register (shown below) within the ADC module.
 
-![A table with text and numbers Description automatically
-generated](../media/image74.png){width="5.263657042869641in"
-height="1.9446292650918635in"}
-
-Figure .: OPA PWEN Register
+![OPA PWEN Register](../media/image74.png){
+  #fig-opa-pwen-register
+  fig-alt="Register diagram of PWREN in the OPA module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit."
+  width="7.276in"
+  fig-align="center"
+}
 
 To activate the ports, bits 31-24 of the PWREN are the unlock key and
 must be 0x26. Setting bit 0 applies power to the OPA, and then we wait
 about 24 bus cycles.
 
-![A black screen with white text Description automatically
-generated](../media/image153.png){width="4.192389545056868in"
-height="0.6397725284339457in"}
+```{.c #lst-activate-the-opa-module lst-cap="Code Example to Activate the OPA Module"}
+OPA0->GPRCM.PWREN = (OA_PWREN_KEY_UNLOCK_W | OA_PWREN_ENABLE_ENABLE);
 
-Listing 21.13: Code Example to Activate the OPA Module
+// time for OPA to power up
+clock_delay(24);
+```
 
 [TODO: The OPA CFGBASE register description was omitted from
 TRM.]{.mark}
 
-![A black background with white text Description automatically
-generated](../media/image154.png){width="4.542300962379702in"
-height="0.635505249343832in"}
+```{.c #lst-configure-cnfbase-register lst-cap="Code Example to Configure CNFBASE Register"}
+OPA0->CFGBASE &= ~(OA_CFGBASE_RRI_MASK);
 
-Listing 21.14: Code Example to Configure CNFBASE Register
+OPA0->CFGBASE |= ((uint32_t) OA_CFGBASE_GBW_HIGHGAIN);
+```
 
 As shown below, we are ready to start the OPA configuration using the
 CFG register.
 
-![A screenshot of a computer Description automatically
-generated](../media/image155.png){width="4.269937664041994in"
-height="1.5775043744531934in"}
-
-Figure .: OPA CFG Register
+![OPA CFG Register](../media/image155.png){
+  #fig-opa-cfg-register
+  fig-alt="Register diagram of the CFG register in the OPA module showing its configuration fields."
+  width="6.708in"
+  fig-align="center"
+}
 
 The CFG Field Descriptions are shown below.
 
@@ -1440,17 +1537,18 @@ The CFG Field Descriptions are shown below.
 |    |            | be connect to ADC in average mode.                 |
 +----+------------+----------------------------------------------------+
 
-Table 21.11: OPA CFG Field Descriptions
+: OPA CFG Field Descriptions {#tbl-opa-cfg-field-descriptions}
 
 This register is used to configure the OPA (Operational Amplifier). The
 configuration fields listed above are reflected in the OPA block diagram
 below.
 
-![A diagram of a computer circuit Description automatically
-generated](../media/image156.png){width="5.665698818897638in"
-height="3.1717793088363955in"}
-
-Figure .: OPA Block Diagram
+![OPA Block Diagram](../media/image156.png){
+  #fig-opa-block-diagram
+  fig-alt="Block diagram of the OPA (operational amplifier) showing how the CFG fields select its inputs, gain and output."
+  width="7.276in"
+  fig-align="center"
+}
 
 We will start the configuration with the PSEL and NSEL fields. According
 to the schematic, the anode of the photodiode is connected to Port B,
@@ -1470,27 +1568,44 @@ OPTPIN field must be set to 1.
 Finally, we set the GAIN field to the MINIMUM gain and disable chopping.
 The code for this is shown below.
 
-![](../media/image157.png){width="5.464872047244095in"
-height="0.4114304461942257in"}
-
-Listing 21.15: Code Example to Code to Configure OPA Module
+```{.c #lst-code-to-configure-opa-module lst-cap="Code Example to Code to Configure OPA Module"}
+OPA0->CFG |= (OA_CFG_GAIN_MINIMUM | OA_CFG_MSEL_NC | OA_CFG_NSEL_EXTPIN0 |
+              OA_CFG_PSEL_EXTPIN0 | OA_CFG_OUTPIN_ENABLED | OA_CFG_CHOP_OFF);
+```
 
 At this point, the OPA is configured and ready to be enabled via the
 ENABLE field in the CTL register shown below.
 
-![A table with text and numbers Description automatically
-generated](../media/image158.png){width="4.575232939632546in"
-height="1.687117235345582in"}
-
-Figure .: OPA CTL Register
+![OPA CTL Register](../media/image158.png){
+  #fig-opa-ctl-register
+  fig-alt="Register diagram of the CTL register in the OPA module, including the ENABLE field."
+  width="7.167in"
+  fig-align="center"
+}
 
 Now that we have the code for configuring the OPA (shown below in its
 entirety), we can use the ADC setup code from above and create a loop to
 call ADC0_in() to read channel 7 of ADC0 to get the light level detected
 by the photodiode.
 
-![A screenshot of a computer program Description automatically
-generated](../media/image159.png){width="5.253010717410324in"
-height="3.1700459317585303in"}
+```{.c #lst-initialize-the-opa lst-cap="Code Example to Initialize the OPA"}
+void OPA0_init(void)
+{
+  OPA0->GPRCM.RSTCTL = (OA_RSTCTL_KEY_UNLOCK_W | OA_RSTCTL_RESETSTKYCLR_CLR |
+                        OA_RSTCTL_RESETASSERT_ASSERT);
 
-Listing 21.16: Code Example to Initialize the OPA
+  OPA0->GPRCM.PWREN = (OA_PWREN_KEY_UNLOCK_W | OA_PWREN_ENABLE_ENABLE);
+
+  // time for OPA to power up
+  clock_delay(24);
+
+  OPA0->CFGBASE &= ~(OA_CFGBASE_RRI_MASK);
+
+  OPA0->CFGBASE |= ((uint32_t) OA_CFGBASE_GBW_HIGHGAIN);
+
+  OPA0->CFG |= (OA_CFG_GAIN_MINIMUM | OA_CFG_MSEL_NC | OA_CFG_NSEL_EXTPIN0 |
+                OA_CFG_PSEL_EXTPIN0 | OA_CFG_OUTPIN_ENABLED | OA_CFG_CHOP_OFF);
+
+  OPA0->CTL |= OA_CTL_ENABLE_ON;
+}
+```

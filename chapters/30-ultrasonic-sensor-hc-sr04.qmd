@@ -84,11 +84,12 @@ Despite minor differences among various versions of the SR04, the basic
 interface remains consistent. The HC-SR04 Ultrasonic Ranging Module uses
 four main pins for operation: VCC, Trig, Echo, and GND, as shown below.
 
-![A close-up of a blue circuit board Description automatically
-generated](../media/image206.png){width="1.8775951443569554in"
-height="1.0552154418197726in"}
-
-Figure .: HC-SR04 Ultrasonic Sensor Module
+![HC-SR04 Ultrasonic Sensor Module](../media/image206.png){
+  #fig-hc-sr04-ultrasonic-sensor-module
+  fig-alt="Photograph of an HC-SR04 ultrasonic sensor module with its four pins labeled VCC, Trig, Echo and GND."
+  width="2.958in"
+  fig-align="center"
+}
 
 The pin serves a specific role in the module's operation and must be
 carefully understood to ensure proper integration with microcontrollers
@@ -125,6 +126,8 @@ and considerations.
                     communication.
   -----------------------------------------------------------------------
 
+: Pin Description for the HC-SR04 {#tbl-pin-description-for-the-hc-sr04}
+
 HC-SR04 ultrasonic sensors typically operate at 5 VDC. However, many
 microcontrollers, such as the MSPM0G3507, cannot tolerate 5V logic on
 their input pins. As a result, a level shifter or voltage divider is
@@ -146,11 +149,12 @@ ultrasonic wave reflection, measuring distance by emitting sound waves
 and analyzing the time it takes for them to reflect off an object, as
 shown below.
 
-![A diagram of a signal Description automatically
-generated](../media/image207.png){width="2.9693252405949258in"
-height="2.0521784776902887in"}
-
-Figure .: Illustration of Operation
+![Illustration of Operation](../media/image207.png){
+  #fig-illustration-of-operation
+  fig-alt="Diagram of an ultrasonic pulse (in red) traveling from the module to an object and its echo reflecting back."
+  width="4.646in"
+  fig-align="center"
+}
 
 On the left, the module emits an ultrasonic pulse (shown in red), which
 travels toward the object on the right. The pulse hits the object and is
@@ -158,12 +162,14 @@ reflected to the module (shown in blue). The receiver detects this
 reflected wave. This process of emission, reflection, and reception is
 crucial for distance measurement.
 
-The timing of the SR04 waveforms is in the diagram below. ![A barcode
-and a label Description automatically
-generated](../media/image208.png){width="7.0in"
-height="1.6993055555555556in"}
+The timing of the SR04 waveforms is in the diagram below.
 
-Figure .: Illustration of SR04 Timing Waveform
+![Illustration of SR04 Timing Waveform](../media/image208.png){
+  #fig-illustration-of-sr04-timing-waveform
+  fig-alt="Timing diagram of the HC-SR04 showing the Trig pulse, the ultrasonic burst the module sends, and the resulting Echo pulse."
+  width="7.276in"
+  fig-align="center"
+}
 
 The Trig pin must be asserted high for at least 10 microseconds to
 initiate a measurement. This causes the HC-SR04 sensor to send out a
@@ -222,20 +228,23 @@ digital output to send trigger pulses, and that the ECHO pin is
 connected to a GPIO pin configured as a digital input to receive echo
 signals.
 
-NOTE: The ECHO pin on most HC-SR04 modules outputs a 5V logic-level
+::: {.callout-warning}
+The ECHO pin on most HC-SR04 modules outputs a 5V logic-level
 signal. However, many modern devices, such as the MSPM0G3507, cannot
 tolerate 5V inputs without risk of damage. Always verify the ECHO pin
 voltage on your specific module before connecting it to your device.
+:::
 
 Below is an illustration of the circuit showing the connections. Note
 that the figure below includes an optional voltage divider circuit to
 shift the 5V signal to 3.3V.
 
-![A diagram of a device AI-generated content may be
-incorrect.](../media/image209.png){width="4.221969597550307in"
-height="3.034121828521435in"}
-
-Figure .: Illustration of Connections
+![Illustration of Connections](../media/image209.png){
+  #fig-illustration-of-connections
+  fig-alt="Circuit diagram connecting the HC-SR04 to the microcontroller with an optional voltage divider that reduces the 5 V ECHO signal to 3.3 V."
+  width="7.276in"
+  fig-align="center"
+}
 
 Once everything is set up, the sensor is ready to make measurements.
 
@@ -250,20 +259,23 @@ not critical as long as the high pulse lasts at least 10 microseconds.
 The flowchart below illustrates the steps involved in triggering the
 sensor.
 
-![A diagram of a process flow AI-generated content may be
-incorrect.](../media/image210.png){width="2.011396544181977in"
-height="3.0649846894138233in"}
-
-Figure .: Triggering Sequence
+![Triggering Sequence](../media/image210.png){
+  #fig-triggering-sequence
+  fig-alt="Flowchart of the steps to trigger the HC-SR04: set the Trig pin high, wait 10 microseconds, then set it low."
+  width="3.500in"
+  fig-align="center"
+}
 
 After 10 microseconds, the Trig pin should be returned to a low state.
 The HC-SR04 module will now emit an ultrasonic wave from its
 transmitter. These waves travel through the air, hit an object, and
 return to the sensor.
 
-NOTE: Do not pulse the TRIG pin again until the entire measurement cycle
+::: {.callout-warning}
+Do not pulse the TRIG pin again until the entire measurement cycle
 is complete. Triggering the sensor prematurely may cause incorrect or
 overlapping readings.
+:::
 
 #### Receiving the Echo
 
@@ -277,11 +289,12 @@ ECHO signal. Note that this is a blocking function that continuously
 polls the ECHO pin's status. First, it waits for the ECHO pin to go high
 (e.g., rising edge), then waits for it to go low (e.g., falling edge).
 
-![A diagram of a flowchart AI-generated content may be
-incorrect.](../media/image211.png){width="6.2775896762904635in"
-height="3.2290977690288716in"}
-
-Figure .: Monitoring Echo Sequence
+![Monitoring Echo Sequence](../media/image211.png){
+  #fig-monitoring-echo-sequence
+  fig-alt="Flowchart of monitoring the ECHO pin: wait for the rising edge, then the falling edge, with a timeout to prevent hanging."
+  width="7.276in"
+  fig-align="center"
+}
 
 To prevent the polling loop from hanging indefinitely, a timeout period
 is used. The timeout represents the worst-case duration we should wait
@@ -342,11 +355,12 @@ robotic navigation or object detection.
 The flowchart below illustrates the high-level process for taking
 multiple measurements.
 
-![A diagram of a process AI-generated content may be
-incorrect.](../media/image212.png){width="4.551899606299212in"
-height="3.432438757655293in"}
-
-Figure .: High-Level Process
+![High-Level Process](../media/image212.png){
+  #fig-high-level-process
+  fig-alt="Flowchart of the high-level process for taking multiple distance measurements."
+  width="7.276in"
+  fig-align="center"
+}
 
 However, there are a couple of important considerations.
 
@@ -426,11 +440,12 @@ determine which edge triggered the interrupt:
 The flowchart below illustrates the logic for handling both edges using
 a shared interrupt function.
 
-![A flowchart of a flowchart AI-generated content may be
-incorrect.](../media/image213.png){width="4.424321959755031in"
-height="3.6668503937007872in"}
-
-Figure .: Flowchart with Edge Detection
+![Flowchart with Edge Detection](../media/image213.png){
+  #fig-flowchart-with-edge-detection
+  fig-alt="Flowchart showing how a shared interrupt function handles both the rising and falling edges of the ECHO signal."
+  width="5.354in"
+  fig-align="center"
+}
 
 A flag is set after detecting the falling edge, indicating that the
 pulse-width measurement is complete and ready for further processing.
@@ -579,10 +594,12 @@ Below is a high-level timing diagram illustrating how the Timer module
 is used to both generate the TRIG pulse and measure the width of the
 ECHO pulse.
 
-![](../media/image214.png){width="7.0in"
-height="2.3180555555555555in"}
-
-Figure .: Timer Counter Relationship with TRIG and ECHO Signals
+![Timer Counter Relationship with TRIG and ECHO Signals](../media/image214.png){
+  #fig-timer-counter-relationship-with-trig
+  fig-alt="Timing diagram showing the timer counter generating the TRIG pulse and measuring the width of the ECHO pulse."
+  width="7.276in"
+  fig-align="center"
+}
 
 As shown in the figure above, the timer serves two purposes during a
 measurement cycle. First, it generates the 10 µs TRIG pulse required to
@@ -630,7 +647,7 @@ up the Timer A0 module. Second, it configures the IOMUX so that the
 selected pins are connected to the timer channels used for the TRIG and
 ECHO signals, shown below.
 
-```c
+```{.c #lst-power-enable-timer-a0-and-set-iomux lst-cap="Code Example to Power/Enable Timer A0 and Set IOMUX"}
 void timerA0_init(void)
 {
   // Reset TIMA0
@@ -656,8 +673,6 @@ void timerA0_init(void)
 
 } /* timerA0_init */
 ```
-
-Listing 30.1: Code Example to Power/Enable Timer A0 and Set IOMUX
 
 Notice that timerA0_init() does not configure the timer's operating
 mode, clock source, or capture/compare functionality. Its purpose is
@@ -736,7 +751,7 @@ The timer configuration can be understood in four logical parts:
 The complete configuration of Timer A0 is shown in the listing below.
 However, each part is discussed in the subsections that follow.
 
-```c
+```{.c #lst-configure-timer-a0-and-iomux lst-cap="Code Example to Configure Timer A0 and IOMUX"}
 void timerA0_config(uint32_t load_value, uint32_t compare_value)
 {
   // ---------- CLOCK CONFIGURATION ----------
@@ -806,8 +821,6 @@ void timerA0_config(uint32_t load_value, uint32_t compare_value)
 
 } /* timerA0_config */
 ```
-
-Listing 30.2: Code Example to Configure Timer A0 and IOMUX
 
 #### Clock Configuration
 
@@ -964,7 +977,7 @@ Channel 3 (TRIG) and then re-enables the timer.
 
 The code to trigger the HC-SR04 to start is shown below.
 
-```c
+```{.c #lst-send-trigger-to-sr04 lst-cap="Code Example to Send Trigger to SR04"}
 void send_sr04_trigger(void)
 {
 
@@ -980,8 +993,6 @@ void send_sr04_trigger(void)
 
 } /* send_sr04_trigger */
 ```
-
-Listing 30.3: Code Example to Send Trigger to SR04
 
 Before updating the compare register, the timer is temporarily disabled.
 This ensures that the compare value is updated safely without being
@@ -1014,7 +1025,7 @@ completing the trigger pulse.
 The enable and disable operations are encapsulated in two helper
 functions shown below.
 
-```c
+```{.c #lst-disable-timer lst-cap="Code Example to Disable Timer"}
 void timerA0_disable(void)
 {
     TIMA0->COUNTERREGS.CTRCTL &= ~(GPTIMER_CTRCTL_EN_ENABLED);
@@ -1022,17 +1033,13 @@ void timerA0_disable(void)
 } /* timerA0_disable */
 ```
 
-Listing 30.4: Code Example to Disable Timer
-
-```c
+```{.c #lst-enable-timer lst-cap="Code Example to Enable Timer"}
 void timerA0_enable(void)
 {
     TIMA0->COUNTERREGS.CTRCTL |= (GPTIMER_CTRCTL_EN_ENABLED);
 
 } /* timerA0_enable */
 ```
-
-Listing 30.5: Code Example to Enable Timer
 
 These functions provide a clean abstraction for controlling the timer
 state. While the same behavior could be implemented directly inside the
@@ -1075,7 +1082,7 @@ The timerA0_enable_interrupt function performs three tasks.
 
 The code to configure the timer interrupts is shown below.
 
-```c
+```{.c #lst-configure-timer-interrupts lst-cap="Code Example Configure Timer Interrupts"}
 void timerA0_enable_interrupt(void)
 {
   // Clear all pre-existing interrupts that might be set
@@ -1109,8 +1116,6 @@ void timerA0_enable_interrupt(void)
 
 } /* timerA0_enable_interrupt */
 ```
-
-Listing 30.6: Code Example Configure Timer Interrupts
 
 Three interrupt sources (events) are enabled in this example: **CCU3**,
 **CCU2**, and **L**.
@@ -1167,7 +1172,7 @@ interrupt events until no further events remain pending.
 
 The code below illustrates the ISR implementation.
 
-```c
+```{.c #lst-process-timer-a0-interrupts lst-cap="Code Example to Process Timer A0 Interrupts"}
 void TIMA0_IRQHandler(void)
 {
   uint32_t timer_iidx;
@@ -1215,8 +1220,6 @@ void TIMA0_IRQHandler(void)
 
 } /* TIMA0_IRQHandler */
 ```
-
-Listing 30.7: Code Example to Process Timer A0 Interrupts
 
 The CCU3 interrupt occurs when Channel 3 reaches its compare value,
 marking the end of the TRIG pulse. At this point, the compare register
@@ -1267,7 +1270,7 @@ a timeout occurs.
 
 The function below implements this measurement cycle.
 
-```c
+```{.c #lst-interface-to-hc-sr04 lst-cap="Code Example to Interface to HC-SR04"}
 void detect_distance(void)
 {
   uint16_t distance_in_mm = 0;
@@ -1309,8 +1312,6 @@ void detect_distance(void)
   } /* while */
 } /* detect_distance */
 ```
-
-Listing 30.8: Code Example to Interface to HC-SR04
 
 The measurement process is entirely interrupt-driven. The main loop does
 not directly measure time; instead, it waits for either:

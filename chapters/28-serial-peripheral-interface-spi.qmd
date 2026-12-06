@@ -130,7 +130,7 @@ given time.
 
 ![Illustration of SPI Master/Controller with Multiple
 Slave/Peripheral](../media/image196.png){
-  #fig-spi
+  #fig-spi-2
   fig-alt="Diagram showing SPI connections between a master and
   multiple slaves, including SCLK, MOSI, MISO, and CS signals."
   width="5.276in"
@@ -188,15 +188,19 @@ during idle periods and CPHA (Clock Phase) determines when data is
 sampled. These modes define how data is sampled relative to the clock
 signal and are summarized in the table below.
 
-![A close-up of a data sample Description automatically
-generated](../media/image197.png){width="5.623375984251968in"
-height="1.1296959755030622in"}
+::: {#tbl-summary-of-spi-modes-spol-and-spha}
+
+![](../media/image197.png){fig-alt="Table summarizing the four SPI modes and the clock polarity (CPOL) and clock phase (CPHA) setting of each mode." width="7.276in" fig-align="center"}
+
+Summary of SPI Modes (SPOL and SPHA)
+
+:::
 
 The figure below illustrates all four SPI modes at once, which may make
 it seem more complex than it actually is.
 
 ![Illustration of Timing Diagram for SPI Modes](../media/image198.png){
-  #fig-spi
+  #fig-spi-3
   fig-alt="Diagram showing SPI timing characteristics for each mode."
   width="7.276in"
   fig-align="center"
@@ -393,11 +397,12 @@ the STAT register, indicating whether the port has been reset. Setting
 bit 0 will perform the reset operation. The code to reset the SPI module
 is shown below.
 
-![A black screen with white text Description automatically
-generated](../media/image201.png){width="4.063066491688539in"
-height="0.8855402449693788in"}
-
-Listing 28.1: Code Example to Reset the SPI Modules
+```{.c #lst-reset-the-spi-modules lst-cap="Code Example to Reset the SPI Modules"}
+// Reset SPI1
+SPI1->GPRCM.RSTCTL = (GPTIMER_RSTCTL_KEY_UNLOCK_W |
+                      GPTIMER_RSTCTL_RESETSTKYCLR_CLR |
+                      GPTIMER_RSTCTL_RESETASSERT_ASSERT);
+```
 
 The next step is to activate both ports, which is done via the PWREN
 register (shown below) within the SPI module.
@@ -413,11 +418,13 @@ To activate the SPI, bits 31-24 of the PWREN are the unlock key and must
 be 0x26. Setting bit 0 applies power to the port, and then we wait about
 24 bus cycles.
 
-![A screen shot of a computer Description automatically
-generated](../media/image202.png){width="4.261011592300962in"
-height="0.9688856080489939in"}
+```{.c #lst-activate-the-spi-modules lst-cap="Code Example to Activate the SPI Modules"}
+// Enable power to SPI1
+SPI1->GPRCM.PWREN = (GPTIMER_PWREN_KEY_UNLOCK_W |
+                     GPTIMER_PWREN_ENABLE_ENABLE);
 
-Listing 28.2: Code Example to Activate the SPI Modules
+clock_delay(24);
+```
 
 Since the SPI requires four pins (SCLK, MOSI, MISO, and CS), we
 configure identify the pins we want to use for SPI. Referring to the
@@ -425,11 +432,19 @@ MSPM0G3507 Pin Function Table in Appendix A, we set the PF to mode to
 select the SPI functionality for the desired pins. The code for this is
 below.
 
-![A screenshot of a computer program Description automatically
-generated](../media/image203.png){width="5.302823709536308in"
-height="2.1252963692038493in"}
+```{.c #lst-configure-spi-pins-in-iomux-module lst-cap="Code Example to Configure SPI Pins in IOMUX Module"}
+IOMUX->SECCFG.PINCM[LP_SPI_CLK_IOMUX] = (IOMUX_PINCM_PC_CONNECTED |
+                                         LP_SPI_CLK_PFMODE);
 
-Listing 28.3: Code Example to Configure SPI Pins in IOMUX Module
+IOMUX->SECCFG.PINCM[LP_SPI_MOSI_IOMUX] = (IOMUX_PINCM_PC_CONNECTED |
+                                          LP_SPI_MOSI_PFMODE);
+
+IOMUX->SECCFG.PINCM[LP_SPI_MISO_IOMUX] = (IOMUX_PINCM_PC_CONNECTED |
+                                          IOMUX_PINCM_INENA_ENABLE | LP_SPI_MISO_PFMODE);
+
+IOMUX->SECCFG.PINCM[LP_SPI_CS0_IOMUX] = (IOMUX_PINCM_PC_CONNECTED |
+                                         LP_SPI_CS0_PFMODE);
+```
 
 At this point, we have reset and powered on the SPI module. In addition,
 we identified the pins to serve as the SPI pins. Now, we can configure
@@ -440,8 +455,46 @@ we are using SPI1, it is on power domain 1.
 
 [\*\*\* PLACE HOLDER FOR FUTURE CODE \*\*\*]{.mark}
 
-![A screenshot of a computer program Description automatically
-generated](../media/image204.png){width="3.945476815398075in"
-height="5.220925196850394in"}
+```{.c #lst-configure-spi-module lst-cap="Code Example to Configure SPI Module"}
+// Select BusClk (SysClk) source for SPI module
+SPI1->CLKSEL = (SPI_CLKSEL_SYSCLK_SEL_ENABLE | SPI_CLKSEL_MFCLK_SEL_DISABLE |
+                SPI_CLKSEL_LFCLK_SEL_DISABLE);
 
-Listing 28.4: Code Example to Configure SPI Module
+// Set clock division
+SPI1->CLKDIV = SPI_CLKDIV_RATIO_DIV_BY_8;
+
+#define PD0_CPUCLK_CLKDIV   2     // PD0 BUSCLK is half of CPUCLK
+#define PD1_CPUCLK_CLKDIV   1     // PD1 BUSCLK is same as CPUCLK
+
+// Both SPI modules are on PD1
+uint32_t bus_clock = get_bus_clock_freq() / PD1_CPUCLK_CLKDIV;
+
+// Set clock prescaler to get final SPI clock frequency
+// SPIClk = (BusClock / (CLKDIV * (SCR+1)*2) = 40MHz/(8 * (1+1) * 2) = 1.25MHz
+if (bus_clock == 16E6)
+{
+  SPI1->CLKCTL = SPI_CLKCTL_SCR_MINIMUM;
+} /* if */
+else if (bus_clock == 40E6)
+{
+  SPI1->CLKCTL = 1;
+} /* else if */
+else
+{
+  SPI1->CLKCTL = 2;
+} /* else */
+
+// Configure SPI control register 0
+SPI1->CTL0 = (SPI_CTL0_CSCLR_DISABLE | SPI_CTL0_CSSEL_CSSEL_0 |
+              SPI_CTL0_SPH_FIRST | SPI_CTL0_SPO_LOW |
+              SPI_CTL0_PACKEN_DISABLED | SPI_CTL0_FRF_MOTOROLA_4WIRE |
+              SPI_CTL0_DSS_DSS_8);
+
+// Configure SPI control register 1
+SPI1->CTL1 = (SPI_CTL1_RXTIMEOUT_MINIMUM | SPI_CTL1_REPEATTX_DISABLE |
+              SPI_CTL1_CDMODE_MINIMUM | SPI_CTL1_CDENABLE_DISABLE |
+              SPI_CTL1_PTEN_DISABLE | SPI_CTL1_PES_DISABLE |
+              SPI_CTL1_PREN_DISABLE | SPI_CTL1_MSB_ENABLE |
+              SPI_CTL1_POD_DISABLE | SPI_CTL1_CP_ENABLE |
+              SPI_CTL1_LBM_DISABLE | SPI_CTL1_ENABLE_ENABLE);
+```

@@ -126,11 +126,12 @@ CONTROL: NO REPOSITORY FOUND**. To initialize a Git repository, click
 the "**+**" button at the top right corner of the Source Control view,
 as shown below.
 
-![A screenshot of a computer Description automatically
-generated](../media/image215.png){width="2.8571423884514435in"
-height="1.5136056430446194in"}
-
-Figure .: Initialize Local Repository
+![Initialize Local Repository](../media/image215.png){
+  #fig-initialize-local-repository
+  fig-alt="Screenshot of the Source Control view in CCS Theia with the plus button used to initialize a Git repository."
+  width="4.490in"
+  fig-align="center"
+}
 
 When you initialize a repository in Git, it creates a new `.git`
 subdirectory in your current working directory and establishes a default
@@ -167,49 +168,55 @@ repository. The files in the view may be marked with different icons:
 
 This is further illustrated in the figure below.
 
-![A screenshot of a computer Description automatically
-generated](../media/image216.png){width="2.642836832895888in"
-height="2.4046084864391952in"}
-
-Figure .: View of Potential files to Add to the Repository
+![View of Potential files to Add to the Repository](../media/image216.png){
+  #fig-view-of-potential-files-to-add
+  fig-alt="Screenshot of the Source Control view listing changed files that can be added to the repository."
+  width="3.698in"
+  fig-align="center"
+}
 
 You can stage or discard each file listed under the CHANGES individually
 or together. To stage all the files listed, click the respective icon in
 the CHANGE header as shown below.
 
-![](../media/image217.png){width="3.308973097112861in"
-height="0.41362095363079615in"}
-
-Figure .: Add All Files to the Repository
+![Add All Files to the Repository](../media/image217.png){
+  #fig-add-all-files-to-the-repository
+  fig-alt="Screenshot of the Source Control view highlighting the icon in the CHANGES header that stages all files."
+  width="4.083in"
+  fig-align="center"
+}
 
 To stage the files individually, click the respective icon in the file
 as shown below.
 
-![A screenshot of a computer Description automatically
-generated](../media/image218.png){width="3.1038965441819775in"
-height="0.8416786964129483in"}
-
-Figure .: Add individual files to the Repository
+![Add individual files to the Repository](../media/image218.png){
+  #fig-add-individual-files-to-the-repository
+  fig-alt="Screenshot of the Source Control view highlighting the icon next to a single file that stages that file."
+  width="3.927in"
+  fig-align="center"
+}
 
 Once the files are staged, you can unstage them or commit them by
 entering a message describing the changes, then clicking the checkmark
 at the top of the **Source Control** view, as shown below.
 
-![A black and red box with white text Description automatically
-generated](../media/image219.png){width="2.4983464566929134in"
-height="0.8760444006999125in"}
-
-Figure .: Commit Repository
+![Commit Repository](../media/image219.png){
+  #fig-commit-repository
+  fig-alt="Screenshot of the Source Control view with a commit message entered and the checkmark button used to commit."
+  width="3.208in"
+  fig-align="center"
+}
 
 At the bottom of the CCS Theia window, in the status bar, you will see
 the branch you are currently on. Clicking the branch indicator lets you
 create a new branch or check out the current one.
 
-![A screen shot of a computer Description automatically
-generated](../media/image220.png){width="3.1038965441819775in"
-height="0.702665135608049in"}
-
-Figure .: Local Repository Branch Status Bar
+![Local Repository Branch Status Bar](../media/image220.png){
+  #fig-local-repository-branch-status-bar
+  fig-alt="Screenshot of the CCS Theia status bar showing the current Git branch."
+  width="4.896in"
+  fig-align="center"
+}
 
 If you open a Git repository folder and begin making changes, functional
 annotations will be added to the gutter (next to the line number), as
@@ -221,11 +228,12 @@ shown in the figure below.
 
 -   A blue bar indicates modified lines
 
-![A screen shot of a computer Description automatically
-generated](../media/image221.png){width="3.3924136045494313in"
-height="1.73707895888014in"}
-
-Figure .: Gutter Indicators
+![Gutter Indicators](../media/image221.png){
+  #fig-gutter-indicators
+  fig-alt="Screenshot of the editor gutter with colored bars that mark added, modified and deleted lines."
+  width="5.188in"
+  fig-align="center"
+}
 
 Any time a file changes, it reappears under **CHANGES** in Source
 Control. At that point, you can either accept or reject the change. If
@@ -250,10 +258,12 @@ is free and provides all the features you need for this course.
 Now that you have a GitHub account, log into GitHub and click the
 Repositories tab in the upper left corner of the screen.
 
-![](../media/image222.png){width="4.136363735783027in"
-height="0.4452821522309711in"}
-
-Figure .: GitHub Repositories Tab
+![GitHub Repositories Tab](../media/image222.png){
+  #fig-github-repositories-tab
+  fig-alt="Screenshot of the Repositories tab on the GitHub page."
+  width="5.906in"
+  fig-align="center"
+}
 
 Click the green New button
 ![](../media/image223.png){width="0.9063768591426071in"
@@ -264,11 +274,12 @@ repository and define how you want it to behave. For simplicity, we will
 assign the name csc202_workspace and set the repository to private, as
 shown below.
 
-![A screenshot of a computer Description automatically
-generated](../media/image224.png){width="3.8046981627296588in"
-height="2.5194805336832897in"}
-
-Figure .: Creating a New Repository on GitHub
+![Creating a New Repository on GitHub](../media/image224.png){
+  #fig-creating-a-new-repository-on-github
+  fig-alt="Screenshot of the GitHub dialog for creating a new repository named csc202_workspace and set to private."
+  width="7.125in"
+  fig-align="center"
+}
 
 Once you have named and configured the repository, click **Create
 Repository** at the bottom of the dialog.
@@ -315,11 +326,12 @@ git push -u origin master
 A GitHub sign-in window may appear when you run the push command, as
 shown below.
 
-![A screenshot of a computer Description automatically
-generated](../media/image225.png){width="2.0875153105861766in"
-height="1.7922080052493439in"}
-
-Figure .: Sign-on Pop for GitHub
+![Sign-on Pop for GitHub](../media/image225.png){
+  #fig-sign-on-pop-for-github
+  fig-alt="Screenshot of the GitHub sign-in pop-up with the option to sign in with a browser."
+  width="4.271in"
+  fig-align="center"
+}
 
 Click "Sign in with your Browser". If you're already logged into GitHub,
 authentication will occur automatically; otherwise, enter your GitHub
@@ -330,10 +342,12 @@ a message in the CSS terminal window confirming that the repository was
 published to GitHub. Additionally, the cloud icon in the status bar will
 be replaced with a sync icon, as shown below.
 
-![](../media/image226.png){width="1.0499311023622047in"
-height="0.31583333333333335in"}
-
-Figure .: Synchronization Icon to Remote Repository
+![Synchronization Icon to Remote Repository](../media/image226.png){
+  #fig-synchronization-icon-to-remote-repository
+  fig-alt="Screenshot of the CCS Theia status bar where the cloud icon has been replaced by a sync icon after publishing to GitHub."
+  width="1.281in"
+  fig-align="center"
+}
 
 If the connection to GitHub fails, verify that your username and email
 address are set properly using the command git config --global --list.
@@ -353,22 +367,24 @@ Add a generic credential and set the Internet address to
 password to your personal token. You should see a new or updated token
 when you are done, as shown below.
 
-![A white rectangular object with a black border Description
-automatically generated with medium
-confidence](../media/image227.png){width="5.203125546806649in"
-height="0.5409601924759405in"}
-
-Figure .: Windows Credential Manager
+![Windows Credential Manager](../media/image227.png){
+  #fig-windows-credential-manager
+  fig-alt="Screenshot of the Windows Credential Manager entry for git:https://github.com that holds the GitHub username and token."
+  width="7.276in"
+  fig-align="center"
+}
 
 From this point on, the local repository and remote repository are
 connected. Click the sync icon to push the local changes to the remote
 repository. For example, the icon below shows there is one change in the
 local repository that needs to be pushed to the remote repository.
 
-![](../media/image228.png){width="1.3809197287839021in"
-height="0.22856627296587925in"}
-
-Figure .: Local and Remote Repository Need to be Synced
+![Local and Remote Repository Need to be Synced](../media/image228.png){
+  #fig-local-and-remote-repository-need-to-be
+  fig-alt="Screenshot of the sync icon in the status bar showing one local change waiting to be pushed to the remote repository."
+  width="1.510in"
+  fig-align="center"
+}
 
 ## Danger of Improper Synchronization 
 

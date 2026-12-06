@@ -83,6 +83,8 @@ the different I²C modes:
   Ultra-Fast mode                       5 Mbps
   -----------------------------------------------------------------------
 
+: Maximum Transmission Rates for Different I2C Modes {#tbl-maximum-transmission-rates-for-different}
+
 ## Physical Layer
 
 The Physical Layer refers to the hardware components and electrical
@@ -110,11 +112,12 @@ The figure below illustrates the physical layer of I²C, showing how
 multiple devices, including controllers and peripherals, are connected
 through the SDA and SCL lines.
 
-![A diagram of a computer Description automatically
-generated](../media/image229.png){width="4.604166666666667in"
-height="1.695959098862642in"}
-
-Figure .: Illustrates a typical I2C Implementation
+![Illustrates a typical I2C Implementation](../media/image229.png){
+  #fig-illustrates-a-typical-i2c-implementation
+  fig-alt="Diagram of a typical I2C bus with controllers and peripherals connected through shared SDA and SCL lines."
+  width="7.276in"
+  fig-align="center"
+}
 
 One of the advantages of I²C is its use of only two communication lines,
 which makes the protocol straightforward and cost-effective. The SDA and
@@ -144,10 +147,12 @@ signaling a STOP condition. This sequence allows other controllers to
 use the bus or for the same controller to communicate with another
 device.
 
-![](../media/image230.png){width="1.9722222222222223in"
-height="1.3579232283464566in"}
-
-Figure .: I2C START and STOP sequence
+![I2C START and STOP sequence](../media/image230.png){
+  #fig-i2c-start-and-stop-sequence
+  fig-alt="Timing diagram of the I2C START and STOP conditions on the SDA and SCL lines."
+  width="3.812in"
+  fig-align="center"
+}
 
 I2C communication involves sending a sequence of logical ones and zeros.
 The SDA line carries the data bits, while the SCL line provides the
@@ -158,11 +163,12 @@ transmission, SDA should remain stable between SCL's rising and falling
 edges. This ensures that data read from the SDA line is accurate when
 SCL is high.
 
-![A diagram of a graph Description automatically
-generated](../media/image231.png){width="2.6609569116360454in"
-height="1.34378280839895in"}
-
-Figure .: Logic Representations
+![Logic Representations](../media/image231.png){
+  #fig-logic-representations
+  fig-alt="Timing diagram showing how logic 1 and logic 0 are represented on the SDA line while the SCL line is high."
+  width="4.167in"
+  fig-align="center"
+}
 
 The I2C protocol organizes communication into frames. The controller
 device sends an address frame after initiating a START condition. This
@@ -172,12 +178,12 @@ a single byte of information. Each frame includes an acknowledgment
 has successfully received the data. The figure below shows the
 transmission of the address frame followed by the data frame.
 
-![A diagram of a number of objects Description automatically generated
-with medium
-confidence](../media/image232.png){width="6.090277777777778in"
-height="1.373938101487314in"}
-
-Figure .: Illustration of Address and Data frames
+![Illustration of Address and Data frames](../media/image232.png){
+  #fig-illustration-of-address-and-data-frames
+  fig-alt="Diagram of an I2C transmission showing the address frame followed by the data frame, each followed by an acknowledge bit."
+  width="7.276in"
+  fig-align="center"
+}
 
 Every device has a unique address. The controller or master starts a
 transmission with an address frame with the I2C address of the target it

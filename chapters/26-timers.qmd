@@ -64,11 +64,12 @@ The TIMG modules in the MSPM0G3507 offer flexible timing capabilities.
 Below is a block diagram of a typical TIMG module to help visualize its
 architecture and components.
 
-![A Functional Block Diagram of TIMG
-timer.](../media/image178.png){width="6.269937664041994in"
-height="3.8773873578302713in"}
-
-Figure .: TIMG Functional Block Diagram
+![TIMG Functional Block Diagram](../media/image178.png){
+  #fig-timg-functional-block-diagram
+  fig-alt="Functional block diagram of a TIMG timer module in the MSPM0G3507."
+  width="7.276in"
+  fig-align="center"
+}
 
 While the block diagram may initially look complex, we can use it to
 identify key features and note distinctions between the different TIMG
@@ -145,11 +146,12 @@ similar to the TIMG modules but with a few additional features. Below is
 a block diagram of a typical TIMA module to help visualize its
 architecture and components.
 
-![A Functional Block Diagram of TIMA
-timer.](../media/image179.png){width="6.2962959317585305in"
-height="5.871165791776028in"}
-
-Figure .: TIMA Functional Block Diagram
+![TIMA Functional Block Diagram](../media/image179.png){
+  #fig-tima-functional-block-diagram
+  fig-alt="Functional block diagram of a TIMA timer module in the MSPM0G3507, similar to TIMG with a few additional features."
+  width="7.276in"
+  fig-align="center"
+}
 
 At first glance, the TIMA block diagram resembles the TIMG block diagram
 but includes a few additional features. We will not repeat the similar
@@ -213,11 +215,12 @@ The first step is to reset and activate the Timer modules at the start
 of our project. The reset should only be done once. We refer to the
 RSTCTL register shown below.
 
-![The bit definition for the MSPM)G3507 RSTCTL
-register.](../media/image72.png){width="5.3100229658792655in"
-height="2.060267935258093in"}
-
-Figure .: RSTCTL Register within the TIMx Module
+![RSTCTL Register within the TIMx Module](../media/image72.png){
+  #fig-rstctl-register-within-the-timx-module
+  fig-alt="Register diagram of RSTCTL in a timer module: bits 31 to 24 hold the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT."
+  width="7.276in"
+  fig-align="center"
+}
 
 For the reset operation, bits 31-24 of the RSTCLR are the unlock key and
 must be 0xB1. The RESETSTKYCLR bit (bit 1) clears the RESETSTKY bit in
@@ -225,31 +228,39 @@ the STAT register, indicating whether the port has been reset. Setting
 bit 0 will perform the reset operation. The code to reset the two ports
 is shown below.
 
-![A screen shot of a computer program Description automatically
-generated](../media/image73.png){width="4.029737532808399in"
-height="1.260945975503062in"}
+```{.c #lst-reset-the-timx-module lst-cap="Code Example to Reset the TIMx Module"}
+GPIOA->GPRCM.RSTCTL = (GPIO_RSTCTL_KEY_UNLOCK_W |
+                       GPIO_RSTCTL_RESETSTKYCLR_CLR |
+                       GPIO_RSTCTL_RESETASSERT_ASSERT);
 
-Listing 26.1: Code Example to Reset the TIMx Module
+GPIOB->GPRCM.RSTCTL = (GPIO_RSTCTL_KEY_UNLOCK_W |
+                       GPIO_RSTCTL_RESETSTKYCLR_CLR |
+                       GPIO_RSTCTL_RESETASSERT_ASSERT);
+```
 
 ### Timer Module Enable
 
 The next step is to activate the module using the PWREN register (shown
 below) in the specified Timer module.
 
-![The bit definition for the MSPM)G3507 PWEN
-register.](../media/image74.png){width="5.263657042869641in"
-height="1.9446292650918635in"}
-
-Figure .: PWEN Register within the TIMx Module
+![PWEN Register within the TIMx Module](../media/image74.png){
+  #fig-pwen-register-within-the-timx-module
+  fig-alt="Register diagram of PWREN in a timer module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit."
+  width="7.276in"
+  fig-align="center"
+}
 
 To activate the ports, bits 31-24 of the PWREN are the unlock key and
 must be 0x26. Setting bit 0 applies power to the port, and then we wait
 about 24 bus cycles.
 
-![](../media/image180.png){width="3.9392213473315834in"
-height="1.0079997812773402in"}
+```{.c #lst-activate-the-tima0-module lst-cap="Code Example to Activate the TIMA0 Module"}
+// Enable power to TIMA0
+TIMA0->GPRCM.PWREN = (GPTIMER_PWREN_KEY_UNLOCK_W |
+                      GPTIMER_PWREN_ENABLE_ENABLE);
 
-Listing 26.2: Code Example to Activate the TIMA0 Module
+clock_delay(24);
+```
 
 At this point, we are ready to start configuring the TIMx Module. The
 next step is to configure the timer clock source, counting mode, and
@@ -478,11 +489,12 @@ Trigger Overflow Interrupt (TOV)
 Like other modules in the device, the timer module in the MSPM0G3507
 uses a standardized interrupt format register structure, as shown below.
 
-![A diagram of a mask Description automatically
-generated](../media/image181.png){width="4.064985783027121in"
-height="1.7046719160104986in"}
-
-Figure .: Illustration of Timer Interrupt Registers
+![Illustration of Timer Interrupt Registers](../media/image181.png){
+  #fig-illustration-of-timer-interrupt-registers
+  fig-alt="Diagram of the standard interrupt registers used by the timer module."
+  width="6.458in"
+  fig-align="center"
+}
 
 This structure ensures consistency and simplifies interrupt management
 across different modules.
@@ -568,7 +580,7 @@ motor driver IC is used. Therefore, this function configures the
 microcontroller pins used to drive these three control signals and is
 shown below.
 
-```c
+```{.c #lst-the-motor0-init-function-from-the-csc202-sdk lst-cap="Code for the motor0_init Function from the CSC202 SDK"}
 void motor0_init(void)
 {
   // Set PA28 (LD0) for TIMA0_C3
@@ -588,13 +600,10 @@ void motor0_init(void)
 } /* motor0_init */
 ```
 
-Listing 26.3: Code for the motor0_init Function from the CSC202 SDK
-
 The first configuration repurposes LED0 (PA28) to be driven by Timer A0
 Channel 3, as shown below in the IOMUX mode.
 
-![](../media/image182.png){width="7.0in"
-height="0.34652777777777777in"}
+![](../media/image182.png){fig-alt="IOMUX pin function selection that assigns pin PA28 to Timer A0 channel 3 instead of GPIO." width="7.276in" fig-align="center"}
 
 Rather than functioning as a GPIO output, PA28 now becomes a
 timer-controlled output. This signal is connected to the Enable input of
@@ -637,7 +646,7 @@ This function can be understood by decomposing into five logical parts:
 The complete configuration of Timer A0 is shown in the listing below.
 However, each part is discussed in the subsections that follow.
 
-```c
+```{.c #lst-the-motor0-pwm-init-function lst-cap="Code for the motor0_pwm_init Function from the CSC202 SDK"}
 void motor0_pwm_init(uint32_t load_value, uint32_t compare_value)
 {
 
@@ -722,8 +731,6 @@ void motor0_pwm_init(uint32_t load_value, uint32_t compare_value)
 
 } /* motor0_pwm_init */
 ```
-
-Listing 26.4: Code for the motor0_pwm_init Function from the CSC202 SDK
 
 #### Function Parameters
 
@@ -845,10 +852,12 @@ the current count is compared to the value stored in the CC register.
 When the counter matches the value in the CC register, the output is set
 low.
 
-![A diagram of a wiring diagram Description automatically
-generated](../media/image183.png){width="7.0in" height="1.26875in"}
-
-Figure .: Illustration of the Relation between Output and Counter
+![Illustration of the Relation between Output and Counter](../media/image183.png){
+  #fig-illustration-of-the-relation-between-output
+  fig-alt="Waveform diagram showing a counter incrementing and the output going low when the count matches the value in the CC register."
+  width="7.276in"
+  fig-align="center"
+}
 
 As shown in the figure, the output waveform is entirely determined by
 the interaction between the counter, the LOAD value, and the COMPARE
@@ -872,7 +881,7 @@ transitions from HIGH to LOW within each PWM cycle.
 
 This is the role of the motor0_set_pwm_dc() function, as shown below.
 
-```c
+```{.c #lst-the-motor0-pwm-init-function-ch26 lst-cap="Code for the motor0_pwm_init Function from the CSC202 SDK"}
 void motor0_set_pwm_dc(uint8_t duty_cycle)
 {
   uint32_t threshold = (TIMA0->COUNTERREGS.LOAD * duty_cycle) / 100;
@@ -880,8 +889,6 @@ void motor0_set_pwm_dc(uint8_t duty_cycle)
   TIMA0->COUNTERREGS.CC_23[1] = GPTIMER_CC_23_CCVAL_MASK & threshold;
 } /* motor_set_pwm */
 ```
-
-Listing 26.5: Code for the motor0_pwm_init Function from the CSC202 SDK
 
 The function accepts a duty cycle expressed as a percentage (0–100%).
 Internally, this percentage is converted into a timer compare value
@@ -930,14 +937,12 @@ control of the timer compare register is desirable.
 The motor0_set_pwm_count() function provides this lower-level access, as
 shown below.
 
-```c
+```{.c #lst-the-motor0-pwm-init-function-ch26-2 lst-cap="Code for the motor0_pwm_init Function from the CSC202 SDK"}
 void motor0_set_pwm_count(uint32_t count)
 {
   TIMA0->COUNTERREGS.CC_23[1] = GPTIMER_CC_23_CCVAL_MASK & count;
 } /* motor0_set_pwm_count */
 ```
-
-Listing 26.6: Code for the motor0_pwm_init Function from the CSC202 SDK
 
 In this case, the function bypasses any percentage-based calculation and
 directly writes a raw timer count value into the compare register.
@@ -1007,15 +1012,12 @@ already-configured peripheral.
 
 The motor0_pwm_enable() function is shown below.
 
-```c
+```{.c #lst-the-motor0-pwm-enable-function lst-cap="Code for the motor0_pwm_enable Function from the CSC202 SDK"}
 void motor0_pwm_enable(void)
 {
     TIMA0->COUNTERREGS.CTRCTL |= (GPTIMER_CTRCTL_EN_ENABLED);
 } /* motor_pwm_enable */
 ```
-
-Listing 26.7: Code for the motor0_pwm_enable Function from the CSC202
-SDK
 
 #### motor0_pwm_disable function 
 
@@ -1038,15 +1040,12 @@ regardless of the direction pins.
 
 The motor0_pwm_disable() function is shown below.
 
-```c
+```{.c #lst-the-motor0-pwm-disable-function lst-cap="Code for the motor0_pwm_disable Function from the CSC202 SDK"}
 void motor0_pwm_disable(void)
 {
     TIMA0->COUNTERREGS.CTRCTL &= ~(GPTIMER_CTRCTL_EN_MASK);
 } /* motor_pwm_disable */
 ```
-
-Listing 26.8: Code for the motor0_pwm_disable Function from the CSC202
-SDK
 
 ## Sample Applications (Periodic Interrupt)
 
@@ -1104,7 +1103,7 @@ This function can be understood by decomposing into four logical parts:
 The complete configuration of Timer A0 is shown in the listing below.
 However, each part is discussed in the subsections that follow.
 
-```c
+```{.c #lst-configure-timer-a0-for-periodic-interrupt lst-cap="Code to Configure Timer A0 for Periodic Interrupt"}
 void timerA0_config(uint32_t load_value)
 {
   // ---------------- MODULE RESET AND ENABLE ----------------
@@ -1161,8 +1160,6 @@ void timerA0_config(uint32_t load_value)
        GPTIMER_CCPD_C0CCP0_INPUT);
 }
 ```
-
-Listing 26.9: Code to Configure Timer A0 for Periodic Interrupt
 
 #### Function Parameters
 
@@ -1268,7 +1265,7 @@ of its capture/compare channels are actively used.
 The interrupt configuration is performed by the
 `timerA0_enable_interrupt()` function shown below.
 
-```c
+```{.c #lst-configure-timer-a0-for-interupt lst-cap="Code to Configure Timer A0 for Interupt"}
 void timerA0_enable_interrupt(void)
 {
   // Clear all pre-existing interrupts that might be set
@@ -1300,8 +1297,6 @@ void timerA0_enable_interrupt(void)
 
 } /* timerA0_enable_interrupt */
 ```
-
-Listing 26.10: Code to Configure Timer A0 for Interupt
 
 The first step is to clear any pending interrupt conditions that may
 already exist within the timer module. This ensures that a stale
@@ -1346,7 +1341,7 @@ interrupt events until no further events remain pending.
 
 The ISR is implemented by TIMA0_IRQHandler, as shown below.
 
-```c
+```{.c #lst-handle-timer-interrupt lst-cap="Code to Handle Timer Interrupt"}
 void TIMA0_IRQHandler(void)
 {
   static uint16_t count_value = MAX_COUNT_VALUE;
@@ -1394,8 +1389,6 @@ void TIMA0_IRQHandler(void)
 
 } /* TIMA0_IRQHandler */
 ```
-
-Listing 26.11: Code to Handle Timer Interrupt
 
 In this example, the ISR only needs to handle the Z (Zero) interrupt
 source. As discussed in the Timer Operating Mode section, the timer is

@@ -21,11 +21,12 @@ In parallel communication, let's assume we want to send 8 bits of data
 (1 byte) from one device to another. As shown in the figure below, we
 could have 8 data lines, a clock line, and a ground reference line.
 
-![A diagram of a diagram Description automatically
-generated](../media/image184.png){width="2.817143482064742in"
-height="2.0194805336832897in"}
-
-Figure .: Illustration of Parallel Communication
+![Illustration of Parallel Communication](../media/image184.png){
+  #fig-illustration-of-parallel-communication
+  fig-alt="Diagram of parallel communication between two devices using eight data lines, a clock line and a ground line."
+  width="3.5in"
+  fig-align="center"
+}
 
 In this method, each line carries 1 bit of data. For example, a data bit
 value of 1 could be represented by +3.3V on the corresponding line, and
@@ -59,11 +60,12 @@ arrive simultaneously for accurate interpretation. This analogy
 illustrates the synchronization problem. In parallel communication, the
 data must arrive simultaneously for correct interpretation.
 
-![A diagram of a data and ground Description automatically
-generated](../media/image185.png){width="2.961038932633421in"
-height="0.8341852580927384in"}
-
-Figure .: Illustration of a Serial Communication
+![Illustration of a Serial Communication](../media/image185.png){
+  #fig-illustration-of-a-serial-communication
+  fig-alt="Diagram of serial communication in which data bits are sent one after another over a single data line."
+  width="4.0in"
+  fig-align="center"
+}
 
 Therefore, serial communication becomes advantageous as it requires
 fewer wires, reducing costs and complexity. Serial communication also
@@ -120,11 +122,12 @@ the receiver. There is no return communication from the receiver to the
 broadcaster. The figure below illustrates the flow of data in a simplex
 communication system.
 
-![A diagram of data flow Description automatically
-generated](../media/image186.png){width="2.631858048993876in"
-height="0.9641458880139983in"}
-
-Figure .: Illustration of a Simplex Communication
+![Illustration of a Simplex Communication](../media/image186.png){
+  #fig-illustration-of-a-simplex-communication
+  fig-alt="Diagram of simplex communication in which data flows in one direction only, from transmitter to receiver."
+  width="3.156in"
+  fig-align="center"
+}
 
 ### Half-Duplex Communication
 
@@ -135,11 +138,12 @@ of half-duplex communication is a walkie-talkie. One person speaks while
 the other listens, but both can switch roles when needed. The figure
 below illustrates the data flow in simplex communication.
 
-![A close-up of a data flow Description automatically
-generated](../media/image187.png){width="2.632633420822397in"
-height="0.9685279965004374in"}
-
-Figure .: Illustration of a Half-Duplex Communication
+![Illustration of a Half-Duplex Communication](../media/image187.png){
+  #fig-illustration-of-a-half-duplex-communication
+  fig-alt="Diagram of half-duplex communication in which two devices share a line and take turns transmitting."
+  width="3.115in"
+  fig-align="center"
+}
 
 ### Full-Duplex Communication
 
@@ -154,11 +158,12 @@ must take turns transmitting and receiving. The figure below illustrates
 full-duplex communication, showing how data flows bidirectionally
 simultaneously.
 
-![A close-up of arrows Description automatically
-generated](../media/image188.png){width="2.5085509623797027in"
-height="0.8223403324584427in"}
-
-Figure .: Illustration of a full-duplex Communication
+![Illustration of a full-duplex Communication](../media/image188.png){
+  #fig-illustration-of-a-full-duplex-communication
+  fig-alt="Diagram of full-duplex communication in which two devices send and receive at the same time on separate lines."
+  width="3.146in"
+  fig-align="center"
+}
 
 ## Universal Asynchronous Receiver Transmitter (UART)
 
@@ -183,11 +188,12 @@ The STOP bit indicates the end of the frame and returns the data line to
 a high (IDLE) state. Sometimes, a UART is configured to add a second
 STOP bit to give the receiver time to prepare for the next frame.
 
-![A black line with purple numbers Description automatically
-generated](../media/image189.png){width="5.503066491688539in"
-height="0.7042618110236221in"}
-
-Figure .: Illustration of a Serial Communication Frame
+![Illustration of a Serial Communication Frame](../media/image189.png){
+  #fig-illustration-of-a-serial-communication-frame
+  fig-alt="Timing diagram of a serial communication frame showing the idle line, start bit, data bits and stop bit."
+  width="7.276in"
+  fig-align="center"
+}
 
 To detect transmission errors, UART communication can include a parity
 bit between the data bits and the stop bit. The parity bit allows the
@@ -213,11 +219,12 @@ than high reliability.
 Below is an example of a UART frame showing the placement of the parity
 bit within the serial data stream.
 
-![A black line with purple numbers Description automatically
-generated](../media/image190.png){width="5.404907042869641in"
-height="0.6697156605424321in"}
-
-Figure .: Illustration of a Serial Communication Frame with Parity
+![Illustration of a Serial Communication Frame with Parity](../media/image190.png){
+  #fig-illustration-of-a-serial-communication-ch27
+  fig-alt="Timing diagram of a serial communication frame with a parity bit placed between the data bits and the stop bit."
+  width="7.276in"
+  fig-align="center"
+}
 
 The transmitter calculates even parity for the 8-bit sequence 0100_1010
 shown in the figure. Since this sequence contains three logic 1s, a
@@ -258,12 +265,12 @@ receiver input is interpreted as logic 1, often referred to as a MARK
 state. In comparison, a voltage above +3 V is interpreted as a logic 0,
 known as a SPACE state. The figure below illustrates this.
 
-![A diagram of numbers and lines Description automatically generated
-with medium
-confidence](../media/image191.png){width="5.766871172353456in"
-height="2.1402646544181976in"}
-
-Figure .: Illustration Waveform of RS-232
+![Illustration Waveform of RS-232](../media/image191.png){
+  #fig-illustration-waveform-of-rs-232
+  fig-alt="Waveform of an RS-232 signal in which a negative voltage represents logic 1 (MARK) and a voltage above +3 V represents logic 0 (SPACE)."
+  width="7.276in"
+  fig-align="center"
+}
 
 At first glance, the bits in the figure above might appear incorrect
 because it shows both voltages and corresponding logic levels. It’s
@@ -313,11 +320,12 @@ transmitter section of the MSPM0G3507 is responsible for sending data
 frames from the microcontroller to an external device. The transmitter
 includes several key components, as illustrated in the figure below.
 
-![A diagram of a shift register Description automatically
-generated](../media/image192.png){width="3.9225688976377953in"
-height="1.6247725284339458in"}
-
-Figure .: Illustration of UART Transmitter Section
+![Illustration of UART Transmitter Section](../media/image192.png){
+  #fig-illustration-of-uart-transmitter-section
+  fig-alt="Block diagram of the UART transmitter section showing its main components."
+  width="6.010in"
+  fig-align="center"
+}
 
 The main components of the UART transmitter are as follows:
 
@@ -389,12 +397,12 @@ section in the MSPM0G3507 is responsible for receiving data frames from
 the microcontroller to an external device. The receiver includes several
 key components, as illustrated in the figure below.
 
-![A diagram of a computer hardware system Description automatically
-generated with medium
-confidence](../media/image193.png){width="3.969568022747157in"
-height="2.048581583552056in"}
-
-Figure .: Illustration of UART Receiver Section
+![Illustration of UART Receiver Section](../media/image193.png){
+  #fig-illustration-of-uart-receiver-section
+  fig-alt="Block diagram of the UART receiver section showing its main components."
+  width="5.833in"
+  fig-align="center"
+}
 
 The main components of the UART receiver are as follows:
 
@@ -514,6 +522,8 @@ especially when debugging or configuring the UART settings.
                              incorrect.
   -----------------------------------------------------------------------
 
+: Summary of UART Flags {#tbl-summary-of-uart-flags}
+
 ## Exploring the CSC202 SDK
 
 ### Overview
@@ -549,6 +559,8 @@ Below is a table of functions useful for working with output devices.
                              clear) and then writes the character to the
                              UART0 transmitter data register
   -----------------------------------------------------------------------
+
+: CSC202 Support Functions for UART {#tbl-csc202-support-functions-for-uart}
 
 ### Overview of Key Functions
 
@@ -618,8 +630,43 @@ manage communication across multiple interfaces.
 
 The code for this is shown below.
 
-![A screenshot of a computer program Description automatically
-generated](../media/image194.png){width="4.618684383202099in"
-height="6.256571522309711in"}
+```{.c #lst-demostrate-lcd-and-uart lst-cap="Code Example Demostrate LCD and UART"}
+#include <ti/devices/msp/msp.h>
+#include "clock.h"
+#include "LaunchPad.h"
+#include "adc.h"
+#include "lcd1602.h"
+#include "uart.h"
 
-Listing 27.1: Code Example Demostrate LCD and UART
+int main_uart_lcd_demo(void)
+{
+  char character;
+
+  // Configure the launchpad boards
+  clock_init_40mhz();
+  launchpad_gpio_init();
+
+  // Configure I2C interface
+  I2C_init();
+
+  // Configure LCD
+  lcd1602_init();
+
+  // Configure the UART
+  UART_init(115200);
+
+  // Create an endless loop for demonstration purposes
+  while (1)
+  {
+    // wait for character to enter UART
+    character = UART_in_char();
+
+    // echo character back to UART
+    UART_out_char(character);
+
+    // Write character to LCD
+    lcd_write_char(character);
+  } /* while */
+
+} /* main */
+```

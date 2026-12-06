@@ -19,13 +19,12 @@ as electronic switches or amplifiers.
 A transistor is a three-terminal semiconductor device. The terminals are
 commonly labeled as shown below
 
-![A diagram of a circle with a circle with a circle with a circle with a
-circle with a circle with a circle with a circle with a circle with a
-circle with a circle with a circle with AI-generated content may be
-incorrect.](../media/image233.png){width="3.827024278215223in"
-height="1.7054549431321084in"}
-
-Figure .: Transistor and Schematic Symbols
+![Transistor and Schematic Symbols](../media/image233.png){
+  #fig-transistor-and-schematic-symbols
+  fig-alt="Diagram of a three-terminal transistor with its terminals labeled, alongside its schematic symbols."
+  width="6.0in"
+  fig-align="center"
+}
 
 However, in switching applications, we’re usually less concerned with
 precise amplification and more focused on whether the transistor is
@@ -42,11 +41,12 @@ the load and ground.
 
 The switching configuration is shown in the figure below.
 
-![A diagram of a load AI-generated content may be
-incorrect.](../media/image234.png){width="2.493367235345582in"
-height="2.531923665791776in"}
-
-Figure .: Low-Switching Configuration
+![Low-Switching Configuration](../media/image234.png){
+  #fig-low-switching-configuration
+  fig-alt="Circuit diagram of a transistor used as a low-side switch, with a GPIO pin driving the base through a resistor."
+  width="4.0in"
+  fig-align="center"
+}
 
 When the GPIO pin goes high, a small current flows into the base, which
 turns on the transistor. The transistor then allows a much larger
@@ -135,11 +135,12 @@ that share a common ground.
 
 The switching configuration is shown in the figure below.
 
-![A diagram of a circuit AI-generated content may be
-incorrect.](../media/image235.png){width="2.6897790901137357in"
-height="2.803332239720035in"}
-
-Figure .: High-Switching Configuration
+![High-Switching Configuration](../media/image235.png){
+  #fig-high-switching-configuration
+  fig-alt="Circuit diagram of a transistor used as a high-side switch, with a base resistor between the GPIO pin and the transistor."
+  width="4.0in"
+  fig-align="center"
+}
 
 You still need a base resistor to limit the current going into the base
 (just like with NPN), and you can use the same resistor formula.
@@ -199,11 +200,12 @@ for simplicity.
 An N-channel is also a three-terminal semiconductor device. The
 terminals are commonly labeled as shown in the diagram below.
 
-![A diagram of a transistor AI-generated content may be
-incorrect.](../media/image236.png){width="3.326388888888889in"
-height="2.3748370516185475in"}
-
-Figure .: N-Channel MOSFET and Schematic Symbols
+![N-Channel MOSFET and Schematic Symbols](../media/image236.png){
+  #fig-n-channel-mosfet-and-schematic-symbols
+  fig-alt="Diagram of an N-channel MOSFET with its gate, drain and source terminals labeled, alongside its schematic symbol."
+  width="4.0in"
+  fig-align="center"
+}
 
 When the GPIO outputs a high voltage, the MOSFET turns on, allowing
 current to flow from the drain to the source and powering the load.
@@ -220,8 +222,10 @@ However, this is not the voltage at which the MOSFET is fully
 conducting. For switching with 3.3 V, you want a logic-level MOSFET with
 a V~GS(th)~ well below your GPIO voltage, ideally 1.5 V or lower.
 
-NOTE: If V~GS(th)~ is too high, the MOSFET may stay partially on,
+::: {.callout-warning}
+If V~GS(th)~ is too high, the MOSFET may stay partially on,
 leading to voltage drop, heating, and unreliable switching.
+:::
 
 **[On-State Resistance (RDS(on))]{.underline}**
 

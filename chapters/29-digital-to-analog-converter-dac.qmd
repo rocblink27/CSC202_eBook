@@ -100,11 +100,12 @@ DAC supports voltage output resolution conversions in either 8-bit or
 
 The figure below shows the functional block diagram of the DAC module.
 
-![A diagram of a computer Description automatically
-generated](../media/image205.png){width="6.863999343832021in"
-height="4.255271216097988in"}
-
-Figure .: Supper Set of MSPM0 IO Pin
+![Supper Set of MSPM0 IO Pin](../media/image205.png){
+  #fig-supper-set-of-mspm0-io-pin-ch29
+  fig-alt="Functional block diagram of the DAC module."
+  width="7.276in"
+  fig-align="center"
+}
 
 Key features of the DAC include its 12-bit core, which supports straight
 binary and two's complement data formats. In the straight-binary format,
@@ -151,6 +152,8 @@ Below is a table of functions useful for working with output devices.
 
                              
   -----------------------------------------------------------------------
+
+: CSC202 Support Functions for the DAC {#tbl-csc202-support-functions-for-the-dac}
 
 ### TBD
 

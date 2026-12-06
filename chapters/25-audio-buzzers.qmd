@@ -36,12 +36,12 @@ component: active buzzers usually have an epoxy seal covering the back,
 while passive buzzers often leave the piezo element exposed, as seen
 below.
 
-![Illustration of Active Buzzer with epoxy on the bottom and Passive
-Buzzer without
-epoxy.](../media/image176.png){width="1.9861111111111112in"
-height="1.2165507436570429in"}
-
-Figure .: Illustration of Active Buzzer (A) and Passive Buzzer (B)
+![Illustration of Active Buzzer (A) and Passive Buzzer (B)](../media/image176.png){
+  #fig-illustration-of-active-buzzer-a-and-passive
+  fig-alt="Photographs of an active buzzer with an epoxy seal on its back (A) and a passive buzzer with the piezo element exposed (B)."
+  width="2.990in"
+  fig-align="center"
+}
 
 However, it’s worth noting that these aren’t the only kinds of buzzers
 you might encounter in embedded design. For example, the RDI DMT-1206 is
@@ -81,6 +81,8 @@ Let’s look at the specification for TMB12A05 Active Buzzer shown below.
   Drive method                    Apply DC or PWM
   -----------------------------------------------------------------------
 
+: Specifications for the TMB12A05 Active Buzzer {#tbl-specifications-for-the-tmb12a05-active}
+
 While active buzzers are easy to use, it’s important to note that a key
 electrical parameter is the current draw of \~30 mA at 5 volts. First,
 this is too much current to draw directly from most microcontroller GPIO
@@ -103,11 +105,12 @@ switching with a transistor. This means we connect the buzzer's negative
 terminal to the collector or drain of a transistor (NPN BJT or N-channel
 MOSFET) and control the transistor from a GPIO pin, as shown below.
 
-![A diagram of a circuit AI-generated content may be
-incorrect.](../media/image177.png){width="2.131531058617673in"
-height="1.7116305774278215in"}
-
-Figure .: Illustration of Low-Side Switching using a Transistor
+![Illustration of Low-Side Switching using a Transistor](../media/image177.png){
+  #fig-illustration-of-low-side-switching-using
+  fig-alt="Circuit diagram of low-side switching in which a buzzer connects to the collector or drain of a transistor that a GPIO pin turns on and off."
+  width="5.0in"
+  fig-align="center"
+}
 
 In this configuration, the GPIO pin controls the transistor, turning it
 on and off to allow a higher current to flow through the buzzer to
@@ -252,6 +255,8 @@ following specifications.
   Drive method                    PWM only
   -----------------------------------------------------------------------
 
+: Key Specifications for a 5 VDC Passive Buzzer {#tbl-key-specifications-for-a-5-vdc-passive}
+
 Because passive buzzers don’t generate sound on their own, they are
 silent unless driven by a square wave. The frequency of this wave
 determines the pitch, and the duty cycle can affect the tone’s strength
@@ -308,6 +313,8 @@ around "middle C" are shown below.
   C5                              523.25
   -----------------------------------------------------------------------
 
+: Frequencies for Musical Notes {#tbl-frequencies-for-musical-notes}
+
 Musical notes are labeled using a letter and an octave number, like C4,
 D4, or A5. The letter identifies the note within the 12-tone scale (C,
 C#, D, D#, E, F, F#, G, G#, A, A#, B), and the number tells you which
@@ -341,7 +348,7 @@ To play a musical note, you typically need three things:
 
 We can define a structure to organize this information as shown below.
 
-```c
+```{.c #lst-define-notes-using-structure lst-cap="Code Example to Define Notes Using Structure"}
 // Example note struct
 typedef struct
 {
@@ -362,8 +369,6 @@ musical_notes_t melody[] =
     {"C5", 523, 250}
 };
 ```
-
-Listing 25.1: Code Example to Define Notes Using Structure
 
 We can reuse our existing motor0\_ functions, which configure and
 control the PWM signal from the Timer Module.
@@ -394,7 +399,7 @@ we need to find the correct load value to generate that waveform.
 Therefore, to change the tone produced by the passive buzzer, we must
 adjust the PWM signal frequency. This function is shown below.
 
-```c
+```{.c #lst-change-the-frequency-for-the-pwm lst-cap="Code Example to Change the Frequency for the PWM"}
 void motor0_set_pwm_freq(uint16_t pwm_frequency)
 {
   // Determine what the timer clock divider and prescaler are
@@ -412,8 +417,6 @@ void motor0_set_pwm_freq(uint16_t pwm_frequency)
   TIMA0->COUNTERREGS.LOAD = (load_value - 1) & GPTIMER_LOAD_LD_MASK;
 } /* motor0_set_pwm_freq */
 ```
-
-Listing 25.2: Code Example to Change the Frequency for the PWM
 
 The first thing the function does is to determine the frequency of the
 clock driving the timer module. To do this, we read the CLKDIV and CPS
@@ -449,7 +452,7 @@ PWM frequency for each note using `motor0_set_pwm_freq()`, enables the
 PWM signal to drive the buzzer, and then disables it after the note's
 duration. A short delay between notes helps separate them for clarity.
 
-```c
+```{.c #lst-play-melody-using-the-motor-functions lst-cap="Code Example to Play Melody using the Motor Functions"}
 // Play the melody
 for (int i = 0; i < 8; i++)
 {
@@ -462,15 +465,13 @@ for (int i = 0; i < 8; i++)
 }
 ```
 
-Listing 25.3: Code Example to Play Melody using the Motor Functions
-
 To simplify our melody-playing code, we can create a helper function
 named play_note() that takes two parameters: the frequency (in Hz) and
 the duration (in milliseconds). This function sets the PWM frequency and
 duty cycle, enables the output, waits for the desired duration, and then
 disables the output.
 
-```c
+```{.c #lst-function-to-play-a-note lst-cap="Code Example for Function to Play a note"}
 void play_note(uint16_t frequency, uint16_t duration_ms)
 {
   // Only enable the PWM if we have a frequency
@@ -485,12 +486,10 @@ void play_note(uint16_t frequency, uint16_t duration_ms)
 } /* play_note */
 ```
 
-Listing 25.4: Code Example for Function to Play a note
-
 With this function in place, our melody-playing loop becomes much
 simpler and easier to read:
 
-```c
+```{.c #lst-play-melody-using-the-play-note-function lst-cap="Code Example to Play Melody using the Play Note function"}
 // Play the melody
 for (int i = 0; i < 8; i++)
 {
@@ -498,5 +497,3 @@ for (int i = 0; i < 8; i++)
     msec_delay(30);       // short pause between notes
 } /* for */
 ```
-
-Listing 25.5: Code Example to Play Melody using the Play Note function

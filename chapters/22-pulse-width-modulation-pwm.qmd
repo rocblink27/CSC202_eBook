@@ -134,7 +134,7 @@ table below summarizes this relationship:
   100%                    100%           0%            100%
   -------------------------------------------------------------------------
 
-Table 22.1: Relationship Between Duty Cycle and Average Power Output
+: Relationship Between Duty Cycle and Average Power Output {#tbl-relationship-between-duty-cycle-and-average}
 
 ## PWM Application
 
@@ -173,11 +173,12 @@ Assuming an LED, the anode is connected to a microcontroller pin, and
 the cathode is connected to ground through a current-limiting resistor,
 as shown in the figure below.
 
-![A diagram of a led Description automatically
-generated](../media/image160.png){width="2.5466961942257216in"
-height="2.3852340332458444in"}
-
-Figure .: Processor Pin Sourcing Current to LED.
+![Processor Pin Sourcing Current to LED.](../media/image160.png){
+  #fig-processor-pin-sourcing-current-to-led
+  fig-alt="Schematic of a microcontroller pin sourcing current to an LED through a current-limiting resistor connected to ground."
+  width="3.615in"
+  fig-align="center"
+}
 
 When the pin or port is set to a logic high (1), current flows from the
 microcontroller pin through the LED and resistor to ground, causing the
@@ -192,12 +193,12 @@ duty cycle keeps the pin low, keeping the LED off. The LED's average
 brightness is directly proportional to the PWM duty cycle, as
 illustrated below.
 
-![A screenshot of a computer screen Description automatically
-generated](../media/image161.png){width="3.47169728783902in"
-height="3.123938101487314in"}
-
-Figure .: Relationship Between PWM and LED Brightness when Sourcing
-Current
+![Relationship Between PWM and LED Brightness when Sourcing Current](../media/image161.png){
+  #fig-relationship-between-pwm-and-led-brightness
+  fig-alt="Diagram relating PWM duty cycle to LED brightness when the pin sources current: a higher duty cycle makes the LED brighter."
+  width="5.354in"
+  fig-align="center"
+}
 
 ### Pin Sinking Current
 
@@ -209,11 +210,12 @@ microcontroller pin, and the anode is connected to a positive voltage
 source through a current-limiting resistor, as shown in the figure
 below.
 
-![A diagram of a voltage Description automatically
-generated](../media/image162.png){width="2.4729844706911637in"
-height="2.8676957567804027in"}
-
-Figure .Processor Pin-Sinking Current to LED.
+![Processor Pin-Sinking Current to LED.](../media/image162.png){
+  #fig-processor-pin-sinking-current-to-led
+  fig-alt="Schematic of a microcontroller pin sinking current from an LED whose anode connects to a positive supply through a current-limiting resistor."
+  width="3.198in"
+  fig-align="center"
+}
 
 In this setup, the LED is turned on when the pin outputs a logic low
 (0). A 100% duty cycle PWM signal means the pin is always high, so the
@@ -222,11 +224,12 @@ the pin is always low, resulting in the LED being fully on. Again, the
 average brightness of the LED is directly proportional to the duty cycle
 of the PWM, as illustrated below.
 
-![](../media/image163.png){width="4.503999343832021in"
-height="4.123303805774278in"}
-
-Figure .: Relationship Between PWM and LED Brightness when Sourcing
-Current
+![Relationship Between PWM and LED Brightness when Sourcing Current](../media/image163.png){
+  #fig-relationship-between-pwm-and-led-brightness-ch22
+  fig-alt="Diagram relating PWM duty cycle to LED brightness when the pin sinks current: a higher duty cycle holds the pin low longer and makes the LED brighter."
+  width="7.042in"
+  fig-align="center"
+}
 
 ### Sourcing vs. Sinking Configuration
 
@@ -284,15 +287,12 @@ value increases, let's assume we define a threshold or comparison value
 that determines when the output switches to high (1) as shown in the
 waveform below.
 
-![Diagram illustrating a PWM signal with a timer count from 0 to Max-1
-along the horizontal axis, showing a period marked by arrow spanning the
-entire count range. The PWM output indicating a duty cycle from 0 to a
-threshold at count 6, where the signal transitions from high to low,
-highlighting the relationship between timer count, duty cycle, and
-threshold.](../media/image164.png){width="5.778967629046369in"
-height="1.6918383639545056in"}
-
-Figure .: Relationship Between Counter and PWM Signal
+![Relationship Between Counter and PWM Signal](../media/image164.png){
+  #fig-relationship-between-counter-and-pwm-signal
+  fig-alt="Waveform diagram of a timer counter rising from zero and a PWM output that switches from low to high when the count reaches a threshold value."
+  width="7.276in"
+  fig-align="center"
+}
 
 In the figure above, the output remains low while the counter is below
 the threshold. Once the counter reaches the threshold, the output

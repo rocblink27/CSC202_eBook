@@ -126,3 +126,5 @@ specific functions.
 
   57          **58**   PB27   COMP2_OUT   SPI1_CS1    TIMA0_C3N   TIMG6_C1    TIMA1_C1                            
   --------------------------------------------------------------------------------------------------------------------------
+
+: MSPM0G3507 Pin Function Table {#tbl-mspm0g3507-pin-function-table}
