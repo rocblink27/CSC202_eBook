@@ -75,7 +75,7 @@ However, for this course, we will focus on single-threaded systems.
 In the context of interrupts, masking and enabling are crucial concepts
 determining how and when the processor responds to interrupt signals.
 
-### **Enabling Interrupts**
+### Enabling Interrupts
 
 Enabling interrupts means allowing the processor to respond to interrupt
 signals. When interrupts are enabled, the processor can pause its
@@ -89,7 +89,7 @@ bit. When this bit is set, the processor can accept interrupts. In C
 programming, interrupts can be enabled using the function
 \_\_enable_irq().
 
-### **Disabling Interrupts**
+### Disabling Interrupts
 
 Disabling interrupts means temporarily preventing the processor from
 responding to interrupt signals. This can be useful when the processor
@@ -101,7 +101,7 @@ current task.
 In C, interrupts can be disabled on the ARM Cortex-M processor using the
 function \_\_disable_irq().
 
-### **Masking Interrupts**
+### Masking Interrupts
 
 Masking interrupts refers to selectively blocking specific interrupt
 signals from reaching the processor. Each potential interrupt source has
@@ -114,7 +114,7 @@ allowing others. This can be compared to a speaker saying, "Does anyone
 in section A have a question?" Only section A (unmasked) can ask
 questions here, while other sections (masked) cannot.
 
-### **Unmasking Interrupts**
+### Unmasking Interrupts
 
 Unmasking interrupts means allowing specific interrupt signals to reach
 the processor. When an interrupt source is unmasked, its signals can
@@ -141,11 +141,12 @@ vectors are stored in ROM at the beginning of memory (e.g.,
 file, showing the first few vectors defined in the interruptVectors
 array.
 
-![A screenshot of a computer program Description automatically
-generated](../media/image117.png){width="4.064332895888014in"
-height="5.410183727034121in"}
-
-Figure .: Code Snippet of Interrupt Vectors
+![Code Snippet of Interrupt Vectors](../media/image117.png){
+  #fig-interrupt-vectors
+  fig-alt="Code snippet from the startup file showing the first few entries of the interruptVectors array."
+  width="6.323in"
+  fig-align="center"
+}
 
 The vector table is 48 words long (192 bytes) and starts at ROM address
 0x0000_0000. The first entry at location 0x0000_0000 defines the initial
@@ -187,11 +188,12 @@ interrupts, the MSPM0+ may utilize interrupt grouping modules, which
 allow interfacing of more than 32 module interrupts to the NVIC, as
 shown below.
 
-![A diagram of a group Description automatically
-generated](../media/image118.png){width="4.462687007874016in"
-height="2.152095363079615in"}
-
-Figure .: NVIC and Internet Grouping
+![NVIC and Internet Grouping](../media/image118.png){
+  #fig-nvic-and-internet-grouping
+  fig-alt="Diagram showing how interrupt sources from peripheral modules are grouped and connected to the NVIC."
+  width="7.276in"
+  fig-align="center"
+}
 
 High-priority interrupt sources that might require the capability to
 preempt a lower-priority source are mapped directly to the NVIC and
@@ -253,7 +255,7 @@ Instruments website.
   20              4           ADC0           0x0000_0050
   ------------------------------------------------------------------------
 
-Table 20.1: Relationship Between Control Signals
+: Relationship Between Control Signals {#tbl-relationship-between-control-signals}
 
 MSPM0 devices share a common interrupt and exception mapping, ensuring
 consistency across different devices. Although not all devices may
@@ -299,11 +301,16 @@ all students are on the same page when implementing ISRs.
 
 A typical ISR function is shown below:
 
-![A computer screen shot of a black background Description automatically
-generated](../media/image119.png){width="4.6950656167979in"
-height="1.2247998687664041in"}
+```{.c #lst-typical-isr-structure lst-cap="Code Example for Typical ISR Structure"}
+void Sample_IRQHandler(void)
+{
+  // Step 1: Confirm which flag(s) are set to determine the reason for the ISR
 
-Listing 20.1: Code Example for Typical ISR Structure
+  // Step 2: Perform the required work for flag(s)
+
+  // Step 3: Clear the flag(s)
+}
+```
 
 A key aspect of ISRs is the necessity to acknowledge interrupts
 properly. Most ISRs (except for SysTick) must clear the interrupt flag
@@ -371,18 +378,18 @@ handle it. The following are the five key requirements:
     to enable interrupts, and a code snippet demonstrating this is shown
     below.
 
-![](../media/image120.png){width="3.0433759842519685in"
-height="0.38161417322834645in"}
-
-Listing 20.2: Code Example to Enable External Interrupt in C
+```{.c }
+// Interrupt Enabled (sets PRIMASK.PM to 0)
+asm("CPSIE I");
+```
 
 -   Similarly, interrupts can be disabled using the CPSID I instruction,
     as shown below.
 
-![](../media/image121.png){width="3.2921259842519683in"
-height="0.35421587926509185in"}
-
-Listing 20.3: Code Example to Enable External Interrupt in C
+```{.c }
+// Interrupt Disable (sets PRIMASK.PM to 1)
+asm("CPSID I");
+```
 
 4\) Interrupt priority must be set and higher than the current level of
 execution:
@@ -416,11 +423,12 @@ current state onto the stack, which consists of the Status registers,
 Program Counter (PC), Link Register (LR), and General-purpose registers,
 as illustrated in the figure below.
 
-![A screenshot of a computer Description automatically
-generated](../media/image122.png){width="4.506492782152231in"
-height="2.6278937007874017in"}
-
-Figure .: Context Saved on Stack
+![Context Saved on Stack](../media/image122.png){
+  #fig-context-saved-on-stack
+  fig-alt="Diagram of the status registers, program counter, link register and general-purpose registers that are pushed onto the stack when an interrupt occurs."
+  width="7.276in"
+  fig-align="center"
+}
 
 Once the context is saved to the stack, the PC is updated based on the
 interrupt vector address. Then, the IPSR is updated with the interrupt
@@ -553,11 +561,12 @@ configuration and control of these interrupts are managed through
 several registers. The figure below provides an overview of these
 registers:
 
-![A diagram of a system Description automatically
-generated](../media/image123.png){width="6.319081364829397in"
-height="2.056836176727909in"}
-
-Figure .: GPIO Module Interrupt Registers
+![GPIO Module Interrupt Registers](../media/image123.png){
+  #fig-gpio-module-interrupt-registers
+  fig-alt="Diagram of the GPIO module interrupt registers and how they work together to raise a CPU interrupt."
+  width="7.276in"
+  fig-align="center"
+}
 
 The following registers are used to control and manage GPIO interrupts:
 
@@ -642,10 +651,12 @@ pressed.
 Before we can start, we must identify the pin, port, and bit numbers for
 each switch in the schematic below.
 
-![](../media/image86.png){width="1.4490080927384077in"
-height="1.7089555993000876in"}
-
-Figure .: SW1 and SW2 on LaunchPad
+![SW1 and SW2 on LaunchPad](../media/image86.png){
+  #fig-sw1-and-sw2-on-launchpad
+  fig-alt="Schematic showing how switches SW1 and SW2 on the LaunchPad connect to microcontroller pins."
+  width="2.167in"
+  fig-align="center"
+}
 
 The details from the schematic are summarized in the table below.
 
@@ -657,7 +668,7 @@ The details from the schematic are summarized in the table below.
   S2         PB21       GPIOB      21         IOMUX_PINCM49   Falling Edge
   --------------------------------------------------------------------------
 
-Table 20.2: Summary of LaunchPad Switches Details
+: Summary of LaunchPad Switches Details {#tbl-summary-of-launchpad-switches-details}
 
 The schematic shows that SW1 is pulled high, so when the button is
 pressed, PA18 goes high. We choose the rising edge for the interrupt
@@ -670,11 +681,19 @@ Then, we configure the interrupts for each GPIO pin using the
 information obtained from the schematic. The code snippet below shows
 the configuration for SW1:
 
-![A white background with text and numbers Description automatically
-generated](../media/image124.png){width="4.354172134733158in"
-height="1.774529746281715in"}
+```{.c #lst-configure-sw1-for-interrupt lst-cap="Code Example to Configure SW1 for Interrupt"}
+// Set SW1 to rising edge (after inversion)
+GPIOA->POLARITY31_16 = GPIO_POLARITY31_16_DIO18_RISE;
 
-Listing 20.4: Code Example to Configure SW1 for Interrupt
+// Ensure bit is cleared
+GPIOA->CPU_INT.ICLR = GPIO_CPU_INT_ICLR_DIO18_CLR;
+
+// Unmask SW1 to allow interrupt
+GPIOA->CPU_INT.IMASK = GPIO_CPU_INT_IMASK_DIO18_SET;
+
+NVIC_SetPriority(GPIOA_INT_IRQn, 2);
+NVIC_EnableIRQ(GPIOA_INT_IRQn);
+```
 
 The code above uses the symbol constants created in the `hw_gpio.h`
 file. The code for configuring SW2 follows the same process, except SW2
@@ -691,10 +710,52 @@ consistent interrupt register strategy (e.g., ICLR, ISET, RIS, MIS, and
 IIDX), which also applies to GPIO, making the process easier to
 understand. The code for the ISR is shown below.
 
-![](../media/image125.png){width="6.533663604549432in"
-height="6.779324146981628in"}
+```{.c #lst-configure-sw1-for-interrupt-ch20 lst-cap="Code Example to Configure SW1 for Interrupt"}
+void GROUP1_IRQHandler(void)
+{
+  uint32_t group_iidx_status;
+  uint32_t gpio_mis;
 
-Listing 20.5: Code Example to Configure SW1 for Interrupt
+  do
+  {
+    group_iidx_status = CPUSS->INT_GROUP[1].IIDX;
+
+    switch (group_iidx_status)
+    {
+      // Interrupt from GPIOA
+      case (CPUSS_INT_GROUP_IIDX_STAT_INT0):
+        gpio_mis = GPIOA->CPU_INT.MIS;
+        if ((gpio_mis & GPIO_CPU_INT_MIS_DIO18_MASK) == GPIO_CPU_INT_MIS_DIO18_SET)
+        {
+          g_SW1_pressed = true;
+          // Manually clear bit to acknowledge interrupt
+          GPIOA->CPU_INT.ICLR = GPIO_CPU_INT_ICLR_DIO18_CLR;
+        } /* if */
+
+        break;
+
+      // Interrupt from GPIOB
+      case (CPUSS_INT_GROUP_IIDX_STAT_INT1):
+        gpio_mis = GPIOB->CPU_INT.MIS;
+        if ((gpio_mis & GPIO_CPU_INT_MIS_DIO21_MASK) == GPIO_CPU_INT_MIS_DIO21_SET)
+        {
+          g_SW2_pressed = true;
+          // Manually clear bit to acknowledge interrupt
+          GPIOB->CPU_INT.ICLR = GPIO_CPU_INT_ICLR_DIO21_CLR;
+        } /* if */
+
+        break;
+
+      // unexpected interrupt
+      default:
+        break;
+
+    } /* switch */
+
+  } while (group_iidx_status != 0);
+
+} /* GROUP1_IRQHandler */
+```
 
 Reading the IIDX register returns the interrupt source with the highest
 priority and clears the corresponding bits in the RIS and MIS registers.
@@ -731,11 +792,22 @@ ISR is completed, the main task continues to run and can check the
 status of these flags. In this case, a simple loop polls the flags, as
 shown in the code snippet below.
 
-![A screen shot of a computer code Description automatically
-generated](../media/image126.png){width="2.571719160104987in"
-height="2.2282655293088363in"}
+```{.c #lst-primary-task-for-monitoring-flags lst-cap="Code Example for Primary Task for Monitoring Flags"}
+while (1)
+{
+  if (g_SW1_pressed)
+  {
+    printf("SW1 detected\n");
+    g_SW1_pressed = false;
+  } /* if */
 
-Listing 20.6: Code Example for Primary Task for Monitoring Flags
+  if (g_SW2_pressed)
+  {
+    printf("SW2 detected\n");
+    g_SW2_pressed = false;
+  } /* if */
+} /* while */
+```
 
 When a flag is detected as true, a print statement indicates that the
 corresponding switch has been processed. It’s important to reset the
@@ -783,7 +855,7 @@ SysTick.
 |         |       | \>CALIB |                                         |
 +---------+-------+---------+-----------------------------------------+
 
-Table 20.3: SysTick Registers
+: SysTick Registers {#tbl-systick-registers}
 
 The SysTick timer features a 24-bit down counter that counts down at the
 MCLK frequency. Therefore, if MCLK is configured for 40MHz then the
@@ -847,7 +919,7 @@ within the SysTick register shown below.
 |     |             | 1h = Counter Enabled                            |
 +-----+-------------+-------------------------------------------------+
 
-Table 20.4: SysTick-\>CTRL Register Bit Descriptions
+: SysTick-\>CTRL Register Bit Descriptions {#tbl-systick-ctrl-register-bit-descriptions}
 
   -------------------------------------------------------------------------
   BIT     FIELD          DESCRIPTION
@@ -858,7 +930,7 @@ Table 20.4: SysTick-\>CTRL Register Bit Descriptions
                          counter is enabled and when it reaches 0
   -------------------------------------------------------------------------
 
-Table 20.5: SysTick-\>LOAD Register Bit Descriptions
+: SysTick-\>LOAD Register Bit Descriptions {#tbl-systick-load-register-bit-descriptions}
 
 +-----+-------------+-------------------------------------------------+
 | BIT | FIELD       | DESCRIPTION                                     |
@@ -873,7 +945,7 @@ Table 20.5: SysTick-\>LOAD Register Bit Descriptions
 |     |             | and clears the CTRL.COUNTFLAG bit to 0.         |
 +-----+-------------+-------------------------------------------------+
 
-Table 20.6: SysTick-\>VAL Register Bit Descriptions
+: SysTick-\>VAL Register Bit Descriptions {#tbl-systick-val-register-bit-descriptions}
 
 ## Sample Application (C code)
 
@@ -881,7 +953,7 @@ In the program example below, we use the SysTick timer to create
 real-time interrupts in a C program to blink LED1 on the LP_MSPM0G3507
 launchpad.
 
-```c
+```{.c #lst-flash-9-on-dig1-using-the-systick-module lst-cap="Code Example to Flash ‘9’ on DIG1 Using the SysTick Module"}
 //-----------------------------------------------------------------------------
 // MSP launchpad board support macros and definitions
 //-----------------------------------------------------------------------------
@@ -939,8 +1011,6 @@ void SysTick_Handler(void)
 } /* SysTick_Handler */
 ```
 
-Listing 20.7: Code Example to Flash ‘9’ on DIG1 Using the SysTick Module
-
 **SysTick Initialization**
 
 The sys_tick_init function configures the SysTick timer. The SysTick
@@ -976,8 +1046,10 @@ Finally, the CTRL register is configured to enable the SysTick timer,
 set the clock source, and enable the timer interrupt. This completes the
 initialization of the SysTick timer.
 
-NOTE: The support file from TI's SDK does not use all uppercase letters
+::: {.callout-warning}
+The support file from TI's SDK does not use all uppercase letters
 for the SysTick #define aliases, so you need to match the case exactly.
+:::
 
 **Interrupt Service Routine (ISR)**
 
