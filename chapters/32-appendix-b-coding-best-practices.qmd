@@ -177,7 +177,7 @@ Examples of Good vs. Poor Naming Conventions:
 
 -   Good: int address_counter;
 
-### **Capitalization Styles**
+### Capitalization Styles
 
 Capitalization plays a role in enhancing code readability, and
 consistency in naming conventions is vital. Three common capitalization
@@ -231,7 +231,7 @@ crucial in scenarios where adherence to specific standards is mandated
 or when collaborating with hardware that relies on consistent naming for
 proper functionality.
 
-### **Additional Naming Guidelines**
+### Additional Naming Guidelines
 
 Avoiding Reserved Keywords
 
@@ -280,7 +280,7 @@ module or file, a block header for functions, and a minimum number of
 general comments to clarify particularly confusing sections of code.
 Each of these components is discussed in further detail below.
 
-### **File Comment Block Headers**
+### File Comment Block Headers
 
 At the start of every file or module, a detailed header block comment
 serves as a crucial introduction, setting the stage for the reader to
@@ -331,7 +331,7 @@ Investing time and thought into crafting a comprehensive file header
 comment block is a practice that pays dividends in terms of code
 readability, maintainability, and collaborative development.
 
-### **Function Comment Block Headers**
+### Function Comment Block Headers
 
 Every function, sometimes referred to as a "process," should include a
 block comment above the function definition. These comments are
@@ -371,7 +371,7 @@ well-documented function, with clear explanations of its purpose,
 parameters, and expected behavior, is a crucial element of a robust and
 user-friendly API.
 
-### **General Comments**
+### General Comments
 
 Adding comments to your code is generally accepted as good practice and
 is encouraged. However, as a program is modified and updated throughout
@@ -471,7 +471,7 @@ that aids developers and readers in swiftly discerning the origin and
 nature of each import. This practice aligns with industry standards,
 fostering a more organized and understandable codebase.
 
-### **Circular Dependencies**
+### Circular Dependencies
 
 Circular dependencies occur when two or more modules or files depend on
 each other directly or indirectly. These dependencies can lead to

@@ -141,12 +141,61 @@ vectors are stored in ROM at the beginning of memory (e.g.,
 file, showing the first few vectors defined in the interruptVectors
 array.
 
-![Code Snippet of Interrupt Vectors](../media/image117.png){
-  #fig-interrupt-vectors
-  fig-alt="Code snippet from the startup file showing the first few entries of the interruptVectors array."
-  width="6.323in"
-  fig-align="center"
-}
+```c
+void (* const interruptVectors[])(void)  __attribute((used)) __attribute__((section (".intvecs"))) =
+{
+    (void (*)(void))((uint32_t)&__STACK_END),
+                                           /* The initial stack pointer */
+    Reset_Handler,                         /* The reset handler         */
+    NMI_Handler,                           /* The NMI handler           */
+    HardFault_Handler,                     /* The hard fault handler    */
+    0,                                     /* Reserved                  */
+    0,                                     /* Reserved                  */
+    0,                                     /* Reserved                  */
+    0,                                     /* Reserved                  */
+    0,                                     /* Reserved                  */
+    0,                                     /* Reserved                  */
+    0,                                     /* Reserved                  */
+    SVC_Handler,                           /* SVCall handler            */
+    0,                                     /* Reserved                  */
+    0,                                     /* Reserved                  */
+    PendSV_Handler,                        /* The PendSV handler        */
+    SysTick_Handler,                       /* SysTick handler           */
+    GROUP0_IRQHandler,                     /* GROUP0 interrupt handler  */
+    GROUP1_IRQHandler,                     /* GROUP1 interrupt handler  */
+    TIMG8_IRQHandler,                      /* TIMG8 interrupt handler   */
+    UART3_IRQHandler,                      /* UART3 interrupt handler   */
+    ADC0_IRQHandler,                       /* ADC0 interrupt handler    */
+    ADC1_IRQHandler,                       /* ADC1 interrupt handler    */
+    CANFD0_IRQHandler,                     /* CANFD0 interrupt handler  */
+    DAC0_IRQHandler,                       /* DAC0 interrupt handler    */
+    0,                                     /* Reserved                  */
+    SPI0_IRQHandler,                       /* SPI0 interrupt handler    */
+    SPI1_IRQHandler,                       /* SPI1 interrupt handler    */
+    0,                                     /* Reserved                  */
+    0,                                     /* Reserved                  */
+    UART1_IRQHandler,                      /* UART1 interrupt handler   */
+    UART2_IRQHandler,                      /* UART2 interrupt handler   */
+    UART0_IRQHandler,                      /* UART0 interrupt handler   */
+    TIMG0_IRQHandler,                      /* TIMG0 interrupt handler   */
+    TIMG6_IRQHandler,                      /* TIMG6 interrupt handler   */
+    TIMA0_IRQHandler,                      /* TIMA0 interrupt handler   */
+    TIMA1_IRQHandler,                      /* TIMA1 interrupt handler   */
+    TIMG7_IRQHandler,                      /* TIMG7 interrupt handler   */
+    TIMG12_IRQHandler,                     /* TIMG12 interrupt handler  */
+    0,                                     /* Reserved                  */
+    0,                                     /* Reserved                  */
+    I2C0_IRQHandler,                       /* I2C0 interrupt handler    */
+    I2C1_IRQHandler,                       /* I2C1 interrupt handler    */
+    0,                                     /* Reserved                  */
+    0,                                     /* Reserved                  */
+    AES_IRQHandler,                        /* AES interrupt handler     */
+    0,                                     /* Reserved                  */
+    RTC_IRQHandler,                        /* RTC interrupt handler     */
+    DMA_IRQHandler,                        /* DMA interrupt handler     */
+
+};
+```
 
 The vector table is 48 words long (192 bytes) and starts at ROM address
 0x0000_0000. The first entry at location 0x0000_0000 defines the initial
