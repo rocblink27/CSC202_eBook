@@ -1,5 +1,13 @@
 {
   "cSpell.ignoreWords": [
     "MSPM"
+  ],
+  "cSpell.words": [
+    "microcontroller",
+    "microcontrollers",
+    "pandoc",
+    "pinout",
+    "SDLC",
+    "winget"
   ]
 }
