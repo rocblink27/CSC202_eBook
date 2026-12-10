@@ -4,3 +4,5 @@ _book/
 
 /.quarto/
 **/*.quarto_ipynb
+
+_variables.yml

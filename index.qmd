@@ -1,8 +1,52 @@
+```{=html}
+<style>
+  #title-block-header,
+  .quarto-title-block { display: none; }
+</style>
+```
  
+::: {.content-visible when-format="html"}
+::: {.cover}
+ 
+```{=html}
+<div class="bits" aria-hidden="true">
+  <span class="byte"><span class="nib"><i></i><b></b><i></i><i></i></span><span class="nib"><i></i><i></i><b></b><b></b></span></span>
+  <span class="byte"><span class="nib"><i></i><b></b><i></i><b></b></span><span class="nib"><i></i><i></i><b></b><b></b></span></span>
+  <span class="byte"><span class="nib"><i></i><b></b><i></i><i></i></span><span class="nib"><i></i><i></i><b></b><b></b></span></span>
+  <span class="byte"><span class="nib"><i></i><i></i><b></b><b></b></span><span class="nib"><i></i><i></i><b></b><i></i></span></span>
+</div>
+```
+ 
+::: {.cover-title}
+Programming Embedded Microcontrollers in C and Assembly
+:::
+ 
+::: {.cover-subtitle}
+CSC202 Course Notes
+:::
+ 
+Version {{< var revision >}} ({{< var revision-date >}})
+
+![](./media/image2.jpeg){fig-alt="Photo of the CSC202 Expansion Board."}
+ 
+::: {.cover-meta}
+Bruce Link
+ 
+Associate Professor
+
+Information & Computer Technologies 
+ 
+Monroe Community College
+:::
+ 
+:::
+:::
+ 
+::: {.content-hidden when-format="html"}
 Revision 4.1
-
+ 
 ![](./media/image2.jpeg){fig-alt="Photo of the CSC202 Expansion Board." width="80%"}
-
+:::
  
 # About these notes {.unnumbered}
  
