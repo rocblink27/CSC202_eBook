@@ -1380,7 +1380,8 @@ on the CIO console.
 In addition, the LaunchPad includes a light-sensor circuit that uses a
 photodiode, as shown in the figure below.
 
-![Light Sensors Connections on the MSPM0G3507](../media/image150.png){
+
+![Light Sensors circuit on the LP-MSPM0G3507 LaunchPad. Redrawn from the LaunchPad User's Guide, SLAU873C, p. 18 ([References](chapter-01.qmd#references)).](../media/image150.png){
   #fig-light-sensors-connections-on-the-mspm0g3507
   fig-alt="Schematic of the photodiode light-sensor circuit on the LaunchPad and its jumper connections to the MSPM0G3507."
   width="4.5in"

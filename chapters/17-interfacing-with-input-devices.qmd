@@ -414,7 +414,7 @@ the terminal indicating which button was pressed.
 Before we can start, we must identify the pin number, port number, and
 bit number for each switch in the schematic shown below.
 
-![SW1 and SW2 on LaunchPad](../media/image86.png){
+![SW1 and SW2 circuit on the LP-MSPM0G3507 LaunchPad. Redrawn from the LaunchPad User's Guide, SLAU873C, p. 18 ([References](chapter-01.qmd#references)](../media/image86.png){
   #fig-interfacingwithinputdevices-7
   fig-alt="Image identifying the physical components and layout of the SW1 and SW2 on launchpad."
   width="3.6in"
