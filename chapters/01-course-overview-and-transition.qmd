@@ -96,16 +96,25 @@ recent courses and will continue to evolve as the course evolves.
 
 ### Source Acknowledgment
 
-This instructional material incorporates technical specifications,
-electrical characteristics, figures, and application information derived
-from publicly available manufacturer datasheets and technical
-documentation. All such materials remain the intellectual property of
-their respective owners. All trademarks and product names are the
-property of their respective owners. Referenced datasheets include, but
-are not limited to, publications from manufacturers such as Texas
-Instruments (TI) and Arm Limited (Arm). This material is provided solely
-for instructional use within CSC-202 and is not intended for commercial
-redistribution.
+This instructional material incorporates technical specifications, 
+electrical characteristics, device descriptions, and application information 
+derived from publicly available manufacturer datasheets, technical reference 
+manuals, and other technical documentation.
+
+Figures and illustrations that have been reproduced, adapted, simplified, or 
+redrawn using third-party documentation are individually credited in their 
+respective figure captions. Original illustrations and instructional diagrams 
+have been developed specifically for this eBook.
+
+All third-party documentation, figures, and other materials remain the 
+intellectual property of their respective owners. References to manufacturer 
+documentation are provided to help readers locate authoritative technical 
+information and further explore the topics covered.
+
+This material was developed for instructional use in CSC-202 at Monroe 
+Community College. It is not intended for commercial redistribution. This 
+educational purpose does not imply affiliation with, sponsorship by, or 
+endorsement from the manufacturers referenced in this material.
 
 ## eBook Scope and Limitations
 
@@ -128,34 +137,51 @@ This resource is provided as-is and does not follow the structure or
 polish of a traditional textbook. It is a curated collection of
 explanations, figures, and examples that may evolve over time.
 
-## References
+## References {#references}
 
-MSPM0 G-Series 80-MHz Microcontrollers Technical Reference Manual, Texas
-Instruments, <https://www.ti.com/lit/pdf/slau846>
+*The following documents and resources were consulted during the development 
+of this eBook. Links generally point to the latest available versions, which 
+may differ from the revisions originally consulted.*
 
-MSPM0G350xMixed-Signal Microcontrollers with CAN-FD Interface datasheet;
-Texas Instruments, <https://www.ti.com/lit/gpn/mspm0g3507>
+MSPM0 G-Series 80-MHz Microcontrollers Technical Reference Manual,
+SLAU846C, Texas Instruments,
+<https://www.ti.com/lit/pdf/slau846>
 
-MSPM0G3507 LaunchPad Development Kit User's Guide (LP-MSPM0G3507), Texas
-Instruments, <https://www.ti.com/lit/pdf/slau873>
+MSPM0G350x Mixed-Signal Microcontrollers With CAN-FD Interface (data sheet),
+SLASEX6B, Texas Instruments,
+<https://www.ti.com/lit/gpn/mspm0g3507>
 
-MSPM0-SDK — MSPM0 Software Development Kit (SDK) download, Texas
-instruments, <https://www.ti.com/tool/MSPM0-SDK#downloads>
+MSPM0G3507 LaunchPad Development Kit (LP-MSPM0G3507) User's Guide,
+SLAU873C (revised January 2024), Texas Instruments,
+<https://www.ti.com/lit/pdf/slau873>
 
-Cortex-M0+ Technical Reference Manual, ARM Limited,
+MSPM0 Software Development Kit (MSPM0-SDK), version 2.04.00.06,
+Texas Instruments, <https://www.ti.com/tool/MSPM0-SDK#downloads>
+
+Cortex-M0+ Technical Reference Manual, Arm DDI  r0p1, Arm Limited,
 <https://developer.arm.com/documentation/ddi0484/latest/>
 
-ARMv6-M Architecture Reference Manual, ARM Limited,
+ARMv6-M Architecture Reference Manual, Arm DDI 0419, Arm Limited,
 <https://developer.arm.com/documentation/ddi0419/latest/>
 
-ARM® Compiler armclang Reference Guide, ARM Limited,
+Arm Compiler armclang Reference Guide, Arm DUI 0774, Arm Limited,
 <https://developer.arm.com/documentation/dui0774/latest/>
 
-Educational BoosterPack MKII (BOOSTXL-EDUMKII), Quick Start Guide, Texas
-Instruments, <https://www.ti.com/lit/pdf/slau600>
+Educational BoosterPack MKII (BOOSTXL-EDUMKII) Quick Start Guide,
+SLAU600, Texas Instruments, <https://www.ti.com/lit/pdf/slau600>
 
-BOOSTXL-EDUMKII Educational BoosterPack Plug-in Module Mark II User's
-Guide, Texas Instruments, <https://www.ti.com/lit/pdf/slau599>
+BOOSTXL-EDUMKII Educational BoosterPack Plug-in Module Mark II User's Guide,
+SLAU599B, Texas Instruments, <https://www.ti.com/lit/pdf/slau599>
 
-1.8" TFT Display Breakout and Shield, Adafruit,
-<https://learn.adafruit.com/1-8-tft-display/downloads>
+## Trademarks
+
+The following trademarks and registered trademarks are referenced in this 
+material:
+
+LaunchPad™, BoosterPack™, and Code Composer Studio™ are trademarks of 
+Texas Instruments Incorporated.
+
+Arm® and Cortex® are registered trademarks of Arm Limited.
+
+All other trademarks, registered trademarks, product names, and company 
+names are the property of their respective owners.
