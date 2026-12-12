@@ -290,7 +290,7 @@ physical I/O pin passes through the input logic before reaching an
 internal peripheral.
 
 ![Simplified Functional Model of the MSPM0 IOMUX Input Path. Simplfied from 
-the MSPM0 Technical Reference Manual, SLAU846C, p. 620 ([References).](../media/image87.png){
+the MSPM0 Technical Reference Manual, SLAU846C, p. 620 ([References)](chapter-01.qmd#references).](../media/image87.png){
   #fig-interfacingwithinputdevices-5
   fig-alt="Simplified block diagram showing the input path from the
   physical MSPM0 I/O pin through the input logic and multiplexer
@@ -343,7 +343,7 @@ to illustrate how signals travel in both directions between the
 physical I/O pin and internal peripherals.
 
 ![Simplified Functional Model of the IOMUX Path. Simplfied from 
-the MSPM0 Technical Reference Manual, SLAU846C, p. 620 .](../media/image88.png){
+the MSPM0 Technical Reference Manual, SLAU846C, p. 620 ([References)](chapter-01.qmd#references).](../media/image88.png){
 #fig-interfacingwithoutputdevices-17
 fig-alt="Simplified block diagram showing the combined input and
 output paths of the MSPM0 IOMUX, including peripheral selection,

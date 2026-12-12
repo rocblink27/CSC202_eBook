@@ -378,7 +378,7 @@ output path. It focuses on how an internal peripheral signal is
 selected and passed through the output logic and driver to the physical
 I/O pin.
 
-![Simplified Functional Model of the MSPM0 IOMUX Output Path. Simplfied from the MSPM0 Technical Reference Manual, SLAU846C, p. 620 (References)](../media/image68.png){
+![Simplified Functional Model of the MSPM0 IOMUX Output Path. Simplfied from the MSPM0 Technical Reference Manual, SLAU846C, p. 620 ([References)](chapter-01.qmd#references).](../media/image68.png){
   #fig-interfacingwithoutputdevices-14
   fig-alt="Schematic showing the wiring, signals, and connections fors chematic illustration of mspm0 io pin."
   width="8.0in"
@@ -408,7 +408,7 @@ register, as shown in the IOMUX below.
   fig-alt="Simplified block diagram showing the output path from
   peripheral selection through output logic and driver circuitry
   to the MSPM0 physical I/O pin."
-  width="7.276in"
+  width="8.0in"
   fig-align="center"
 }
 
@@ -491,7 +491,7 @@ within the PINCM register to the desired value.
 |         |            | - 0h = Reserved as unconnected                           |
 +---------+------------+----------------------------------------------------------+
 
-: PINCM Bit Descriptions {#tbl-pincm-bit-descriptions tbl-colwidths="[12,18,70]" .bit-table}
+: PINCM Bit Descriptions. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 8.5, p. 626 ([References](chapter-01.qmd#references)). {#tbl-pincm-bit-descriptions tbl-colwidths="[12,18,70]" .bit-table}
 
 Each digital IO on the device features a dedicated 32-bit PINCM register
 within the IOMUX peripheral register space. This register is used to
