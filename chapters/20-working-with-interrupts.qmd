@@ -1,29 +1,29 @@
 # Working with Interrupts
-
+ 
 ## Overview
-
+ 
 An interrupt is the automatic transfer of software execution in response
 to a hardware event that is asynchronous with the current software
 execution. This hardware event, called a trigger, can occur unexpectedly
 at any time during program execution. Triggers might result from
 pressing a key, receiving a byte via a serial interface like UART, or a
 timer timeout.
-
+ 
 Before exploring interrupts further, it is helpful to understand
 polling, an alternative method for handling hardware events.
-
+ 
 ## Polling vs. Interrupts
-
+ 
 Polling involves the processor continuously checking a device's status
 regularly to determine if it requires service. For instance, a program
 might monitor whether a button has been pressed or new data has arrived
 on a communication interface.
-
+ 
 Polling is straightforward to implement and understand. The programmer
 controls when and how often the device is checked, akin to an instructor
 asking each student in class if they have questions. This control
 ensures predictable timing for checking events.
-
+ 
 However, polling has significant drawbacks, as illustrated in the
 classroom analogy. It can be inefficient, especially if events occur
 infrequently. In the classroom scenario, a lot of time could be wasted
@@ -31,13 +31,13 @@ continuously asking students if they have questions. Additionally, a
 student with a question may experience delays waiting for their turn to
 be checked, corresponding to the polling frequency—the time it takes to
 return to each student.
-
+ 
 Interrupts provide a more efficient alternative to polling. In the
 classroom analogy, rather than the instructor asking if students have
 questions, students raise their hands when they have a question—a clear
 signal of their need. The instructor then finds an appropriate moment to
 pause the lecture and address the question.
-
+ 
 Similarly, in programming, when a hardware device requires service, it
 sets its trigger flag. The current instruction is completed upon an
 interrupt, and important processor registers are pushed onto the stack.
@@ -45,9 +45,9 @@ The return address, stored in the program counter, points to the
 instruction following the one executed when the interrupt occurs. This
 is the address the program will return to after executing the Interrupt
 Service Routine (ISR).
-
+ 
 ## Interrupt Service Routine 
-
+ 
 An Interrupt Service Routine (ISR) is a special function in embedded
 systems that automatically executes in response to interrupts. Unlike
 regular functions, ISRs are invoked by hardware events, making their
@@ -58,80 +58,80 @@ and resource usage. After completing the ISR, the processor resumes the
 interrupted program, maintaining seamless operation. This mechanism is
 crucial for handling time-critical tasks and maintaining efficient,
 modular code in embedded systems.
-
+ 
 A thread is defined as software's action path as it executes. The
 execution of an ISR is called a background thread. The hardware
 interrupt request creates this thread and terminates when the ISR
 returns. A new thread is created for each interrupt request, making
 local variables and registers used in the ISR unique and separate for
 each interrupt event.
-
+ 
 In a multi-threaded system, threads cooperate to perform an overall
 task, necessitating communication and synchronization mechanisms.
 However, for this course, we will focus on single-threaded systems.
-
+ 
 ## Enabling and Masking Interrupts
-
+ 
 In the context of interrupts, masking and enabling are crucial concepts
 determining how and when the processor responds to interrupt signals.
-
+ 
 ### Enabling Interrupts
-
+ 
 Enabling interrupts means allowing the processor to respond to interrupt
 signals. When interrupts are enabled, the processor can pause its
 current tasks to handle high-priority events signaled by interrupts.
 Enabling interrupts can be likened to a speaker telling an audience they
 may ask questions at any time, allowing the audience (interrupts) to
 interject when necessary.
-
+ 
 For example, the ARM Cortex-M processor has a global interrupt enable
 bit. When this bit is set, the processor can accept interrupts. In C
 programming, interrupts can be enabled using the function
 \_\_enable_irq().
-
+ 
 ### Disabling Interrupts
-
+ 
 Disabling interrupts means temporarily preventing the processor from
 responding to interrupt signals. This can be useful when the processor
 performs a critical task that should not be interrupted. Disabling
 interrupts can be compared to a speaker telling the audience to hold
 their questions until the end, ensuring uninterrupted focus on the
 current task.
-
+ 
 In C, interrupts can be disabled on the ARM Cortex-M processor using the
 function \_\_disable_irq().
-
+ 
 ### Masking Interrupts
-
+ 
 Masking interrupts refers to selectively blocking specific interrupt
 signals from reaching the processor. Each potential interrupt source has
 its own mask bit. When an interrupt source is masked, the processor
 ignores its signals, even if global interrupts are enabled.
-
+ 
 For example, if you have multiple devices that can trigger interrupts,
 you might mask (block) the interrupts from certain devices while
 allowing others. This can be compared to a speaker saying, "Does anyone
 in section A have a question?" Only section A (unmasked) can ask
 questions here, while other sections (masked) cannot.
-
+ 
 ### Unmasking Interrupts
-
+ 
 Unmasking interrupts means allowing specific interrupt signals to reach
 the processor. When an interrupt source is unmasked, its signals can
 trigger an interrupt response from the processor, provided global
 interrupts are also enabled.
-
+ 
 For instance, if you want to listen to interrupts from a UART device but
 ignore others, you would unmask the UART interrupt. This ensures that
 only the UART device can interrupt the processor, similar to a speaker
 addressing questions specifically from section A and ignoring others.
-
+ 
 By carefully managing masking and unmasking, you can control which
 interrupt signals the processor responds to, ensuring the effective
 handling of high-priority events in an embedded system.
-
+ 
 ## Introduction to Exception Vector Table
-
+ 
 The ARM Cortex-M0+ processor's exceptions include resets, software
 interrupts, and hardware interrupts. The Cortex-M0+ supports 47
 exceptions, each associated with a 32-bit vector that points to the
@@ -140,7 +140,7 @@ vectors are stored in ROM at the beginning of memory (e.g.,
 0x0000_0000). Below is a snippet from the `startup_mspm0g3507_ticlang.c`
 file, showing the first few vectors defined in the interruptVectors
 array.
-
+ 
 ```c
 void (* const interruptVectors[])(void)  __attribute((used)) __attribute__((section (".intvecs"))) =
 {
@@ -193,18 +193,18 @@ void (* const interruptVectors[])(void)  __attribute((used)) __attribute__((sect
     0,                                     /* Reserved                  */
     RTC_IRQHandler,                        /* RTC interrupt handler     */
     DMA_IRQHandler,                        /* DMA interrupt handler     */
-
+ 
 };
 ```
-
-The vector table is 48 words long (192 bytes) and starts at ROM address
+ 
+The vector table is 48 words long (192 bytes) and starts at ROM address
 0x0000_0000. The first entry at location 0x0000_0000 defines the initial
 stack pointer, followed by the initial program counter at ROM location
 0x0000_0004, the reset vector. The reset vector points to a function
 called the reset handler, which is the first code executed after a
 reset. Following the reset vector, there are up to 46 additional
 exceptions, each with a 32-bit vector starting at location 0x0000_0008.
-
+ 
 The interrupt vector table represents a critical data structure in the
 ARM Cortex M0+ processor. Each exception or interrupt source is assigned
 a unique identifier called the interrupt vector/exception number. This
@@ -213,20 +213,20 @@ where each entry contains the Interrupt Service Routine (ISR) address
 (vector) corresponding to that source. When an interrupt or exception
 occurs, the processor quickly uses this number to locate the ISR’s
 address in the table.
-
+ 
 To find the address of the ISR in the Interrupt Vector Table (IVT),
 multiply the vector number by 4, which represents the size of each
 entry. This method enables the processor to swiftly find and execute the
 correct ISR based on the vector number.
-
+ 
 For example, the SysTick_Handler is located at index 15, so the address
 is calculated as:
-
--   15 (vector number) × 4 (bytes per entry) = 60 (decimal)
-
+ 
+-   15 (vector number) × 4 (bytes per entry) = 60 (decimal)
+ 
 -   In hexadecimal notation, 60 is 0x3C. Therefore, the memory location
     (as a 32-bit value) for the SysTick_Handler ISR is 0x0000_003C.
-
+ 
 The Arm® Cortex® M0+ Nested Vectored Interrupt Controller (NVIC)
 efficiently manages multiple interrupt requests, supporting up to 32
 external interrupts with nested priority levels for real-time
@@ -236,97 +236,97 @@ which is crucial for managing complex systems. To support more than 32
 interrupts, the MSPM0+ may utilize interrupt grouping modules, which
 allow interfacing of more than 32 module interrupts to the NVIC, as
 shown below.
-
+ 
 ![NVIC and Internet Grouping](../media/image118.png){
   #fig-nvic-and-internet-grouping
   fig-alt="Diagram showing how interrupt sources from peripheral modules are grouped and connected to the NVIC."
   width="7.276in"
   fig-align="center"
 }
-
+ 
 High-priority interrupt sources that might require the capability to
 preempt a lower-priority source are mapped directly to the NVIC and
 behave like normal NVIC interrupts. Lower-priority interrupt sources
 that do not commonly require preemption capability are mapped to an
 interrupt grouping module, the output of which is then mapped to the
 NVIC as a native NVIC interrupt source.
-
+ 
 The table below lists the first 20 entries of the Interrupt and
 Exception Table for the MSPMG0 Microcontroller and identifies the
 exceptions sourced from the NVIC. For the complete table, please refer
 to the Technical Reference Manual for the MSPM0G on the Texas
 Instruments website.
-
+ 
   ------------------------------------------------------------------------
   Exception       NVIC Number Source         Vector Table Address
   Number                                     
   --------------- ----------- -------------- -----------------------------
   \-              \-          \-             0x0000_0000
-
+ 
   1               \-          Reset          0x0000_0004
-
+ 
   2               \-          NMI            0x0000_0008
-
+ 
   3               \-          Hard fault     0x0000_000C
-
+ 
   4               \-          Reserved       0x0000_0010
-
+ 
   5               \-          Reserved       0x0000_0014
-
+ 
   6               \-          Reserved       0x0000_0018
-
+ 
   7               \-          Reserved       0x0000_001C
-
+ 
   8               \-          Reserved       0x0000_0020
-
+ 
   9               \-          Reserved       0x0000_0024
-
+ 
   10              \-          Reserved       0x0000_0028
-
+ 
   11              \-          SVCall         0x0000_002C
-
+ 
   12              \-          Reserved       0x0000_0030
-
+ 
   13              \-          Reserved       0x0000_0034
-
+ 
   14              \-          PendSV         0x0000_0038
-
+ 
   15              \-          SysTick        0x0000_003C
-
+ 
   16              0           INT_GROUP0     0x0000_0040
-
+ 
   17              1           INT_GROUP1     0x0000_0044
-
+ 
   18              2           TIMG8          0x0000_0048
-
+ 
   19              3           UART3          0x0000_004C
-
+ 
   20              4           ADC0           0x0000_0050
   ------------------------------------------------------------------------
-
+ 
 : Relationship Between Control Signals {#tbl-relationship-between-control-signals}
-
+ 
 MSPM0 devices share a common interrupt and exception mapping, ensuring
 consistency across different devices. Although not all devices may
 implement every interrupt source, any common module between two devices
 will have the same NVIC (Nested Vectored Interrupt Controller) mapping.
-For this reason, it’s important to always refer to the device-specific
+For this reason, it’s important to always refer to the device-specific
 datasheet for a complete list of supported interrupts.
-
+ 
 ## Interrupt Service Routine (ISR)
-
+ 
 An Interrupt Service Routine (ISR) is a special function in embedded
 systems that automatically executes in response to interrupts. Unlike
 regular functions, ISRs are invoked by hardware events, making their
 execution timing unpredictable. Consequently, ISRs cannot return values.
-
+ 
 ISRs must be designed to be quick and efficient to ensure minimal delay
 in processing critical tasks, thereby improving system responsiveness
 and resource usage. After completing the ISR, the processor resumes the
 interrupted program, maintaining seamless operation. This mechanism is
 crucial for handling time-critical tasks and maintaining efficient,
 modular code in embedded systems without continuous polling.
-
+ 
 From a programming perspective, ISRs can be written as regular assembly
 subroutines or C functions without input or output parameters. Unlike
 regular subroutines or C functions, which are explicitly called by the
@@ -336,31 +336,31 @@ execution can occur anytime, without warning, and from any point in the
 program. As a result, programmers must carefully design ISRs to ensure
 that they do not interfere with the main program flow or cause
 unexpected behavior.
-
+ 
 You can choose any valid function name when naming your ISR, provided
 you edit the `startup_mspm0g3507_ticlang.c` file accordingly. This
 involves replacing the default interrupt handler name, such as
 GROUP1_IRQHandler, with your custom ISR name, like my_PortA_ISR, in the
 interruptVectors array.
-
+ 
 However, to maintain consistency and avoid confusion in this course, we
 strongly encourage you to use the predefined names for ISRs instead of
 creating your own. This approach simplifies the process and helps ensure
 all students are on the same page when implementing ISRs.
-
+ 
 A typical ISR function is shown below:
-
+ 
 ```{.c #lst-typical-isr-structure lst-cap="Code Example for Typical ISR Structure"}
 void Sample_IRQHandler(void)
 {
   // Step 1: Confirm which flag(s) are set to determine the reason for the ISR
-
+ 
   // Step 2: Perform the required work for flag(s)
-
+ 
   // Step 3: Clear the flag(s)
 }
 ```
-
+ 
 A key aspect of ISRs is the necessity to acknowledge interrupts
 properly. Most ISRs (except for SysTick) must clear the interrupt flag
 that triggered them before they exit. This is crucial for preventing the
@@ -375,7 +375,7 @@ essential to note that, unlike typical bit manipulation where writing a
 This can often confuse programmers unfamiliar with handling flags, so
 it's important to remember this distinction to ensure proper interrupt
 handling.
-
+ 
 While writing ISRs, it is important to adhere to certain best practices.
 ISRs should be kept as short and efficient as possible to minimize the
 processor's time within the ISR. This is crucial because long ISRs can
@@ -386,31 +386,31 @@ your code that may access these variables simultaneously. It is also
 advisable to avoid blocking calls, such as waiting for a condition to be
 met, inside an ISR, as these can lead to system instability or missed
 interrupts.
-
+ 
 ## Understanding the Interrupt Context Switch
-
+ 
 Several conditions must be met for an interrupt to occur in the ARM
 Cortex-M0+ core. These conditions ensure that the interrupt is
 appropriately configured and enabled and that the system is prepared to
 handle it. The following are the five key requirements:
-
+ 
 1\) Local modules must be configured and enabled:
-
+ 
 -   The module device, such as a timer, UART, or GPIO, must be
     configured to generate an interrupt. This involves setting up the
     module control registers to enable interrupt functionality.
-
+ 
 -   Additionally, the specific interrupt for the module must be
     unmasked, meaning the interrupt enable bit for that module is set.
-
+ 
 2\) Nested Vectored Interrupt Controller (NVIC) must be enabled:
-
+ 
 -   The NVIC, which manages all the interrupts in the ARM Cortex-M0+
     core, must be enabled. The NVIC allows the processor to prioritize
     and handle multiple interrupts efficiently.
-
+ 
 3\) The Global interrupt for the processor must be enabled:
-
+ 
 -   The interrupt mask bit (PM) is bit 0 of the PRIMASK register,
     referred to as CTRL_PRI in the register view in CCS Theia. At reset,
     this bit is set to 1, meaning hardware interrupts are masked
@@ -418,7 +418,7 @@ handle it. The following are the five key requirements:
     global disable is done to ensure that no interrupts occur until the
     processor is properly configured. This bit can be cleared once the
     processor configuration is complete to allow interrupts.
-
+ 
 -   Writing to the PRIMASK register requires privileged access, and the
     CPS (Change Processor State) instruction can be used to change the
     PM bit value in the PRIMASK register. Therefore, you must ensure
@@ -426,66 +426,66 @@ handle it. The following are the five key requirements:
     instruction. You can embed the assembly instructions in your C code
     to enable interrupts, and a code snippet demonstrating this is shown
     below.
-
+ 
 ```{.c }
 // Interrupt Enabled (sets PRIMASK.PM to 0)
 asm("CPSIE I");
 ```
-
+ 
 -   Similarly, interrupts can be disabled using the CPSID I instruction,
     as shown below.
-
+ 
 ```{.c }
 // Interrupt Disable (sets PRIMASK.PM to 1)
 asm("CPSID I");
 ```
-
+ 
 4\) Interrupt priority must be set and higher than the current level of
 execution:
-
+ 
 -   Each interrupt has an associated priority level. For the interrupt
     to be handled, its priority must be higher (i.e., numerically lower)
     than the current priority level of the processor.
-
+ 
 -   The NVIC configures different interrupts' priority levels, ensuring
     that higher-priority interrupts are processed first.
-
+ 
 5\) The Module must have an event:
-
+ 
 -   The module device must detect an event that triggers the interrupt.
     For example, a timer reaching its count limit, a UART receiving a
     byte, or a GPIO pin changing state.
-
+ 
 -   This event sets the interrupt pending flag in the module, signaling
     to the processor and the NVIC that the interrupt needs to be
     serviced.
-
+ 
 All these conditions must be true for an interrupt to occur. When an
 interrupt occurs, the processor must pause its current task, save its
 state, and jump to the ISR. This process is known as a context switch
 and is similar to calling a function. However, as we stated earlier, an
 interrupt is a function call, but it is called in response to an event.
-
+ 
 When an interrupt request (IRQ) occurs, the processor must pause its
 current task by completing the current instruction. It then pushes the
 current state onto the stack, which consists of the Status registers,
 Program Counter (PC), Link Register (LR), and General-purpose registers,
 as illustrated in the figure below.
-
+ 
 ![Context Saved on Stack](../media/image122.png){
   #fig-context-saved-on-stack
   fig-alt="Diagram of the status registers, program counter, link register and general-purpose registers that are pushed onto the stack when an interrupt occurs."
   width="7.276in"
   fig-align="center"
 }
-
+ 
 Once the context is saved to the stack, the PC is updated based on the
 interrupt vector address. Then, the IPSR is updated with the interrupt
 number. Finally, the LR is set to a specific value, indicating that an
 interrupt service routine (ISR) is executing. In our case, the LR is
 updated to 0xFFFFFFF9, indicating that a return to Thread mode (normal
 execution) using the Main Stack Pointer (MSP) is required.
-
+ 
 The ISR handles the interrupt event. Making ISRs short and efficient is
 essential to minimize latency and ensure the system's responsiveness. At
 the end of the ISR, the interrupt flag in the module's status register
@@ -495,280 +495,280 @@ processor to restore the saved context. The Cortex-M0+ core pops the
 saved registers from the stack, restoring the previous state. At this
 point, the processor resumes executing the instructions following the
 interrupted instruction.
-
+ 
 ## Overview Threads 
-
+ 
 This course uses the MSPM0G3507 microcontroller without a traditional
 operating system (OS) for thread management. This type of programming is
 often called bare-metal programming because there is no OS layer between
 our applications and the hardware.
-
+ 
 Even though we are not using an OS, introducing the concept of threads
 can help us understand how interrupts function at a fundamental level.
-
+ 
 **What is a Thread?**
-
+ 
 A thread is a path of execution within a program. In an operating
 system, threads enable concurrent task execution—for example, reading
 sensor data while simultaneously updating a display. Each thread runs
 independently but may need to coordinate with other threads to complete
 tasks efficiently.
-
+ 
 **Foreground and Background Execution**
-
+ 
 Embedded systems often rely on a foreground-background model to manage
 tasks. The foreground task is the main program that runs continuously,
 handling routine operations. An interrupt often trigger background
 tasks, such as handling external events.
-
+ 
 When an interrupt occurs, it preempts the foreground task to handle a
 specific event—much like a thread can interrupt the execution of another
 thread in a multi-threaded system. After completing the interrupt task,
-the control seamlessly returns to the main program.
-
+the control seamlessly returns to the main program.
+ 
 This structure is particularly useful in embedded systems, where
 real-time responsiveness is critical. For example, a background task
 triggered by a button press interrupt can quickly stop a motor without
 waiting for the main program to reach that point in its execution.
-
+ 
 **Single-Threaded Systems**
-
+ 
 There is only one thread in single-threaded systems, meaning the program
 follows a single, linear execution path. All tasks are performed one
 after the other in sequence, making the program’s behavior predictable
 and easy to manage.
-
+ 
 In this course, we operate the MSPM0G3507 microcontroller as a
 single-threaded system without an operating system. This means the main
 program runs straightforwardly, with each instruction executed one at a
 time. Interrupts are used to handle asynchronous events, such as button
 presses or sensor inputs.
-
+ 
 While this approach simplifies control flow, it limits the system's
 ability to manage multiple tasks simultaneously. For example, without
 interrupts, the microcontroller would need to repeatedly check sensors
 (polling) to detect changes, which can waste processing time. Interrupts
 allow the system to respond to events only when necessary,
-improving efficiency and responsiveness.
-
+improving efficiency and responsiveness.
+ 
 **Multi-Threaded Systems**
-
+ 
 In multi-threaded systems, multiple threads run concurrently, allowing
 different parts of the program parts to execute simultaneously. Each
 thread operates independently but often needs to communicate or
 synchronize with other threads to ensure tasks are completed correctly.
-
+ 
 This thread management improves efficiency and responsiveness,
 especially in complex systems that handle simultaneous operations, such
 as processing sensor input, updating a display, and logging data.
-
+ 
 This section is included for completeness, as we operate the MSPM0G3507
 in a single-threaded manner in our course. However, understanding
 multi-threading is important for recognizing the potential benefits and
 complexities that arise in more advanced systems.
-
+ 
 **Interrupts as Thread-Like Events**
-
+ 
 In embedded systems like the MSPM0G3507, interrupts act similarly to
 independent threads by creating new execution paths when triggered by
 hardware events. Each time an interrupt occurs, the processor suspends
 the main program, saves its current state, and jumps to the Interrupt
 Service Routine (ISR), which behaves like a lightweight thread. The ISR
 executes with its own set of local variables and registers.
-
+ 
 Once the ISR is complete, the processor restores the saved state and
 resumes the interrupted program as if nothing happened. This behavior
 mimics context switching in multi-threaded systems, where the processor
 switches between different execution paths to handle tasks efficiently.
-
+ 
 **Threads and Resource Management**
-
+ 
 Using threads and interrupts to divide tasks into smaller, independent
 units can significantly enhance a system's efficiency and
 responsiveness. It’s important to distinguish between the two: true
 threads are managed by software, typically within an operating system,
 while interrupts are managed by hardware, allowing immediate response to
 external events.
-
+ 
 While interrupts provide rapid reaction capabilities, they introduce
 complexity that requires careful management. In embedded systems,
 managing interrupt priorities is crucial to prevent conflicts. As thread
 priorities are essential in multi-threaded programming, interrupt
 priorities determine which tasks get addressed first.
-
+ 
 ## Interrupt on GPIO
-
+ 
 Using GPIO inputs like push buttons and switches for interrupts can
 significantly improve the efficiency of your microcontroller programs.
 Instead of continuously polling the status of these inputs, which
 consumes processor time and power, interrupts allow the processor to
 react immediately to input changes. This section explains how to
 configure GPIO inputs for interrupts on the MSPM0G3507 microcontroller.
-
+ 
 The GPIOA and GPIO modules support interrupts on all pins. The
 configuration and control of these interrupts are managed through
 several registers. The figure below provides an overview of these
 registers:
-
+ 
 ![GPIO Module Interrupt Registers](../media/image123.png){
   #fig-gpio-module-interrupt-registers
   fig-alt="Diagram of the GPIO module interrupt registers and how they work together to raise a CPU interrupt."
   width="7.276in"
   fig-align="center"
 }
-
+ 
 The following registers are used to control and manage GPIO interrupts:
-
+ 
 **IMASK Register (Interrupt Mask Register)**
-
+ 
 This register contains a bit for each pin. Setting a bit un-mask the
 corresponding interrupt, allowing it to generate an interrupt request.
-
+ 
 **RIS Register (Raw Interrupt Status Register)**
-
+ 
 This register shows the raw, unmasked interrupt status for each pin. It
 reflects pending interrupts regardless of masking and is useful for
 implementing a polling scheme.
-
+ 
 **MIS Register (Masked Interrupt Status Register)**
-
+ 
 This register shows the status of interrupts that are both triggered and
 unmasked. It is the logical AND of the IMASK and RIS registers.
-
+ 
 **ISET Register (Interrupt Set Register)**
-
+ 
 This register allows software to set interrupts manually, which is
 useful for diagnostics. Writing a 1 to a bit in ISET simulates an event
 on the corresponding pin.
-
+ 
 **ICLR Register (Interrupt Clear Register)**
-
+ 
 This register allows the software to clear specific interrupt flags in
 the RIS register. Writing a 1 to a bit in ICLR clears the corresponding
 bit in the RIS register, acknowledging the interrupt.
-
+ 
 **POLARITY31_16 and POLARITY15_0 Registers**
-
+ 
 These registers define the type of edge detection for each pin. Options
 include no edge, rising edge, falling edge, or both edges. Each pin
 requires 2 bits to define the edge detection.
-
+ 
 **IIDX Register (Interrupt Index Register)**
-
+ 
 Each pin is assigned a priority. When multiple interrupts are pending,
 this register can be read to return the highest priority interrupt.
 Reading this register automatically clears the corresponding interrupt
 flags in the RIS and MIS registers. A value of 0x00 indicates no pending
 interrupts.
-
+ 
 To set up a GPIO pin for an interrupt:
-
+ 
 **1) Configure the Polarity:**
-
+ 
 Use the POLARITY31_16 and POLARITY15_0 registers to set the desired edge
 detection for each pin. This determines whether the interrupt is
 triggered by a rising edge, falling edge, both edges, or no edge.
-
+ 
 **2) Enable the Interrupt:**
-
+ 
 Set the corresponding bit in the IMASK register to unmask the interrupt
 for the desired pin. This allows the interrupt to be generated when the
 specified edge is detected.
-
+ 
 **3) Enable the NVIC:**
-
+ 
 The final step is to activate the interrupt source by setting its
 priority and enabling it in the Nested Vectored Interrupt Controller
 (NVIC) using the NVIC_EnableIRQ(xxx) function, where xxx is either
 GPIOA_INT_IRQn or GPIOB_INT_IRQn, depending on the GPIO module you are
 working with.
-
+ 
 **4) Writing the ISR:**
-
+ 
 The interrupts for GPIOA and GPIOB are routed through the grouping
 INT_GROUP1. Therefore, before processing the GPIO interrupt, you must
 read the grouping CPU Sub System (CPUSS) status to ensure the GPIO has a
 pending interrupt.
-
+ 
 ## GPIO Sample Application (C code)
-
+ 
 In this program example, we will configure the LP_MSPM0G3507 LaunchPad
 to generate an interrupt when either SW1 or SW2 is pressed. The program
 will display a message on the terminal indicating which button was
 pressed.
-
+ 
 Before we can start, we must identify the pin, port, and bit numbers for
 each switch in the schematic below.
-
+ 
 ![SW1 and SW2 on LaunchPad](../media/image86.png){
   #fig-sw1-and-sw2-on-launchpad
   fig-alt="Schematic showing how switches SW1 and SW2 on the LaunchPad connect to microcontroller pins."
   width="2.167in"
   fig-align="center"
 }
-
+ 
 The details from the schematic are summarized in the table below.
-
+ 
   --------------------------------------------------------------------------
   Switch     PIN        PORT       BIT        SDK IOMUX       Edge Polarity
   ---------- ---------- ---------- ---------- --------------- --------------
   S1         PA18       GPIOA      18         IOMUX_PINCM40   Rising Edge
-
+ 
   S2         PB21       GPIOB      21         IOMUX_PINCM49   Falling Edge
   --------------------------------------------------------------------------
-
+ 
 : Summary of LaunchPad Switches Details {#tbl-summary-of-launchpad-switches-details}
-
+ 
 The schematic shows that SW1 is pulled high, so when the button is
 pressed, PA18 goes high. We choose the rising edge for the interrupt
 because we want it to trigger when the button is pressed, not when it is
 released. Similarly, SW2 is pulled down to ground, so we select the
 falling edge for the interrupt.
-
+ 
 The first step is configuring the IOMUX for SW1 and SW2 as GPIO inputs.
 Then, we configure the interrupts for each GPIO pin using the
 information obtained from the schematic. The code snippet below shows
 the configuration for SW1:
-
+ 
 ```{.c #lst-configure-sw1-for-interrupt lst-cap="Code Example to Configure SW1 for Interrupt"}
 // Set SW1 to rising edge (after inversion)
 GPIOA->POLARITY31_16 = GPIO_POLARITY31_16_DIO18_RISE;
-
+ 
 // Ensure bit is cleared
 GPIOA->CPU_INT.ICLR = GPIO_CPU_INT_ICLR_DIO18_CLR;
-
+ 
 // Unmask SW1 to allow interrupt
 GPIOA->CPU_INT.IMASK = GPIO_CPU_INT_IMASK_DIO18_SET;
-
+ 
 NVIC_SetPriority(GPIOA_INT_IRQn, 2);
 NVIC_EnableIRQ(GPIOA_INT_IRQn);
 ```
-
+ 
 The code above uses the symbol constants created in the `hw_gpio.h`
 file. The code for configuring SW2 follows the same process, except SW2
 is on GPIOB using DIO21.
-
+ 
 GPIOA and GPIOB are grouped with other sources under interrupt Group1,
 so the ISR must be named GROUP1_IRQHandler(). Since this group services
 multiple modules, we need to check the CPU Subsystem to determine which
 of the Group1 sources is requesting service.
-
+ 
 The structure overlays and symbol constants for the CPU Subsystem are
 found in the `hw_cpuss.h` file. The CPU Subsystem grouping follows a
 consistent interrupt register strategy (e.g., ICLR, ISET, RIS, MIS, and
 IIDX), which also applies to GPIO, making the process easier to
 understand. The code for the ISR is shown below.
-
+ 
 ```{.c #lst-configure-sw1-for-interrupt-ch20 lst-cap="Code Example to Configure SW1 for Interrupt"}
 void GROUP1_IRQHandler(void)
 {
   uint32_t group_iidx_status;
   uint32_t gpio_mis;
-
+ 
   do
   {
     group_iidx_status = CPUSS->INT_GROUP[1].IIDX;
-
+ 
     switch (group_iidx_status)
     {
       // Interrupt from GPIOA
@@ -780,9 +780,9 @@ void GROUP1_IRQHandler(void)
           // Manually clear bit to acknowledge interrupt
           GPIOA->CPU_INT.ICLR = GPIO_CPU_INT_ICLR_DIO18_CLR;
         } /* if */
-
+ 
         break;
-
+ 
       // Interrupt from GPIOB
       case (CPUSS_INT_GROUP_IIDX_STAT_INT1):
         gpio_mis = GPIOB->CPU_INT.MIS;
@@ -792,29 +792,29 @@ void GROUP1_IRQHandler(void)
           // Manually clear bit to acknowledge interrupt
           GPIOB->CPU_INT.ICLR = GPIO_CPU_INT_ICLR_DIO21_CLR;
         } /* if */
-
+ 
         break;
-
+ 
       // unexpected interrupt
       default:
         break;
-
+ 
     } /* switch */
-
+ 
   } while (group_iidx_status != 0);
-
+ 
 } /* GROUP1_IRQHandler */
 ```
-
+ 
 Reading the IIDX register returns the interrupt source with the highest
 priority and clears the corresponding bits in the RIS and MIS registers.
 Therefore, we want to create a loop to read the IIDX register,
 processing each interrupt source in order of priority.
-
+ 
 We use a C switch statement to test the value returned from the IIDX
 register. In this example, we handle interrupts only from GPIOA and
 GPIOB, which are assigned interrupt priorities 0 and 1, respectively.
-
+ 
 When the interrupt corresponds to GPIOA (i.e.,
 CPUSS_INT_GROUP_IIDX_STAT_INT0), we must check the GPIOA module to
 determine the cause of the interrupt. Since only one interrupt is
@@ -824,23 +824,23 @@ and use bitwise operations to check if the bit corresponding to SW1 is
 set. If the bit is set, we set a global flag (g_sw1_pressed) to true.
 Before exiting, we must also set the corresponding bit in the ICLR
 register to clear the interrupt.
-
+ 
 If multiple pins on GPIOA were configured for interrupts, we would need
 to check each bit individually. Alternatively, reading the IIDX register
 would return the interrupts in priority order and automatically handle
 the clearing process.
-
+ 
 When we get a hit on GPIOB (CPUSS_INT_GROUP_IIDX_STAT_INT1), we must go
 to the GPIOB module to determine what is happening at the module level.
 We would stay in this loop until all group 1 sources were processed.
-
+ 
 Notice that the ISR only identified the source of the interrupts without
 performing any additional processing other than setting a global flag.
 This approach was taken to keep the ISR short and efficient. After the
 ISR is completed, the main task continues to run and can check the
 status of these flags. In this case, a simple loop polls the flags, as
 shown in the code snippet below.
-
+ 
 ```{.c #lst-primary-task-for-monitoring-flags lst-cap="Code Example for Primary Task for Monitoring Flags"}
 while (1)
 {
@@ -849,7 +849,7 @@ while (1)
     printf("SW1 detected\n");
     g_SW1_pressed = false;
   } /* if */
-
+ 
   if (g_SW2_pressed)
   {
     printf("SW2 detected\n");
@@ -857,7 +857,7 @@ while (1)
   } /* if */
 } /* while */
 ```
-
+ 
 When a flag is detected as true, a print statement indicates that the
 corresponding switch has been processed. It’s important to reset the
 flag to false after the ISR has serviced it. If the flag is not cleared,
@@ -866,61 +866,60 @@ continue displaying the message. These flags serve as a simple handshake
 mechanism, ensuring proper communication and coordination between the
 Interrupt Service Routine (ISR) and the task that monitors and processes
 these flags.
-
+ 
 ## SysTick
-
+ 
 The ARM Cortex-M0+ core includes a built-in system timer called the
 SysTick timer. Due to its tight integration with the core, the SysTick
 timer is ideal for real-time interrupts in embedded systems, providing
 minimal latency and efficient context switching. Its simplicity and ease
 of use make it suitable for setting up periodic tasks such as updating
 displays, polling sensors, and generating system ticks.
-
+ 
 SysTick is a simple counter that creates time delays and generates
 periodic interrupts. The table below shows the register definitions for
 SysTick.
-
-+---------+-------+---------+-----------------------------------------+
-| Address | Reg   | SDK     | Description                             |
-|         | ister | CMSIS   |                                         |
-+=========+=======+=========+=========================================+
-| 0xE0    | SYS   | SysTick | Control and status register, used to    |
-| 00_E010 | T_CSR | -\>CTRL | enable/disable SysTick and its related  |
-|         |       |         |                                         |
-|         |       |         | exception, and to check the COUNTFLAG   |
-|         |       |         | status                                  |
-+---------+-------+---------+-----------------------------------------+
-| 0xE0    | SYS   | SysTick | Reload register used to program the     |
-| 00_E014 | T_RVR | -\>LOAD | counter reload value to set the SysTick |
-|         |       |         | interval in MCLK cycles                 |
-+---------+-------+---------+-----------------------------------------+
-| 0xE0    | SYS   | SysTic  | Returns the current value of the        |
-| 00_E018 | T_CVR | k-\>VAL | SysTick counter; a write clears the     |
-|         |       |         | counter to zero and clears COUNTFLAG in |
-|         |       |         | SYST_CSR                                |
-+---------+-------+---------+-----------------------------------------+
-| 0xE0    | SYST_ | S       | Not implemented                         |
-| 00.E01C | CALIB | ysTick- |                                         |
-|         |       | \>CALIB |                                         |
-+---------+-------+---------+-----------------------------------------+
-
+ 
++---------+----------+----------+-----------------------------------------+
+| Address | Register | SDK      | Description                             |
+|         |          | CMSIS    |                                         |
++=========+==========+==========+=========================================+
+| 0xE000_ | SYST_CSR |SysTick-\>| Control and status register, used to    |
+| E010    |          | CTRL     | enable/disable SysTick and its related  |
+|         |          |          | exception, and to check the COUNTFLAG   |
+|         |          |          | status                                  |
++---------+----------+----------+-----------------------------------------+
+| 0xE000_ | SYST_RVR |SysTick-\>| Reload register used to program the     |
+| E014    |          | LOAD     | counter reload value to set the SysTick |
+|         |          |          | interval in MCLK cycles                 |
++---------+----------+----------+-----------------------------------------+
+| 0xE000_ | SYST_CVR |SysTick-\>| Returns the current value of the        |
+| E018    |          | VAL      | SysTick counter; a write clears the     |
+|         |          |          | counter to zero and clears COUNTFLAG in |
+|         |          |          | SYST_CSR                                |
++---------+----------+----------+-----------------------------------------+
+| 0xE000_ |SYST_CALIB|SysTick-\>| Not implemented                         |
+| E01C    |          | CALIB    |                                         |
+|         |          |          |                                         |
++---------+----------+----------+-----------------------------------------+
+ 
 : SysTick Registers {#tbl-systick-registers}
-
+ 
 The SysTick timer features a 24-bit down counter that counts down at the
 MCLK frequency. Therefore, if MCLK is configured for 40MHz then the
 SysTick counts down every 1 / 40MHz or 25 nanoseconds.
-
+ 
 Initializing the SysTick timer involves four steps:
-
+ 
 -   Clear the ENABLE bit to turn off SysTick during initialization.
-
+ 
 -   Set the LOAD register with the desired delay regarms of count value.
-
+ 
 -   Write any value to the VAL register to clear the counter.
-
+ 
 -   Configure the control register (CTRL) by setting CLK_SRC to 1 to
     select the bus clock.
-
+ 
 The COUNT flag can be configured to trigger an interrupt by setting
 INTEN to enable interrupts. We also need to set the ENABLE bit so the
 counter will run. When the VAL value counts down from 1 to 0, the COUNT
@@ -929,107 +928,99 @@ the next clock, the VAL is loaded with the LOAD value. This way, the
 SysTick counter (VAL) continuously decreases. If the LOAD value is n,
 then the SysTick counter operates at modulo n+1, meaning it rolls over
 every n+1 counts.
-
+ 
 Configuring the SysTick module is now simply setting the appropriate bit
 within the SysTick register shown below.
-
-+-----+-------------+-------------------------------------------------+
-| BIT | FIELD       | DESCRIPTION                                     |
-+=====+=============+=================================================+
-| 31  | RESERVED    | Not used                                        |
-| -17 |             |                                                 |
-+-----+-------------+-------------------------------------------------+
-| 16  | COUNTFLAG   | Countdown Flag                                  |
-|     |             |                                                 |
-|     |             | 0h = Timer has not reached 0 since last read    |
-|     |             |                                                 |
-|     |             | 1h = Timer has reached 0 since the last read    |
-+-----+-------------+-------------------------------------------------+
-| 1   | RESERVED    | Not used                                        |
-| 5:3 |             |                                                 |
-+-----+-------------+-------------------------------------------------+
-| 2   | CLKSOURCE   | Select the SysTick timer clock source           |
-|     |             |                                                 |
-|     |             | 0h = SysTick uses an external reference clock   |
-|     |             |                                                 |
-|     |             | 1h = SysTick uses the internal processor clock  |
-+-----+-------------+-------------------------------------------------+
-| 1   | TICKINT     | Enables SysTick exception request               |
-|     |             |                                                 |
-|     |             | 0h = SysTick does not assert exception request. |
-|     |             |                                                 |
-|     |             | 1h = open- SysTick does not assert an exception |
-|     |             | request when the count reaches 0                |
-+-----+-------------+-------------------------------------------------+
-| 0   | ENABLE      | Enable countdown counter                        |
-|     |             |                                                 |
-|     |             | 0h = Counter disabled                           |
-|     |             |                                                 |
-|     |             | 1h = Counter Enabled                            |
-+-----+-------------+-------------------------------------------------+
-
-: SysTick-\>CTRL Register Bit Descriptions {#tbl-systick-ctrl-register-bit-descriptions}
-
-  -------------------------------------------------------------------------
-  BIT     FIELD          DESCRIPTION
-  ------- -------------- --------------------------------------------------
-  31-24   RESERVED       Not used
-
-  23-0    RELOAD         The value to load into the SYST_VAL when the
-                         counter is enabled and when it reaches 0
-  -------------------------------------------------------------------------
-
-: SysTick-\>LOAD Register Bit Descriptions {#tbl-systick-load-register-bit-descriptions}
-
-+-----+-------------+-------------------------------------------------+
-| BIT | FIELD       | DESCRIPTION                                     |
-+=====+=============+=================================================+
-| 31  | RESERVED    | Not used                                        |
-| -24 |             |                                                 |
-+-----+-------------+-------------------------------------------------+
-| 2   | CURRENT     | Reads return the current value of the SysTick   |
-| 3-0 |             | counter.                                        |
-|     |             |                                                 |
-|     |             | A write of any value resets the counter to 0    |
-|     |             | and clears the CTRL.COUNTFLAG bit to 0.         |
-+-----+-------------+-------------------------------------------------+
-
-: SysTick-\>VAL Register Bit Descriptions {#tbl-systick-val-register-bit-descriptions}
-
+ 
++:-------:+:----------:+:---------------------------------------------------------+
+| BIT     | FIELD      | DESCRIPTION                                              |
++:=======:+:==========:+:=========================================================+
+| 31–17   | RESERVED   | Not used                                                 |
++---------+------------+----------------------------------------------------------+
+| 16      | COUNTFLAG  | Countdown Flag                                           |
+|         |            |                                                          |
+|         |            | - 0h = Timer has not reached 0 since last read           |
+|         |            | - 1h = Timer has reached 0 since the last read           |
++---------+------------+----------------------------------------------------------+
+| 15–3    | RESERVED   | Not used                                                 |
++---------+------------+----------------------------------------------------------+
+| 2       | CLKSOURCE  | Select the SysTick timer clock source                    |
+|         |            |                                                          |
+|         |            | - 0h = SysTick uses an external reference clock          |
+|         |            | - 1h = SysTick uses the internal processor clock         |
++---------+------------+----------------------------------------------------------+
+| 1       | TICKINT    | Enables SysTick exception request                        |
+|         |            |                                                          |
+|         |            | - 0h = SysTick does not assert exception request.        |
+|         |            | - 1h = SysTick asserts an exception request when the     |
+|         |            |   count reaches 0                       |
++---------+------------+----------------------------------------------------------+
+| 0       | ENABLE     | Enable countdown counter                                 |
+|         |            |                                                          |
+|         |            | - 0h = Counter disabled                                  |
+|         |            | - 1h = Counter Enabled                                   |
++---------+------------+----------------------------------------------------------+
+ 
+: SysTick-\>CTRL Register Bit Descriptions {#tbl-systick-ctrl-register-bit-descriptions tbl-colwidths="[12,18,70]" .bit-table}
+ 
++:-------:+:----------:+:---------------------------------------------------------+
+| BIT     | FIELD      | DESCRIPTION                                              |
++:=======:+:==========:+:=========================================================+
+| 31–24   | RESERVED   | Not used                                                 |
++---------+------------+----------------------------------------------------------+
+| 23–0    | RELOAD     | The value to load into the SYST_VAL when the counter is  |
+|         |            | enabled and when it reaches 0                            |
++---------+------------+----------------------------------------------------------+
+ 
+: SysTick-\>LOAD Register Bit Descriptions {#tbl-systick-load-register-bit-descriptions tbl-colwidths="[12,18,70]" .bit-table}
+ 
++:-------:+:----------:+:---------------------------------------------------------+
+| BIT     | FIELD      | DESCRIPTION                                              |
++:=======:+:==========:+:=========================================================+
+| 31–24   | RESERVED   | Not used                                                 |
++---------+------------+----------------------------------------------------------+
+| 23–0    | CURRENT    | Reads return the current value of the SysTick counter.   |
+|         |            |                                                          |
+|         |            | A write of any value resets the counter to 0 and clears  |
+|         |            | the CTRL.COUNTFLAG bit to 0.                             |
++---------+------------+----------------------------------------------------------+
+ 
+: SysTick-\>VAL Register Bit Descriptions {#tbl-systick-val-register-bit-descriptions tbl-colwidths="[12,18,70]" .bit-table}
+ 
 ## Sample Application (C code)
-
+ 
 In the program example below, we use the SysTick timer to create
 real-time interrupts in a C program to blink LED1 on the LP_MSPM0G3507
 launchpad.
-
+ 
 ```{.c #lst-flash-9-on-dig1-using-the-systick-module lst-cap="Code Example to Flash ‘9’ on DIG1 Using the SysTick Module"}
 //-----------------------------------------------------------------------------
 // MSP launchpad board support macros and definitions
 //-----------------------------------------------------------------------------
 #include "LaunchPad.h"
 #include "clock.h"
-
+ 
 //-----------------------------------------------------------------------------
 // Function prototypes
 //-----------------------------------------------------------------------------
 void sys_tick_init(uint32_t period);
 void half_sec_delay(void);
-
+ 
 //-----------------------------------------------------------------------------
 // Global variables
 //-----------------------------------------------------------------------------
 volatile uint32_t g_current_tick_count = 0;
-
+ 
 int main(void)
 {
   // Configure the MSPM0G3507 and launchpad board
   clock_init_40mhz();
   launchpad_gpio_init();
   seg7_init();
-
+ 
   // Configure SysTick for 10.24 ms timeout
   sys_tick_init(409600);
-
+ 
   // Main loop: flash '9' on DIG1 every 0.5 seconds
   while (1)
   {
@@ -1038,94 +1029,94 @@ int main(void)
     seg7_off();
     half_sec_delay();
   } /* while */
-
+ 
   return 0;
 } /* main */
-
+ 
 void half_sec_delay(void)
 {
   uint32_t start_ticks = g_current_tick_count;
-
+ 
   // loop here doing nothing for 0.5 seconds
   // assumes 1 SysTick = 10.24 millisecond
   while (g_current_tick_count - start_ticks < 49)
     ;
-
+ 
 } /* half_sec_delay */
-
+ 
 // SysTick Interrupt Service Routine
 void SysTick_Handler(void)
 {
   g_current_tick_count++;
 } /* SysTick_Handler */
 ```
-
+ 
 **SysTick Initialization**
-
+ 
 The sys_tick_init function configures the SysTick timer. The SysTick
 timer is a module timer in the ARM Cortex-M0+ microcontroller that can
 generate periodic interrupts. This function takes a single parameter,
 period, which specifies the number of clock cycles between interrupts.
-
+ 
 The code for the sys_tick_init function is in the clock CSC202 support
 file. First, the line code ensures the SysTick timer is disabled by
 setting the CTRL register to 0. This stops the timer and prevents it
 from interfering with the configuration process.
-
+ 
 Next, the function sets the priority of the SysTick interrupt by
 modifying the SHP register of the System Control Block (SCB). The
 priority bits are cleared, and a new priority level is set. This ensures
 that the SysTick interrupt has the correct priority when triggered.
-
+ 
 The LOAD register is then set to period - 1. This value determines the
 number of clock cycles between each interrupt. For example, if the MCLK
 is running at 40 MHz and we want a 10.24 millisecond delay, we calculate
 the period as shown below.
-
+ 
 $$SysTick\_ Count\_ Value = (MCLK\_ Frequency*Desired\_ Delay)$$
-
+ 
 $$SysTick\_ Count\_ Value = (40\ MHz\ *\ 10.24\ ms)$$
-
+ 
 $$SysTick\_ Count\_ Value = \ 409,600\ $$
-
+ 
 This means we load (409,600 - 1) into the LOAD register. The -1 is
 because the counter must reach 0 before the Countdown Flag is set.
-
+ 
 Finally, the CTRL register is configured to enable the SysTick timer,
 set the clock source, and enable the timer interrupt. This completes the
 initialization of the SysTick timer.
-
+ 
 ::: {.callout-warning}
 The support file from TI's SDK does not use all uppercase letters
 for the SysTick #define aliases, so you need to match the case exactly.
 :::
-
+ 
 **Interrupt Service Routine (ISR)**
-
+ 
 The SysTick_Handler function is the interrupt service routine (ISR) for
 the SysTick timer. An ISR is a special function that is executed in
 response to an interrupt. The name SysTick_Handler is predefined in the
 startup file (startup_mspm0g3507_ticlang.c) and must be used for the
 SysTick timer's ISR.
-
+ 
 Each time the SysTick timer reaches 0, the SysTick_Handler function is
 executed. In this ISR, we simply increment the global variable
 g_current_tick_count. This variable tracks the number of SysTick
 interrupts that have occurred and is used to measure time intervals in
 the program.
-
+ 
 **Main Function**
-
+ 
 The main function is where the program execution begins. It starts by
 the system clock and the launchpad initializing. The clock_init_40mhz
 function sets the system clock to 40 MHz, and the launchpad_gpio_init
 function initializes the hardware specific to the launchpad. The
 seg7_init function initializes the 7-segment display on the launchpad.
-
+ 
 Next, the SysTick timer is configured for a 10.24 ms timeout by calling
 the sys_tick_init function with a period value of 409600. This sets up
 the timer's periodic interrupt.
-
+ 
 The program's main loop continuously flashes the number '9' on the
 7-segment display (DIG1) every 0.5 seconds. This is done by calling the
 seg7_hex function to display the digit '9', then calling the
@@ -1133,9 +1124,9 @@ half_sec_delay function to delay for 0.5 seconds. After the delay, the
 seg7_off function turns off the display, followed by another call to
 half_sec_delay to create another 0.5-second delay. This loop runs
 indefinitely, creating a blinking effect.
-
+ 
 **Delay Function**
-
+ 
 The half_sec_delay function creates a delay of approximately 0.5
 seconds. It does this using the global variable g_current_tick_count,
 which the SysTick ISR increments. The function stores the current tick
@@ -1144,14 +1135,15 @@ loop continues to run until the difference between the current tick
 count and the starting tick count is at least 49. Since each tick
 represents 10.24 ms, 49 ticks correspond to approximately 0.5 seconds
 (49 x 10.24 ms = 0.502 seconds).
-
+ 
 Checkpoint Questions
-
+ 
 Q1: Why is 1 subtracted from the period before loading the SysTick LOAD
 register?
-
+ 
 Q2: Where is the vector for SysTick? What should you call the name of
-the software function, which is the SysTick interrupt service routine? 
-
-Q3: What does this code do? 
+the software function, which is the SysTick interrupt service routine? 
+ 
+Q3: What does this code do? 
 SCB-\>SHP\[1\]=(SCB-\>SHP\[1\]&(\~0xC0000000)) \| (1 \<\< 30);
+ 
