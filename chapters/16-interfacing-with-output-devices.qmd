@@ -270,14 +270,14 @@ on the schematic, we can pinpoint the specific pins associated with
 them. This step is crucial for accurately configuring the MSPM0G3507
 microcontroller to control the LEDs effectively.
 
-![LED1 circuit on the LP-MSPM0G3507 LaunchPad. Redrawn from the LaunchPad User's Guide, SLAU873C, p. 18 ([References](chapter-01.qmd#references)).](../media/image64.png){
+![LED1 circuit on the LP-MSPM0G3507 LaunchPad. Redrawn from the LaunchPad User's Guide, SLAU873C, p. 18 ([References)](chapter-01.qmd#references)).](../media/image64.png){
   #fig-interfacingwithoutputdevices-10
   fig-alt="Schematic: pin PA0 connects through jumper J4 and the 470 ohm resistor R4 to pin 2 of LED1. LED1 pin 1 connects to V3P3."
   width="7.276in"
   fig-align="center"
 }
 
-![RGB LED (LED2) circuit on the LP-MSPM0G3507 LaunchPad. Redrawn from the LaunchPad User's Guide, SLAU873C, p. 18 ([References](chapter-01.qmd#references)).](../media/image65.png){
+![RGB LED (LED2) circuit on the LP-MSPM0G3507 LaunchPad. Redrawn from the LaunchPad User's Guide, SLAU873C, p. 18 ([References)](chapter-01.qmd#references)).](../media/image65.png){
   #fig-interfacingwithoutputdevices-11
   fig-alt="Schematic of the RGB LED. Pin PB22 connects through jumper J5 and a 220 ohm resistor R5 to pin 4, the blue LED. Pin PB26 connects through jumper J6 and a 330 ohm resistor R6 to pin 5, the red LED. Pin PB27 connects through jumper J7 and a 330 ohm resistor R7 to pin 6, the green LED. LED2 pins 1, 2 and 3 are connected together to ground."
   width="7.276in"
@@ -361,7 +361,7 @@ enable line is driven high, the segments for that digit can be
 controlled via the LED(7:0) pins. This arrangement allows the display to
 be multiplexed, meaning only one digit is illuminated at a time.
 
-## Introduction to the IOMUX
+## Introduction to the IOMUX - Output Path
 
 The IOMUX (Input/Output Multiplexer) module in the MSPM0 microcontroller
 configures all device pins for digital input/output. The following
@@ -373,25 +373,41 @@ digital function selection, inversion control, drive strength (if
 applicable), pull-up or pull-down resistors (if applicable), and wake-up
 configuration (if applicable).
 
-The diagram below illustrates a fully featured I/O pin. However, it is
-important to note that not all pins support these features. For example,
-some pins may lack analog functions, wake-up logic, or drive-strength
-control. Refer to the device-specific datasheet for detailed information
-on which features are available for each pin.
+The following diagram illustrates a simplified model of the IOMUX
+output path. It focuses on how an internal peripheral signal is
+selected and passed through the output logic and driver to the physical
+I/O pin.
 
-![Schematic Illustration of MSPM0 IO Pin](../media/image68.png){
+![Simplified Functional Model of the MSPM0 IOMUX Output Path. Simplfied from the MSPM0 Technical Reference Manual, SLAU846C, p. 620 (References)](../media/image68.png){
   #fig-interfacingwithoutputdevices-14
   fig-alt="Schematic showing the wiring, signals, and connections fors chematic illustration of mspm0 io pin."
-  width="7.276in"
+  width="8.0in"
   fig-align="center"
 }
+
+The output multiplexer selects the peripheral signal that controls
+the pin. The output logic determines whether the pin drives a HIGH
+or LOW signal or is placed in a high-impedance (HI-Z) state. The
+driver logic controls the output transistors that physically drive
+the pin.
+
+::: {.callout-important}
+This output path diagram is a simplified functional model intended
+to introduce the IOMUX output path. The actual IOMUX hardware contains 
+additional logic and circuitry, including input configuration, pull-up and
+pull-down controls, and wake-up functionality. These details are
+shown in the more complete schematic provided in the TI technical
+documentation.
+:::
 
 Every signal or bit in the diagram above corresponds to a PINCM
 register, as shown in the IOMUX below.
 
 ![PINCM Register](../media/image69.png){
   #fig-interfacingwithoutputdevices-15
-  fig-alt="Diagram showing the organization and labeled components of the pincm register."
+  fig-alt="Simplified block diagram showing the output path from
+  peripheral selection through output logic and driver circuitry
+  to the MSPM0 physical I/O pin."
   width="7.276in"
   fig-align="center"
 }
@@ -408,7 +424,6 @@ within the PINCM register to the desired value.
 | 28  | WCOMP       | Wakeup Compare Value bit                        |
 |     |             |                                                 |
 |     |             | 0h = Wakeup on a match of 0                     |
-|     |             |                                                 |
 |     |             | 1h = Wakeup on a match of 1                     |
 +-----+-------------+-------------------------------------------------+
 | 27  | WUEN        | Wakeup Enable                                   |

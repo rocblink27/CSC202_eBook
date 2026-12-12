@@ -277,6 +277,97 @@ debouncing delays short and tightly tied to the button actions, the
 program remains responsive, providing a smoother user experience while
 effectively filtering out most of the effects of switch bounce.
 
+## Introduction to the IOMUX - Input Path
+
+The IOMUX also manages the input path, allowing signals from physical
+I/O pins to be routed to internal peripherals. Just as the output path
+selects which peripheral controls a pin, the input path selects which
+peripheral receives the signal from a pin.
+
+The following diagram illustrates a **simplified model of the IOMUX
+input path**. It focuses on how an electrical signal received at the
+physical I/O pin passes through the input logic before reaching an
+internal peripheral.
+
+![Simplified Functional Model of the MSPM0 IOMUX Input Path. Simplfied from 
+the MSPM0 Technical Reference Manual, SLAU846C, p. 620 ([References).](../media/image87.png){
+  #fig-interfacingwithinputdevices-5
+  fig-alt="Simplified block diagram showing the input path from the
+  physical MSPM0 I/O pin through the input logic and multiplexer
+  to an internal peripheral."
+  width="7.276in"
+  fig-align="center"
+}
+
+The input enable control (INENA) enables the digital input path.
+The input signal then passes through the hysteresis and inversion
+logic before reaching the input multiplexer. The input multiplexer
+selects which internal peripheral receives the signal.
+
+The IOMUX also provides optional internal pull-up and pull-down
+resistors. These resistors can establish a default logic level when
+an external device is not actively driving the pin.
+
+::: {.callout-important}
+This IOMUX input path diagram is a simplified functional model intended to introduce
+the IOMUX input path. The actual IOMUX hardware contains additional
+logic and circuitry, as shown in the more complete schematic provided
+in the TI technical documentation.
+:::
+
+The input path is configured using fields in the same PINCM register
+introduced in the output section. The following fields control the
+input functionality:
+
+| FIELD | DESCRIPTION |
+|---|---|
+| PF | Peripheral function selection for the input path. |
+| INV | Controls input signal inversion. |
+| HYSTEN | Enables input hysteresis. |
+| INENA | Enables the digital input path. |
+| PIPU | Enables the internal pull-up resistor. |
+| PIPD | Enables the internal pull-down resistor. |
+
+These fields are part of the same PINCM register used to configure
+the output path. A separate input configuration register is not
+required.
+
+## Combining the Input and Output Paths
+
+The input and output paths are two parts of the same IOMUX. Although
+they perform different functions, they share the same physical I/O pin
+and are controlled through fields in the same PINCM register.
+
+The following diagram combines the simplified input and output models
+to illustrate how signals travel in both directions between the
+physical I/O pin and internal peripherals.
+
+![Simplified Functional Model of the IOMUX Path. Simplfied from 
+the MSPM0 Technical Reference Manual, SLAU846C, p. 620 .](../media/image88.png){
+#fig-interfacingwithoutputdevices-17
+fig-alt="Simplified block diagram showing the combined input and
+output paths of the MSPM0 IOMUX, including peripheral selection,
+input and output logic, driver circuitry, and the physical I/O pin."
+width="7.276in"
+fig-align="center"
+}
+
+The blue arrows represent the output signal path, from internal
+peripherals to the physical I/O pin. The orange arrows represent the
+input signal path, from the physical I/O pin to internal peripherals.
+
+This combined diagram provides a more complete functional view of
+the IOMUX, showing how it manages both input and output signals
+through a single physical pin interface.
+
+::: {.callout-important}
+This merged diagram combines the simplified input and output models
+presented in the previous sections. It is still a simplified
+functional representation and does not show all the internal logic
+and circuitry of the actual IOMUX hardware. Refer to the TI technical
+documentation for the complete hardware schematic.
+:::
+
 ## GPIO Glitch Filter
 
 Building on the previous discussion of switch bounce and the challenges
@@ -414,7 +505,7 @@ the terminal indicating which button was pressed.
 Before we can start, we must identify the pin number, port number, and
 bit number for each switch in the schematic shown below.
 
-![SW1 and SW2 circuit on the LP-MSPM0G3507 LaunchPad. Redrawn from the LaunchPad User's Guide, SLAU873C, p. 18 ([References](chapter-01.qmd#references)](../media/image86.png){
+![SW1 and SW2 circuit on the LP-MSPM0G3507 LaunchPad. Redrawn from the LaunchPad User's Guide, SLAU873C, p. 18 ([References)](chapter-01.qmd#references)](../media/image86.png){
   #fig-interfacingwithinputdevices-7
   fig-alt="Image identifying the physical components and layout of the SW1 and SW2 on launchpad."
   width="3.6in"
