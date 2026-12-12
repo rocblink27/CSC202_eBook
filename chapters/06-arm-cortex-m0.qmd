@@ -47,9 +47,9 @@ At the heart of this series lie three distinct variants: Cortex-A,
 Cortex-M, and Cortex-R, each catering to specific use cases and
 industries.
 
-![ARM Processors Roadmap](../media/image17.png){
+![ARM processor families positioned by system capability and performance. Adapted from ARM Cortex-M for Beginners, figure 1, p. 3 ([References)](01-introduction.qmd#references).](../media/image17.png){
   #fig-arm-processors-roadmap
-  fig-alt="Roadmap of ARM processors showing the Cortex-A, Cortex-M and Cortex-R families over time."
+  fig-alt="Comparison of ARM Cortex-A, Cortex-R, and Cortex-M processor families by relative capability and performance."
   width="7.276in"
   fig-align="center"
 }

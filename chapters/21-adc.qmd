@@ -619,7 +619,7 @@ position for the header is on pins 1 and 2, which connects this circuit
 directly to the ADC. In this mode, the output voltage is approximately
 1.6 volts at room temperature.
  
-![ADC Connectors for Thermometer Pins on the MSPM0G3507. Redrawn from the LaunchPad User's Guide, SLAU873C, p. 18 ([References)](chapter-01.qmd#references).](../media/image130.png){
+![ADC Connectors for Thermometer Pins on the MSPM0G3507. Redrawn from the LaunchPad User's Guide, SLAU873C, p. 18 ([References)](01-introduction.qmd#references).](../media/image130.png){
   #fig-adc-connectors-for-thermometer-pins
   fig-alt="Schematic of the thermistor circuit and its header, with jumper J9 connecting the thermistor to PB24, which is channel 5 on ADC0."
   width="5.615in"
@@ -730,7 +730,7 @@ The CLKCFG Field Descriptions are shown below.
 |         |            | - 2h = HFCLK clock is the source of ADC sample clock     |
 +---------+------------+----------------------------------------------------------+
  
-: ADC CLKCFG Field Descriptions. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 17-16, p. 1003 ([References](chapter-01.qmd#references)). {#tbl-adc-clkcfg-field-descriptions tbl-colwidths="[12,18,70]" .bit-table}
+: ADC CLKCFG Field Descriptions. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 17-16, p. 1003 ([References](01-introduction.qmd#references). {#tbl-adc-clkcfg-field-descriptions tbl-colwidths="[12,18,70]" .bit-table}
 
 Before configuring the ADC clock, we must assume that the clock has been
 initialized. This is done by calling the function clock_init_40mhz() as
@@ -787,7 +787,7 @@ The CLKFREQ Field Descriptions are shown below.
 |         |            | - 7h = \>40 to 48 MHz                                    |
 +---------+------------+----------------------------------------------------------+
  
-: ADC CLKFREQ Field Descriptions. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 17-41, p. 1066 ([References](chapter-01.qmd#references)). {#tbl-adc-clkfreq-field-descriptions tbl-colwidths="[12,18,70]" .bit-table}
+: ADC CLKFREQ Field Descriptions. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 17-41, p. 1066 ([References](01-introduction.qmd#references). {#tbl-adc-clkfreq-field-descriptions tbl-colwidths="[12,18,70]" .bit-table}
 
 For this example, the FRANGE field is set to match the frequency of the
 SAMCLK selection. We set FRANGE to 7 because the bus clock (ULPCLK)
@@ -849,7 +849,7 @@ The CTL0 Field Descriptions are shown below.
 |         |            |   valid trigger (software or hardware).                  |
 +---------+------------+----------------------------------------------------------+
  
-: ADC CTL0 Field Descriptions. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 17-38, p. 1059 ([References](chapter-01.qmd#references)). {#tbl-adc-ctl0-field-descriptions tbl-colwidths="[12,18,70]" .bit-table}
+: ADC CTL0 Field Descriptions. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 17-38, p. 1059 ([References](01-introduction.qmd#references). {#tbl-adc-ctl0-field-descriptions tbl-colwidths="[12,18,70]" .bit-table}
 
 We set the SCLKDIV field to 3 to select a divide-by-8, resulting in an
 ADC clock of 40 MHz/8 = 5 MHz. This setting allows the ADC to perform
@@ -960,7 +960,7 @@ The CTL1 Field Descriptions are shown below.
 |         |            | - 1h = Hardware event trigger                            |
 +---------+------------+----------------------------------------------------------+
  
-: ADC CTL1 Field Descriptions. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 17-39, p. 1061 ([References](chapter-01.qmd#references)). {#tbl-adc-ctl1-field-descriptions tbl-colwidths="[12,18,70]" .bit-table}
+: ADC CTL1 Field Descriptions. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 17-39, p. 1061 ([References](01-introduction.qmd#references). {#tbl-adc-ctl1-field-descriptions tbl-colwidths="[12,18,70]" .bit-table}
 
 These three fields are cleared in this example, so an ADC trigger causes
 one sample to be taken. We set SMPMODE to 0 so the sample timer samples
@@ -1043,7 +1043,7 @@ The CTL2 Field Descriptions are shown below.
 |         |            |   complement), left aligned.                             |
 +---------+------------+----------------------------------------------------------+
  
-: CTL2 Field Descriptions. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 17-40, p. 1063 ([References](chapter-01.qmd#references)). {#tbl-ctl2-field-descriptions tbl-colwidths="[12,18,70]" .bit-table}
+: CTL2 Field Descriptions. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 17-40, p. 1063 ([References](01-introduction.qmd#references). {#tbl-ctl2-field-descriptions tbl-colwidths="[12,18,70]" .bit-table}
 
 We set STRTADD and ENDADD to 0 to tell the ADC to use MEMCTR\[0\] for
 control and MEMRES\[0\] for data. We clear the SAMPCNT FIFOEN and DMAEN
@@ -1130,7 +1130,7 @@ The MEMCTL Field Descriptions are shown below.
 |         |            | channel 1, …                                             |
 +---------+------------+----------------------------------------------------------+
  
-: ADC MEMCTL\[y\] Register. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 17-47, p. 1072 ([References](chapter-01.qmd#references)). {#tbl-adc-memctl-y-register tbl-colwidths="[12,18,70]" .bit-table}
+: ADC MEMCTL\[y\] Register. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 17-47, p. 1072 ([References](01-introduction.qmd#references). {#tbl-adc-memctl-y-register tbl-colwidths="[12,18,70]" .bit-table}
  
 We set CHANSEL to the channel number to select which pin to sample. In
 this case, the channel is 5 for the PTC sensor. We clear WNDCMP to
@@ -1287,7 +1287,7 @@ In addition, the LaunchPad includes a light-sensor circuit that uses a
 photodiode, as shown in the figure below.
  
  
-![Light Sensors circuit on the LP-MSPM0G3507 LaunchPad. Redrawn from the LaunchPad User's Guide, SLAU873C, p. 18 ([References](chapter-01.qmd#references)).](../media/image150.png){
+![Light Sensors circuit on the LP-MSPM0G3507 LaunchPad. Redrawn from the LaunchPad User's Guide, SLAU873C, p. 18 ([References](01-introduction.qmd#references)).](../media/image150.png){
   #fig-light-sensors-connections-on-the-mspm0g3507
   fig-alt="Schematic of the photodiode light-sensor circuit on the LaunchPad and its jumper connections to the MSPM0G3507."
   width="4.5in"

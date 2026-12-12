@@ -290,7 +290,7 @@ physical I/O pin passes through the input logic before reaching an
 internal peripheral.
 
 ![Simplified Functional Model of the MSPM0 IOMUX Input Path. Simplfied from 
-the MSPM0 Technical Reference Manual, SLAU846C, p. 620 ([References)](chapter-01.qmd#references).](../media/image87.png){
+the MSPM0 Technical Reference Manual, SLAU846C, p. 620 ([References)](01-introduction.qmd#references).](../media/image87.png){
   #fig-interfacingwithinputdevices-5
   fig-alt="Simplified block diagram showing the input path from the
   physical MSPM0 I/O pin through the input logic and multiplexer
@@ -343,7 +343,7 @@ to illustrate how signals travel in both directions between the
 physical I/O pin and internal peripherals.
 
 ![Simplified Functional Model of the IOMUX Path. Simplfied from 
-the MSPM0 Technical Reference Manual, SLAU846C, p. 620 ([References)](chapter-01.qmd#references).](../media/image88.png){
+the MSPM0 Technical Reference Manual, SLAU846C, p. 620 ([References)](01-introduction.qmd#references).](../media/image88.png){
 #fig-interfacingwithoutputdevices-17
 fig-alt="Simplified block diagram showing the combined input and
 output paths of the MSPM0 IOMUX, including peripheral selection,
@@ -505,7 +505,7 @@ the terminal indicating which button was pressed.
 Before we can start, we must identify the pin number, port number, and
 bit number for each switch in the schematic shown below.
 
-![SW1 and SW2 circuit on the LP-MSPM0G3507 LaunchPad. Redrawn from the LaunchPad User's Guide, SLAU873C, p. 18 ([References)](chapter-01.qmd#references)](../media/image86.png){
+![SW1 and SW2 circuit on the LP-MSPM0G3507 LaunchPad. Redrawn from the LaunchPad User's Guide, SLAU873C, p. 18 ([References)](01-introduction.qmd#references)](../media/image86.png){
   #fig-interfacingwithinputdevices-7
   fig-alt="Image identifying the physical components and layout of the SW1 and SW2 on launchpad."
   width="3.6in"

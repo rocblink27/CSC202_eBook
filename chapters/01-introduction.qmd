@@ -167,6 +167,10 @@ ARMv6-M Architecture Reference Manual, Arm DDI 0419, Arm Limited,
 Arm Compiler armclang Reference Guide, Arm DUI 0774, Arm Limited,
 <https://developer.arm.com/documentation/dui0774/latest/>
 
+ARM Cortex-M for Beginners: An Overview of the ARM Cortex-M Processor
+Family and Comparison, Joseph Yiu, ARM, March 2017,
+<[https://community.arm.com/cfs-file/__key/telligent-evolution-components-attachments/01-2057-00-00-00-01-28-35/Cortex_2D00_M-for-Beginners-_2D00_-2017_5F00_EN_5F00_v2.pdf](https://community.arm.com/cfs-file/__key/telligent-evolution-components-attachments/01-2057-00-00-00-01-28-35/Cortex_2D00_M-for-Beginners-_2D00_-2017_5F00_EN_5F00_v2.pdf)>
+
 Educational BoosterPack MKII (BOOSTXL-EDUMKII) Quick Start Guide,
 SLAU600, Texas Instruments, <https://www.ti.com/lit/pdf/slau600>
 
