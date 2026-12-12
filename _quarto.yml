@@ -58,7 +58,7 @@ format:
     number-sections: true
     code-copy: true
     highlight-style: a11y
-    css: [cover.css, styles/bit_table.css]
+    css: [styles/cover.css, styles/bit_table.css]
   typst:
     toc: true
     number-sections: true
