@@ -86,7 +86,7 @@ The two configurations are summarized in the figure below.
 
 ::: {.callout-important}
 VCC is often used generically to refer to a positive supply
-voltage, typically +5V or +3.3V, depending on the specific requirements
+voltage, typically +5 V or +3.3 V, depending on the specific requirements
 of the circuit or component in use.
 :::
 
@@ -270,14 +270,14 @@ on the schematic, we can pinpoint the specific pins associated with
 them. This step is crucial for accurately configuring the MSPM0G3507
 microcontroller to control the LEDs effectively.
 
-![LED1 circuit on the LP-MSPM0G3507 LaunchPad. Redrawn from the LaunchPad User's Guide, SLAU873C, p. 18 ([References)](01-introduction.qmd#references).](../media/image64.png){
+![LED1 circuit on the LP-MSPM0G3507 LaunchPad. Adapted from the LaunchPad User's Guide, SLAU873C, p. 18 ([References](01-introduction.qmd#references)).](../media/image64.png){
   #fig-interfacingwithoutputdevices-10
   fig-alt="Schematic: pin PA0 connects through jumper J4 and the 470 ohm resistor R4 to pin 2 of LED1. LED1 pin 1 connects to V3P3."
   width="7.276in"
   fig-align="center"
 }
 
-![RGB LED (LED2) circuit on the LP-MSPM0G3507 LaunchPad. Redrawn from the LaunchPad User's Guide, SLAU873C, p. 18 ([References)](01-introduction.qmd#references).](../media/image65.png){
+![RGB LED (LED2) circuit on the LP-MSPM0G3507 LaunchPad. Adapted from the LaunchPad User's Guide, SLAU873C, p. 18 ([References](01-introduction.qmd#references)).](../media/image65.png){
   #fig-interfacingwithoutputdevices-11
   fig-alt="Schematic of the RGB LED. Pin PB22 connects through jumper J5 and a 220 ohm resistor R5 to pin 4, the blue LED. Pin PB26 connects through jumper J6 and a 330 ohm resistor R6 to pin 5, the red LED. Pin PB27 connects through jumper J7 and a 330 ohm resistor R7 to pin 6, the green LED. LED2 pins 1, 2 and 3 are connected together to ground."
   width="7.276in"
@@ -299,12 +299,12 @@ connections.
   LED2-BLUE           PA22                   Port B, Bit 22
   -----------------------------------------------------------------------
 
-: Pin IO Assignments for LED1 and LED2 {#tbl-pin-io-assignments-for-led1-and-led2}
+: Pin I/O  Assignments for LED1 and LED2 {#tbl-pin-io-assignments-for-led1-and-led2}
 
 Now that we know which pins of the MSPM0G3507 LEDs are connected to, we
 need to examine the register details to properly configure the pins.
 
-## CS202 Expansion Board
+## CSC202 Expansion Board
 
 ### **Overview**
 
@@ -378,7 +378,7 @@ output path. It focuses on how an internal peripheral signal is
 selected and passed through the output logic and driver to the physical
 I/O pin.
 
-![Simplified Functional Model of the MSPM0 IOMUX Output Path. Simplfied from the MSPM0 Technical Reference Manual, SLAU846C, p. 620 ([References)](chapter-01.qmd#references).](../media/image68.png){
+![Simplified Functional Model of the MSPM0 IOMUX Output Path. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, p. 620 ([References](01-introduction.qmd#references)).](../media/image68.png){
   #fig-interfacingwithoutputdevices-14
   fig-alt="Schematic showing the wiring, signals, and connections fors chematic illustration of mspm0 io pin."
   width="8.0in"
@@ -412,7 +412,7 @@ register, as shown in the IOMUX below.
   fig-align="center"
 }
 
-Configuring the MSPM0 IO is now simply setting the appropriate bit
+Configuring the MSPM0 I/O  is now simply setting the appropriate bit
 within the PINCM register to the desired value.
 
 +:-------:+:----------:+:---------------------------------------------------------+
@@ -458,15 +458,15 @@ within the PINCM register to the desired value.
 |         |            | - 0h = Input enable is disabled.                         |
 |         |            | - 1h = Input enable is enabled.                          |
 +---------+------------+----------------------------------------------------------+
-| 17      | PIPU       | Pull Up control selection                                |
+| 17      | PIPU       | Pull-up control selection                                |
 |         |            |                                                          |
-|         |            | - 0h = Pull up is disabled.                              |
-|         |            | - 1h = Pull up is enabled.                               |
+|         |            | - 0h = Pull-up is disabled.                              |
+|         |            | - 1h = Pull-up is enabled.                               |
 +---------+------------+----------------------------------------------------------+
-| 16      | PIPD       | Pull Down control selection                              |
+| 16      | PIPD       | Pull-down control selection                              |
 |         |            |                                                          |
-|         |            | - 0h = Pull down is disabled.                            |
-|         |            | - 1h = Pull down is enabled.                             |
+|         |            | - 0h = Pull-down is disabled.                            |
+|         |            | - 1h = Pull-down is enabled.                             |
 +---------+------------+----------------------------------------------------------+
 | 15–14   | RESERVED   | Not used                                                 |
 +---------+------------+----------------------------------------------------------+
@@ -491,11 +491,11 @@ within the PINCM register to the desired value.
 |         |            | - 0h = Reserved as unconnected                           |
 +---------+------------+----------------------------------------------------------+
 
-: PINCM Bit Descriptions. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 8.5, p. 626 ([References](chapter-01.qmd#references)). {#tbl-pincm-bit-descriptions tbl-colwidths="[12,18,70]" .bit-table}
+: PINCM Bit Descriptions. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 8.5, p. 626 ([References](01-introduction.qmd#references)}. {#tbl-pincm-bit-descriptions tbl-colwidths="[12,18,70]" .bit-table}
 
-Each digital IO on the device features a dedicated 32-bit PINCM register
+Each digital I/O  on the device features a dedicated 32-bit PINCM register
 within the IOMUX peripheral register space. This register is used to
-configure the respective IO's digital functions. The microcontroller
+configure the respective I/O 's digital functions. The microcontroller
 uses an IOMUX and a separate Pin Control Management Register (PINCM) to
 control each I/O pin's function. This register allows you to specify the
 desired function for each pin.
@@ -595,7 +595,7 @@ Specifically, this file contains a typedef enum for the IOMUX_PINCM. To
 determine the correct PINCMx for our application, we refer to the
 IOMUX.pdf file on the Brightspace course website. This document provides
 detailed information on the IOMUX configuration, including mappings for
-each IO pin, to facilitate seamless integration into our programming
+each I/O  pin, to facilitate seamless integration into our programming
 workflow, as shown below for convenience.
 
 Based on our examination of the schematics, we've determined that LED1
@@ -616,7 +616,7 @@ is summarized below.
   LED2-BLUE     PB22         Port B, Bit 22    49        IOMUX_PINC50
   -------------------------------------------------------------------------
 
-: Pin IO Assignments for LED1 and LED2 {#tbl-pin-io-assignments-for-led1-and-led2-ch16}
+: Pin I/O  Assignments for LED1 and LED2 {#tbl-pin-io-assignments-for-led1-and-led2-ch16}
 
 Now we're ready to begin coding to configure MSPM0. In CCS Theia, you
 can start with a new project folder or use the **Duplicate** and
@@ -783,7 +783,7 @@ Things to think about:
     operation to clear a bit, then why does LED1 turn off after the
     bitwise OR operation and on after the bitwise AND operation?
 
--   Look at the Schematic for the MSPM0 IO Pin again. Is there a feature
+-   Look at the Schematic for the MSPM0 I/O  Pin again. Is there a feature
     within the design we could enable to fix this?
 
 -   What would the loop be like for the LED2?
@@ -893,7 +893,7 @@ and push buttons.
 
 Before using any peripheral connected to the GPIO, you must call the
 launchpad_gpio_init() function. This function initializes the I/O
-multiplexer (IO mux) to match the hardware pin connections defined in
+multiplexer (I/O  mux) to match the hardware pin connections defined in
 the CSC202 Launchpad support board.
 
 Once the clock and GPIO have been initialized, you can proceed with

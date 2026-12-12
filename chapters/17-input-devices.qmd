@@ -177,7 +177,7 @@ Least Significant Bit (LSB) and Switch 1 represents the Most Significant
 Bit (MSB), with Switch 4 corresponding to bit 0 of the binary value.
 
 In addition to the DIP switches, the CSC202 Expansion Board has two
-momentary push buttons that are normally open. These two pushbuttons are
+momentary pushbuttons that are normally open. These two pushbuttons are
 connected in parallel with the DIP switches labeled 3 and 4, as shown in
 the figure below.
 
@@ -188,8 +188,8 @@ the figure below.
   fig-align="center"
 }
 
-Pushing the push button has the same effect as sliding the DIP switch.
-The only difference is that the push buttons are momentary, meaning they
+Pushing the pushbutton has the same effect as sliding the DIP switch.
+The only difference is that the pushbuttons are momentary, meaning they
 return to their normally open position when you release them.
 
 ## Switches Bouncing and Debouncing
@@ -289,8 +289,8 @@ input path**. It focuses on how an electrical signal received at the
 physical I/O pin passes through the input logic before reaching an
 internal peripheral.
 
-![Simplified Functional Model of the MSPM0 IOMUX Input Path. Simplfied from 
-the MSPM0 Technical Reference Manual, SLAU846C, p. 620 ([References)](01-introduction.qmd#references).](../media/image87.png){
+![Simplified Functional Model of the MSPM0 IOMUX Input Path. simplified from 
+the MSPM0 Technical Reference Manual, SLAU846C, p. 620 ([References](01-introduction.qmd#references)).](../media/image87.png){
   #fig-interfacingwithinputdevices-5
   fig-alt="Simplified block diagram showing the input path from the
   physical MSPM0 I/O pin through the input logic and multiplexer
@@ -328,6 +328,8 @@ input functionality:
 | PIPU | Enables the internal pull-up resistor. |
 | PIPD | Enables the internal pull-down resistor. |
 
+: PINCM Fields That Control the Input Path {#tbl-pincm-input-path-fields}
+
 These fields are part of the same PINCM register used to configure
 the output path. A separate input configuration register is not
 required.
@@ -342,8 +344,8 @@ The following diagram combines the simplified input and output models
 to illustrate how signals travel in both directions between the
 physical I/O pin and internal peripherals.
 
-![Simplified Functional Model of the IOMUX Path. Simplfied from 
-the MSPM0 Technical Reference Manual, SLAU846C, p. 620 ([References)](01-introduction.qmd#references).](../media/image88.png){
+![Simplified Functional Model of the IOMUX Path. Adapted from 
+the MSPM0 Technical Reference Manual, SLAU846C, p. 620 ([References](01-introduction.qmd#references)).](../media/image88.png){
 #fig-interfacingwithoutputdevices-17
 fig-alt="Simplified block diagram showing the combined input and
 output paths of the MSPM0 IOMUX, including peripheral selection,
@@ -505,7 +507,7 @@ the terminal indicating which button was pressed.
 Before we can start, we must identify the pin number, port number, and
 bit number for each switch in the schematic shown below.
 
-![SW1 and SW2 circuit on the LP-MSPM0G3507 LaunchPad. Redrawn from the LaunchPad User's Guide, SLAU873C, p. 18 ([References)](01-introduction.qmd#references)](../media/image86.png){
+![SW1 and SW2 circuit on the LP-MSPM0G3507 LaunchPad. Adapted from the LaunchPad User's Guide, SLAU873C, p. 18 ([References](01-introduction.qmd#references)).](../media/image86.png){
   #fig-interfacingwithinputdevices-7
   fig-alt="Image identifying the physical components and layout of the SW1 and SW2 on launchpad."
   width="3.6in"
@@ -522,7 +524,7 @@ The details from the schematic are shown in the table below.
   SW2       PB21      GPIOB     21       48        IOMUX_PINCM49   Active Low
   -----------------------------------------------------------------------------
 
-: Pin IO Assignments for SW1 and SW2 {#tbl-pin-io-assignments-for-sw1-and-sw2}
+: Pin I/O  Assignments for SW1 and SW2 {#tbl-pin-io-assignments-for-sw1-and-sw2}
 
 From the schematic, we can see that SW1 is pulled high, so when the
 button is pressed, PA18 goes high. We say this is an active high switch.
@@ -717,7 +719,7 @@ functions by connecting rows and columns through the individual
 pushbuttons. The microcontroller must identify the active row and column
 to determine which key was pressed.
 
-Each push button connects a specific row to a specific column in the
+Each pushbutton connects a specific row to a specific column in the
 matrix. When a button is pressed, it establishes a connection between a
 row and a column, allowing the microcontroller to determine the active
 row and column based on the pressed button. For example, if switch 5 is
@@ -872,11 +874,11 @@ argument that defines the delay time in milliseconds.
 The launchpad support files include functions to initialize and
 configure the GPIO (General Purpose Input/Output) ports for various
 peripherals, such as LEDs, 7-segment displays, keypads, dip switches,
-and push buttons.
+and pushbuttons.
 
 Before using any peripheral connected to the GPIO, you must call the
 launchpad_gpio_init() function. This function initializes the I/O
-multiplexer (IO mux) to match the hardware pin connections defined in
+multiplexer (IOMUX) to match the hardware pin connections defined in
 the CSC202 Launchpad support board.
 
 Once the clock and GPIO have been initialized, you can proceed with

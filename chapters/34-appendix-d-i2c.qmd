@@ -17,7 +17,7 @@ addresses. The protocol's simplicity is one of its key strengths, as it
 requires only two lines for communication: one for data and one for the
 clock signal.
 
-I²C, often pronounced as "I-two-C," stands out for its efficiency and
+I²C, often pronounced as "I-two-C" which stands out for its efficiency and
 ease of implementation. It is particularly valued for its low-speed
 communication capabilities, making it suitable for connecting
 microcontrollers and processors to various module devices such as data

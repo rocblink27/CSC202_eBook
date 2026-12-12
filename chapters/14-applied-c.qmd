@@ -594,12 +594,12 @@ value.
 The following examples are intentionally simplified to demonstrate
 string traversal and conversion using arrays and pointers. They assume
 that the input string is a valid, null-terminated string consisting only
-of numeric digits and that the resulting value fits within a uint16_t.
+of numeric digits and that the resulting value fits within a 'uint16_t'.
 Error conditions such as invalid characters and integer overflow are not
 handled. A more robust implementation will be presented later.
 :::
 
-Below is the implementation of the string_to_uint16 function using array
+Below is the implementation of the 'string_to_uint16' function using array
 notation.
 
 ```{.c #lst-converting-a-numeric-string-to-a-uint16-t lst-cap="Converting a Numeric String to a uint16_t Integer"}
@@ -684,7 +684,7 @@ pointer is incremented (string++), moving it to the next character.
 The implementations above are intentionally simplified for instructional
 purposes. They assume that the input string contains only numeric
 characters ('0'–'9') and that the resulting value fits within a
-uint16_t. If the string contains non-numeric characters (e.g., "12A3"),
+'uint16_t'. If the string contains non-numeric characters (e.g., "12A3"),
 an incorrect result will be produced because the character is treated as
 a digit. In production code, each character should be validated before
 conversion, and overflow conditions should also be checked.

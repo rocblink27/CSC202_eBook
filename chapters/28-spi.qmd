@@ -192,7 +192,7 @@ signal and are summarized in the table below.
 
 ![](../media/image197.png){fig-alt="Table summarizing the four SPI modes and the clock polarity (CPOL) and clock phase (CPHA) setting of each mode." width="7.276in" fig-align="center"}
 
-Summary of SPI Modes (SPOL and SPHA)
+Summary of SPI Modes (CPOL and CPHA)
 
 :::
 
@@ -470,7 +470,7 @@ SPI1->CLKDIV = SPI_CLKDIV_RATIO_DIV_BY_8;
 uint32_t bus_clock = get_bus_clock_freq() / PD1_CPUCLK_CLKDIV;
 
 // Set clock prescaler to get final SPI clock frequency
-// SPIClk = (BusClock / (CLKDIV * (SCR+1)*2) = 40MHz/(8 * (1+1) * 2) = 1.25MHz
+// SPIClk = (BusClock / (CLKDIV * (SCR+1)*2) = 40 MHz/(8 * (1+1) * 2) = 1.25 MHz
 if (bus_clock == 16E6)
 {
   SPI1->CLKCTL = SPI_CLKCTL_SCR_MINIMUM;

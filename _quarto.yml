@@ -25,7 +25,7 @@ book:
     - chapters/11-software-development.qmd
     - chapters/12-assembly.qmd
     - chapters/13-c-basics.qmd
-    - chapters/14-applied-c-.qmd
+    - chapters/14-applied-c.qmd
     - chapters/15-stack.qmd
     - chapters/16-output-devices.qmd
     - chapters/17-input-devices.qmd
@@ -47,7 +47,6 @@ book:
     - chapters/33-appendix-c-git-and-github.qmd
     - chapters/34-appendix-d-i2c.qmd
     - chapters/35-appendix-e-transistors.qmd
-    - chapters/36-appendix-f-glossary-of-terminology.qmd
 
 lang: en
 
@@ -68,4 +67,3 @@ format:
   epub:
     toc: true
     highlight-style: a11y
-g

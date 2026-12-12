@@ -50,7 +50,7 @@ pattern.
 It is measured in hertz (Hz), or cycles per second, and is the inverse
 of the waveform’s period (the total time for one full cycle).
 
-$Frequency\ (Hz) = \frac{1}{Period}$​
+$Frequency\ (Hz) = \frac{1}{Period}$
 
 You can think of frequency as the tempo of the signal — how quickly it
 repeats its ON–OFF pattern.
@@ -85,7 +85,7 @@ cycle tells us how long the signal stays ON during each cycle.
 You can think of it as the ratio of ON time to the total period of the
 signal. It is usually expressed as a percentage using the formula:
 
-$Duty\ Cycle\ (\%) = \frac{Time\ High}{Total\ Period}*100$​
+$Duty\ Cycle\ (\%) = \frac{Time\ High}{Total\ Period}*100$
 
 For example:
 

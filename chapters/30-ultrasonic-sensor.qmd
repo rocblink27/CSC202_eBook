@@ -69,7 +69,7 @@ popularity in educational and practical applications.
 While there are variations of the SR04 Ultrasonic Ranging Module, most
 share common specifications:
 
--   Operating Voltage: Typically, 5V
+-   Operating Voltage: Typically, 5 V
 
 -   Typical Working Current: 10 mA - 20 mA
 
@@ -99,24 +99,24 @@ and considerations.
   -----------------------------------------------------------------------
   Pin    Name       Description
   ------ ---------- -----------------------------------------------------
-  VCC    Power      The HC-SR04 operates optimally at 5V. Although it can
-         Supply     operate at 3.3V, performance may be reduced,
+  VCC    Power      The HC-SR04 operates optimally at 5 V. Although it can
+         Supply     operate at 3.3 V, performance may be reduced,
                     especially the range and accuracy. Check the
                     datasheet to confirm the operating voltage for your
                     specific module.
 
   TRIG   Trigger    This pin initiates a measurement by sending a high
-         input      pulse for at least 10 microseconds. It accepts 3.3V
+         input      pulse for at least 10 microseconds. It accepts 3.3 V
                     logic from most microcontrollers, including the
                     MSPM0G3507, and safely triggers the sensor's
                     operation when high.
 
   ECHO   Echo       This pin outputs a pulse whose duration is
          output     proportional to the distance to the object. It
-                    operates at 5V when the module is powered at 5V.
+                    operates at 5 V when the module is powered at 5 V.
                     Since the MSPM0G3507 microcontroller does not support
-                    5V input signals, use a level shifter or voltage
-                    divider to step the 5V signal down to 3.3V for safe
+                    5 V input signals, use a level shifter or voltage
+                    divider to step the 5 V signal down to 3.3 V for safe
                     interfacing with the microcontroller's input pins.
 
   GND    Ground Pin This pin provides a common ground reference between
@@ -129,17 +129,17 @@ and considerations.
 : Pin Description for the HC-SR04 {#tbl-pin-description-for-the-hc-sr04}
 
 HC-SR04 ultrasonic sensors typically operate at 5 VDC. However, many
-microcontrollers, such as the MSPM0G3507, cannot tolerate 5V logic on
+microcontrollers, such as the MSPM0G3507, cannot tolerate 5 V logic on
 their input pins. As a result, a level shifter or voltage divider is
-needed to step the 5V signal down to 3.3V. When connecting the ECHO pin
+needed to step the 5 V signal down to 3.3 V. When connecting the ECHO pin
 to a microcontroller, it's safest to use an oscilloscope to measure the
 return signal before connecting it.
 
-The HC-SR04's VCC pin should ideally be connected to 5V for optimal
+The HC-SR04's VCC pin should ideally be connected to 5 V for optimal
 range and accuracy. However, newer sensor versions have a wider input
-voltage range and can operate with controllers that use 3.3V logic.
+voltage range and can operate with controllers that use 3.3 V logic.
 
-The TRIG pin, on the other hand, can be triggered by 3.3V logic without
+The TRIG pin, on the other hand, can be triggered by 3.3 V logic without
 issue.
 
 ## Theory of Operation
@@ -229,15 +229,15 @@ connected to a GPIO pin configured as a digital input to receive echo
 signals.
 
 ::: {.callout-warning}
-The ECHO pin on most HC-SR04 modules outputs a 5V logic-level
+The ECHO pin on most HC-SR04 modules outputs a 5 V logic-level
 signal. However, many modern devices, such as the MSPM0G3507, cannot
-tolerate 5V inputs without risk of damage. Always verify the ECHO pin
+tolerate 5 V inputs without risk of damage. Always verify the ECHO pin
 voltage on your specific module before connecting it to your device.
 :::
 
 Below is an illustration of the circuit showing the connections. Note
 that the figure below includes an optional voltage divider circuit to
-shift the 5V signal to 3.3V.
+shift the 5 V signal to 3.3 V.
 
 ![Illustration of Connections](../media/image209.png){
   #fig-illustration-of-connections
@@ -732,7 +732,7 @@ Together, these parameters control:
 Therefore, the code below is encapsulated in the timerA0_config function
 that has the following prototype:
 
-void timerA0_config(uint32_t load_value, uint32_t compare_value);
+`void timerA0_config(uint32_t load_value, uint32_t compare_value);`
 
 #### Timer Configuration Overview
 

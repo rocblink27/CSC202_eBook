@@ -266,8 +266,7 @@ Repositories tab in the upper left corner of the screen.
 }
 
 Click the green New button
-![](../media/image223.png){width="0.9063768591426071in"
-height="0.34379811898512685in"}on the right.
+![Green New button with a book icon](../media/image223.png){width="0.906in" height="0.344in"} on the right.
 
 The Create a new repository dialog appears, where you can name the
 repository and define how you want it to behave. For simplicity, we will

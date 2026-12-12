@@ -37,16 +37,16 @@ like Windows 11, we evaluated alternative platforms that are more
 current, affordable, and cross-platform.
 
 By the end of the Fall 2024 semester, we transitioned to the latest
-Texas Instruments Launchpad™ featuring MSP M0+ microcontrollers. This
+Texas Instruments LaunchPad™ featuring MSP M0+ microcontrollers. This
 newer microcontroller is more common and supported by the Code Composer
 Studio™ IDE, which is also available on Windows, macOS, and Linux, thus
 enhancing students' access to the tool.
 
-##  Advantages of Texas Instruments Launchpad
+##  Advantages of Texas Instruments LaunchPad
 
-The Texas Instruments Launchpad is well-regarded in academia, DIY
+The Texas Instruments LaunchPad is well-regarded in academia, DIY
 communities, and industry, and boasts a large development community. By
-switching to the Texas Instruments MSP M0+ Launchpad (priced at \$25),
+switching to the Texas Instruments MSP M0+ LaunchPad (priced at \$25),
 we have reduced costs while enhancing learning opportunities.
 
 As part of this transition, we also created a CSC-202-specific
@@ -147,7 +147,7 @@ MSPM0 G-Series 80-MHz Microcontrollers Technical Reference Manual,
 SLAU846C, Texas Instruments,
 <https://www.ti.com/lit/pdf/slau846>
 
-MSPM0G350x Mixed-Signal Microcontrollers With CAN-FD Interface (data sheet),
+MSPM0G350x Mixed-Signal Microcontrollers With CAN-FD Interface (datasheet),
 SLASEX6B, Texas Instruments,
 <https://www.ti.com/lit/gpn/mspm0g3507>
 

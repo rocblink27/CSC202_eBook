@@ -70,7 +70,7 @@ instruction codes are written on the falling edge of E, and E must be
 high for a read operation.
 
 The HD44780 has its own instruction set, shown in the table below. (For
-a complete data sheet, visit
+a complete datasheet, visit
 <https://www.crystalfontz.com/controllers/Hitachi/HD44780/>.)
 
 ::: {#tbl-hd44780-instructions-set}
@@ -815,9 +815,9 @@ int main(void)
 ```
 
 The program begins by creating and initializing two integer variables.
-The first variable, value_16bit, is defined as a uint16_t and
+The first variable, value_16bit, is defined as a 'uint16_t' and
 initialized to 54321. The second variable, named value_32bit, is of type
-uint32_t and is initialized to 1234567890.
+'uint32_t' and is initialized to 1234567890.
 
 The program configures the LaunchPad board, the I²C interface, and the
 LCD module as in the previous example. It clears the LCD and sets the

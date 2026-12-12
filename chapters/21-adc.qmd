@@ -137,7 +137,7 @@ $2^{N} - 1$(for the highest voltage). The relationship between the input
 voltage $V_{in}$and the output digital code $D$in an ideal ADC, it is
 given by the following formula:
  
-$$D = \left\lfloor \frac{(Vin - Vmin)*\ 2^{N}}{(Vmax - Vmin)} \right\rfloor$$
+$$D = \left\lfloor \frac{($V_{IN}$ - $V_{MIN}$)*\ 2^{N}}{($V_{MAX}$ - $V_{MIN}$)} \right\rfloor$$
  
 Where ⌊x⌋ denotes the floor function, which rounds down to the nearest
 integer.
@@ -164,7 +164,7 @@ small, manageable case, we can clearly see the relationships between
 input voltage, quantization levels, step size, and the resulting digital
 output.
  
-Consider an ideal 3-bit ADC with an input voltage Vin, as shown below.
+Consider an ideal 3-bit ADC with an input voltage $V_{IN}$, as shown below.
  
 ![Ideal transfer function of a 3-bit ADC](../media/image127.png){
   #fig-ideal-transfer-function-of-a-3-bit-adc
@@ -198,7 +198,7 @@ voltage range (0 to 1 V in this normalized plot) is divided evenly into
 If the full-scale input range were 0 to 5 V, then each step would
 represent
  
-$$StepSize = \frac{(Vmax - Vmin)}{2^{N}} = \ \frac{(5 - 0)}{2^{3}} = \ 0.625\ volts$$
+$$StepSize = \frac{($V_{MAX}$ - $V_{MIN}$)}{2^{N}} = \ \frac{(5 - 0)}{2^{3}} = \ 0.625\ volts$$
  
 This means that any input voltage within one of these 0.625 V intervals
 produces the same digital output code. The ADC “quantizes” the
@@ -367,7 +367,7 @@ The SAR ADC performs the conversion process through the following steps:
  
 **Sampling**
  
-The input voltage Vin​ is sampled and held (using the Sample-and-Hold
+The input voltage $V_{IN}$ is sampled and held (using the Sample-and-Hold
 block, labeled S/H) to provide a stable reference for comparison.
  
 **Guessing**
@@ -390,8 +390,8 @@ ensure that the overall ADC performs optimally.
  
 **Comparison & Feedback**
  
-The DAC’s output is compared with Vin​ using the Comparator. The
-comparator checks if the DAC’s output is higher or lower than Vin,
+The DAC’s output is compared with $V_{IN}$ using the Comparator. The
+comparator checks if the DAC’s output is higher or lower than $V_{IN}$,
 determining whether the current guess overshoots or undershoots the
 actual input voltage
  
@@ -399,10 +399,10 @@ The Comparator output is used as feedback to the SAR, indicating whether
 the guess is too high or too low. Based on this feedback, the SAR
 adjusts the next bit in the digital value.
  
--   If the DAC output is lower than Vin​, the current guess is too small,
+-   If the DAC output is lower than $V_{IN}$, the current guess is too small,
     so the guess was good.
  
--   If the DAC output is higher than Vin​, the guess is too large, so the
+-   If the DAC output is higher than $V_{IN}$, the guess is too large, so the
     guess was wrong, and the bit is cleared.
  
 **Iterative Process**
@@ -422,20 +422,20 @@ Q1: If we attach a battery to a pin of the ADC converter, perform a
 10-bit conversion, and it returns 303. What was the voltage from the
 battery?   
  
-Solution: Assuming the range is 5V, we divide the range by 1024 levels
-to get 0.00488V per count. Now multiply this by the returned ADC count
-of 303 to give 1.48V.
+Solution: Assuming the range is 5 V, we divide the range by 1024 levels
+to get 0.00488 V per count. Now multiply this by the returned ADC count
+of 303 to give 1.48 V.
  
-Q2: Assume we have a 14-bit ADC with a range of 3.3V. If we measure a
+Q2: Assume we have a 14-bit ADC with a range of 3.3 V. If we measure a
 2.5-volt source, what count will the ADC return?
  
-Solution:   gives 16384. Therefore (2.5V/3.3V) \* 16384 gives us 12412
+Solution:   gives 16384. Therefore (2.5 V/3.3 V) \* 16384 gives us 12412
  
 Q3: How many bits of resolution must an ADC have with a voltage range of
-3V to return a precision of 0.0001V?
+3 V to return a precision of 0.0001 V?
  
 Solution: The voltage resolution must be equal to or smaller than
-0.0001V. Dividing 3V by 0.0001V gives 30000. The ADC must, therefore,
+0.0001 V. Dividing 3 V by 0.0001 V gives 30000. The ADC must, therefore,
 have more than 30,000 distinct steps. The smallest power of 2 greater
 than 30,000 is 215 = 32,768. Hence, an ADC with at least 15 bits is
 needed to achieve the required precision.
@@ -481,7 +481,7 @@ without burdening the processor.
  
 The figure below shows the functional block diagram of the ADC module.
  
-![Supper Set of MSPM0 IO Pin](../media/image129.png){
+![Super Set of MSPM0 IO Pin](../media/image129.png){
   #fig-supper-set-of-mspm0-io-pin
   fig-alt="Functional block diagram of the ADC module showing how its input channels feed the conversion logic and result registers."
   width="7.276in"
@@ -619,7 +619,7 @@ position for the header is on pins 1 and 2, which connects this circuit
 directly to the ADC. In this mode, the output voltage is approximately
 1.6 volts at room temperature.
  
-![ADC Connectors for Thermometer Pins on the MSPM0G3507. Redrawn from the LaunchPad User's Guide, SLAU873C, p. 18 ([References)](01-introduction.qmd#references).](../media/image130.png){
+![ADC Connectors for Thermometer Pins on the MSPM0G3507. Adapted from the LaunchPad User's Guide, SLAU873C, p. 18 ([References](01-introduction.qmd#references)).](../media/image130.png){
   #fig-adc-connectors-for-thermometer-pins
   fig-alt="Schematic of the thermistor circuit and its header, with jumper J9 connecting the thermistor to PB24, which is channel 5 on ADC0."
   width="5.615in"
@@ -730,11 +730,11 @@ The CLKCFG Field Descriptions are shown below.
 |         |            | - 2h = HFCLK clock is the source of ADC sample clock     |
 +---------+------------+----------------------------------------------------------+
  
-: ADC CLKCFG Field Descriptions. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 17-16, p. 1003 ([References](01-introduction.qmd#references). {#tbl-adc-clkcfg-field-descriptions tbl-colwidths="[12,18,70]" .bit-table}
+: ADC CLKCFG Field Descriptions. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 17-16, p. 1003 ([References](01-introduction.qmd#references)). {#tbl-adc-clkcfg-field-descriptions tbl-colwidths="[12,18,70]" .bit-table}
 
 Before configuring the ADC clock, we must assume that the clock has been
-initialized. This is done by calling the function clock_init_40mhz() as
-soon as main starts. This function configures the bus clock to be 40MHz.
+initialized. This is done by calling the function 'clock_init_40mhz()' as
+soon as main starts. This function configures the bus clock to be 40 MHz.
  
 ```{.c }
 int main(void)
@@ -787,7 +787,7 @@ The CLKFREQ Field Descriptions are shown below.
 |         |            | - 7h = \>40 to 48 MHz                                    |
 +---------+------------+----------------------------------------------------------+
  
-: ADC CLKFREQ Field Descriptions. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 17-41, p. 1066 ([References](01-introduction.qmd#references). {#tbl-adc-clkfreq-field-descriptions tbl-colwidths="[12,18,70]" .bit-table}
+: ADC CLKFREQ Field Descriptions. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 17-41, p. 1066 ([References](01-introduction.qmd#references)). {#tbl-adc-clkfreq-field-descriptions tbl-colwidths="[12,18,70]" .bit-table}
 
 For this example, the FRANGE field is set to match the frequency of the
 SAMCLK selection. We set FRANGE to 7 because the bus clock (ULPCLK)
@@ -849,7 +849,7 @@ The CTL0 Field Descriptions are shown below.
 |         |            |   valid trigger (software or hardware).                  |
 +---------+------------+----------------------------------------------------------+
  
-: ADC CTL0 Field Descriptions. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 17-38, p. 1059 ([References](01-introduction.qmd#references). {#tbl-adc-ctl0-field-descriptions tbl-colwidths="[12,18,70]" .bit-table}
+: ADC CTL0 Field Descriptions. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 17-38, p. 1059 ([References](01-introduction.qmd#references)). {#tbl-adc-ctl0-field-descriptions tbl-colwidths="[12,18,70]" .bit-table}
 
 We set the SCLKDIV field to 3 to select a divide-by-8, resulting in an
 ADC clock of 40 MHz/8 = 5 MHz. This setting allows the ADC to perform
@@ -960,7 +960,7 @@ The CTL1 Field Descriptions are shown below.
 |         |            | - 1h = Hardware event trigger                            |
 +---------+------------+----------------------------------------------------------+
  
-: ADC CTL1 Field Descriptions. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 17-39, p. 1061 ([References](01-introduction.qmd#references). {#tbl-adc-ctl1-field-descriptions tbl-colwidths="[12,18,70]" .bit-table}
+: ADC CTL1 Field Descriptions. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 17-39, p. 1061 ([References](01-introduction.qmd#references)). {#tbl-adc-ctl1-field-descriptions tbl-colwidths="[12,18,70]" .bit-table}
 
 These three fields are cleared in this example, so an ADC trigger causes
 one sample to be taken. We set SMPMODE to 0 so the sample timer samples
@@ -1043,7 +1043,7 @@ The CTL2 Field Descriptions are shown below.
 |         |            |   complement), left aligned.                             |
 +---------+------------+----------------------------------------------------------+
  
-: CTL2 Field Descriptions. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 17-40, p. 1063 ([References](01-introduction.qmd#references). {#tbl-ctl2-field-descriptions tbl-colwidths="[12,18,70]" .bit-table}
+: CTL2 Field Descriptions. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 17-40, p. 1063 ([References](01-introduction.qmd#references)). {#tbl-ctl2-field-descriptions tbl-colwidths="[12,18,70]" .bit-table}
 
 We set STRTADD and ENDADD to 0 to tell the ADC to use MEMCTR\[0\] for
 control and MEMRES\[0\] for data. We clear the SAMPCNT FIFOEN and DMAEN
@@ -1130,7 +1130,7 @@ The MEMCTL Field Descriptions are shown below.
 |         |            | channel 1, …                                             |
 +---------+------------+----------------------------------------------------------+
  
-: ADC MEMCTL\[y\] Register. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 17-47, p. 1072 ([References](01-introduction.qmd#references). {#tbl-adc-memctl-y-register tbl-colwidths="[12,18,70]" .bit-table}
+: ADC MEMCTL\[y\] Register. Adapted from the MSPM0 Technical Reference Manual, SLAU846C, Table 17-47, p. 1072 ([References](01-introduction.qmd#references)). {#tbl-adc-memctl-y-register tbl-colwidths="[12,18,70]" .bit-table}
  
 We set CHANSEL to the channel number to select which pin to sample. In
 this case, the channel is 5 for the PTC sensor. We clear WNDCMP to
@@ -1287,7 +1287,7 @@ In addition, the LaunchPad includes a light-sensor circuit that uses a
 photodiode, as shown in the figure below.
  
  
-![Light Sensors circuit on the LP-MSPM0G3507 LaunchPad. Redrawn from the LaunchPad User's Guide, SLAU873C, p. 18 ([References](01-introduction.qmd#references)).](../media/image150.png){
+![Light Sensors circuit on the LP-MSPM0G3507 LaunchPad. Adapted from the LaunchPad User's Guide, SLAU873C, p. 18 ([References](01-introduction.qmd#references)).](../media/image150.png){
   #fig-light-sensors-connections-on-the-mspm0g3507
   fig-alt="Schematic of the photodiode light-sensor circuit on the LaunchPad and its jumper connections to the MSPM0G3507."
   width="4.5in"
@@ -1417,10 +1417,10 @@ The CFG Field Descriptions are shown below.
 |         |            | sheet for exact channels available.                      |
 +---------+------------+----------------------------------------------------------+
 | 9–7     | NSEL       | Negative OA input selection. Refer to the device         |
-|         |            | specific data sheet for exact channels available.        |
+|         |            | specific datasheet for exact channels available.        |
 +---------+------------+----------------------------------------------------------+
 | 6–3     | PSEL       | Positive OA input selection. Refer to the device         |
-|         |            | specific data sheet for exact channels available.        |
+|         |            | specific datasheet for exact channels available.        |
 +---------+------------+----------------------------------------------------------+
 | 2       | OUTPIN     | Enable output pin.                                       |
 |         |            |                                                          |

@@ -58,7 +58,7 @@ making them better suited for alarms and alert tones.
 
 Active buzzers are appealing because they are simple to use, apply a DC
 voltage, and generate sound at their built-in resonant frequency. The
-TMB12A05 is a 5V active buzzer that produces a tone at approximately 2.7
+TMB12A05 is a 5 V active buzzer that produces a tone at approximately 2.7
 kHz, which falls comfortably within the human hearing range.
 
 ### TMB12A05 Specifications
@@ -126,9 +126,9 @@ junction transistor (BJT). The GPIO on the MSPM0G3507 provides 3.3 V,
 which will be used to control the transistor's base.
 
 To use a BJT as a low-side switch, we need to provide base current to
-allow collector-to-emitter current to flow. The relationship between the
-collector current (ICI_CIC​) and the base current (IBI_BIB​) is governed
-by the current gain (β​) of the transistor.
+allow collector-to-emitter current to flow. The relationship between the 
+collector current ($I_C$) and the base current ($I_B$) is governed by the 
+current gain ($\beta$) of the transistor.
 
 $$I_{B} = \frac{I_{C}}{\beta}$$
 

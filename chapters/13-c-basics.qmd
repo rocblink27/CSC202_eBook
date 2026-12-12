@@ -1689,7 +1689,7 @@ The returned structure is stored in results.
 
 The for loop processes each element in the array.
 
-The loop variable index is declared as uint8_t because the dataset is
+The loop variable index is declared as 'uint8_t' because the dataset is
 small and index range is limited.
 
 The loop executes until all sensor values have been processed.

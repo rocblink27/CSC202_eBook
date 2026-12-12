@@ -368,15 +368,13 @@ one line in your enum, and all your code stays automatically consistent.
 ## Flashing LED Application (C code)
 
 Now that we’ve explored what a state machine is and how to describe it
-conceptually, it’s time to see one in action.\
-In this example, we’ll implement the LED controller we’ve been building
-toward throughout the chapter.
+conceptually, it’s time to see one in action. In this example, we’ll implement
+the LED controller we’ve been building toward throughout the chapter.
 
 The program runs on the **MSP LaunchPad** board and controls a single
 LED (LD0). Two pushbuttons are used:
 
-**PB2** cycles the LED through its modes:\
-**OFF → ON → FLASHING → OFF** (and repeat)
+**PB2** cycles the LED through its modes: **OFF → ON → FLASHING → OFF** (and repeat)
 
 **PB1** stops the program and exits.
 

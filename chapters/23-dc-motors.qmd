@@ -1,6 +1,6 @@
 # PWM Controlled DC Motors
 
-### Operation Basics
+## Operation Basics
 
 DC motors are among the most common electromechanical devices you’ll
 encounter. They convert electrical energy into mechanical motion and are
@@ -26,7 +26,7 @@ change the direction of the motor without manually altering the wire
 connections to the motor terminals. An H-bridge circuit dynamically
 changes the polarity of the connections via software.
 
-### H-Bridge
+## H-Bridge
 
 An H-bridge is a specific electronic circuit configuration that allows a
 voltage to be applied across a load in either direction. This capability
@@ -77,7 +77,7 @@ To stop the motor, open all switches to allow it to coast.
 Alternatively, closing S1 and S3 or S2 and S4 applies a short circuit
 across the motor terminals, effectively slowing the motor.
 
-### L293D Motor Driver IC
+## L293D Motor Driver IC
 
 The L293D is a popular motor driver chip that uses an H-Bridge
 configuration to control the direction and speed of DC motors. This chip
@@ -117,7 +117,7 @@ Enable3, 4 to control the motor connected to outputs 3 and 4.
 **[VCC2 (]{.underline}**V~Motor~)
 
 This power supply pin powers the motor. It can be connected to an
-external voltage source, typically 4.5V to 36V, and has a maximum output
+external voltage source, typically 4.5 V to 36 V, and has a maximum output
 current of 600 mA per channel.
 
 The voltage applied to this pin directly affects the motor's speed and
@@ -326,8 +326,7 @@ abstraction.
 ### MOTOR0_PWM_ENABLE()
 
 After configuration, the PWM signal won’t begin until it’s explicitly
-enabled.\
-The function motor0_pwm_enable() performs that task.
+enabled. The function motor0_pwm_enable() performs that task.
 
 It sets the timer’s enable bit, enabling the counter to run and produce
 a PWM output at the IOMUX-configured pin. Once enabled:

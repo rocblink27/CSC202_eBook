@@ -105,8 +105,8 @@ Asynchronous communication, with separate clocks for the transmitter and
 receiver, addresses these synchronization issues, making it suitable for
 a broader range of applications, including long-distance communication.
 The Universal Asynchronous Receiver-Transmitter (UART) is a hardware
-protocol that enables asynchronous communication.\
-\
+protocol that enables asynchronous communication.
+
 In addition to synchronous and asynchronous communication, it is
 important to consider how data flows between devices in serial
 communication. Data flow can be categorized into simplex, half-duplex,
@@ -573,7 +573,7 @@ Refer to the source code for specific implementation details.
 
 #### UART Initialization Function
 
-The function **UART_init(uint32_t baud_rate)** configures the UART0
+The function `**`UART_init(uint32_t baud_rate)` configures the UART0
 peripheral for serial communication. It enables the peripheral clock,
 configures the GPIO pins for transmit (TX) and receive (RX), sets the
 baud rate based on the system clock, and enables the UART module. Once
@@ -582,7 +582,7 @@ standard 8-bit data format.
 
 #### UART Write Function
 
-The function **UART_out_char(char data)** transmits a single character
+The function `UART_out_char(char data)` transmits a single character
 through UART0. It waits until there is space available in the transmit
 FIFO buffer before writing data, ensuring that no data is lost due to
 buffer overflow.
@@ -593,7 +593,7 @@ applications.
 
 #### UART Read Function
 
-The function **UART_in_char(void)** receives a single character from
+The function `UART_in_char(void)` receives a single character from
 UART0. It blocks execution until data is available in the receive FIFO,
 then returns the received byte to the calling program.
 

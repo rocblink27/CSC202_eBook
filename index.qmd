@@ -54,11 +54,11 @@ These notes accompany the CSC202 lectures and labs. They are meant as a quick, s
  
 ## How the book is organized {.unnumbered}
  
-- **Foundations:** [number systems](chapters/02-introduction-to-number-systems.qmd), [signed and unsigned numbers](chapters/03-unsigned-and-signed-numbers.qmd), and [processor architecture](chapters/04-understanding-processor-architecture.qmd).
-- **The hardware:** the [Arm Cortex-M0+](chapters/06-arm-cortex-m0-microcontroller.qmd) core, the [Texas Instruments MSPM0+](chapters/07-texas-instruments-mspm0.qmd) microcontroller, the [LaunchPad](chapters/09-launchpad-development-kit.qmd), and the [CSC202 Expansion Board](chapters/10-csc202-expansion-board.qmd).
-- **Programming:** [software development fundamentals](chapters/11-fundamentals-of-software-development.qmd), [Assembly](chapters/12-assembly-language-programming.qmd), and [C](chapters/13-c-language-programming-basics.qmd).
-- **Peripherals and interfacing:** output and input devices, state machines, the LCD, interrupts, the ADC, PWM, timers, serial communication, SPI, the DAC, and the ultrasonic sensor, starting with [Interfacing with Output Devices](chapters/16-interfacing-with-output-devices.qmd).
-- **Appendices:** the [pin function table](chapters/31-appendix-a-mspm0g3507-pin-function.qmd), [coding best practices](chapters/32-appendix-b-coding-best-practices.qmd), [Git and GitHub](chapters/33-appendix-c-git-and-github.qmd), I2C, transistors, and a [glossary](chapters/36-appendix-f-glossary-of-terminology.qmd).
+- **Foundations:** [number systems](chapters/02-number-systems.qmd), [signed and unsigned numbers](chapters/03-signed-numbers.qmd), and [processor architecture](chapters/04-processor-architecture.qmd).
+- **The hardware:** the [Arm Cortex-M0+](chapters/06-arm-cortex-m0.qmd) core, the [Texas Instruments MSPM0+](chapters/07-ti-mspm0.qmd) microcontroller, the [LaunchPad](chapters/09-launchpad.qmd), and the [CSC202 Expansion Board](chapters/10-csc202-board.qmd).
+- **Programming:** [software development fundamentals](chapters/11-software-development.qmd), [Assembly](chapters/12-assembly.qmd), and [C](chapters/13-c-basics.qmd).
+- **Peripherals and interfacing:** output and input devices, state machines, the LCD, interrupts, the ADC, PWM, timers, serial communication, SPI, the DAC, and the ultrasonic sensor, starting with [Interfacing with Output Devices](chapters/16-output-devices.qmd).
+- **Appendices:** the [pin function table](chapters/31-appendix-a-mspm0g3507-pin-function.qmd), [coding best practices](chapters/32-appendix-b-coding-practices.qmd), [Git and GitHub](chapters/33-appendix-c-git-and-github.qmd), I2C, and transistors).
  
 ## Getting around {.unnumbered}
  

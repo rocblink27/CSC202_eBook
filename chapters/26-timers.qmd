@@ -45,7 +45,7 @@ microcontroller includes two types of timers: general-purpose timers
 many common features that can be used for a variety of functions, such
 as measuring the input signal edge and period (capture mode) or
 generating output waveforms (compare mode output) like PWMs. It is
-important to consult the device-specific data sheet to check which TIMx
+important to consult the device-specific datasheet to check which TIMx
 instances are available on your device.
 
 In this course, we use the MSPM0G3507 microcontroller, which has two

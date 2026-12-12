@@ -201,16 +201,16 @@ used to identify the base or radix of the number system.
 
 For example:
 
--   10~2~​ is binary 10
+-   10~2~ is binary 10
 
--   10~10~​ is decimal 10
+-   10~10~ is decimal 10
 
--   10~16~​ is hexadecimal 10
+-   10~16~ is hexadecimal 10
 
 You may see a 0x prefix added to the number when representing
 hexadecimal numbers. This prefix originates from the C programming
 language and is now commonly used to indicate that the number is being
-written in hex. Therefore, 45~16~​ is often written as 0x45.
+written in hex. Therefore, 45~16~ is often written as 0x45.
 
 ## Decimal to Binary Conversion
 
