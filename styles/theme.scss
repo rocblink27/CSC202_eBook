@@ -203,7 +203,7 @@ nav[role="doc-toc"] a.active {
 .bit-table th:first-child { white-space: nowrap; }
 
 .bit-table td,
-.bit-table th { padding-top: 0.3rem; padding-bottom: 0.3rem; }
+.bit-table th { padding-top: 0.3rem !important; padding-bottom: 0.3rem !important; }
 
 .bit-table td p,
 .bit-table td ul { margin-top: 0 !important; margin-bottom: 0 !important; }
