@@ -196,3 +196,19 @@ nav[role="doc-toc"] a.active {
   font-weight: 700;
   border-left: 3px solid $mcc-gold;
 }
+
+
+/* Bit-description tables only */
+.bit-table td:first-child,
+.bit-table th:first-child { white-space: nowrap; }
+
+.bit-table td,
+.bit-table th { padding-top: 0.3rem; padding-bottom: 0.3rem; }
+
+.bit-table td p,
+.bit-table td ul { margin-top: 0 !important; margin-bottom: 0 !important; }
+
+.bit-table td p + ul { margin-top: 0.15rem !important; }
+
+.bit-table td ul { padding-left: 2em; }
+.bit-table td li { margin: 0; }
