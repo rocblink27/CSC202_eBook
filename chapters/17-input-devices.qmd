@@ -91,7 +91,7 @@ actuators. This course will focus on the slide DIP switch shown in the
 figure below, which uses a sliding mechanism to toggle between its two
 states.
 
-![Example of DIP Switch with 8 Switches](../media/image80.jpeg){
+![Example of DIP Switch with 8 Switches](../media/image80.png){
   #fig-interfacingwithinputdevices-1
   fig-alt="Image identifying the physical components and layout of the example of dip switch with 8 switches."
   width="3.5in"
