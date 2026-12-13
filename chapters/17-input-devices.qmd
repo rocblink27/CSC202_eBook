@@ -291,7 +291,7 @@ internal peripheral.
 
 ![Simplified Functional Model of the MSPM0 IOMUX Input Path. simplified from 
 the MSPM0 Technical Reference Manual, SLAU846C, p. 620 ([References](01-introduction.qmd#references)).](../media/image87.png){
-  #fig-interfacingwithinputdevices-5
+  #fig-msp0-iomux-input-path-1
   fig-alt="Simplified block diagram showing the input path from the
   physical MSPM0 I/O pin through the input logic and multiplexer
   to an internal peripheral."

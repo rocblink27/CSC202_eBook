@@ -660,7 +660,7 @@ reset should only be done once. We refer to the RSTCTL register within
 the GPIO peripheral.
 
 ![RSTCTL Register within the GPIO Module](../media/image72.png){
-  #fig-interfacingwithoutputdevices-17
+  #fig-rstctl_register-1
   fig-alt="Diagram showing the organization and labeled components of the rstctl register within the gpio module."
   width="7.276in"
   fig-align="center"

@@ -78,7 +78,7 @@ uploads, crashes, or configuration errors, and may be indicated by error
 messages in Code Composer Studio, as shown below.
 
 ![XDS110 USB Debug Probe/CS_DAP_0 Error Message](../media/image30.png){
-  #fig-launchpaddevelopmentkit-3
+  #fig-CS_DAP_0-error-message
   fig-alt="Screenshot of a Code Composer Studio error message from the XDS110 
   USB Debug Probe reporting a problem with CS_DAP_0."
   width="5.125in"
@@ -86,7 +86,7 @@ messages in Code Composer Studio, as shown below.
 }
 
 ![XDS110 USB Debug Probe/CortexM0P Error Message](../media/image31.png){
-  #fig-launchpaddevelopmentkit-3
+  #fig-CortexM0P-error-message
   fig-alt="Screenshot of a Code Composer Studio error message from the XDS110 
   USB Debug Probe reporting a problem with the CortexM0P core."
   width="5.156in"
