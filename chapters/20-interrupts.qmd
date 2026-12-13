@@ -87,7 +87,7 @@ interject when necessary.
 For example, the ARM Cortex-M processor has a global interrupt enable
 bit. When this bit is set, the processor can accept interrupts. In C
 programming, interrupts can be enabled using the function
-\_\_enable_irq().
+`\_\_enable_irq()`.
  
 ### Disabling Interrupts
  
@@ -99,7 +99,7 @@ their questions until the end, ensuring uninterrupted focus on the
 current task.
  
 In C, interrupts can be disabled on the ARM Cortex-M processor using the
-function \_\_disable_irq().
+function `\_\_disable_irq()`.
  
 ### Masking Interrupts
  
@@ -252,7 +252,7 @@ interrupt grouping module, the output of which is then mapped to the
 NVIC as a native NVIC interrupt source.
  
 The table below lists the first 20 entries of the Interrupt and
-Exception Table for the MSPMG0 Microcontroller and identifies the
+Exception Table for the MSPM0G Microcontroller and identifies the
 exceptions sourced from the NVIC. For the complete table, please refer
 to the Technical Reference Manual for the MSPM0G on the Texas
 Instruments website.
@@ -340,7 +340,7 @@ unexpected behavior.
 You can choose any valid function name when naming your ISR, provided
 you edit the `startup_mspm0g3507_ticlang.c` file accordingly. This
 involves replacing the default interrupt handler name, such as
-GROUP1_IRQHandler, with your custom ISR name, like my_PortA_ISR, in the
+'GROUP1_IRQHandler', with your custom ISR name, like 'my_PortA_ISR', in the
 interruptVectors array.
  
 However, to maintain consistency and avoid confusion in this course, we
@@ -598,7 +598,7 @@ priorities determine which tasks get addressed first.
  
 ## Interrupt on GPIO
  
-Using GPIO inputs like push buttons and switches for interrupts can
+Using GPIO inputs like pushbuttons and switches for interrupts can
 significantly improve the efficiency of your microcontroller programs.
 Instead of continuously polling the status of these inputs, which
 consumes processor time and power, interrupts allow the processor to
@@ -906,8 +906,8 @@ SysTick.
 : SysTick Registers {#tbl-systick-registers}
  
 The SysTick timer features a 24-bit down counter that counts down at the
-MCLK frequency. Therefore, if MCLK is configured for 40MHz then the
-SysTick counts down every 1 / 40MHz or 25 nanoseconds.
+MCLK frequency. Therefore, if MCLK is configured for 40 MHz then the
+SysTick counts down every 1 / 40 MHz or 25 nanoseconds.
  
 Initializing the SysTick timer involves four steps:
  
@@ -1108,27 +1108,48 @@ the program.
 **Main Function**
  
 The main function is where the program execution begins. It starts by
-the system clock and the launchpad initializing. The clock_init_40mhz
 function sets the system clock to 40 MHz, and the launchpad_gpio_init
 function initializes the hardware specific to the launchpad. The
-seg7_init function initializes the 7-segment display on the launchpad.
+`seg7_init` function initializes the 7-segment display on the launchpad.
+function sets the system clock to 40 MHz, and the `launchpad_gpio_init`
+function initializes the hardware specific to the launchpad. The
+`seg7_init` function initializes the 7-segment display on the launchpad.
  
 Next, the SysTick timer is configured for a 10.24 ms timeout by calling
-the sys_tick_init function with a period value of 409600. This sets up
+the `sys_tick_init` function with a period value of 409600. This sets up
 the timer's periodic interrupt.
  
 The program's main loop continuously flashes the number '9' on the
 7-segment display (DIG1) every 0.5 seconds. This is done by calling the
-seg7_hex function to display the digit '9', then calling the
-half_sec_delay function to delay for 0.5 seconds. After the delay, the
-seg7_off function turns off the display, followed by another call to
-half_sec_delay to create another 0.5-second delay. This loop runs
+`seg7_hex` function to display the digit '9', then calling the
+`half_sec_delay` function to delay for 0.5 seconds. After the delay, the
+`seg7_off` function turns off the display, followed by another call to
+`half_sec_delay` to create another 0.5-second delay. This loop runs
 indefinitely, creating a blinking effect.
  
 **Delay Function**
  
 The half_sec_delay function creates a delay of approximately 0.5
-seconds. It does this using the global variable g_current_tick_count,
+seconds. It does this using the global variable 'g_current_tick_count',
+which the SysTick ISR increments. The function stores the current tick
+count in a local variable start_ticks and then enters a while loop. The
+loop continues to run until the difference between the current tick
+count and the starting tick count is at least 49. Since each tick
+represents 10.24 ms, 49 ticks correspond to approximately 0.5 seconds
+(49 x 10.24 ms = 0.502 seconds).
+ 
+Checkpoint Questions
+ 
+Q1: Why is 1 subtracted from the period before loading the SysTick LOAD
+register?
+ 
+Q2: Where is the vector for SysTick? What should you call the name of
+the software function, which is the SysTick interrupt service routine? 
+ 
+Q3: What does this code do? 
+SCB-\>SHP\[1\]=(SCB-\>SHP\[1\]&(\~0xC0000000)) \| (1 \<\< 30);
+ The half_sec_delay function creates a delay of approximately 0.5
+seconds. It does this using the global variable 'g_current_tick_count',
 which the SysTick ISR increments. The function stores the current tick
 count in a local variable start_ticks and then enters a while loop. The
 loop continues to run until the difference between the current tick
@@ -1147,3 +1168,33 @@ the software function, which is the SysTick interrupt service routine?
 Q3: What does this code do? 
 SCB-\>SHP\[1\]=(SCB-\>SHP\[1\]&(\~0xC0000000)) \| (1 \<\< 30);
  
+chapters/20-interrupts.qmd:1131
+The half_sec_delay function creates a delay of approximately 0.5
+seconds. It does this using the global variable 'g_current_tick_count',
+which the SysTick ISR increments. The function stores the current tick
+count in a local variable start_ticks and then enters a while loop. The
+loop continues to run until the difference between the current tick
+count and the starting tick count is at least 49. Since each tick
+represents 10.24 ms, 49 ticks correspond to approximately 0.5 seconds
+(49 x 10.24 ms = 0.502 seconds).
+ 
+Checkpoint Questions
+ 
+Q1: Why is 1 subtracted from the period before loading the SysTick LOAD
+register?
+ 
+Q2: Where is the vector for SysTick? What should you call the name of
+the software function, which is the SysTick interrupt service routine? 
+ 
+Q3: What does this code do? 
+SCB-\>SHP\[1\]=(SCB-\>SHP\[1\]&(\~0xC0000000)) \| (1 \<\< 30);
+ 
+chapters/20-interrupts.qmd:1131
+The `half_sec_delay` function creates a delay of approximately 0.5
+seconds. It does this using the global variable `g_current_tick_count`,
+which the SysTick ISR increments. The function stores the current tick
+count in a local variable start_ticks and then enters a while loop. The
+loop continues to run until the difference between the current tick
+count and the starting tick count is at least 49. Since each tick
+represents 10.24 ms, 49 ticks correspond to approximately 0.5 seconds
+(49 x 10.24 ms = 0.502 seconds).

@@ -29,7 +29,8 @@ could have 8 data lines, a clock line, and a ground reference line.
 }
 
 In this method, each line carries 1 bit of data. For example, a data bit
-value of 1 could be represented by +3.3V on the corresponding line, and
+value of 1 could be represented by +3.3 V on the corresponding line, and
+0 could be represented by 0 V on the line. The ground signal ensures that
 0 could be represented by 0V on the line. The ground signal ensures that
 the receiver and transmitter agree on what constitutes ground (i.e.,
 they share a common ground). To send a byte of data, the transmitter

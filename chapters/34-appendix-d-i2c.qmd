@@ -122,9 +122,9 @@ through the SDA and SCL lines.
 One of the advantages of I²C is its use of only two communication lines,
 which makes the protocol straightforward and cost-effective. The SDA and
 SCL lines use open-drain connections, meaning that devices can only pull
-the lines low but cannot drive them high. Therefore, pullup resistors to
+the lines low but cannot drive them high. Therefore, pull-up resistors to
 a common voltage supply are required to ensure the lines return to a
-high state when not actively driven low. Using pullup resistors on the
+high state when not actively driven low. Using pull-up resistors on the
 SDA and SCL lines is essential to ensure proper signal levels and
 reliable communication. These resistors pull the lines to a high voltage
 level when no device actively pulls them low, thus maintaining the

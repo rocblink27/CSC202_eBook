@@ -628,7 +628,7 @@ functions. Refer to the source code for specific implementation details.
 
 #### *I2C Bus Initialization*
 
-When powering up the Launchpad, the first task is configuring the
+When powering up the LaunchPad, the first task is configuring the
 microcontroller's clock. The I2C initialization function assumes that
 the clock frequency is set to 40 MHz after power-up.
 

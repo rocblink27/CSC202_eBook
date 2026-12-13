@@ -54,7 +54,7 @@ The SS/CS signal is used to select which slave device the master
 communicates with at any given time. Used by the master to select the
 active slave device for communication. The SS/CS line is typically
 active low, meaning the slave device is selected when the SS/CS signal
-is pulled low (0V). When the line is high (typically 3.3V), the slave is
+is pulled low (0 V). When the line is high (typically 3.3 V), the slave is
 deselected, and it does not engage in data transfer. In systems with
 multiple slaves, the master controls the SS/CS signal to ensure that
 only one slave is selected at a time.

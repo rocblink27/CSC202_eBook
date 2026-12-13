@@ -137,8 +137,8 @@ $2^{N} - 1$(for the highest voltage). The relationship between the input
 voltage $V_{in}$and the output digital code $D$in an ideal ADC, it is
 given by the following formula:
  
-$$D = \left\lfloor \frac{($V_{IN}$ - $V_{MIN}$)*\ 2^{N}}{($V_{MAX}$ - $V_{MIN}$)} \right\rfloor$$
- 
++$$D = \left\lfloor \frac{(V_{IN} - V_{MIN}) \cdot 2^{N}}{(V_{MAX} - V_{MIN})} \right\rfloor$$
+
 Where ⌊x⌋ denotes the floor function, which rounds down to the nearest
 integer.
  
@@ -164,7 +164,7 @@ small, manageable case, we can clearly see the relationships between
 input voltage, quantization levels, step size, and the resulting digital
 output.
  
-Consider an ideal 3-bit ADC with an input voltage $V_{IN}$, as shown below.
++Consider an ideal 3-bit ADC with an input voltage $V_{IN}$, as shown in @fig-ideal-transfer-function-of-a-3-bit-adc.
  
 ![Ideal transfer function of a 3-bit ADC](../media/image127.png){
   #fig-ideal-transfer-function-of-a-3-bit-adc
@@ -1196,7 +1196,7 @@ the SBO921 on TI’s website. In addition, TI provides a Thermistor Design
 Tool to calculate the polynomials based on the design.
  
 The following coefficients and code can be used for the TMP61 on the
-MSPM0G3507 Launchpad.
+MSPM0G3507 LaunchPad.
  
 ```{.c #lst-calculate-the-temperature-for-tmp61 lst-cap="Code Example to Calculate the Temperature for TMP61"}
 float thermistor_calc_temperature(int raw_ADC)

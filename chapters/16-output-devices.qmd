@@ -253,7 +253,7 @@ while (1)
 } /* while */
 ```
 
-## Launchpad MSPM0G3507
+## LaunchPad MSPM0G3507
 
 The LP-MSPM0G3507 LaunchPad Development Kit includes a red LED labeled
 LED1 and an RGB LED labeled LED2. For this discussion, we will focus on
@@ -873,7 +873,7 @@ functions. Refer to the source code for specific implementation details.
 
 #### Clock Initialization
 
-Upon powering the Launchpad, the first task is configuring the
+Upon powering the LaunchPad, the first task is configuring the
 microcontroller's clock. The clock support files contain functions to
 initialize and configure the system, handle delayed initialization, and
 generate clock signals. For most work, we want to call the function
@@ -889,12 +889,12 @@ argument that defines the delay time in milliseconds.
 The launchpad support files include functions to initialize and
 configure the GPIO (General Purpose Input/Output) ports for various
 peripherals, such as LEDs, 7-segment displays, keypads, dip switches,
-and push buttons.
+and pushbuttons.
 
 Before using any peripheral connected to the GPIO, you must call the
 launchpad_gpio_init() function. This function initializes the I/O
 multiplexer (I/O  mux) to match the hardware pin connections defined in
-the CSC202 Launchpad support board.
+the CSC202 LaunchPad support board.
 
 Once the clock and GPIO have been initialized, you can proceed with
 initializing any peripheral you want to use. For example, when working
