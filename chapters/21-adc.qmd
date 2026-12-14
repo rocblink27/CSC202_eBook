@@ -198,7 +198,7 @@ voltage range (0 to 1 V in this normalized plot) is divided evenly into
 If the full-scale input range were 0 to 5 V, then each step would
 represent
  
-$$StepSize = \frac{($V_{MAX}$ - $V_{MIN}$)}{2^{N}} = \ \frac{(5 - 0)}{2^{3}} = \ 0.625\ volts$$
+$$StepSize = \frac{(V_{MAX} - V_{MIN})}{2^{N}} = \ \frac{(5 - 0)}{2^{3}} = \ 0.625\ volts$$
  
 This means that any input voltage within one of these 0.625 V intervals
 produces the same digital output code. The ADC “quantizes” the
