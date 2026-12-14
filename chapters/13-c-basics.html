@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -75,14 +75,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../chapters/12-assembly.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ef8478a320741e61420e0ad8d2e45e96.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-63add990335c549aa2d6a53acec89594.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f3f0c40ce2409499d4f07798bebdda59.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -115,17 +116,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../styles/cover.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/13-c-basics.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">C Language Programming Basics</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/13-c-basics.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">C Language Programming Basics</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -136,7 +137,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
       <a href="../index.html" class="sidebar-logo-link">
       <img src="../media/image1.png" alt="Monroe Community College, Information and Computer Technologies" class="sidebar-logo light-content py-0 d-lg-inline d-none">
@@ -375,7 +376,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -453,7 +454,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -717,7 +718,7 @@ Table&nbsp;13.3: Boolean Expression Operators in C
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Code executes if the expression is TRUE</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* if */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The flowchart illustrates the decision-making process.</p>
-<div id="fig-clanguageprogrammingbasics-1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Flowchart showing the sequence of steps for flowchart for   if statement." data-fig-align="center">
+<div id="fig-clanguageprogrammingbasics-1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Flowchart showing the sequence of steps for flowchart for   if statement.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-clanguageprogrammingbasics-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image41.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:4.276in" alt="Flowchart showing the sequence of steps for flowchart for   if statement.">
@@ -750,7 +751,7 @@ Figure&nbsp;13.1: Flowchart for if Statement
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Code executes if the expression is FALSE</span></span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* else */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="fig-clanguageprogrammingbasics-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Flowchart showing the sequence of steps for flowchart for   if-else statement." data-fig-align="center">
+<div id="fig-clanguageprogrammingbasics-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Flowchart showing the sequence of steps for flowchart for   if-else statement.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-clanguageprogrammingbasics-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image42.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:4.276in" alt="Flowchart showing the sequence of steps for flowchart for   if-else statement.">
@@ -799,7 +800,7 @@ Listing&nbsp;13.1: Code Example Using an if-else Statement
 <span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
 <span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Code executes if both expressions are FALSE</span></span>
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* else */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="fig-clanguageprogrammingbasics-3" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Flowchart showing the sequence of steps for flowchart for   if-else if -else statement." data-fig-align="center">
+<div id="fig-clanguageprogrammingbasics-3" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Flowchart showing the sequence of steps for flowchart for   if-else if -else statement.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-clanguageprogrammingbasics-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image43.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:4.276in" alt="Flowchart showing the sequence of steps for flowchart for   if-else if -else statement.">
@@ -862,7 +863,7 @@ Important
 <p>The switch statement, also known as a case structure, provides an efficient way to execute different actions based on the value of an expression. It is an alternative to multiple if-else if statements, offering a more structured, readable, and efficient approach when handling multiple conditions. The switch statement checks for equality between an input expression and a constant case value in C.</p>
 <p>When executing the switch statement, it evaluates the input expression and compares it against a series of constant case values. If a match is found, execution begins in that case condition. However, it’s important to note that C’s switch statement has fall-through behavior: unless explicitly stopped with a break statement, all statements below the matching case will execute sequentially. This means the code will continue executing through subsequent cases until a break is encountered or the switch block ends.</p>
 <p>The flowchart for a switch statement is shown below.</p>
-<div id="fig-clanguageprogrammingbasics-4" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Flowchart showing the sequence of steps for flowchart for   switch statement." data-fig-align="center">
+<div id="fig-clanguageprogrammingbasics-4" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Flowchart showing the sequence of steps for flowchart for   switch statement.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-clanguageprogrammingbasics-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image44.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.276in" alt="Flowchart showing the sequence of steps for flowchart for   switch statement.">
@@ -974,7 +975,7 @@ Listing&nbsp;13.4: Code Example of a switch Statement with break Statements
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Code executes if the expression is TRUE</span></span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* while */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The flowchart for the while loop is shown below.</p>
-<div id="fig-clanguageprogrammingbasics-5" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Flowchart showing the sequence of steps for flowchart for   while statement." data-fig-align="center">
+<div id="fig-clanguageprogrammingbasics-5" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Flowchart showing the sequence of steps for flowchart for   while statement.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-clanguageprogrammingbasics-5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image45.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.276in" alt="Flowchart showing the sequence of steps for flowchart for   while statement.">
@@ -1009,7 +1010,7 @@ Figure&nbsp;13.5: Flowchart for while Statement
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Code executes if the expression is TRUE</span></span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">while</span> <span class="op">(</span>expression<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The flowchart for the while loop is shown below.</p>
-<div id="fig-clanguageprogrammingbasics-6" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Flowchart showing the sequence of steps for flowchart for   do-while statement." data-fig-align="center">
+<div id="fig-clanguageprogrammingbasics-6" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Flowchart showing the sequence of steps for flowchart for   do-while statement.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-clanguageprogrammingbasics-6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image46.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3in" alt="Flowchart showing the sequence of steps for flowchart for   do-while statement.">
@@ -1048,7 +1049,7 @@ Listing&nbsp;13.5: Code Example Using a do-while Loop
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Code executes if the condition is TRUE</span></span>
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* for */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The flowchart for the for-loop is shown below.</p>
-<div id="fig-clanguageprogrammingbasics-7" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Flowchart showing the sequence of steps for flowchart for the    for-loop statement." data-fig-align="center">
+<div id="fig-clanguageprogrammingbasics-7" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Flowchart showing the sequence of steps for flowchart for the    for-loop statement.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-clanguageprogrammingbasics-7-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image47.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:4.5in" alt="Flowchart showing the sequence of steps for flowchart for the    for-loop statement.">
@@ -1752,7 +1753,8 @@ Listing&nbsp;13.10: Sensor Monitoring System Using Arrays, Loops, and Structures
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1761,8 +1763,69 @@ Listing&nbsp;13.10: Sensor Monitoring System Using Arrays, Loops, and Structures
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1776,6 +1839,7 @@ Listing&nbsp;13.10: Sensor Monitoring System Using Arrays, Loops, and Structures
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1938,44 +2002,54 @@ Listing&nbsp;13.10: Sensor Monitoring System Using Arrays, Loops, and Structures
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -2074,7 +2148,10 @@ Listing&nbsp;13.10: Sensor Monitoring System Using Arrays, Loops, and Structures
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../chapters/12-assembly.html" class="pagination-link" aria-label="Assembly Language Programming">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Assembly Language Programming</span></span>
