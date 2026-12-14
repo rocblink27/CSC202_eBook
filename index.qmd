@@ -22,7 +22,7 @@ Programming Embedded Microcontrollers in C and Assembly
 :::
  
 ::: {.cover-subtitle}
-CSC202 Course Notes
+CSC-202 Course Notes
 :::
  
 Version {{< var revision >}} ({{< var revision-date >}})
