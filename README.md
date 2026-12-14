@@ -207,6 +207,43 @@ Course Notes/
 
 The `notes.md` file is retained as the original converted document. The individual `.qmd` files become the source files used to build the Quarto eBook.
 
+
+## 6. Publishing to GitHub Pages
+
+The eBook is published to GitHub Pages using a dedicated `gh-pages` branch managed by Quarto.
+
+### Prerequisites
+
+- **Repository visibility:** Ensure the GitHub repository is **Public** (free GitHub accounts do not support GitHub Pages on private repositories).
+- **Clean configuration:** Verify that `_quarto.yml` does not specify a custom `output-dir` (such as `docs`); Quarto should render to its default output directory.
+
+### Step 1: Initial Publication
+
+Open PowerShell in the repository's root folder and run:
+
+```powershell
+quarto publish gh-pages
+```
+
+When prompted by Quarto:
+
+1. Confirm the GitHub account and repository details.
+2. Allow Quarto to render the eBook and create the `gh-pages` branch.
+3. Wait for Quarto to push the rendered files and automatically update the repository's GitHub Pages settings.
+
+This command also generates or updates a `_publish.yml` file in the repository root. Commit this file to `main`.
+
+### Step 2: Verify the Live Site
+
+1. Open the repository on GitHub and navigate to **Settings > Pages**.
+2. Confirm that **Source** is set to **Deploy from a branch** and **Branch** is set to **`gh-pages`** / **`/ (root)`**.
+3. Wait 1–3 minutes for deployment to finish, then open the published URL shown at the top of the **Pages** settings page (`https://<username>.github.io/<repository-name>/`).
+
+### Step 3: Publishing Updates
+
+- **Manual updates:** Run `quarto publish gh-pages` locally whenever changes are ready to go live.
+- **Automated updates (GitHub Actions):** If a GitHub Actions workflow is configured in `.github/workflows/`, pushing changes to the `main` branch automatically renders and deploys updates to `gh-pages`. Ensure workflow permissions are enabled under **Settings > Actions > General > Workflow permissions** (**Read and write permissions**).
+
 ## Workflow Summary
 
 1. Install Quarto.
