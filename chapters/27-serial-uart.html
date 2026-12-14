@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>27&nbsp; Serial Communication – Programming Embedded Microcontrollers in C and Assembly</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/28-spi.html" rel="next">
+<link href="../chapters/26-timers.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ef8478a320741e61420e0ad8d2e45e96.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-63add990335c549aa2d6a53acec89594.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles/cover.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/27-serial-uart.html"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Serial Communication</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../media/image1.png" alt="Monroe Community College, Information and Computer Technologies" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../media/image1.png" alt="Monroe Community College, Information and Computer Technologies" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Programming Embedded Microcontrollers in C and Assembly</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About these notes</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Course Overview and Transition</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-number-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction to Number Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-signed-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Unsigned and Signed Numbers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-processor-architecture.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Understanding Processor Architecture</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-embedded-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Embedded Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-arm-cortex-m0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Arm® Cortex® M0+ Microcontroller</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-ti-mspm0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Texas Instruments MSPM0+</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-mspm0-sdk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">MSPM0+ Software Development Kit (SDK)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-launchpad.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">LaunchPad Development Kit</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-csc202-board.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">CSC202 Expansion Board</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-software-development.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Fundamentals of Software Development</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-assembly.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Assembly Language Programming</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-c-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">C Language Programming Basics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-applied-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Applied C Programming</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-stack.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Understanding the Stack</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-output-devices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Interfacing with Output Devices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-input-devices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Interfacing with Input Devices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-state-machines.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Introduction to State Machines</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-1602-lcd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Interfacing a 1602 LCD Module (I2C Interface)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-interrupts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Working with Interrupts</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-adc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Analog-to-Digital Converter (ADC)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-pwm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Pulse-Width Modulation (PWM)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-dc-motors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">PWM Controlled DC Motors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-servomotors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">PWM Controlled Servomotors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-buzzers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Audio Buzzers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-timers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Timers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-serial-uart.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Serial Communication</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/28-spi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Serial Peripheral Interface (SPI)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/29-dac.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Digital-to-Analog Converter (DAC)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/30-ultrasonic-sensor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Ultrasonic Sensor (HC-SR04)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/31-appendix-a-mspm0g3507-pin-function.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix A: MSPM0G3507 Pin Function</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/32-appendix-b-coding-practices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix B: Coding Best Practices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/33-appendix-c-git-and-github.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix C: Git and GitHub</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/34-appendix-d-i2c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Appendix D: Inter-Integrated Circuit (I2C)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/35-appendix-e-transistors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Appendix E: Using Transistors</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview"><span class="header-section-number">27.1</span> Overview</a></li>
+  <li><a href="#parallel-communication-review" id="toc-parallel-communication-review" class="nav-link" data-scroll-target="#parallel-communication-review"><span class="header-section-number">27.2</span> Parallel Communication Review</a></li>
+  <li><a href="#synchronization-and-communication-modes" id="toc-synchronization-and-communication-modes" class="nav-link" data-scroll-target="#synchronization-and-communication-modes"><span class="header-section-number">27.3</span> Synchronization and Communication Modes</a>
+  <ul class="collapse">
+  <li><a href="#overview-1" id="toc-overview-1" class="nav-link" data-scroll-target="#overview-1"><span class="header-section-number">27.3.1</span> Overview</a></li>
+  <li><a href="#simplex-communication" id="toc-simplex-communication" class="nav-link" data-scroll-target="#simplex-communication"><span class="header-section-number">27.3.2</span> Simplex Communication</a></li>
+  <li><a href="#half-duplex-communication" id="toc-half-duplex-communication" class="nav-link" data-scroll-target="#half-duplex-communication"><span class="header-section-number">27.3.3</span> Half-Duplex Communication</a></li>
+  <li><a href="#full-duplex-communication" id="toc-full-duplex-communication" class="nav-link" data-scroll-target="#full-duplex-communication"><span class="header-section-number">27.3.4</span> Full-Duplex Communication</a></li>
+  </ul></li>
+  <li><a href="#universal-asynchronous-receiver-transmitter-uart" id="toc-universal-asynchronous-receiver-transmitter-uart" class="nav-link" data-scroll-target="#universal-asynchronous-receiver-transmitter-uart"><span class="header-section-number">27.4</span> Universal Asynchronous Receiver Transmitter (UART)</a></li>
+  <li><a href="#rs-232" id="toc-rs-232" class="nav-link" data-scroll-target="#rs-232"><span class="header-section-number">27.5</span> RS-232</a></li>
+  <li><a href="#mspm0g3507" id="toc-mspm0g3507" class="nav-link" data-scroll-target="#mspm0g3507"><span class="header-section-number">27.6</span> MSPM0G3507</a>
+  <ul class="collapse">
+  <li><a href="#overview-2" id="toc-overview-2" class="nav-link" data-scroll-target="#overview-2"><span class="header-section-number">27.6.1</span> Overview</a></li>
+  <li><a href="#transmitter-operation" id="toc-transmitter-operation" class="nav-link" data-scroll-target="#transmitter-operation"><span class="header-section-number">27.6.2</span> Transmitter Operation</a></li>
+  <li><a href="#receiver-operation" id="toc-receiver-operation" class="nav-link" data-scroll-target="#receiver-operation"><span class="header-section-number">27.6.3</span> Receiver Operation</a></li>
+  </ul></li>
+  <li><a href="#exploring-the-csc202-sdk" id="toc-exploring-the-csc202-sdk" class="nav-link" data-scroll-target="#exploring-the-csc202-sdk"><span class="header-section-number">27.7</span> Exploring the CSC202 SDK</a>
+  <ul class="collapse">
+  <li><a href="#overview-3" id="toc-overview-3" class="nav-link" data-scroll-target="#overview-3"><span class="header-section-number">27.7.1</span> Overview</a></li>
+  <li><a href="#overview-of-key-functions" id="toc-overview-of-key-functions" class="nav-link" data-scroll-target="#overview-of-key-functions"><span class="header-section-number">27.7.2</span> Overview of Key Functions</a></li>
+  </ul></li>
+  <li><a href="#sample-application-c-code" id="toc-sample-application-c-code" class="nav-link" data-scroll-target="#sample-application-c-code"><span class="header-section-number">27.8</span> Sample Application (C code)</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Serial Communication</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="overview" class="level2" data-number="27.1">
+<h2 data-number="27.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">27.1</span> Overview</h2>
+<p>Serial communication is a fundamental concept in embedded systems and microcontroller programming. It serves as a critical means for microcontrollers to communicate with other devices, such as sensors, actuators, computers, and other microcontrollers. Unlike parallel communication, which transmits multiple data bits simultaneously, serial communication transmits data bit by bit over a single communication line. This method is particularly advantageous in embedded systems due to its simplicity, cost-effectiveness, and efficient use of microcontroller pins.</p>
+</section>
+<section id="parallel-communication-review" class="level2" data-number="27.2">
+<h2 data-number="27.2" class="anchored" data-anchor-id="parallel-communication-review"><span class="header-section-number">27.2</span> Parallel Communication Review</h2>
+<p>Before diving into serial communication, it’s helpful to revisit parallel communication.</p>
+<p>In parallel communication, let’s assume we want to send 8 bits of data (1 byte) from one device to another. As shown in the figure below, we could have 8 data lines, a clock line, and a ground reference line.</p>
+<div id="fig-illustration-of-parallel-communication" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of parallel communication between two devices using eight data lines, a clock line and a ground line." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-illustration-of-parallel-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image184.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.5in" alt="Diagram of parallel communication between two devices using eight data lines, a clock line and a ground line.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-illustration-of-parallel-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;27.1: Illustration of Parallel Communication
+</figcaption>
+</figure>
+</div>
+<p>In this method, each line carries 1 bit of data. For example, a data bit value of 1 could be represented by +3.3 V on the corresponding line, and 0 could be represented by 0 V on the line. The ground signal ensures that 0 could be represented by 0V on the line. The ground signal ensures that the receiver and transmitter agree on what constitutes ground (i.e., they share a common ground). To send a byte of data, the transmitter applies all 8 bits to the data lines simultaneously. The receiver then reads the voltages and determines the corresponding byte value. To send additional bytes, the transmitter changes the voltages on the data lines, and the receiver reads again.</p>
+<p>The clock line signals when the receiver can read the byte. When the transmitter changes the data, it shifts the clock from low to high, signaling the receiver that it can now read the byte. The clock signal can shift from low-to-high, from high-to-low, or in either direction, as long as the transmitter and receiver agree. The clock keeps the transmitter and receiver synchronized.</p>
+<p>Parallel communication is great for transmitting large quantities of data over short distances at high speeds. However, as more bytes need to be transmitted simultaneously, more wires and pins are required, increasing the interface’s cost. Issues such as synchronization and crosstalk become more pronounced at longer transmission distances, making this method impractical.</p>
+<p>To illustrate the synchronization problem, imagine a group driving from Rochester, NY, to Los Angeles, CA. If everyone starts simultaneously, they’ll likely encounter different delays and won’t arrive at the same time. This mirrors the issue in parallel communication, where data must arrive simultaneously for accurate interpretation. This analogy illustrates the synchronization problem. In parallel communication, the data must arrive simultaneously for correct interpretation.</p>
+<div id="fig-illustration-of-a-serial-communication" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of serial communication in which data bits are sent one after another over a single data line." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-illustration-of-a-serial-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image185.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:4in" alt="Diagram of serial communication in which data bits are sent one after another over a single data line.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-illustration-of-a-serial-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;27.2: Illustration of a Serial Communication
+</figcaption>
+</figure>
+</div>
+<p>Therefore, serial communication becomes advantageous as it requires fewer wires, reducing costs and complexity. Serial communication also avoids the synchronization issues of parallel communication, making it suitable for a wide range of applications, from simple sensor interfacing to complex networked systems.</p>
+</section>
+<section id="synchronization-and-communication-modes" class="level2" data-number="27.3">
+<h2 data-number="27.3" class="anchored" data-anchor-id="synchronization-and-communication-modes"><span class="header-section-number">27.3</span> Synchronization and Communication Modes</h2>
+<section id="overview-1" class="level3" data-number="27.3.1">
+<h3 data-number="27.3.1" class="anchored" data-anchor-id="overview-1"><span class="header-section-number">27.3.1</span> Overview</h3>
+<p>In the examples above, the transmitter controls the clock and shares the clock line with the receiver so that the receiver knows when the transmitted data is stable and ready to be read. This method of data transmission with a shared clock line is called synchronous communication.</p>
+<p>The data rate is the number of bits transmitted per second and depends on the clock frequency. The higher the clock frequency, the higher the data rate. As previously mentioned for parallel communications, as the transmission distance increases, the difference in transmission velocity between the data and clock lines will cause the data to fall out of sync with the clock line. Stated another way, the clock and data also suffer from the same synchronization problem as the data. Therefore, we need to eliminate the shared clock line to avoid this.</p>
+<p>In asynchronous communication, the transmitter and receiver each have their own clocks running. If we start simultaneously and use a constant rate, the clocks will remain synchronized for a significant time while we read a large number of bits. To make this work, both clocks must be running at the same rate, and we need to send a signal to allow the receiver clock to know when the first data bit is coming and to align the clock edge to read the data in a stable portion of the waveform (not near a rising or falling edge of a data bit).</p>
+<p>Asynchronous communication, with separate clocks for the transmitter and receiver, addresses these synchronization issues, making it suitable for a broader range of applications, including long-distance communication. The Universal Asynchronous Receiver-Transmitter (UART) is a hardware protocol that enables asynchronous communication.</p>
+<p>In addition to synchronous and asynchronous communication, it is important to consider how data flows between devices in serial communication. Data flow can be categorized into simplex, half-duplex, and full-duplex.</p>
+</section>
+<section id="simplex-communication" class="level3" data-number="27.3.2">
+<h3 data-number="27.3.2" class="anchored" data-anchor-id="simplex-communication"><span class="header-section-number">27.3.2</span> Simplex Communication</h3>
+<p>In simplex communication, data flows in only one direction. The transmitter receives no feedback, and the receiver cannot return data to the transmitter. A common example of simplex communication is a TV or radio broadcast, where the signal is transmitted from the broadcaster to the receiver. There is no return communication from the receiver to the broadcaster. The figure below illustrates the flow of data in a simplex communication system.</p>
+<div id="fig-illustration-of-a-simplex-communication" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of simplex communication in which data flows in one direction only, from transmitter to receiver." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-illustration-of-a-simplex-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image186.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.156in" alt="Diagram of simplex communication in which data flows in one direction only, from transmitter to receiver.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-illustration-of-a-simplex-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;27.3: Illustration of a Simplex Communication
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="half-duplex-communication" class="level3" data-number="27.3.3">
+<h3 data-number="27.3.3" class="anchored" data-anchor-id="half-duplex-communication"><span class="header-section-number">27.3.3</span> Half-Duplex Communication</h3>
+<p>In half-duplex communication, data can flow in both directions&nbsp;but not simultaneously. Devices can alternate between sending and receiving data, but&nbsp;cannot transmit and receive simultaneously. A classic example of half-duplex communication is a walkie-talkie. One person speaks while the other listens, but both can switch roles when needed. The figure below illustrates the data flow in simplex communication.</p>
+<div id="fig-illustration-of-a-half-duplex-communication" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of half-duplex communication in which two devices share a line and take turns transmitting." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-illustration-of-a-half-duplex-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image187.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.115in" alt="Diagram of half-duplex communication in which two devices share a line and take turns transmitting.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-illustration-of-a-half-duplex-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;27.4: Illustration of a Half-Duplex Communication
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="full-duplex-communication" class="level3" data-number="27.3.4">
+<h3 data-number="27.3.4" class="anchored" data-anchor-id="full-duplex-communication"><span class="header-section-number">27.3.4</span> Full-Duplex Communication</h3>
+<p>In full-duplex communication, data flows in both directions simultaneously. This enables real-time, two-way communication, as seen in telephone conversations, where both parties can speak and listen simultaneously. Full-duplex communication is used in modern systems such as Zoom calls, video conferencing, and cellular networks, enabling simultaneous transmission and reception, enabling smooth, uninterrupted communication. This differs from half-duplex systems, where each party must take turns transmitting and receiving. The figure below illustrates full-duplex communication, showing how data flows bidirectionally simultaneously.</p>
+<div id="fig-illustration-of-a-full-duplex-communication" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of full-duplex communication in which two devices send and receive at the same time on separate lines." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-illustration-of-a-full-duplex-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image188.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.146in" alt="Diagram of full-duplex communication in which two devices send and receive at the same time on separate lines.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-illustration-of-a-full-duplex-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;27.5: Illustration of a full-duplex Communication
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="universal-asynchronous-receiver-transmitter-uart" class="level2" data-number="27.4">
+<h2 data-number="27.4" class="anchored" data-anchor-id="universal-asynchronous-receiver-transmitter-uart"><span class="header-section-number">27.4</span> Universal Asynchronous Receiver Transmitter (UART)</h2>
+<p>UART is a hardware communication protocol used for asynchronous serial communication. It converts parallel data from a microcontroller into serial form and vice versa. Without a shared clock, UART handles data framing and defines how a complete data unit is transmitted.</p>
+<p>Serial transmission involves sending one bit at a time, spreading the data over time. The total number of bits transmitted per second is called the baud rate. The reciprocal of the baud rate is the bit time, the time required to send one bit. The transmitter and receiver operate at the same frequency but use separate hardware to generate their clocks.</p>
+<p>A START bit is used to agree on the start of the transmission. When no transmission occurs, the data line remains high, indicating the IDLE state. The start bit is defined as the first falling edge of the data line, signaling the start of a transmission frame.</p>
+<p>The STOP bit indicates the end of the frame and returns the data line to a high (IDLE) state. Sometimes, a UART is configured to add a second STOP bit to give the receiver time to prepare for the next frame.</p>
+<div id="fig-illustration-of-a-serial-communication-frame" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Timing diagram of a serial communication frame showing the idle line, start bit, data bits and stop bit." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-illustration-of-a-serial-communication-frame-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image189.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Timing diagram of a serial communication frame showing the idle line, start bit, data bits and stop bit.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-illustration-of-a-serial-communication-frame-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;27.6: Illustration of a Serial Communication Frame
+</figcaption>
+</figure>
+</div>
+<p>To detect transmission errors, UART communication can include a parity bit between the data bits and the stop bit. The parity bit allows the receiver to detect errors caused by noise on the communication line that may alter transmitted bits.</p>
+<p>In even parity, the parity bit is set so that the total number of logic 1s in the data frame (including the parity bit) is even. In odd parity, the parity bit is set so that the total number of logic 1s is odd. The transmitter and receiver must agree in advance on which parity scheme is used.</p>
+<p>Parity provides error detection only and does not correct errors. If a single bit (or any odd number of bit errors) occurs during transmission, the parity check will fail, and the error can be detected. However, if an even number of bits are altered, the parity may still appear correct, and the error will go undetected.</p>
+<p>While simple and efficient, parity is a limited error-detection method and is typically used in systems where low overhead is more important than high reliability.</p>
+<p>Below is an example of a UART frame showing the placement of the parity bit within the serial data stream.</p>
+<div id="fig-illustration-of-a-serial-communication-ch27" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Timing diagram of a serial communication frame with a parity bit placed between the data bits and the stop bit." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-illustration-of-a-serial-communication-ch27-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image190.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Timing diagram of a serial communication frame with a parity bit placed between the data bits and the stop bit.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-illustration-of-a-serial-communication-ch27-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;27.7: Illustration of a Serial Communication Frame with Parity
+</figcaption>
+</figure>
+</div>
+<p>The transmitter calculates even parity for the 8-bit sequence 0100_1010 shown in the figure. Since this sequence contains three logic 1s, a parity bit of 1 is added to make the total number of 1s even.</p>
+<p>The resulting transmitted frame is 0100_1010_1. The receiver performs the same parity calculation over the received data. Because even parity is used and the total number of 1s is even, no error is detected.</p>
+</section>
+<section id="rs-232" class="level2" data-number="27.5">
+<h2 data-number="27.5" class="anchored" data-anchor-id="rs-232"><span class="header-section-number">27.5</span> RS-232</h2>
+<p>If the UART protocol defines the rules (e.g., bit order, baud rate, parity, stop bits, etc.) for transmitting and receiving data between devices, then RS-232 defines how the rules are implemented.</p>
+<p>RS-232 (Recommended Standard 232) is a standard for serial communication that defines the electrical characteristics and timing of signals, their meaning, and the physical size and pinout of connectors. It is widely used for serial data exchange between Data Terminal Equipment (DTE), such as computers, and Data Communication Equipment (DCE), such as modems. Although an older standard, RS-232 is still prevalent in many applications due to its simplicity and robustness.</p>
+<p>RS-232, established in 1960 by the Electronics Industry Association (EIA), has been a foundational standard for serial communication. Over the years, it has undergone several revisions to adapt to evolving technological needs. Notable updates include RS-232C in 1969, RS-232D in 1987, and RS-232E (EIA/TIA-232-E) in 1991/1992. The most recent update was TIA-232-F, released in September 1997, which served as the final revision of the RS-232 standard.</p>
+<p>It specifies various voltage levels for the physical layer output, with the maximum driver output voltage ranging from -25 V to +25 V. Common voltages include ±15 VDC, ±12 VDC, 5 VDC, and 3.3 VDC.</p>
+<p>In the RS-232 standard, a voltage more negative than -3 V at the receiver input is interpreted as logic 1, often referred to as a MARK state. In comparison, a voltage above +3 V is interpreted as a logic 0, known as a SPACE state. The figure below illustrates this.</p>
+<div id="fig-illustration-waveform-of-rs-232" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Waveform of an RS-232 signal in which a negative voltage represents logic 1 (MARK) and a voltage above +3 V represents logic 0 (SPACE)." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-illustration-waveform-of-rs-232-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image191.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Waveform of an RS-232 signal in which a negative voltage represents logic 1 (MARK) and a voltage above +3 V represents logic 0 (SPACE).">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-illustration-waveform-of-rs-232-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;27.8: Illustration Waveform of RS-232
+</figcaption>
+</figure>
+</div>
+<p>At first glance, the bits in the figure above might appear incorrect because it shows both voltages and corresponding logic levels. It’s crucial to understand that in the RS-232 standard, negative voltages represent the logical high state (MARK), while positive voltages represent the logical low state (SPACE). This distinction is essential when interpreting RS-232 signals on an oscilloscope or other diagnostic tool. To avoid confusion, the waveform should clearly demonstrate that a more negative voltage (below -3 V) corresponds to a MARK state (logic 1), and a more positive voltage (above +3 V) corresponds to a SPACE state (logic 0).</p>
+</section>
+<section id="mspm0g3507" class="level2" data-number="27.6">
+<h2 data-number="27.6" class="anchored" data-anchor-id="mspm0g3507"><span class="header-section-number">27.6</span> MSPM0G3507</h2>
+<section id="overview-2" class="level3" data-number="27.6.1">
+<h3 data-number="27.6.1" class="anchored" data-anchor-id="overview-2"><span class="header-section-number">27.6.1</span> Overview</h3>
+<p>With a foundational understanding of UART communication established, we now focus on the specific features and functionalities of the UART module in the MSPM0G3507 microcontroller. The UART (Universal Asynchronous Receiver/Transmitter) in this microcontroller supports a range of configuration options essential for serial communication in embedded systems. This section will delve into the details of the UART’s data frame structure, configuration options, and how to use the transmitter and receiver components effectively.</p>
+<p>The UART module in the MSPM0G3507 microcontroller provides robust features for asynchronous serial communication. It supports data transmission with various configurations, including data bit length, parity options, and baud rate settings. Specifically, the MSPM0G3507 UART supports:</p>
+<ul>
+<li><p>Data Bits: Transmission of 5 to 8 data bits per frame.</p></li>
+<li><p>Parity Options: Configurable for even parity, odd parity, or no parity.</p></li>
+<li><p>Baud Rate Generation: Programmable baud rate generation with 16, 8, or 3 oversampling rates.</p></li>
+<li><p>FIFO Buffers: Separate 4-deep FIFOs for both transmit and receive operations.</p></li>
+</ul>
+</section>
+<section id="transmitter-operation" class="level3" data-number="27.6.2">
+<h3 data-number="27.6.2" class="anchored" data-anchor-id="transmitter-operation"><span class="header-section-number">27.6.2</span> Transmitter Operation</h3>
+<p>Now, let us focus on the transmitter portion of the UART. The UART transmitter section of the MSPM0G3507 is responsible for sending data frames from the microcontroller to an external device. The transmitter includes several key components, as illustrated in the figure below.</p>
+<div id="fig-illustration-of-uart-transmitter-section" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Block diagram of the UART transmitter section showing its main components." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-illustration-of-uart-transmitter-section-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image192.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:6.01in" alt="Block diagram of the UART transmitter section showing its main components.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-illustration-of-uart-transmitter-section-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;27.9: Illustration of UART Transmitter Section
+</figcaption>
+</figure>
+</div>
+<p>The main components of the UART transmitter are as follows:</p>
+<dl>
+<dt>TX Data Output Pin</dt>
+<dd>
+<p>This pin acts as the transmitter’s direct link to external devices. It sends each bit of data as a digital signal, representing the 0s and 1s in a sequence that forms the complete message. Each bit is transmitted serially, one at a time, to ensure proper data transmission.</p>
+</dd>
+<dt>4-Deep FIFO Buffer</dt>
+<dd>
+<p>The FIFO (First In, First Out) buffer is a temporary storage queue for outgoing data. It can hold up to four bytes, giving the CPU breathing room to prepare data without being overwhelmed by constant interruptions. This buffer increases the efficiency of the transmission process and reduces the CPU’s interrupt load, resulting in smoother and more reliable data handling. By allowing multiple bytes to be transmitted in a single operation, the FIFO helps minimize the overhead on the CPU, reducing the frequency of interrupts and the need for frequent data handling.</p>
+</dd>
+</dl>
+<p>The TX FIFO buffer includes the following flags:</p>
+<ul>
+<li><p><code>TXFF</code> (Transmit FIFO Full): Indicates when the FIFO is full and cannot accept more data.</p></li>
+<li><p><code>TXFE</code> (Transmit FIFO Empty): Indicates when the FIFO is empty and no data is waiting to be transmitted</p></li>
+</ul>
+<dl>
+<dt>10-Bit Shift Register</dt>
+<dd>
+<p>Although not directly accessible to the programmer, the shift register is a critical component of the transmission process. It formats data from the TX FIFO buffer&nbsp;into a complete data frame by incorporating the start bit, 8 data bits, and the stop bit. The shift register serially transmits each bit, ensuring they are sent in the correct order and at the correct signal timing.</p>
+</dd>
+<dt>TXDATA Register</dt>
+<dd>
+<p>The TXDATA register is the interface between the software and the UART hardware. The programmer writes data to this register, which is then moved into the FIFO buffer for transmission. This register is crucial in initiating data transfer by allowing the software to load data into the UART transmission pipeline, which is eventually serially transmitted to the external device.</p>
+</dd>
+</dl>
+<p>To output data using the UART, the software must first check that the transmit FIFO is not full. This is indicated by the TXFF (Transmit FIFO Full) flag, where TXFF=0 signifies that the FIFO is not full and can accept new data. When the FIFO is not full, data can be written to the TXDATA register, and each byte is transferred into the FIFO buffer. From there, the data is sent to the 10-bit shift register, which constructs the data frame. The frame includes a start bit (logic level 0), 8 data bits, and a stop bit. The bits are sent serially from the Least Significant Bit (LSB) to the Most Significant Bit (MSB), followed by the stop bit.</p>
+<p>The UART hardware is clocked up to 16 times faster than the baud rate, a technique called oversampling. This ensures accurate and reliable data transmission and helps maintain the integrity of the data by allowing the UART to sample at intervals&nbsp;suited for proper timing.</p>
+</section>
+<section id="receiver-operation" class="level3" data-number="27.6.3">
+<h3 data-number="27.6.3" class="anchored" data-anchor-id="receiver-operation"><span class="header-section-number">27.6.3</span> Receiver Operation</h3>
+<p>Now, let us&nbsp;focus on the receiver portion of the UART. The UART receiver section in the MSPM0G3507 is responsible for receiving data frames from the microcontroller to an external device. The receiver includes several key components, as illustrated in the figure below.</p>
+<div id="fig-illustration-of-uart-receiver-section" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Block diagram of the UART receiver section showing its main components." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-illustration-of-uart-receiver-section-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image193.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5.833in" alt="Block diagram of the UART receiver section showing its main components.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-illustration-of-uart-receiver-section-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;27.10: Illustration of UART Receiver Section
+</figcaption>
+</figure>
+</div>
+<p>The main components of the UART receiver are as follows:</p>
+<dl>
+<dt>RX Data Input Pin</dt>
+<dd>
+<p>The data input pin serves as the receiver’s connection to external devices. It captures each bit as a digital signal, translating them one by one into a sequence that completes the incoming message.</p>
+</dd>
+<dt>4-Deep FIFO Buffer</dt>
+<dd>
+<p>The FIFO (First In, First Out) buffer is a temporary holding area for received data that can store up to 4 bytes before they must be processed by software. This buffer helps ensure that the CPU is not overwhelmed by interrupts for each byte, allowing it to handle multiple bytes in a single operation. By storing data, the FIFO reduces the CPU’s interrupt load, helping maintain smoother, more reliable data reception. This ensures that data is not lost, even when the software is busy with other tasks, and minimizes the need to process individual bytes frequently.</p>
+</dd>
+</dl>
+<p>The RX FIFO buffer includes the following flags:</p>
+<ul>
+<li><p>RXFE (Receive FIFO Empty): Indicates when the FIFO is empty and there is no data to be read.</p></li>
+<li><p>RXFF (Receive FIFO Full): Indicates when the FIFO is full and cannot accept more data.</p></li>
+</ul>
+<dl>
+<dt>10-Bit Shift Register</dt>
+<dd>
+<p>Like the TX shift register, the RX shift register is a critical component in the reception process. It captures the incoming data frame, which includes the start bit, 8 data bits, and the stop bit. The shift register serially receives each bit, ensuring they are captured in the correct order and at the correct timing before being placed in the RX FIFO buffer for further processing.</p>
+</dd>
+<dt>RXDATA Register</dt>
+<dd>
+<p>The RXDATA register is a read-only register that holds the received data byte. It is solely intended for data retrieval; write operations to this register have no effect. This ensures the programmer can confidently read the incoming data without altering the received message.</p>
+</dd>
+</dl>
+<p>The reception process begins when the UART detects the start bit, which is a transition from high to low. The receiver then synchronizes its shift register with the incoming data and shifts the bits in the order they were transmitted: from the Least Significant Bit (LSB) to the Most Significant Bit (MSB). The receiver uses the same clock as the transmitter, enabling oversampling to enhance data reliability.</p>
+<p>Upon detecting the start bit’s high-to-low transition, the UART waits for a short interval, determined by the oversampling rate, before sampling the incoming bits. This ensures accurate detection of each bit.</p>
+<p>After receiving the entire frame, the start and stop bits are discarded, and the receiver checks for errors. The receiver generates status bits to help identify transmission issues, which are stored alongside the received data byte in the FIFO buffer. These status bits include:</p>
+<p><strong>Overrun Error (OE)</strong></p>
+<ul>
+<li>This bit is set when data is lost because the FIFO is full. It occurs if the software is too slow to process incoming data.</li>
+</ul>
+<p><strong>Break Error (BE)</strong></p>
+<ul>
+<li>This bit is set when the input is held low for longer than a frame duration, indicating an abnormal break condition.</li>
+</ul>
+<p><strong>Parity Error (PE)</strong></p>
+<ul>
+<li>This bit is set when a parity error is detected, indicating that the received data does not match the expected parity.</li>
+</ul>
+<p><strong>Framing Error (FE)</strong></p>
+<ul>
+<li>This bit is set when the stop bit is incorrect, typically due to a baud rate mismatch or data corruption.</li>
+</ul>
+<p>These status bits&nbsp;and the received data byte are stored in the FIFO buffer, allowing the software to read and process them as needed.</p>
+<p>Now that we’ve explored the various UART flags and their functions, it’s useful to have a quick reference guide to consolidate the information. The table below summarizes the key UART flags, including the shorthand names and full descriptions. This table can help you easily recall each flag’s role when working with UART communication in your code, especially when debugging or configuring the UART settings.</p>
+<div id="tbl-summary-of-uart-flags" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-summary-of-uart-flags-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;27.1: Summary of UART Flags
+</figcaption>
+<div aria-describedby="tbl-summary-of-uart-flags-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 21%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Flag</th>
+<th style="text-align: left;">Full Name</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">TXFF</td>
+<td style="text-align: left;">Transmit FIFO Full</td>
+<td style="text-align: left;">Indicates when the FIFO is full and cannot accept more data.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">TXFE</td>
+<td style="text-align: left;">Transmit FIFO Empty</td>
+<td style="text-align: left;">Indicates when the FIFO is empty and no data is waiting to be transmitted.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">RXFF</td>
+<td style="text-align: left;">Receive FIFO Full</td>
+<td style="text-align: left;">Indicates when the FIFO is full and cannot accept more data.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">RXFE</td>
+<td style="text-align: left;">Receive FIFO Empty</td>
+<td style="text-align: left;">Indicates when the FIFO is empty and no data can be read.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">OE</td>
+<td style="text-align: left;">Overrun Error</td>
+<td style="text-align: left;">Set when data is lost because the FIFO is full.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BE</td>
+<td style="text-align: left;">Break Error</td>
+<td style="text-align: left;">Set when the input is held low for longer than expected, indicating an abnormal break condition.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PE</td>
+<td style="text-align: left;">Parity Error</td>
+<td style="text-align: left;">Set when there’s a mismatch between the received data and expected parity.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">FE</td>
+<td style="text-align: left;">Framing Error</td>
+<td style="text-align: left;">Set when the stop bit is missing or incorrect.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+</section>
+<section id="exploring-the-csc202-sdk" class="level2" data-number="27.7">
+<h2 data-number="27.7" class="anchored" data-anchor-id="exploring-the-csc202-sdk"><span class="header-section-number">27.7</span> Exploring the CSC202 SDK</h2>
+<section id="overview-3" class="level3" data-number="27.7.1">
+<h3 data-number="27.7.1" class="anchored" data-anchor-id="overview-3"><span class="header-section-number">27.7.1</span> Overview</h3>
+<p>An SDK (Software Development Kit) has been provided to simplify working with the CSC202 Expansion Board and avoid manually managing each bit and register that controls the outputs. The SDK contains a set of routines that abstract the underlying hardware details between the MSPM0G3507 microcontroller and the CSC202 Expansion Board. These functions are available in the default project directory, making it easier to interact with various modules without having to deal directly with low-level hardware registers.</p>
+<p>Below is a table of functions useful for working with output devices.</p>
+<div id="tbl-csc202-support-functions-for-uart" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-csc202-support-functions-for-uart-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;27.2: CSC202 Support Functions for UART
+</figcaption>
+<div aria-describedby="tbl-csc202-support-functions-for-uart-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function Prototype</th>
+<th style="text-align: left;">General Description Overview</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">void UART_init(uint32_t baud_rate)</td>
+<td style="text-align: left;">This function initializes and enables the UART0 peripheral for serial communication at a specified baud rate, with 8-bit data, no parity, and 1 stop bit.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">char UART_in_char(void)</td>
+<td style="text-align: left;">This function reads a single character from the UART0 receiver. It waits&nbsp;until there is data available in the receiver FIFO (RXFE is clear) and&nbsp;then returns the received character.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">void UART_out_char(char data)</td>
+<td style="text-align: left;">This function transmits a single character via UART0. It waits until &nbsp;there is space available in the transmitter FIFO (TXFF is clear) and then writes the character to the UART0 transmitter data register</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="overview-of-key-functions" class="level3" data-number="27.7.2">
+<h3 data-number="27.7.2" class="anchored" data-anchor-id="overview-of-key-functions"><span class="header-section-number">27.7.2</span> Overview of Key Functions</h3>
+<p>The SDK provides a set of basic functions for serial communication using UART0. These functions allow the microcontroller to transmit and receive data one character at a time, forming the basis for higher-level communication protocols.</p>
+<p>Refer to the source code for specific implementation details.</p>
+<section id="uart-initialization-function" class="level4" data-number="27.7.2.1">
+<h4 data-number="27.7.2.1" class="anchored" data-anchor-id="uart-initialization-function"><span class="header-section-number">27.7.2.1</span> UART Initialization Function</h4>
+<p>The function <code>**</code>UART_init(uint32_t baud_rate)` configures the UART0 peripheral for serial communication. It enables the peripheral clock, configures the GPIO pins for transmit (TX) and receive (RX), sets the baud rate based on the system clock, and enables the UART module. Once initialized, UART0 is ready for data transmission and reception using a standard 8-bit data format.</p>
+</section>
+<section id="uart-write-function" class="level4" data-number="27.7.2.2">
+<h4 data-number="27.7.2.2" class="anchored" data-anchor-id="uart-write-function"><span class="header-section-number">27.7.2.2</span> UART Write Function</h4>
+<p>The function <code>UART_out_char(char data)</code> transmits a single character through UART0. It waits until there is space available in the transmit FIFO buffer before writing data, ensuring that no data is lost due to buffer overflow.</p>
+<p>This function provides a simple blocking interface for UART communication, suitable for basic serial output operation in embedded applications.</p>
+</section>
+<section id="uart-read-function" class="level4" data-number="27.7.2.3">
+<h4 data-number="27.7.2.3" class="anchored" data-anchor-id="uart-read-function"><span class="header-section-number">27.7.2.3</span> UART Read Function</h4>
+<p>The function <code>UART_in_char(void)</code> receives a single character from UART0. It blocks execution until data is available in the receive FIFO, then returns the received byte to the calling program.</p>
+<p>This function provides a simple blocking interface for UART communication, suitable for basic serial input operation in embedded applications.</p>
+</section>
+</section>
+</section>
+<section id="sample-application-c-code" class="level2" data-number="27.8">
+<h2 data-number="27.8" class="anchored" data-anchor-id="sample-application-c-code"><span class="header-section-number">27.8</span> Sample Application (C code)</h2>
+<p>This code demonstrates UART (Universal Asynchronous Receiver-Transmitter) and an LCD on the MSPM0G3507 LaunchPad. It creates a simple loop in which the microcontroller waits for input via UART, echoes the received character back over the UART interface, and displays it on the LCD screen. This example demonstrates how the microcontroller handles serial communication while updating the LCD in real time.</p>
+<p>The program begins by initializing the necessary hardware components. The clock is set to 40 MHz to provide reliable timing, and the GPIO pins are configured for basic input and output operations. The I2C interface is initialized to communicate with the LCD, and the UART interface is configured to 115200 baud to ensure compatibility with serial terminals and external devices. These initial steps prepare the microcontroller for interaction through UART and the LCD.</p>
+<p>Once the setup is complete, the program enters an infinite loop, continuously waiting for user input from the UART interface. When a character is received, the microcontroller immediately sends it back to the UART interface, effectively echoing the input for feedback or debugging purposes,&nbsp;as the terminal does not automatically echo characters. At the same time, the character is displayed on the LCD, providing a visual confirmation of the input. This interaction between the UART and LCD illustrates how embedded systems can simultaneously manage communication across multiple interfaces.</p>
+<p>The code for this is shown below.</p>
+<div id="lst-demostrate-lcd-and-uart" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-demostrate-lcd-and-uart-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;27.1: Code Example Demostrate LCD and UART
+</figcaption>
+<div aria-describedby="lst-demostrate-lcd-and-uart-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;ti/devices/msp/msp.h&gt;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">"clock.h"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">"LaunchPad.h"</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">"adc.h"</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">"lcd1602.h"</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">"uart.h"</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main_uart_lcd_demo<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">char</span> character<span class="op">;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Configure the launchpad boards</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  clock_init_40mhz<span class="op">();</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  launchpad_gpio_init<span class="op">();</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Configure I2C interface</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  I2C_init<span class="op">();</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Configure LCD</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  lcd1602_init<span class="op">();</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Configure the UART</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  UART_init<span class="op">(</span><span class="dv">115200</span><span class="op">);</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Create an endless loop for demonstration purposes</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  <span class="cf">while</span> <span class="op">(</span><span class="dv">1</span><span class="op">)</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  <span class="op">{</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="co">// wait for character to enter UART</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    character <span class="op">=</span> UART_in_char<span class="op">();</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    <span class="co">// echo character back to UART</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    UART_out_char<span class="op">(</span>character<span class="op">);</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Write character to LCD</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    lcd_write_char<span class="op">(</span>character<span class="op">);</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span> <span class="co">/* while */</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* main */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/26-timers.html" class="pagination-link" aria-label="Timers">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Timers</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/28-spi.html" class="pagination-link" aria-label="Serial Peripheral Interface (SPI)">
+        <span class="nav-page-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Serial Peripheral Interface (SPI)</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

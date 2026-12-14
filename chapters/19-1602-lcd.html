@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>19&nbsp; Interfacing a 1602 LCD Module (I2C Interface) – Programming Embedded Microcontrollers in C and Assembly</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/20-interrupts.html" rel="next">
+<link href="../chapters/18-state-machines.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ef8478a320741e61420e0ad8d2e45e96.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-63add990335c549aa2d6a53acec89594.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles/cover.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/19-1602-lcd.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Interfacing a 1602 LCD Module (I2C Interface)</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../media/image1.png" alt="Monroe Community College, Information and Computer Technologies" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../media/image1.png" alt="Monroe Community College, Information and Computer Technologies" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Programming Embedded Microcontrollers in C and Assembly</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About these notes</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Course Overview and Transition</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-number-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction to Number Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-signed-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Unsigned and Signed Numbers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-processor-architecture.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Understanding Processor Architecture</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-embedded-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Embedded Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-arm-cortex-m0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Arm® Cortex® M0+ Microcontroller</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-ti-mspm0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Texas Instruments MSPM0+</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-mspm0-sdk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">MSPM0+ Software Development Kit (SDK)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-launchpad.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">LaunchPad Development Kit</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-csc202-board.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">CSC202 Expansion Board</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-software-development.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Fundamentals of Software Development</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-assembly.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Assembly Language Programming</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-c-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">C Language Programming Basics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-applied-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Applied C Programming</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-stack.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Understanding the Stack</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-output-devices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Interfacing with Output Devices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-input-devices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Interfacing with Input Devices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-state-machines.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Introduction to State Machines</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-1602-lcd.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Interfacing a 1602 LCD Module (I2C Interface)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-interrupts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Working with Interrupts</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-adc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Analog-to-Digital Converter (ADC)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-pwm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Pulse-Width Modulation (PWM)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-dc-motors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">PWM Controlled DC Motors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-servomotors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">PWM Controlled Servomotors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-buzzers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Audio Buzzers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-timers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Timers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-serial-uart.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Serial Communication</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/28-spi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Serial Peripheral Interface (SPI)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/29-dac.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Digital-to-Analog Converter (DAC)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/30-ultrasonic-sensor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Ultrasonic Sensor (HC-SR04)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/31-appendix-a-mspm0g3507-pin-function.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix A: MSPM0G3507 Pin Function</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/32-appendix-b-coding-practices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix B: Coding Best Practices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/33-appendix-c-git-and-github.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix C: Git and GitHub</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/34-appendix-d-i2c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Appendix D: Inter-Integrated Circuit (I2C)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/35-appendix-e-transistors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Appendix E: Using Transistors</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview"><span class="header-section-number">19.1</span> Overview</a></li>
+  <li><a href="#types-of-1602-lcd-modules" id="toc-types-of-1602-lcd-modules" class="nav-link" data-scroll-target="#types-of-1602-lcd-modules"><span class="header-section-number">19.2</span> Types of 1602 LCD Modules</a></li>
+  <li><a href="#hd44780-controllerdriver" id="toc-hd44780-controllerdriver" class="nav-link" data-scroll-target="#hd44780-controllerdriver"><span class="header-section-number">19.3</span> HD44780 Controller/Driver</a></li>
+  <li><a href="#pcf8574-8-bit-io-expander-for-i2c" id="toc-pcf8574-8-bit-io-expander-for-i2c" class="nav-link" data-scroll-target="#pcf8574-8-bit-io-expander-for-i2c"><span class="header-section-number">19.4</span> PCF8574 8-bit IO Expander for I2C</a></li>
+  <li><a href="#lcd-module-configuration" id="toc-lcd-module-configuration" class="nav-link" data-scroll-target="#lcd-module-configuration"><span class="header-section-number">19.5</span> LCD Module Configuration</a></li>
+  <li><a href="#programming-considerations" id="toc-programming-considerations" class="nav-link" data-scroll-target="#programming-considerations"><span class="header-section-number">19.6</span> Programming Considerations</a></li>
+  <li><a href="#sample-application-c-code" id="toc-sample-application-c-code" class="nav-link" data-scroll-target="#sample-application-c-code"><span class="header-section-number">19.7</span> Sample Application (C code)</a></li>
+  <li><a href="#exploring-the-csc202-sdk" id="toc-exploring-the-csc202-sdk" class="nav-link" data-scroll-target="#exploring-the-csc202-sdk"><span class="header-section-number">19.8</span> Exploring the CSC202 SDK</a>
+  <ul class="collapse">
+  <li><a href="#overview-1" id="toc-overview-1" class="nav-link" data-scroll-target="#overview-1"><span class="header-section-number">19.8.1</span> Overview</a></li>
+  <li><a href="#overview-of-key-functions" id="toc-overview-of-key-functions" class="nav-link" data-scroll-target="#overview-of-key-functions"><span class="header-section-number">19.8.2</span> Overview of Key Functions</a></li>
+  </ul></li>
+  <li><a href="#write-a-string-to-the-lcd-module-c-code" id="toc-write-a-string-to-the-lcd-module-c-code" class="nav-link" data-scroll-target="#write-a-string-to-the-lcd-module-c-code"><span class="header-section-number">19.9</span> Write a String to the LCD Module (C code)</a></li>
+  <li><a href="#displaying-integers-to-the-lcd-module-c-code" id="toc-displaying-integers-to-the-lcd-module-c-code" class="nav-link" data-scroll-target="#displaying-integers-to-the-lcd-module-c-code"><span class="header-section-number">19.10</span> Displaying Integers to the LCD Module (C code)</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Interfacing a 1602 LCD Module (I2C Interface)</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="overview" class="level2" data-number="19.1">
+<h2 data-number="19.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">19.1</span> Overview</h2>
+<p>A liquid crystal display (LCD) is widely used in applications such as watches, calculators, and laptop computers. One of the primary advantages of LCDs is their lower power consumption than light-emitting diodes (LEDs), making them ideal for battery-powered devices. An LCD consists of liquid crystal material sandwiched between two conducting plates. When an AC voltage is applied across these plates, the reflectance or transmittance of the liquid crystal changes, making characters visible on the screen.</p>
+<p>Among the most common LCD modules is the 1602 LCD, which features a 2-line by 16-character display. This module typically uses a built-in Hitachi HD44780 LCD Controller/Driver to simplify communication with a processor. The HD44780 provides an easy interface through an 8-bit data bus (DB0-DB7) and three control signals: Register Select (RS), Read/Write (R/W), and Enable (E). This architecture enables the LCD to perform the necessary functions, such as displaying characters and controlling the screen’s behavior efficiently.</p>
+</section>
+<section id="types-of-1602-lcd-modules" class="level2" data-number="19.2">
+<h2 data-number="19.2" class="anchored" data-anchor-id="types-of-1602-lcd-modules"><span class="header-section-number">19.2</span> Types of 1602 LCD Modules</h2>
+<p>Before delving into the specifics of interfacing, it’s important to understand that there are two primary types of 1602 LCD modules available on the market: those equipped with an I2C daughter board on the back of the module and those with integrated I2C functionality, as shown below.</p>
+<div id="fig-lcd-module-with-i2c-daughter-board-left" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Photographs of the backs of two 1602 LCD modules: one with a separate I2C daughter board attached (left) and one with the I2C circuitry built into the module (right).">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lcd-module-with-i2c-daughter-board-left-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image102.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Photographs of the backs of two 1602 LCD modules: one with a separate I2C daughter board attached (left) and one with the I2C circuitry built into the module (right).">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lcd-module-with-i2c-daughter-board-left-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.1: LCD Module with I2C Daughter Board (left) and Integrated I2C (right)
+</figcaption>
+</figure>
+</div>
+<p>The version with an I2C daughter board utilizes a separate PCF8574 or similar I/O expander chip mounted on the module. This allows for easy connection to the microcontroller via I2C while keeping the main module’s pin configuration standard. In contrast, the integrated I2C version has the I/O expander built directly onto the LCD module, streamlining the design and reducing the need for additional components.</p>
+<p>Both versions allow efficient communication with microcontrollers using fewer GPIO pins than traditional parallel connections. An important aspect of I2C devices is that each device is assigned a unique I2C address. The 1602 LCD modules typically use one of two addresses: 0x27 or 0x3F, depending on the specific controller used in the module. Understanding these addresses is essential for programmers when selecting components for their projects and writing code to interface with the LCD. This knowledge ensures proper communication and helps avoid conflicts when multiple I2C devices are connected to the same bus.</p>
+</section>
+<section id="hd44780-controllerdriver" class="level2" data-number="19.3">
+<h2 data-number="19.3" class="anchored" data-anchor-id="hd44780-controllerdriver"><span class="header-section-number">19.3</span> HD44780 Controller/Driver</h2>
+<p>For example, the Sanyo DM1623 displays 2 lines of 16 characters. This display, like many others, uses a built-in Hitachi HD44780 LCD Controller/Driver that performs all the necessary functions to drive the LCD and provides an easy interface to a microcontroller using an 8-bit data bus (DB0-DB7) and three control signals (RS, R/W, and E).</p>
+<p>Communicating with the Hitachi HD44780 LCD Controller/Driver over a 4-bit data bus is also possible.</p>
+<p>The signal RS (Register Select) selects either the LCD control register (RS = 0) or the LCD data register (RS = 1). The read/write signal R/W is set to 1 for a read operation and 0 for a write operation. Data or instruction codes are written on the falling edge of E, and E must be high for a read operation.</p>
+<p>The HD44780 has its own instruction set, shown in the table below. (For a complete datasheet, visit <a href="https://www.crystalfontz.com/controllers/Hitachi/HD44780/" class="uri">https://www.crystalfontz.com/controllers/Hitachi/HD44780/</a>.)</p>
+<div id="tbl-hd44780-instructions-set" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" data-fig-alt="Table of the HD44780 instruction set listing each instruction with its RS, R/W and DB7 to DB0 pin settings and a short description of what it does.">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hd44780-instructions-set-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;19.1: HD44780 Instructions Set
+</figcaption>
+<div aria-describedby="tbl-hd44780-instructions-set-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image103.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Table of the HD44780 instruction set listing each instruction with its RS, R/W and DB7 to DB0 pin settings and a short description of what it does.">
+</div>
+</figure>
+</div>
+<p>The first eight are instruction codes written to the LCD control register with RS = 0 and R/W = 0, as shown in the table. The last entry in the table shows the format of the busy flag and address counter when reading from the LCD control register with RS = 0 and R/W = 1.</p>
+<p>The HD44780 contains a 128-byte data display memory (DDRAM) that holds the ASCII codes of the characters displayed on the LCD. The DDRAM address is set using the “Set DDRAM Address” instruction, with address 0 corresponding to the display’s home position. After setting the address, subsequent data writes store the ASCII code of the character to be displayed at the specified DDRAM address, and the address is incremented automatically for the next character.</p>
+<p>The figure below illustrates how the 1602 LCD screen overlays the DDRAM.</p>
+<div id="fig-illustration-of-how-1602-lcd-screen" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram showing how the 16-character by 2-line LCD screen overlays the larger DDRAM address space of the HD44780 controller.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-illustration-of-how-1602-lcd-screen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image104.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.24in" alt="Diagram showing how the 16-character by 2-line LCD screen overlays the larger DDRAM address space of the HD44780 controller.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-illustration-of-how-1602-lcd-screen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.2: Illustration of How 1602 LCD Screen Overlays DDRAM
+</figcaption>
+</figure>
+</div>
+<p>The DDRAM within the HD44780 is designed to support LCD screens of various sizes, but the 1602 LCD screen does not fully utilize the entire DDRAM capacity. For the 1602 LCD screen, Line 1 starts at address 0x00 and ends at 0x0F, while Line 2 begins at 0x40 and ends at 0x4F. It is important to note that any data written to the DDRAM outside of these address ranges will not be displayed on the 1602 LCD screen.</p>
+<p>Additionally, the HD44780 contains a Character Generator ROM (CGROM) that holds the character map for all displayable characters. Each CGROM address corresponds to a specific character code, typically aligned with standard ASCII values. For example, the ASCII code for ‘A’ is 0x41, and the character representation for ‘A’ is stored at CGROM address 0x41.</p>
+<p>The HD44780 also contains a 64-byte Character-Generator memory (CGRAM) that can define up to 16 custom characters. The HD44780 datasheet provides more details on this.</p>
+<p>The HD44780’s data bus (DB0-DB7) can be connected directly to a microcontroller’s data bus, and the controller can be configured to respond to reads and writes to a specific set of addresses. The HD44780 can also be connected to the parallel I/O ports on a microcontroller, with software written to produce the control signals. We could take this approach with the LP-MSPM0G3507, but it would require 7 GPIO pins if configured in 4-bit mode or 11 GPIO pins if the module is configured in 8-bit mode.</p>
+<p>A better alternative is to use an I2C LCD Adapter. At the heart of the adapter is an 8-bit I/O expander chip, the PCF8574. This chip converts the I2C data from an MCU into the parallel data required for an LCD.</p>
+</section>
+<section id="pcf8574-8-bit-io-expander-for-i2c" class="level2" data-number="19.4">
+<h2 data-number="19.4" class="anchored" data-anchor-id="pcf8574-8-bit-io-expander-for-i2c"><span class="header-section-number">19.4</span> PCF8574 8-bit IO Expander for I2C</h2>
+<p>Due to the microcontroller’s limited number of GPIO pins, we will use an I2C-controlled LCD module equipped with the PCF8574 I/O expander IC. This approach simplifies the LCD’s connection and control, making it more feasible to integrate with the microcontroller.</p>
+<p>The 1602 LCD module, featuring 16 columns and 2 rows, is popular&nbsp;for displaying alphanumeric characters. To efficiently interface this LCD with the processor with the fewest pins, we leverage the PCF8574 IC, a general-purpose I/O expander that the microcontroller communicates with over I2C. A high-level block diagram of PCF8574 is shown below.</p>
+<div id="fig-pcf8574-block-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Block diagram of the PCF8574 I/O expander showing its I2C interface on one side and its eight parallel I/O pins on the other.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pcf8574-block-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image105.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5in" alt="Block diagram of the PCF8574 I/O expander showing its I2C interface on one side and its eight parallel I/O pins on the other.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pcf8574-block-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.3: PCF8574 Block Diagram
+</figcaption>
+</figure>
+</div>
+<p>Two pins need to be configured for the I2C interface on the PROCESSOR. The LCD’s parallel interface connects to the I/O side of the PCF8574. Since the PCF8574 has only 8 I/O bits, the LCD is configured to use a 4-bit interface, as described below.</p>
+<ul>
+<li><p><strong>P0 Pin</strong>: This pin is connected to the LCD’s Register Select (RS) pin.</p></li>
+<li><p><strong>P1 Pin</strong>: This pin connects to the LCD’s Read/Write (RW) pin.</p></li>
+<li><p><strong>P2 Pin</strong>: This pin is connected to the LCD Enable (EN) pin.</p></li>
+<li><p><strong>P3 Pin</strong>: This pin is connected to the LCD’s LED backlight control.</p></li>
+<li><p><strong>P4 to P7 Pins</strong>: These pins are connected to the data lines D4 to D7 of the LCD module.</p></li>
+</ul>
+<p>A schematic diagram showing these connections is provided below.</p>
+<div id="fig-pcf8574-connections-to-lcd-module" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Schematic showing how the PCF8574 pins connect to the control and data lines of the LCD module.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pcf8574-connections-to-lcd-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image106.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5.5in" alt="Schematic showing how the PCF8574 pins connect to the control and data lines of the LCD module.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pcf8574-connections-to-lcd-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.4: PCF8574 Connections to LCD Module
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="lcd-module-configuration" class="level2" data-number="19.5">
+<h2 data-number="19.5" class="anchored" data-anchor-id="lcd-module-configuration"><span class="header-section-number">19.5</span> LCD Module Configuration</h2>
+<p>Configuring the 1602 LCD module involves a sequence of initialization commands to set the display’s operating mode and ensure proper functionality. This process is crucial for ensuring the LCD interacts correctly with the processor. This section discusses the steps in configuring the LCD and explains the provided code that performs this initialization.</p>
+<p>The 1602 LCD module can operate in either 8-bit or 4-bit mode, and the configuration steps are slightly different depending on the mode. In our case, we use 4-bit mode to conserve GPIO pins, allowing us to interface with the LCD using fewer data lines. The initialization sequence involves sending a series of commands to configure the LCD’s operating mode, display settings, and entry mode, as shown below.</p>
+<div id="fig-lcd1602-4-bit-configuration-procedure" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Flowchart of the six-step procedure for configuring the LCD1602 in 4-bit mode.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lcd1602-4-bit-configuration-procedure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image107.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.6in" alt="Flowchart of the six-step procedure for configuring the LCD1602 in 4-bit mode.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lcd1602-4-bit-configuration-procedure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.5: LCD1602 4-bit Configuration Procedure
+</figcaption>
+</figure>
+</div>
+<p>While the procedure may appear intimidating, it comprises 6 sets required to configure the LCD. These steps are defined as follows.</p>
+<p><strong>1) Synchronization 8-bit Mode</strong></p>
+<p>At power-up, the LCD is assumed to be in 8-bit mode. To synchronize with this state, the processor must send the command 0x30 (Function Set: 8-bit mode) three times using only the upper nibble. This step ensures the LCD is correctly interpreting subsequent instructions and prepares it for transitioning to 4-bit mode.</p>
+<p><strong>2) Switch to 4-bit Mode</strong></p>
+<p>The controller sends the 0x20 command (Function Set: 4-bit mode), again using only the upper nibble. This formally switches the LCD into 4-bit communication mode, reducing the required data lines from eight to four.</p>
+<p><strong>3) Configure Display Settings</strong></p>
+<p>Once the LCD is in 4-bit mode, the processor must send the Function Set command to define how the display will operate. This command configures key display settings, including the number of lines and the character font size. The full 8-bit Function Set command follows the format: 001 DL N F x, where:</p>
+<ul>
+<li><p>DL (bit 4) selects data length: 0 = 4-bit mode, 1 = 8-bit mode.</p></li>
+<li><p>N (bit 3) selects the number of display lines: 0 = 1 line, 1 = 2 lines.</p></li>
+<li><p>F (bit 2) selects the font: 0 = 5x8 dot characters, 1 = 5x10 dots (only valid for 1-line mode).</p></li>
+<li><p>X (bits 1 and 0) are don’t care and are typically set to 0.</p></li>
+</ul>
+<p>Since the LCD has already been set to 4-bit mode in the previous step, we only need to specify the N and F bits. In our case, we set N = 1 to enable two-line mode and F = 0 to use the standard 5x8 font. This results in a Function Set command of 0x28, which is transmitted in two 4-bit parts: the upper nibble 0x2 (0010) and the lower nibble 0x8 (1000). This configuration ensures that the LCD will display two lines of text with standard-sized characters.</p>
+<p><strong>4) Set Display Control</strong></p>
+<p>After configuring the display format, the next step is to set the display control features using the Display Control command. This command determines whether the display is on, whether the cursor is visible, and whether the cursor blinks. The full 8-bit command follows the format: 00001DCB, where:</p>
+<ul>
+<li><p>D (bit 2) turns the display on (1) or off (0).</p></li>
+<li><p>C (bit 1) shows (1) or hides (0) the cursor.</p></li>
+<li><p>B (bit 0) enables (1) or disables (0) blinking of the cursor.</p></li>
+</ul>
+<p>In our configuration, we set D = 1 to turn on the display, C = 0 to hide the cursor, and B = 0 to disable blinking. This results in a Display Control command of 0x0C, which is sent in two 4-bit transfers: the upper nibble 0x0 (0000) and the lower nibble 0xC (1100). This setup provides a clean and static text display without any distracting cursor artifacts</p>
+<p><strong>5) Set Entry Mode</strong></p>
+<p>Next, the Entry Mode Set command defines how the LCD updates its internal address counter after each character is written. The full 8-bit command follows the format: 000001 I S, where:</p>
+<ul>
+<li><p>I (bit 1) controls the increment (1) or decrement (0) of the address counter (cursor position).</p></li>
+<li><p>S (bit 0) enables (1) or disables (0) display shifting after each character write.</p></li>
+</ul>
+<p>In our configuration, we set I = 1 to increment the cursor and S = 0 to disable automatic display shifting. This results in an Entry Mode command of 0x06, which is sent as two 4-bit transfers: the upper nibble 0x0 (0000) and the lower nibble 0x6 (0110). This configuration allows characters to be written left to right, one after another, without shifting the display contents.</p>
+<p><strong>6) Clear Display</strong></p>
+<p>Finally, the LCD is cleared using the 0x01 command. This erases any existing characters and resets the cursor to the home position (top-left corner), providing a blank slate for new content.</p>
+</section>
+<section id="programming-considerations" class="level2" data-number="19.6">
+<h2 data-number="19.6" class="anchored" data-anchor-id="programming-considerations"><span class="header-section-number">19.6</span> Programming Considerations</h2>
+<p>While the previous steps describe the logical sequence for configuring the LCD controller, our specific hardware setup introduces an important detail: the LCD is not connected directly to the microcontroller’s GPIO pins. Instead, we use an I2C-based I/O expander (PCF8574) to reduce the number of required GPIO pins.</p>
+<p>This change means that we cannot directly manipulate the LCD’s control and data lines (such as EN, RS, or D4–D7) through individual GPIO instructions. Instead, each command or data byte must be translated into a corresponding I2C write transaction that sets or clears the appropriate bits on the PCF8574’s 8-bit port.</p>
+<ul>
+<li><p><strong>P0</strong>: This pin is connected to the LCD’s Register Select (RS) pin.</p></li>
+<li><p><strong>P1</strong>: This pin connects to the LCD’s Read/Write (RW) pin.</p></li>
+<li><p><strong>P2</strong>: This pin is connected to the LCD Enable (EN) pin.</p></li>
+<li><p><strong>P3</strong>: This pin is connected to the LCD’s LED backlight control.</p></li>
+<li><p><strong>P4 to P7 Pins</strong>: These pins are connected to the data lines D4 to D7 of the LCD module.</p></li>
+</ul>
+<p>This mapping determines how each byte sent over the I2C bus controls both data and command flow to the LCD.</p>
+<p>Each I2C transmission to the PCF8574 sends a full 8-bit value. The bit layout is structured as follows:</p>
+<p>Bit: B7 B6 B5 B4 B3 B2 B1 B0</p>
+<p>Use: D7 D6 D5 D4 LED EN R/W RS</p>
+<p>It is important to note that D7–D4 (Bits 7-4) are used to transfer the 4-bit data nibble to the LCD.</p>
+<p>From a software perspective, this interface introduces two key requirements:</p>
+<p>1) Two Transfers per Byte:</p>
+<p>Since the LCD is operating in 4-bit mode, each 8-bit command or character must be split into two 4-bit nibbles. The high nibble is sent first, followed by the low nibble. For each nibble:</p>
+<ul>
+<li><p>Set D7–D4 to the nibble’s bits.</p></li>
+<li><p>Assert or deassert control signals (RS, RW, EN) as needed.</p></li>
+<li><p>Toggle the EN bit high and then low to latch the data into the LCD.</p></li>
+</ul>
+<p>2) Bit Shifting and Masking:</p>
+<p>Each nibble must be shifted into the upper half (bits 7–4) of the I2C byte. The control signals (EN, R/W, RS) must then be logically OR’ed into bits 3-0 of the byte. This ensures that each I2C write operation constructs the full 8-bit value the PCF8574 needs to assert the correct LCD control lines and transmit the nibble.</p>
+<p>To ensure proper communication with the LCD1602 module, we must closely follow the timing constraints outlined in its datasheet. The figures below are taken from the Tinsharp TC1602B-01 datasheet, commonly included with the Freenove RFID kit.</p>
+<div id="fig-lcd1602-write-mode-timing-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Timing diagram for a write to the LCD1602 showing the relationships among the RS, R/W, enable and data signals.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lcd1602-write-mode-timing-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image108.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Timing diagram for a write to the LCD1602 showing the relationships among the RS, R/W, enable and data signals.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lcd1602-write-mode-timing-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.6: LCD1602 Write Mode Timing Diagram
+</figcaption>
+</figure>
+</div>
+<div id="fig-lcd1602-ac-timing-characteristics" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Table of AC timing characteristics for the LCD1602 listing the minimum and maximum times for write operations.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lcd1602-ac-timing-characteristics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image109.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Table of AC timing characteristics for the LCD1602 listing the minimum and maximum times for write operations.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lcd1602-ac-timing-characteristics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.7: LCD1602 AC Timing Characteristics
+</figcaption>
+</figure>
+</div>
+<p>From these timing diagrams, we learn that specific delays and signal relationships must be respected when writing to the LCD. These include:</p>
+<ul>
+<li><p><strong>Tsp1 (Setup Time for RS and R/W):</strong> The Register Select (RS) and Read/Write (R/W) lines must be stable and correctly asserted at least 60 ns before the Enable (E) line is brought high.</p></li>
+<li><p><strong>Tpw (Enable Pulse Width):</strong> Once the E line is asserted high, it must remain high for at least 450 ns to ensure the LCD latches the data.</p></li>
+<li><p><strong>Thd1 (Hold Time after E):</strong> After deasserting the E line, the RS and R/W signals must remain steady for at least 20 ns.</p></li>
+<li><p><strong>Tc (Cycle Time):</strong> The minimum time before the E line can be reasserted is 1000 ns (1 μs).</p></li>
+</ul>
+<p>While these hardware timings are critical, they represent only part of the story. Some LCD commands, especially those that move the cursor, clear the display, or change configuration, require longer execution times. These operations can take up to a few milliseconds, so it is best to wait at least 2 milliseconds between such commands to ensure the LCD controller has completed processing.</p>
+<p>Because our system uses an I2C I/O expander (the PCF8574) instead of direct GPIO control, we cannot manipulate EN, RS, or R/W lines individually. Instead, each change of state on the LCD interface must be mapped to an 8-bit value and sent as a complete I2C write transaction.</p>
+<p>This introduces two major implications for writing data to the LCD module in software.</p>
+<p>1) Each 8-bit byte to the LCD must be split into two 4-bit nibbles.</p>
+<p>2) Each nibble must be sent using at least two I2C transfers:</p>
+<ul>
+<li><p>One transfer to set the EN bit high (to latch data).</p></li>
+<li><p>One transfer to set the EN bit low (to complete the write cycle).</p></li>
+</ul>
+<p>The I2C transfer of a single byte to the LCD is shown in the flowchart below.</p>
+<div id="fig-software-steps-to-write-a-byte-to-lcd-module" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Flowchart of the software steps that write one byte to the LCD module over I2C.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-software-steps-to-write-a-byte-to-lcd-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image110.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Flowchart of the software steps that write one byte to the LCD module over I2C.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-software-steps-to-write-a-byte-to-lcd-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.8: Software Steps to Write a Byte to LCD Module
+</figcaption>
+</figure>
+</div>
+<p>The flowchart above outlines the software steps required to transfer a single byte to the LCD. The core of this process involves extracting and shifting each nibble of the data so that it aligns with bits B7 to B4 of the I2C byte. Then, using bitwise operations, the appropriate control signals (RS, R/W, and EN) are combined to form the full byte to be sent.</p>
+<ul>
+<li><p>First, the upper nibble (bits 7–4) is transferred.</p></li>
+<li><p>Next, the lower nibble (bits 3–0) is handled in the same way.</p></li>
+<li><p>For each nibble, two I2C transactions are required to toggle the EN signal: one with EN high and one with EN low.</p></li>
+</ul>
+<p>This results in a minimum of five I2C write transactions for every byte sent to the LCD:</p>
+<ul>
+<li><p>One transfer to set the RS and RW control bits</p></li>
+<li><p>One transfer to set the upper nibble with EN high.</p></li>
+<li><p>One for the upper nibble with EN low.</p></li>
+<li><p>One for the lower nibble with EN high.</p></li>
+<li><p>One for the lower nibble with EN low.</p></li>
+<li><p>One optional transfer to deassert RS/RW or prepare for the next operation</p></li>
+</ul>
+<p>The figure below shows the actual waveform generated by these I2C operations. The red arrows indicate individual I2C transactions. Although the flowchart describes five required transfers, the waveform shows six transactions. This sixth transfer may optionally be used to de-assert the RS and R/W lines or may represent the start of the next command sequence.</p>
+<div id="fig-illustration-of-waveform-created-via-i2c" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Illustration of the waveform produced when one byte is written to the LCD through six I2C transfers.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-illustration-of-waveform-created-via-i2c-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image111.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Illustration of the waveform produced when one byte is written to the LCD through six I2C transfers.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-illustration-of-waveform-created-via-i2c-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.9: Illustration of Waveform Created via I2C Transfers
+</figcaption>
+</figure>
+</div>
+<p>The critical takeaway is that even a single-byte transfer involves multiple I2C messages, each with specific timing and control-line considerations. Properly sequencing these operations ensures that the LCD interprets and responds to the data correctly, maintaining reliable display operation.</p>
+</section>
+<section id="sample-application-c-code" class="level2" data-number="19.7">
+<h2 data-number="19.7" class="anchored" data-anchor-id="sample-application-c-code"><span class="header-section-number">19.7</span> Sample Application (C code)</h2>
+<p>The SDK creates a C struct in the file <code>.\source\ti\devices\\msp\peripheral\hw_i2c.h</code> to overlay the I2C registers. In addition, the file creates #defines for all the bits.</p>
+<p>The MSPM0G3507 has two separate I2C modules: I2C0 and I2C1. The first step is to reset and activate the I2C module we wish to use. The reset should only be done once. We refer to the RSTCTL register within the I2C module.</p>
+<div id="fig-rstctl-register-within-the-i2c-module" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of RSTCTL in the I2C module: bits 31 to 24 hold   the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rstctl-register-within-the-i2c-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image72.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of RSTCTL in the I2C module: bits 31 to 24 hold   the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rstctl-register-within-the-i2c-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.10: RSTCTL Register within the I2C Module
+</figcaption>
+</figure>
+</div>
+<p>For the reset operation, bits 31-24 of the RSTCLR are the unlock key and must be 0xB1. The RESETSTKYCLR bit (bit 1) clears the RESETSTKY bit in the STAT register, indicating whether the port has been reset. Setting bit 0 will perform the reset operation. The code to reset the I2C module is shown below.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Resets I2C peripheral</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>I2C_INST<span class="op">-&gt;</span>GPRCM<span class="op">.</span>RSTCTL <span class="op">=</span> <span class="op">(</span>I2C_RSTCTL_KEY_UNLOCK_W <span class="op">|</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>                          I2C_RSTCTL_RESETSTKYCLR_CLR <span class="op">|</span> I2C_RSTCTL_RESETASSERT_ASSERT<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The next step is activating both ports, which is done with the PWREN register (shown below) within the I2C module.</p>
+<div id="fig-pwen-register-within-the-i2c-module" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of PWREN in the I2C module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pwen-register-within-the-i2c-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image74.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of PWREN in the I2C module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pwen-register-within-the-i2c-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.11: PWEN Register within the I2C Module
+</figcaption>
+</figure>
+</div>
+<p>To activate the I2C, bits 31-24 of the PWREN are the unlock key and must be 0x26. Setting bit 0 applies power to the port, and then we wait about 24 bus cycles.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Enable power to I2C peripheral</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>I2C_INST<span class="op">-&gt;</span>GPRCM<span class="op">.</span>PWREN <span class="op">=</span> <span class="op">(</span>I2C_PWREN_KEY_UNLOCK_W <span class="op">|</span> I2C_PWREN_ENABLE_ENABLE<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Since the I2C requires two outputs, we configure the pins we want to use as I2C outputs. Referring to Appendix A’s MSPM0G3507 Pin Function Table, we set the PF to mode to select the I2C functionality for the desired pins. The code for this is below.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>config_data <span class="op">=</span> <span class="op">(</span>IOMUX_PINCM_HIZ1_ENABLE <span class="op">|</span> IOMUX_PINCM_INENA_ENABLE <span class="op">|</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>               IOMUX_PINCM_PC_MASK <span class="op">|</span> iic_config_data<span class="op">[</span>idx<span class="op">].</span>io_func<span class="op">);</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>IOMUX<span class="op">-&gt;</span>SECCFG<span class="op">.</span>PINCM<span class="op">[</span>i2c_pin_cm<span class="op">]</span> <span class="op">=</span> config_data<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>At this point, we have reset and powered on the I2C module. We have also identified the pins to serve as the I2C pins. Now, we can configure the I2C module clock and function.</p>
+</section>
+<section id="exploring-the-csc202-sdk" class="level2" data-number="19.8">
+<h2 data-number="19.8" class="anchored" data-anchor-id="exploring-the-csc202-sdk"><span class="header-section-number">19.8</span> Exploring the CSC202 SDK</h2>
+<section id="overview-1" class="level3" data-number="19.8.1">
+<h3 data-number="19.8.1" class="anchored" data-anchor-id="overview-1"><span class="header-section-number">19.8.1</span> Overview</h3>
+<p>An SDK has been provided to simplify working with the CSC202 Expansion Board and avoid manually managing each bit and register that controls the 1602 LCD. The SDK contains a set of routines that abstract the underlying hardware details between the MSPM0G3507 microcontroller and the CSC202 Expansion Board. These functions are available in the default project directory, making it easier to interact with various modules without dealing directly with low-level hardware registers.</p>
+<p>Below is a table of functions useful for working with 1602 LCD Module devices.</p>
+<div id="tbl-csc202-support-functions-for-lcd" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-csc202-support-functions-for-lcd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;19.2: CSC202 Support Functions for LCD
+</figcaption>
+<div aria-describedby="tbl-csc202-support-functions-for-lcd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 62%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function Prototype</th>
+<th>General Description Overview</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>void I2C_mstr_init(void);</td>
+<td>Perform I2C bus initialization, configure the I2C bus timing, and enable the I2C module for master-mode operation.</td>
+</tr>
+<tr class="even">
+<td>uint32_t lcd1602_init(void);</td>
+<td>Perform initialization of the LCD module per specification.</td>
+</tr>
+<tr class="odd">
+<td>void lcd_clear(void);</td>
+<td>Sends the clear display command to the LCD module to clear the LCD.</td>
+</tr>
+<tr class="even">
+<td>void lcd _set_ddram_addr(uint8_t address);</td>
+<td>Sets the DDRAM address of the LCD module where the data should be stored.</td>
+</tr>
+<tr class="odd">
+<td>void lcd_write_char(uint8_t character);</td>
+<td>Write a single character into the DDRAM at the current address.</td>
+</tr>
+<tr class="even">
+<td>void lcd_write_string(const char *string);</td>
+<td>Write a string to the DDRAM starting at the current address.</td>
+</tr>
+<tr class="odd">
+<td>void lc d_set_display_on(void);</td>
+<td>Asserts the LCD signal to turn on the LCD power.</td>
+</tr>
+<tr class="even">
+<td>void lcd _set_display_off(void);</td>
+<td>De-asserts the LCD signal to turn off the LCD power.</td>
+</tr>
+<tr class="odd">
+<td>void hex_to_lcd(uint8_t hex_value);</td>
+<td><p>This function takes an 8-bit hexadecimal value and writes the ASCII</p>
+<p>representation to the DDRAM address of the LCD module.</p></td>
+</tr>
+<tr class="even">
+<td>int8_t hex_to_ascii(uint8_t hex_value);</td>
+<td>This function takes an 8-bit hexadecimal value and returns the ASCII representation.</td>
+</tr>
+<tr class="odd">
+<td>void lcd_write_byte(uint8_t byte);</td>
+<td>This function accepts a byte argument, converts it to its binary ASCII string representation, and writes the string to the LCD. The string is always displayed in a 3-character field.</td>
+</tr>
+<tr class="even">
+<td>void lcd_wr ite_doublebyte(uint16_t doublebyte);</td>
+<td>This function accepts a 16-bit argument, converts it to a binary ASCII string, and writes the string to the LCD. The string is always displayed in a 5-character field. If the value requires fewer than three characters, the string is right-justified, and the remaining space is padded with spaces.</td>
+</tr>
+<tr class="odd">
+<td>void lcd_ write_quadbyte(uint32_t word);</td>
+<td>This function accepts a 32-bit argument, converts it to a binary ASCII string, and writes the string to the LCD. The string is always displayed in 10 right-justified, and the remaining space is padded with spaces.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="overview-of-key-functions" class="level3" data-number="19.8.2">
+<h3 data-number="19.8.2" class="anchored" data-anchor-id="overview-of-key-functions"><span class="header-section-number">19.8.2</span> Overview of Key Functions</h3>
+<p>This section provides a high-level overview of some of the SDK’s key functions. Refer to the source code for specific implementation details.</p>
+<section id="i2c-bus-initialization" class="level4" data-number="19.8.2.1">
+<h4 data-number="19.8.2.1" class="anchored" data-anchor-id="i2c-bus-initialization"><span class="header-section-number">19.8.2.1</span> <em>I2C Bus Initialization</em></h4>
+<p>When powering up the LaunchPad, the first task is configuring the microcontroller’s clock. The I2C initialization function assumes that the clock frequency is set to 40 MHz after power-up.</p>
+<p>Once the clock is configured, the I2C bus must be a master to use the LCD function. Therefore, the I2C module must be properly initialized before calling for other LCD functions.</p>
+<p>For additional details on the I2C bus, refer to Appendix D.</p>
+</section>
+<section id="lcd-initialization" class="level4" data-number="19.8.2.2">
+<h4 data-number="19.8.2.2" class="anchored" data-anchor-id="lcd-initialization"><span class="header-section-number">19.8.2.2</span> LCD Initialization</h4>
+<p>This function carries out the LCD initialization sequence, as detailed in the 1602LCD flowchart. The sequence guarantees that the LCD is properly configured and prepared for use. This function should be invoked after the I2C bus has been initialized but before any general LCD <em>functions</em> are executed.</p>
+</section>
+<section id="writing-a-byte-to-lcd" class="level4" data-number="19.8.2.3">
+<h4 data-number="19.8.2.3" class="anchored" data-anchor-id="writing-a-byte-to-lcd"><span class="header-section-number">19.8.2.3</span> <em>Writing a byte to LCD</em></h4>
+<p>The lcd_write_byte function accepts an 8-bit byte as input and displays its decimal value on the LCD. Since a byte can hold a value between 0 and 255, the function always reserves space for three (3) characters on the display.</p>
+<p>If the decimal value requires fewer than 3 digits, the string is right-justified, and the remaining space is padded with spaces. For example, the value 3 would be displayed as <code>"</code> <code>3"</code> with two leading spaces, while the value 255 would be displayed as <code>"255"</code> using all 3-character spaces.</p>
+</section>
+<section id="writing-a-double-byte-to-lcd" class="level4" data-number="19.8.2.4">
+<h4 data-number="19.8.2.4" class="anchored" data-anchor-id="writing-a-double-byte-to-lcd"><span class="header-section-number">19.8.2.4</span> <em>Writing a double byte to LCD</em></h4>
+<p>The lcd_write_doublebyte function accepts two bytes as input and displays its decimal value on the LCD. Since a byte can hold a value between 0 and 65535, the function always reserves space for five (5) characters on the display.</p>
+<p>If the decimal value requires fewer than 5 digits, the string is right-justified, and the remaining space is padded with spaces. For example, the value 3 would be displayed as <code>"</code> <code>3"</code> with four (4) leading spaces, while the value 65536 would be displayed as “<code>65535</code>” using all 5-character spaces.</p>
+</section>
+<section id="writing-a-quad-byte-to-lcd" class="level4" data-number="19.8.2.5">
+<h4 data-number="19.8.2.5" class="anchored" data-anchor-id="writing-a-quad-byte-to-lcd"><span class="header-section-number">19.8.2.5</span> Writing a quad byte to LCD</h4>
+<p>The lcd_write_quadbyte function accepts four bytes as input and displays its decimal value on the LCD. Since a byte can hold a value between 0 and 42,949,672,295, the function always reserves space for ten (10) characters on the display.</p>
+<p>If the decimal value requires fewer than 10 digits, the string is right-justified, and the remaining space is padded with spaces. For example, the value 3 would be displayed as ” <code>3</code>” with nine (9) leading spaces, while the value 42,949,672,295 would be displayed as “42949672295” using all 10-character spaces.</p>
+</section>
+</section>
+</section>
+<section id="write-a-string-to-the-lcd-module-c-code" class="level2" data-number="19.9">
+<h2 data-number="19.9" class="anchored" data-anchor-id="write-a-string-to-the-lcd-module-c-code"><span class="header-section-number">19.9</span> Write a String to the LCD Module (C code)</h2>
+<p>The following example illustrates a C program that utilizes the LaunchPad support files to display a message on the LCD module.</p>
+<div id="lst-write-a-string-to-the-lcd-module" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-write-a-string-to-the-lcd-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;19.1: Code Example to Write a String to the LCD Module
+</figcaption>
+<div aria-describedby="lst-write-a-string-to-the-lcd-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;ti/devices/msp/msp.h&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">"clock.h"</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">"LaunchPad.h"</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">"lcd1602.h"</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Creates and initializes an arrays to a string</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">char</span>  msg1<span class="op">[]</span> <span class="op">=</span> <span class="st">"Microcontrollers"</span><span class="op">;</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">char</span>  msg2<span class="op">[]</span> <span class="op">=</span> <span class="st">"are fun!"</span><span class="op">;</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Configure the launchpad boards</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  clock_init_40mhz<span class="op">();</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  launchpad_gpio_init<span class="op">();</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Configure I2C interface</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  I2C_mstr_init<span class="op">();</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Configure LCD</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>  lcd1602_init<span class="op">();</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Clear LCD and set LCD position to line 1 character 1</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  lcd_clear<span class="op">();</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Write LCD message out</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>  lcd_write_string<span class="op">(</span>msg1<span class="op">);</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Set LCD position to line 2 character 4</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>  lcd_set_ddram_addr<span class="op">(</span>LCD_LINE2_ADDR <span class="op">+</span> LCD_CHAR_POSITION_4<span class="op">);</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Write LCD message out</span></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>  lcd_write_string<span class="op">(</span>msg2<span class="op">);</span></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>  <span class="cf">while</span><span class="op">(</span><span class="dv">1</span><span class="op">);</span></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* main */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<p>In this program, two arrays (msg1 and msg2) are created to hold the strings displayed on the LCD. When defining these arrays, square brackets indicate that they are unbounded. This allows the compiler to automatically determine the size of each array based on the string’s length.</p>
+<p>When working with strings, it is essential to remember that a string in C is a null-terminated array of characters. This means that it ends with a special character, ‘\0’ (the null character), which marks the end of the string. As a result, each array is one element larger than the number of characters in the string due to the null terminator.</p>
+<p>The program begins by configuring the LaunchPad board, which includes initializing the clock and general-purpose input/output (GPIO) modules. The next step is configuring the I²C interface by calling the I2C_mstr_init() function, which prepares the system for communication with the LCD module.</p>
+<p>The program calls the lcd1602_init() function to initialize the LCD1602 module. After the initialization, it is important to clear the display and set the cursor position to line 1, character 1. This is achieved by calling the lcd_clear() function, ensuring that any previous content on the screen is removed.</p>
+<p>The program then displays the first message. To do this, it calls the lcd_write_string() function and passes in the first string array, message1. This function displays the string starting at line 1, character 1 of the LCD.</p>
+<p>Next, the program must set the cursor to the second line and the fourth character position. To achieve this, it uses the lcd_set_ddram_address() function, which provides the LCD’s address and the desired position (which corresponds to line 2, character position 4).</p>
+<p>Finally, the program displays the second message by calling lcd_write_string() again, this time with the second string array, message2. This completes writing both messages to the LCD, effectively demonstrating how to utilize the LaunchPad support files to control the LCD module.</p>
+</section>
+<section id="displaying-integers-to-the-lcd-module-c-code" class="level2" data-number="19.10">
+<h2 data-number="19.10" class="anchored" data-anchor-id="displaying-integers-to-the-lcd-module-c-code"><span class="header-section-number">19.10</span> Displaying Integers to the LCD Module (C code)</h2>
+<p>The following example illustrates a C program that writes integers to the LCD.</p>
+<div id="lst-write-integers-to-the-lcd-module" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-write-integers-to-the-lcd-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;19.2: Code Example to Write Integers to the LCD Module
+</figcaption>
+<div aria-describedby="lst-write-integers-to-the-lcd-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;ti/devices/msp/msp.h&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">"clock.h"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">"LaunchPad.h"</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">"lcd1602.h"</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Creates and initializes two integer variables</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">uint16_t</span>  value_16bit <span class="op">=</span> <span class="dv">54321</span><span class="op">;</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">uint32_t</span>  value_32bit <span class="op">=</span> <span class="dv">1234567890</span><span class="op">;</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Configure the launchpad boards</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  clock_init_40mhz<span class="op">();</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  launchpad_gpio_init<span class="op">();</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Configure I2C interface</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  I2C_mstr_init<span class="op">();</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Configure LCD</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>  lcd1602_init<span class="op">();</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Clear LCD and set LCD position to line 1 character 1</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>  lcd_clear<span class="op">();</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Write integer to LCD</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>  lcd_write_doublebyte<span class="op">(</span>value_16bit<span class="op">);</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Set LCD position to line 2, character 1</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>  lcd_set_ddram_addr<span class="op">(</span>LCD_LINE2_ADDR<span class="op">);</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Write integer to LCD</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>  lcd_write_quadbyte<span class="op">(</span>value_32bit<span class="op">);</span></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>  <span class="cf">while</span><span class="op">(</span><span class="dv">1</span><span class="op">);</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* main */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<p>The program begins by creating and initializing two integer variables. The first variable, value_16bit, is defined as a ‘uint16_t’ and initialized to 54321. The second variable, named value_32bit, is of type ‘uint32_t’ and is initialized to 1234567890.</p>
+<p>The program configures the LaunchPad board, the I²C interface, and the LCD module as in the previous example. It clears the LCD and sets the cursor position to line 1, character 1.</p>
+<p>The function lcd_write_doublebyte() displays a 16-bit integer right-justified within a field of 5 digits. This ensures that the integer is aligned to the right, making it easier to read, especially when dealing with smaller numbers.</p>
+<p>Similarly, the function lcd_write_quadbyte() is designed to display a 32-bit long integer, also right-justified, but within a field of 10 digits. This allows for proper alignment of larger integers, ensuring they are presented on the LCD.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/18-state-machines.html" class="pagination-link" aria-label="Introduction to State Machines">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Introduction to State Machines</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/20-interrupts.html" class="pagination-link" aria-label="Working with Interrupts">
+        <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Working with Interrupts</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

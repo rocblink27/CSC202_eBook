@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>36&nbsp; Appendix F: Glossary of Terminology – Programming Embedded Microcontrollers in C and Assembly</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/35-appendix-e-using-transistors.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-e9fb0a49d9e0389e317fc56023790139.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/36-appendix-f-glossary-of-terminology.html"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Appendix F: Glossary of Terminology</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../media/image1.png" alt="Monroe Community College, Information and Computer Technologies" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../media/image1.png" alt="Monroe Community College, Information and Computer Technologies" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Programming Embedded Microcontrollers in C and Assembly</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About these notes</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-course-overview-and-transition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Course Overview and Transition</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-introduction-to-number-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction to Number Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-unsigned-and-signed-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Unsigned and Signed Numbers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-understanding-processor-architecture.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Understanding Processor Architecture</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-embedded-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Embedded Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-arm-cortex-m0-microcontroller.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Arm® Cortex® M0+ Microcontroller</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-texas-instruments-mspm0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Texas Instruments MSPM0+</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-mspm0-software-development-kit-sdk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">MSPM0+ Software Development Kit (SDK)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-launchpad-development-kit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">LaunchPad Development Kit</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-csc202-expansion-board.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">CSC202 Expansion Board</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-fundamentals-of-software-development.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Fundamentals of Software Development</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-assembly-language-programming.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Assembly Language Programming</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-c-language-programming-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">C Language Programming Basics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-applied-c-programming.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Applied C Programming</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-understanding-the-stack.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Understanding the Stack</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-interfacing-with-output-devices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Interfacing with Output Devices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-interfacing-with-input-devices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Interfacing with Input Devices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-introduction-to-state-machines.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Introduction to State Machines</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-interfacing-a-1602-lcd-module-i2c-interface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Interfacing a 1602 LCD Module (I2C Interface)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-working-with-interrupts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Working with Interrupts</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-analog-to-digital-converter-adc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Analog-to-Digital Converter (ADC)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-pulse-width-modulation-pwm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Pulse-Width Modulation (PWM)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-pwm-controlled-dc-motors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">PWM Controlled DC Motors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-pwm-controlled-servomotors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">PWM Controlled Servomotors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-audio-buzzers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Audio Buzzers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-timers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Timers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-serial-communication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Serial Communication</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/28-serial-peripheral-interface-spi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Serial Peripheral Interface (SPI)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/29-digital-to-analog-converter-dac.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Digital-to-Analog Converter (DAC)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/30-ultrasonic-sensor-hc-sr04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Ultrasonic Sensor (HC-SR04)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/31-appendix-a-mspm0g3507-pin-function.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix A: MSPM0G3507 Pin Function</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/32-appendix-b-coding-best-practices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix B: Coding Best Practices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/33-appendix-c-git-and-github.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix C: Git and GitHub</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/34-appendix-d-inter-integrated-circuit-i2c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Appendix D: Inter-Integrated Circuit (I2C)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/35-appendix-e-using-transistors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Appendix E: Using Transistors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/36-appendix-f-glossary-of-terminology.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Appendix F: Glossary of Terminology</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Appendix F: Glossary of Terminology</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 73%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Abstraction</td>
+<td>In programming, abstraction hides complex implementation details and focuses on high-level operations and functionalities (i.e., the big picture). This allows developers to work with simplified models or interfaces, making understanding and managing complex systems easier.</td>
+</tr>
+<tr class="even">
+<td>Analog</td>
+<td>Analog refers to a signal or information represented by a continuous range of values, which can be finite or infinite. Unlike digital signals, which are discrete, analog signals vary smoothly over time and can represent a wide range of values.</td>
+</tr>
+<tr class="odd">
+<td><p>Appli cation-Specific</p>
+<p>Integrated Circuit (ASIC)</p></td>
+<td>An Application-Specific Integrated Circuit (ASIC) is an integrated circuit (IC) designed for a specific application or purpose. Unlike general-purpose ICs, ASICs are customized to meet particular performance, size, or power requirements for a single company or specific use case. This tailored design enables optimized performance and efficiency for the targeted application.</td>
+</tr>
+<tr class="even">
+<td><p>A rithmetic-Logic Unit</p>
+<p>(ALU)</p></td>
+<td>An Arithmetic Logic Unit (ALU) is a component within a CPU that performs arithmetic operations (such as addition, subtraction, multiplication, and division) and bitwise operations (such as AND, OR, and XOR) on binary numbers. The ALU is essential for executing the fundamental operations required for computing tasks.</td>
+</tr>
+<tr class="odd">
+<td>Assembler</td>
+<td>An assembler is a program that translates assembly language code into machine code or binary code. Assembly language is a low-level programming language that uses symbolic representations of instructions and addresses. The assembler converts these symbols into the binary instructions that a computer’s CPU can execute directly.</td>
+</tr>
+<tr class="even">
+<td>Bus</td>
+<td>A bus is a set of digital signals and pathways that connects the CPU, memory, and I/O devices within a computer system. It facilitates communication and data transfer between these components. A bus typically consists of three main types of signals: address signals, which specify the memory location or I/O device; data signals, which carry the actual data being transferred; and control signals, which manage and coordinate the operations of the bus.</td>
+</tr>
+<tr class="odd">
+<td>Call-by-Value</td>
+<td>Call-by-Value is a method of passing arguments to a function where a copy of the argument’s value is provided to the function. Changes made to the parameter within the function do not affect the original argument outside the function.</td>
+</tr>
+<tr class="even">
+<td>Ca ll-by-Reference</td>
+<td>Call-by-Reference is a method of passing arguments to a function where the function receives a reference (or address) to the actual argument rather than a copy of its value. This allows the function to modify the original argument, as any changes made to the parameter inside the function directly affect the original argument.</td>
+</tr>
+<tr class="odd">
+<td><p>Central Processing Unit</p>
+<p>(CPU)</p></td>
+<td>The CPU (Central Processing Unit) is the primary component of a computer system responsible for interpreting and executing instructions from programs. It contains the circuitry necessary for performing arithmetic and logic operations, as well as controlling the flow of data within the system.</td>
+</tr>
+<tr class="even">
+<td>Complex Instruction Set Computer (CISC)</td>
+<td>Complex Instruction Set Computer (CISC) is a type of computer architecture that features a rich set of instructions, each capable of performing multiple operations or addressing modes in a single instruction cycle. The design focuses on reducing the number of instructions required to perform a task by allowing more complex instructions that can execute multiple low-level operations.</td>
+</tr>
+<tr class="odd">
+<td>Compiler</td>
+<td>A compiler is a software tool that converts high-level programming code into object code, which is a low-level representation of the code that can be executed by a computer’s CPU.</td>
+</tr>
+<tr class="even">
+<td>DC Motor</td>
+<td>A DC motor, or direct current motor, is an electrical machine that converts electrical energy into mechanical energy. It achieves this by generating a magnetic field through direct current (DC), which interacts with the motor’s components to produce rotational motion.</td>
+</tr>
+<tr class="odd">
+<td>Digital</td>
+<td>Digital refers to a signal or information represented by discrete values or distinct states, typically in binary form (0s and 1s). Unlike analog signals, which vary continuously, digital signals represent data in separate, distinct levels or steps.</td>
+</tr>
+<tr class="even">
+<td>Embedded System</td>
+<td>An embedded system is a specialized computer integrated into a larger product to provide specific functionality or control. These systems are dedicated to performing particular tasks and are commonly found in a wide range of devices, including automobiles, digital music players, elevators, and smart devices (IoT).</td>
+</tr>
+<tr class="odd">
+<td>Falling Edge</td>
+<td>digital circuits, a falling edge (or negative edge) refers to the transition of a digital signal from a high voltage level to a low voltage level. This change is important in timing and synchronization within digital systems.</td>
+</tr>
+<tr class="even">
+<td>Frequency</td>
+<td>Frequency refers to the number of cycles of a periodic wave that pass a fixed point in a given amount of time. For example, in a digital signal, frequency is measured by the number of rising edges (or transitions) per unit time. Frequency is the inverse of the period, which is the duration of one complete cycle of the wave.</td>
+</tr>
+<tr class="odd">
+<td>Global Variable</td>
+<td>A global variable is a variable declared in the global scope, meaning it is accessible from any part of the program, including different functions and modules. While global variables can be convenient for sharing data across parts of a program, their use is generally discouraged in best programming practices because they can make code harder to understand, maintain, and debug.</td>
+</tr>
+<tr class="even">
+<td><p>General-Purpose Input/Output</p>
+<p>(GPIO)</p></td>
+<td>A General-Purpose Input/Output (GPIO) is a versatile digital signal pin on an integrated circuit or electronic circuit board that can be configured as either an input or an output, or both. GPIO pins are controlled by software, allowing them to be used for various functions depending on the needs of the application.</td>
+</tr>
+<tr class="odd">
+<td>Hardware</td>
+<td>Hardware refers to the physical components of a computer system, including the main memory, input/output (I/O) peripherals, storage devices, and other tangible parts that make up the computer system. It encompasses all the physical elements necessary for the system’s operation.</td>
+</tr>
+<tr class="even">
+<td>Harvard Architecture</td>
+<td>The Harvard Architecture uses separate memory storage and buses for data and instructions. This separation allows the simultaneous fetching of instructions and performing of data operations, improving processing efficiency compared to architectures that use a single shared bus for both functions.</td>
+</tr>
+<tr class="odd">
+<td><p>Integrated Development Environment</p>
+<p>(IDE)</p></td>
+<td>IDE (Integrated Development Environment) is a software application that provides a comprehensive set of tools for software development. It typically includes features for code editing, compiling, debugging, and managing projects, all within a unified interface to streamline the development process.</td>
+</tr>
+<tr class="even">
+<td><p>I nter-Integrated Circuit</p>
+<p>(I2C or IIC)</p></td>
+<td>I2C (Inter-Integrated Circuit) is a synchronous, multi-master, multi-slave, packet-switched serial communication protocol used for connecting peripherals. It allows multiple devices to communicate over a two-wire bus (SDA for data and SCL for clock) with support for addressing and data packetization.</td>
+</tr>
+<tr class="odd">
+<td><p>Integrated Circuits</p>
+<p>(ICs)</p></td>
+<td>Integrated circuits (ICs), often referred to as chips, are found on computer motherboards and other circuit boards. An IC consists of semiconductor material, typically silicon, where multiple transistors and other components are integrated to form complex electronic circuits on a single substrate. This integration allows for compact and efficient circuit designs.</td>
+</tr>
+<tr class="even">
+<td>Interrupt</td>
+<td>A signal that notifies the processor that an event has occurred and requires its attention is called an interrupt. Interrupts allow the processor to pause its current activities and handle the event, enabling responsive and efficient processing of important tasks or conditions.</td>
+</tr>
+<tr class="odd">
+<td>Interrupt Flag</td>
+<td>An interrupt flag is a status bit set by hardware to indicate that an external or internal event has occurred and requires attention. In microcontrollers such as those in the MSP430 family, including the ARM Cortex-M0 core-based MSPM0 series, most interrupt flags are found in the Raw Interrupt Status Register (RIS). These flags signal the presence of pending interrupts and help the processor identify and respond to the events.</td>
+</tr>
+<tr class="even">
+<td>Interrupt Mask</td>
+<td>An interrupt mask is a control bit in a register that determines whether a specific interrupt request is enabled or disabled. When the mask bit is set to one, it allows the associated interrupt flag to generate an interrupt request when the flag is set. Conversely, if the mask bit is cleared, the interrupt request will be ignored even if the flag is set. This mechanism helps manage which interrupts are active and can trigger the processor to execute the corresponding interrupt service routine.</td>
+</tr>
+<tr class="odd">
+<td>Kilobyte(kB)<br>
+Kibibyte (KiB)</td>
+<td>The term ‘kilo’ originally referred to 1,000 units according to the metric system. However, where binary systems are prevalent in computing, ‘kilo’ was often interpreted as 1,024 units (2^10). To address this discrepancy and avoid confusion, the term ‘kibi’ was introduced. Consequently, a kilobyte (kB) traditionally means 1,000 bytes, while a kibibyte (KiB) represents 1,024 bytes. Similarly, a kibibit (kibit) represents 1,024 bits. Despite this distinction, the use of ‘kB’ to mean 1,024 bytes is still common in practice.</td>
+</tr>
+<tr class="even">
+<td><p>LaunchPad</p>
+<p>Development Board</p></td>
+<td>The LaunchPad is a development kit provided by Texas Instruments for prototyping and developing embedded applications with MSP430 and MSPM0 microcontrollers. It includes essential hardware and software tools for designing, debugging, and testing embedded applications.</td>
+</tr>
+<tr class="odd">
+<td>Main Memory</td>
+<td>In computer systems, the term ‘main memory’ refers to the memory that interacts directly with the CPU. This memory is where data and instructions reside and are processed during computation. It is also known as primary storage, RAM (Random Access Memory), or internal memory.</td>
+</tr>
+<tr class="even">
+<td>MegaByte (MB)<br>
+MebiByte (MiB)</td>
+<td>According to the metric system, the term ‘mega’ originally referred to 1,000,000 units. However, where binary systems are prevalent in computing, ‘mega’ was often interpreted as 1,024^2 units (2^20). To address this discrepancy and avoid confusion, the term ‘mebi’ was introduced. Consequently, a megabyte (MB) traditionally means 1,000,000 bytes, while a mebibyte (MiB) represents 1,048,576 bytes. Despite this distinction, the use of ‘MB’ to mean 1,048,576 bytes is still common in practice.</td>
+</tr>
+<tr class="odd">
+<td><p>Microcontroller</p>
+<p>(MCU)</p></td>
+<td>A microcontroller is an integrated circuit (IC) chip that typically includes one or more processor cores and additional peripherals such as memory, serial interfaces, timers, and programmable I/O interfaces, all integrated into a single chip. This compact design allows microcontrollers to handle a variety of control and processing tasks in embedded systems.</td>
+</tr>
+<tr class="even">
+<td>Microprocessor</td>
+<td>A microprocessor is an integrated circuit (IC) chip that contains the central processing unit (CPU) functions. Unlike microcontrollers, a microprocessor typically relies on external components for memory and peripheral devices, which are connected externally to the chip.</td>
+</tr>
+<tr class="odd">
+<td><p>microsecond</p>
+<p>(µs)</p></td>
+<td>The prefix ‘micro’ denotes a factor of 10<sup>−6</sup> (or 1E-6). Therefore, 1 microsecond (µs) equals 10<sup>−6</sup> seconds.</td>
+</tr>
+<tr class="even">
+<td><p>1 millisecond</p>
+<p>(ms)</p></td>
+<td>The prefix ‘milli’ denotes a factor of 10<sup>−3</sup> (or 1E-3). Therefore, 1 millisecond (ms) equals 10<sup>−3</sup> seconds, or 0.001 seconds.</td>
+</tr>
+<tr class="odd">
+<td>Mnemonic</td>
+<td>A mnemonic is a symbolic name used in assembly language to represent a machine-level operation or instruction. Mnemonics serve as a human-readable shorthand for operations, making writing and understanding assembly code easier.</td>
+</tr>
+<tr class="even">
+<td>Modularity</td>
+<td>In software design, modularity refers to breaking down a larger problem into smaller, manageable parts or modules. This approach makes developing, understanding, and maintaining the software easier. Modularity is a form of abstraction, as it simplifies complex systems by dividing them into discrete, functional components.</td>
+</tr>
+<tr class="odd">
+<td>MSPM0G3507 MCU</td>
+<td>The MSPM0G3507 is a specific Texas Instruments microcontroller model with an ARM Cortex-M0+ core. It is designed for low-power and high-efficiency applications and integrates a range of peripherals and memory options suitable for embedded systems development.</td>
+</tr>
+<tr class="even">
+<td>Nonvolatile Memory</td>
+<td>Nonvolatile memory is a type of memory that retains stored information even when power is removed. Unlike volatile memory, which loses its data when the system is powered off, nonvolatile memory preserves data across power cycles, making it suitable for storing critical data and firmware.</td>
+</tr>
+<tr class="odd">
+<td>Period</td>
+<td>The period of a periodic wave refers to the time it takes for one complete cycle of the wave to pass a specified point. For example, in a digital signal, one period is the time between consecutive rising edges. The period is the reciprocal of the frequency, meaning that the period T = 1/ f​, where f is the frequency.</td>
+</tr>
+<tr class="even">
+<td>Polling</td>
+<td>In computer programs, the term ‘polling’ refers to continuously checking the status of devices or conditions by the program. For example, in a classroom setting, polling would be akin to an instructor repeatedly asking each student if they have any questions, ensuring that no student’s needs are overlooked.</td>
+</tr>
+<tr class="odd">
+<td>Processor</td>
+<td>The term ‘processor’ is a generic term for an integrated circuit that contains the central processing unit (CPU) or other components capable of executing a sequence of operations. The processor is responsible for interpreting and executing instructions within a computer system. The term ‘processor’ is often used interchangeably with ‘microprocessor’ or ‘microcontroller,’ depending on the context.</td>
+</tr>
+<tr class="even">
+<td><p>Program Counter</p>
+<p>(PC)</p></td>
+<td>The program counter (PC) is a register in the processor that holds the address of the memory location containing the next instruction to be fetched and executed. As instructions are executed, the program counter is updated to point to the subsequent instruction in the sequence.</td>
+</tr>
+<tr class="odd">
+<td><p>Pulse Width Modulation</p>
+<p>(PWM)</p></td>
+<td>Pulse Width Modulation (PWM) is a technique for controlling the amount of power delivered to a load by varying the duty cycle of a digital signal. By adjusting the proportion of time the signal is on versus off within a given period, PWM can effectively regulate power, speed, and other parameters in electronic circuits.</td>
+</tr>
+<tr class="even">
+<td><p>Random Access Memory</p>
+<p>(RAM)</p></td>
+<td>RAM (Random Access Memory) is a memory used for temporary data storage during program execution. It allows data to be read from and written to any location in memory with equal access time. RAM is typically volatile, meaning it loses its data when power is removed, but the term itself only refers to the memory’s access method, not its volatility.</td>
+</tr>
+<tr class="odd">
+<td>Real-Time System</td>
+<td>A real-time system is designed to operate in time-critical environments where responses must be deterministic, meaning they are predictable and occur within a specified time frame. Meeting deadlines is crucial for proper functionality in such systems. Examples include navigation systems, rapid transit systems, and industrial control systems, where timely and reliable responses are essential for operational success.</td>
+</tr>
+<tr class="even">
+<td>Reduced Instruction Set Computer (RISC)</td>
+<td>Reduced Instruction Set Computer (RISC) is a type of computer architecture that focuses on a simplified instruction set, with each instruction designed to execute in a single clock cycle. The RISC design philosophy aims to streamline the processor’s operations by using a limited set of instructions that are simple and efficient.</td>
+</tr>
+<tr class="odd">
+<td>Rising Edge</td>
+<td>In digital circuits, a rising edge (or positive edge) refers to the transition of a digital signal from a low-voltage level to a high-voltage level. This transition is important in timing and synchronization within digital systems.</td>
+</tr>
+<tr class="even">
+<td>Servomotor</td>
+<td>A servomotor is designed to control angular position, velocity, and acceleration precisely. It includes a feedback mechanism to ensure accurate positioning and movement, making it ideal for applications requiring precise control, such as robotics, automation systems, and CNC machinery.</td>
+</tr>
+<tr class="odd">
+<td>SPI</td>
+<td>SPI (Serial Peripheral Interface) is a synchronous serial communication protocol for short-distance communication. It facilitates high-speed data exchange between a master device and one or more slave devices using a clock signal to synchronize the data transmission.</td>
+</tr>
+<tr class="even">
+<td>Stack Memory</td>
+<td>Stack memory is a region of memory allocated automatically by the compiler or interpreter to store temporary data. It is used primarily for storing local variables defined within functions and function call information. The stack operates on a Last-In, First-Out (LIFO) basis, meaning the most recently added data is the first to be removed.</td>
+</tr>
+<tr class="odd">
+<td><p>Universal Asynchronous Recei ver/Transmitter</p>
+<p>(UART)</p></td>
+<td>UART (Universal Asynchronous Receiver/Transmitter) is a serial communication protocol for asynchronous data transfer. It enables device communication by sending and receiving data one bit at a time without requiring a synchronized clock signal.</td>
+</tr>
+<tr class="even">
+<td>VCC</td>
+<td>In electrical diagrams, VCC typically refers to the positive supply voltage for a circuit or component. Depending on the system, it is often associated with a supply voltage of +5V, +3.3V, or other specified levels. VCC is commonly used in contexts involving bipolar junction transistors (BJTs).</td>
+</tr>
+<tr class="odd">
+<td>VDD</td>
+<td>In electrical diagrams, VDD typically refers to the positive supply voltage for a circuit or component. Depending on the system, it is often associated with a supply voltage of +5V, +3.3V, or other specified levels. VDD is primarily used in CMOS (Complementary Metal-Oxide-Semiconductor) technology.</td>
+</tr>
+<tr class="even">
+<td>Vector</td>
+<td>In the context of interrupts, a vector is a specific memory address corresponding to a particular interrupt service routine (ISR). These vectors are stored in the vector table, allowing the system to quickly locate and execute the appropriate ISR when an interrupt occurs.</td>
+</tr>
+<tr class="odd">
+<td>Vector Number</td>
+<td>A vector number is an index or identifier referencing a specific entry in the vector table. It corresponds to a particular interrupt or exception source and determines the associated interrupt service routine (ISR) address within the vector table.</td>
+</tr>
+<tr class="even">
+<td>Vector Table</td>
+<td>The vector table is a memory data structure that contains a list of addresses (vectors) pointing to interrupt service routines (ISRs). Each entry corresponds to a specific interrupt or exception and provides the address where the ISR for that interrupt can be found. The processor uses this table to locate and execute the appropriate ISR when an interrupt occurs.</td>
+</tr>
+<tr class="odd">
+<td>Volatile Memory</td>
+<td>Volatile memory is a type of memory that loses its stored information when power is removed. It requires a continuous power supply to retain data. Common examples of volatile memory include Random Access Memory (RAM).</td>
+</tr>
+<tr class="even">
+<td>Von Neumann Architecture</td>
+<td>The Von Neumann Architecture uses a shared memory and bus for data and instructions. This common interface can create a bottleneck because an instruction fetch and a data operation cannot occur simultaneously, potentially limiting overall system performance.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/35-appendix-e-using-transistors.html" class="pagination-link" aria-label="Appendix E: Using Transistors">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Appendix E: Using Transistors</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

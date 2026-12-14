@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>26&nbsp; Timers – Programming Embedded Microcontrollers in C and Assembly</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/27-serial-uart.html" rel="next">
+<link href="../chapters/25-buzzers.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ef8478a320741e61420e0ad8d2e45e96.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-63add990335c549aa2d6a53acec89594.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/cover.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/26-timers.html"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Timers</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../media/image1.png" alt="Monroe Community College, Information and Computer Technologies" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../media/image1.png" alt="Monroe Community College, Information and Computer Technologies" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Programming Embedded Microcontrollers in C and Assembly</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About these notes</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Course Overview and Transition</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-number-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction to Number Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-signed-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Unsigned and Signed Numbers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-processor-architecture.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Understanding Processor Architecture</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-embedded-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Embedded Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-arm-cortex-m0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Arm® Cortex® M0+ Microcontroller</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-ti-mspm0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Texas Instruments MSPM0+</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-mspm0-sdk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">MSPM0+ Software Development Kit (SDK)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-launchpad.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">LaunchPad Development Kit</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-csc202-board.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">CSC202 Expansion Board</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-software-development.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Fundamentals of Software Development</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-assembly.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Assembly Language Programming</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-c-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">C Language Programming Basics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-applied-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Applied C Programming</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-stack.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Understanding the Stack</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-output-devices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Interfacing with Output Devices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-input-devices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Interfacing with Input Devices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-state-machines.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Introduction to State Machines</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-1602-lcd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Interfacing a 1602 LCD Module (I2C Interface)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-interrupts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Working with Interrupts</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-adc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Analog-to-Digital Converter (ADC)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-pwm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Pulse-Width Modulation (PWM)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-dc-motors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">PWM Controlled DC Motors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-servomotors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">PWM Controlled Servomotors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-buzzers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Audio Buzzers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-timers.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Timers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-serial-uart.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Serial Communication</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/28-spi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Serial Peripheral Interface (SPI)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/29-dac.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Digital-to-Analog Converter (DAC)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/30-ultrasonic-sensor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Ultrasonic Sensor (HC-SR04)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/31-appendix-a-mspm0g3507-pin-function.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix A: MSPM0G3507 Pin Function</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/32-appendix-b-coding-practices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix B: Coding Best Practices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/33-appendix-c-git-and-github.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix C: Git and GitHub</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/34-appendix-d-i2c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Appendix D: Inter-Integrated Circuit (I2C)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/35-appendix-e-transistors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Appendix E: Using Transistors</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview"><span class="header-section-number">26.1</span> Overview</a></li>
+  <li><a href="#understanding-the-basics" id="toc-understanding-the-basics" class="nav-link" data-scroll-target="#understanding-the-basics"><span class="header-section-number">26.2</span> Understanding the Basics</a></li>
+  <li><a href="#timg-modules" id="toc-timg-modules" class="nav-link" data-scroll-target="#timg-modules"><span class="header-section-number">26.3</span> TIMG Modules</a></li>
+  <li><a href="#tima-modules" id="toc-tima-modules" class="nav-link" data-scroll-target="#tima-modules"><span class="header-section-number">26.4</span> TIMA Modules</a></li>
+  <li><a href="#timer-module-reset-and-power-control" id="toc-timer-module-reset-and-power-control" class="nav-link" data-scroll-target="#timer-module-reset-and-power-control"><span class="header-section-number">26.5</span> Timer Module Reset and Power Control</a>
+  <ul class="collapse">
+  <li><a href="#ti-sdk" id="toc-ti-sdk" class="nav-link" data-scroll-target="#ti-sdk"><span class="header-section-number">26.5.1</span> TI SDK</a></li>
+  <li><a href="#timer-module-reset" id="toc-timer-module-reset" class="nav-link" data-scroll-target="#timer-module-reset"><span class="header-section-number">26.5.2</span> Timer Module Reset</a></li>
+  <li><a href="#timer-module-enable" id="toc-timer-module-enable" class="nav-link" data-scroll-target="#timer-module-enable"><span class="header-section-number">26.5.3</span> Timer Module Enable</a></li>
+  </ul></li>
+  <li><a href="#input-capture-mode" id="toc-input-capture-mode" class="nav-link" data-scroll-target="#input-capture-mode"><span class="header-section-number">26.6</span> Input Capture Mode</a>
+  <ul class="collapse">
+  <li><a href="#overview-capturecompare-block" id="toc-overview-capturecompare-block" class="nav-link" data-scroll-target="#overview-capturecompare-block"><span class="header-section-number">26.6.1</span> Overview: Capture/Compare Block</a></li>
+  <li><a href="#capture-mode-analogy" id="toc-capture-mode-analogy" class="nav-link" data-scroll-target="#capture-mode-analogy"><span class="header-section-number">26.6.2</span> Capture Mode Analogy</a></li>
+  <li><a href="#how-the-capture-mode-works" id="toc-how-the-capture-mode-works" class="nav-link" data-scroll-target="#how-the-capture-mode-works"><span class="header-section-number">26.6.3</span> How the Capture Mode Works</a></li>
+  </ul></li>
+  <li><a href="#output-compare-mode" id="toc-output-compare-mode" class="nav-link" data-scroll-target="#output-compare-mode"><span class="header-section-number">26.7</span> Output Compare Mode</a>
+  <ul class="collapse">
+  <li><a href="#overview-1" id="toc-overview-1" class="nav-link" data-scroll-target="#overview-1"><span class="header-section-number">26.7.1</span> Overview</a></li>
+  <li><a href="#theory-of-operation" id="toc-theory-of-operation" class="nav-link" data-scroll-target="#theory-of-operation"><span class="header-section-number">26.7.2</span> Theory of Operation</a></li>
+  </ul></li>
+  <li><a href="#timer-interrupts" id="toc-timer-interrupts" class="nav-link" data-scroll-target="#timer-interrupts"><span class="header-section-number">26.8</span> Timer Interrupts</a>
+  <ul class="collapse">
+  <li><a href="#overview-2" id="toc-overview-2" class="nav-link" data-scroll-target="#overview-2"><span class="header-section-number">26.8.1</span> Overview</a></li>
+  <li><a href="#interrupt-types-in-the-timer" id="toc-interrupt-types-in-the-timer" class="nav-link" data-scroll-target="#interrupt-types-in-the-timer"><span class="header-section-number">26.8.2</span> Interrupt Types in the Timer</a></li>
+  <li><a href="#interrupt-configuration" id="toc-interrupt-configuration" class="nav-link" data-scroll-target="#interrupt-configuration"><span class="header-section-number">26.8.3</span> Interrupt Configuration</a></li>
+  </ul></li>
+  <li><a href="#revisiting-pwm-using-the-timer-module" id="toc-revisiting-pwm-using-the-timer-module" class="nav-link" data-scroll-target="#revisiting-pwm-using-the-timer-module"><span class="header-section-number">26.9</span> Revisiting PWM Using the Timer Module</a>
+  <ul class="collapse">
+  <li><a href="#overview-3" id="toc-overview-3" class="nav-link" data-scroll-target="#overview-3"><span class="header-section-number">26.9.1</span> Overview</a></li>
+  <li><a href="#review-motor0_init-function" id="toc-review-motor0_init-function" class="nav-link" data-scroll-target="#review-motor0_init-function"><span class="header-section-number">26.9.2</span> Review motor0_init Function</a></li>
+  <li><a href="#review-motor0_pwm_init-function" id="toc-review-motor0_pwm_init-function" class="nav-link" data-scroll-target="#review-motor0_pwm_init-function"><span class="header-section-number">26.9.3</span> Review motor0_pwm_init Function</a></li>
+  <li><a href="#review-motor0_set_pwm_dc-function" id="toc-review-motor0_set_pwm_dc-function" class="nav-link" data-scroll-target="#review-motor0_set_pwm_dc-function"><span class="header-section-number">26.9.4</span> Review motor0_set_pwm_dc Function</a></li>
+  <li><a href="#review-motor0_set_pwm_count-function" id="toc-review-motor0_set_pwm_count-function" class="nav-link" data-scroll-target="#review-motor0_set_pwm_count-function"><span class="header-section-number">26.9.5</span> Review motor0_set_pwm_count Function</a></li>
+  <li><a href="#review-motor0_set_pwm_count-function-1" id="toc-review-motor0_set_pwm_count-function-1" class="nav-link" data-scroll-target="#review-motor0_set_pwm_count-function-1"><span class="header-section-number">26.9.6</span> Review motor0_set_pwm_count Function</a></li>
+  </ul></li>
+  <li><a href="#sample-applications-periodic-interrupt" id="toc-sample-applications-periodic-interrupt" class="nav-link" data-scroll-target="#sample-applications-periodic-interrupt"><span class="header-section-number">26.10</span> Sample Applications (Periodic Interrupt)</a>
+  <ul class="collapse">
+  <li><a href="#overview-of-requirements" id="toc-overview-of-requirements" class="nav-link" data-scroll-target="#overview-of-requirements"><span class="header-section-number">26.10.1</span> Overview of Requirements</a></li>
+  <li><a href="#configuring-the-timer" id="toc-configuring-the-timer" class="nav-link" data-scroll-target="#configuring-the-timer"><span class="header-section-number">26.10.2</span> Configuring the Timer</a></li>
+  <li><a href="#interrupt-configuration-1" id="toc-interrupt-configuration-1" class="nav-link" data-scroll-target="#interrupt-configuration-1"><span class="header-section-number">26.10.3</span> Interrupt Configuration</a></li>
+  <li><a href="#processing-timer-interrupts" id="toc-processing-timer-interrupts" class="nav-link" data-scroll-target="#processing-timer-interrupts"><span class="header-section-number">26.10.4</span> Processing Timer Interrupts</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Timers</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="overview" class="level2" data-number="26.1">
+<h2 data-number="26.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">26.1</span> Overview</h2>
+<p>Hardware timers are crucial in executing time-sensitive operations within embedded systems and microcontroller programming. A hardware timer, also called a counter, is a specialized module in a microcontroller that counts clock pulses, measures time intervals, and generates precise timing signals. These timers are fundamental components for tasks that require accurate timing, such as generating delays, producing PWM signals, and measuring event duration.</p>
+<p>A hardware timer consists of a counter register that increments or decrements based on the system clock or an external clock source. The way the hardware timer uses that counter depends on its operating mode.</p>
+<p>The first mode, known as Capture Mode, is used to measure an event. When an event occurs, the current value of the counter is captured. This is analogous to using a stopwatch to time a runner in a race. When the race starts, the stopwatch starts. When the runner passes the finish line, the stopwatch is stopped, and the time is recorded, thereby measuring the time elapsed.</p>
+<p>The second mode, known as Compare Mode, involves comparing the counter’s value with a predefined value and toggling an output pin or generating an interrupt when a match occurs. It’s commonly used for generating PWM signals, which are essential for controlling motors, LEDs, and other actuators. This is analogous to using a timer. You set the timer to some future time. When it becomes that time, the alarm goes off.</p>
+<p>Understanding and leveraging hardware timers in one of these two modes enables you to perform time-critical tasks with precision and reliability. In the next sections, we will explore these modes in greater detail, exploring their configurations and practical applications.</p>
+</section>
+<section id="understanding-the-basics" class="level2" data-number="26.2">
+<h2 data-number="26.2" class="anchored" data-anchor-id="understanding-the-basics"><span class="header-section-number">26.2</span> Understanding the Basics</h2>
+<p>We have already seen a simplified timer in the SysTick module. This module is tightly coupled to the ARM core that comes with it. Since timers are critical to embedded systems, Texas Instruments has added more complex timing modules to the MSPM0+ microcontroller. The TI MSPM0+ microcontroller includes two types of timers: general-purpose timers (TIMG) and advanced control timers (TIMA). Both types of timers include many common features that can be used for a variety of functions, such as measuring the input signal edge and period (capture mode) or generating output waveforms (compare mode output) like PWMs. It is important to consult the device-specific datasheet to check which TIMx instances are available on your device.</p>
+<p>In this course, we use the MSPM0G3507 microcontroller, which has two advanced control timers named TIMA0 and TIMA1. Additionally, the MSPM0G3507 has five general-purpose timers named TIMG0, TIMG6, TIMG7, TIMG8, and TIMG12.</p>
+<p>When referring to the timers, it is important to note that TI uses “TIMx” to refer to both the TIMG and TIMA modules, “TIMA” to refer specifically to TIMA modules, and “TIMG” to refer specifically to TIMG modules. For this course, we will maintain this nomenclature.</p>
+</section>
+<section id="timg-modules" class="level2" data-number="26.3">
+<h2 data-number="26.3" class="anchored" data-anchor-id="timg-modules"><span class="header-section-number">26.3</span> TIMG Modules</h2>
+<p>The TIMG modules in the MSPM0G3507 offer flexible timing capabilities. Below is a block diagram of a typical TIMG module to help visualize its architecture and components.</p>
+<div id="fig-timg-functional-block-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Functional block diagram of a TIMG timer module in the MSPM0G3507.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-timg-functional-block-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image178.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Functional block diagram of a TIMG timer module in the MSPM0G3507.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-timg-functional-block-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;26.1: TIMG Functional Block Diagram
+</figcaption>
+</figure>
+</div>
+<p>While the block diagram may initially look complex, we can use it to identify key features and note distinctions between the different TIMG modules.</p>
+<p>Load Register and Counter</p>
+<p>Similar to the SysTick module, each TIMG module includes a load register and a counter. The load register sets the counter’s initial value, which can be used to generate precise timing intervals.</p>
+<p>Counter Size</p>
+<p>All TIMG counters, except TIMG12, are 16-bit counters. This means that the load register and counter are both 16-bit.</p>
+<p>TIMG12 is a 32-bit counter with a 32-bit load register, allowing for longer timing intervals and greater precision.</p>
+<p>Counting Modes</p>
+<p>Unlike the SysTick module, which only counts down, the TIMG modules support multiple modes: Up Counting, Down Counting, and Up-Down Counting.</p>
+<p>Clock Sources and Prescaler</p>
+<p>TIMG modules offer more clock flexibility than the SysTick module. They can select from multiple clock sources: BUSCLK, MFCLK, or LFCLK. An 8-bit programmable prescaler also divides the selected clock frequency, providing precise control over the timing intervals.</p>
+<p>All TIMG counters, except TIMG12, support the prescaler feature.</p>
+<p>The BUSCLK clock sources depend on the timer’s power domain. Therefore, verify the power domain and clock routed into the timer module as BUSCLK.</p>
+<p>Output Compare and Input Capture</p>
+<p>TIMG modules support both output compare and input capture functionalities. As mentioned earlier, the Output Compare mode involves comparing the counter’s value with a predefined value, toggling an output pin, or generating an interrupt when a match occurs. This is useful for generating PWM signals or triggering periodic events.</p>
+<p>On the other hand, the Input Capture mode captures the counter’s value when an external event occurs, like using a stopwatch to measure the duration of an event. This is useful for measuring an input signal’s pulse width or frequency.</p>
+<p>Multiple Channels</p>
+<p>All the TIMG modules offer two independent channels named TIMGx_C0 and TIMGx_C1. Here, the “x” in the name refers to the TIMG number. Each channel has its Capture/Compare register, meaning each TIMG can support timing two different events. However, both Capture/Compare registers and outputs share the same counter.</p>
+<p>When using a capture/compare pin (CCP) as an input or output, configure the pin control management register (PINCMx) for the appropriate TIMx CCP function.</p>
+<p>Trigger and Event Control</p>
+<p>All the TIMG modules offer a wide range of event-generation processes to handle complex timing applications and generate an interrupt to the CPU core.</p>
+</section>
+<section id="tima-modules" class="level2" data-number="26.4">
+<h2 data-number="26.4" class="anchored" data-anchor-id="tima-modules"><span class="header-section-number">26.4</span> TIMA Modules</h2>
+<p>The TIMA modules in the MSPM0G3507 offer flexible timing capabilities similar to the TIMG modules but with a few additional features. Below is a block diagram of a typical TIMA module to help visualize its architecture and components.</p>
+<div id="fig-tima-functional-block-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Functional block diagram of a TIMA timer module in the MSPM0G3507, similar to TIMG with a few additional features.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tima-functional-block-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image179.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Functional block diagram of a TIMA timer module in the MSPM0G3507, similar to TIMG with a few additional features.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tima-functional-block-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;26.2: TIMA Functional Block Diagram
+</figcaption>
+</figure>
+</div>
+<p>At first glance, the TIMA block diagram resembles the TIMG block diagram but includes a few additional features. We will not repeat the similar observations made in the TIMG block diagram, but instead focus on the differences.</p>
+<p>Counter Size</p>
+<p>All TIMA counters are 16-bit counters. This means that both the load register and the counter are 16-bit. Unlike TIMG, there is no 32-bit timer option.</p>
+<p>Multiple Channels</p>
+<p>All the TIMA modules offer multiple independent channels. TIMA0 offers four independent channels. In addition, TIMA0 supports complementary PWM output for a total of 8 PWMs. Complementary PWM output is primarily used in motor control and power conversion applications. It involves generating two PWM signals that are inverses of each other, meaning when one signal is high, the other is low, and vice versa. TIMA1, on the other hand, offers two independent channels with complementary PWM output for a total of 4 PWMs.</p>
+<p>Fault and Debug Handling Mechanisms</p>
+<p>Exclusive to TIMA, internal and external fault inputs can be used to control the generation of PWM signals. These inputs indicate a fault in the system to internal or external circuitry. This allows the hardware to respond quickly to an external fault, optionally signaling an interrupt for software correction while keeping the output signals safe.</p>
+</section>
+<section id="timer-module-reset-and-power-control" class="level2" data-number="26.5">
+<h2 data-number="26.5" class="anchored" data-anchor-id="timer-module-reset-and-power-control"><span class="header-section-number">26.5</span> Timer Module Reset and Power Control</h2>
+<section id="ti-sdk" class="level3" data-number="26.5.1">
+<h3 data-number="26.5.1" class="anchored" data-anchor-id="ti-sdk"><span class="header-section-number">26.5.1</span> TI SDK</h3>
+<p>Before working directly with the Timer registers, it is important to understand that all register definitions, bit fields, and symbolic constants used in this section are provided by the TI MSPM0 Software Development Kit (SDK). The SDK includes the device header files and hardware abstraction structures that map directly onto the peripheral memory space.</p>
+<p>In particular, the Timer module registers are accessed through the hardware structure defined in:</p>
+<p><code>SDK ./source/ti/devices/msp/peripheral/hw_gtimer.h</code></p>
+<p>This file contains the register overlays, bit masks, and definitions used throughout the Timer configuration process. You should familiarize yourself with this file, as it defines the interface between the C code and the physical Timer hardware.</p>
+</section>
+<section id="timer-module-reset" class="level3" data-number="26.5.2">
+<h3 data-number="26.5.2" class="anchored" data-anchor-id="timer-module-reset"><span class="header-section-number">26.5.2</span> Timer Module Reset</h3>
+<p>Like all other modules with the MSPM0G3507, we must reset and activate the timer using the RSTCTL and PWREN registers. The MSPM0G3507 has several Timer Modules, each with its own RSTCTL and PWREN registers, so it is important that you access the correct module’s register.</p>
+<p>The first step is to reset and activate the Timer modules at the start of our project. The reset should only be done once. We refer to the RSTCTL register shown below.</p>
+<div id="fig-rstctl-register-within-the-timx-module" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of RSTCTL in a timer module: bits 31 to 24 hold the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rstctl-register-within-the-timx-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image72.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of RSTCTL in a timer module: bits 31 to 24 hold the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rstctl-register-within-the-timx-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;26.3: RSTCTL Register within the TIMx Module
+</figcaption>
+</figure>
+</div>
+<p>For the reset operation, bits 31-24 of the RSTCLR are the unlock key and must be 0xB1. The RESETSTKYCLR bit (bit 1) clears the RESETSTKY bit in the STAT register, indicating whether the port has been reset. Setting bit 0 will perform the reset operation. The code to reset the two ports is shown below.</p>
+<div id="lst-reset-the-timx-module" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-reset-the-timx-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;26.1: Code Example to Reset the TIMx Module
+</figcaption>
+<div aria-describedby="lst-reset-the-timx-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>GPIOA<span class="op">-&gt;</span>GPRCM<span class="op">.</span>RSTCTL <span class="op">=</span> <span class="op">(</span>GPIO_RSTCTL_KEY_UNLOCK_W <span class="op">|</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>                       GPIO_RSTCTL_RESETSTKYCLR_CLR <span class="op">|</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>                       GPIO_RSTCTL_RESETASSERT_ASSERT<span class="op">);</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>GPIOB<span class="op">-&gt;</span>GPRCM<span class="op">.</span>RSTCTL <span class="op">=</span> <span class="op">(</span>GPIO_RSTCTL_KEY_UNLOCK_W <span class="op">|</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>                       GPIO_RSTCTL_RESETSTKYCLR_CLR <span class="op">|</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>                       GPIO_RSTCTL_RESETASSERT_ASSERT<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+</section>
+<section id="timer-module-enable" class="level3" data-number="26.5.3">
+<h3 data-number="26.5.3" class="anchored" data-anchor-id="timer-module-enable"><span class="header-section-number">26.5.3</span> Timer Module Enable</h3>
+<p>The next step is to activate the module using the PWREN register (shown below) in the specified Timer module.</p>
+<div id="fig-pwen-register-within-the-timx-module" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of PWREN in a timer module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pwen-register-within-the-timx-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image74.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of PWREN in a timer module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pwen-register-within-the-timx-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;26.4: PWEN Register within the TIMx Module
+</figcaption>
+</figure>
+</div>
+<p>To activate the ports, bits 31-24 of the PWREN are the unlock key and must be 0x26. Setting bit 0 applies power to the port, and then we wait about 24 bus cycles.</p>
+<div id="lst-activate-the-tima0-module" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-activate-the-tima0-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;26.2: Code Example to Activate the TIMA0 Module
+</figcaption>
+<div aria-describedby="lst-activate-the-tima0-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Enable power to TIMA0</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>TIMA0<span class="op">-&gt;</span>GPRCM<span class="op">.</span>PWREN <span class="op">=</span> <span class="op">(</span>GPTIMER_PWREN_KEY_UNLOCK_W <span class="op">|</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>                      GPTIMER_PWREN_ENABLE_ENABLE<span class="op">);</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>clock_delay<span class="op">(</span><span class="dv">24</span><span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<p>At this point, we are ready to start configuring the TIMx Module. The next step is to configure the timer clock source, counting mode, and capture/compare functionality, which together define how the timer will generate time bases, PWM signals, or measurement events.</p>
+</section>
+</section>
+<section id="input-capture-mode" class="level2" data-number="26.6">
+<h2 data-number="26.6" class="anchored" data-anchor-id="input-capture-mode"><span class="header-section-number">26.6</span> Input Capture Mode</h2>
+<section id="overview-capturecompare-block" class="level3" data-number="26.6.1">
+<h3 data-number="26.6.1" class="anchored" data-anchor-id="overview-capturecompare-block"><span class="header-section-number">26.6.1</span> Overview: Capture/Compare Block</h3>
+<p>The MSPM0G3507’s Capture/Compare (CC) block is a versatile component that can handle both capture and compare events. This block is found in the TIMG and TIMA modules, with TIMG supporting up to 2 capture/compare blocks and TIMA supporting up to 4. Additionally, TIMA provides 2 extra blocks for comparing events from internal signals. This configuration allows the microcontroller to simultaneously handle multiple capture and compare tasks, using external or internal signals.</p>
+<p>In this section, we’ll focus specifically on Capture Mode. Capture mode allows you to measure and record time intervals between external events—this is especially useful when you need to track the timing of an event or measure something like the frequency of an input signal.</p>
+</section>
+<section id="capture-mode-analogy" class="level3" data-number="26.6.2">
+<h3 data-number="26.6.2" class="anchored" data-anchor-id="capture-mode-analogy"><span class="header-section-number">26.6.2</span> Capture Mode Analogy</h3>
+<p>To understand how Capture Mode works, imagine you’re timing a race with a stopwatch. The race starts, and you start the stopwatch when the first runner crosses the starting line. You stop the stopwatch when the same runner crosses the finish line. The stopwatch now shows you two times:</p>
+<ul>
+<li><p>The time at the start of the race (when you started the stopwatch).</p></li>
+<li><p>The time at the finish line (when you stopped the stopwatch).</p></li>
+</ul>
+<p>The difference between these two times is the total duration of the race.</p>
+<p>The timer’s Capture Mode works similarly. It continuously counts time, and when a specified event (like a rising or falling edge) occurs, the current time (or timer value) is captured and stored. This captured value represents the exact time at which the event took place. By comparing two captured times, you can calculate the time interval between them—just like calculating the difference between the start and stop times on a stopwatch.</p>
+</section>
+<section id="how-the-capture-mode-works" class="level3" data-number="26.6.3">
+<h3 data-number="26.6.3" class="anchored" data-anchor-id="how-the-capture-mode-works"><span class="header-section-number">26.6.3</span> How the Capture Mode Works</h3>
+<p>In Input Capture Mode, the timer on the MSPM0G3507 is first configured. This includes selecting and configuring the clock divider and prescaler to generate the timer module clock (TIMCLK). The TIMCLK period determines the timer’s resolution, which means how accurately time intervals can be measured.</p>
+<p>Input Capture Mode is selected when the TIMx.CCCTL_xy[0/1].COC bit is set to 1. In this mode, the timer’s counter may count up (CCU), down (CCD), or both.</p>
+<p>The counter’s range is between 0 (minimum value) and TIMx.LOAD (maximum value). The TIMx.LOAD register is used to load a value into the counter, and it can also trigger an event that loads the current counter value into the capture register.</p>
+<p>The Capture/Compare Control registers (TIMx.CCCTL_xy[0/1]) are used to configure the behavior of the Capture/Compare block. These registers define which type of event will trigger the capture, such as a rising edge, falling edge, or both. They also control the conditions under which the capture event occurs, such as whether the counter can continue running or reset after capturing the value.</p>
+<p>In addition, the Counter Control register (TIMx.CTRCTL) manages the timer’s behavior during capture events. It determines whether the counter should be stopped, started, or reset and ensures the capture event is triggered under the correct conditions.</p>
+<p>When a specific event, such as a rising or falling edge, occurs on an input pin, the current value of the timer’s counter is “captured” and stored in one of the capture registers (TIMx.CC_xy[0/1]). While the timer continues to operate normally, it pauses to record the counter value at the moment of the specified event. This captured value serves as an accurate timestamp for the event. You can then use this value to calculate time intervals between multiple events.</p>
+<p>The MSPM0G3507 timers also have input filtering options on the input signals. The Input Filter Control register (TIMx.IFCTL_xy[0/1]) controls the input filter and signal inversion. This ensures that the signal triggering the capture event is clean and noise-free. Filtering may be necessary in noisy environments to avoid false triggers and capture only valid events.</p>
+</section>
+</section>
+<section id="output-compare-mode" class="level2" data-number="26.7">
+<h2 data-number="26.7" class="anchored" data-anchor-id="output-compare-mode"><span class="header-section-number">26.7</span> Output Compare Mode</h2>
+<section id="overview-1" class="level3" data-number="26.7.1">
+<h3 data-number="26.7.1" class="anchored" data-anchor-id="overview-1"><span class="header-section-number">26.7.1</span> Overview</h3>
+<p>In Compare Mode, the MSPM0G3507 timer generates events or outputs signals based on the timer’s current counter value and a predefined comparison value. This mode generates events or PWM (Pulse Width Modulation) output signals at specific intervals, like setting an alarm clock. The timer continually tracks time, comparing the current time with a preset time. When the two times match, an event occurs—like the alarm going off when the set time is reached.</p>
+<p>In this analogy, the timer’s counter is like the ticking clock, continuously running. The comparison value is set to a specific time (like the alarm time on a clock), and the timer compares the current time to this value. When they match, the alarm (or, in this case, an event or PWM signal) is triggered.</p>
+</section>
+<section id="theory-of-operation" class="level3" data-number="26.7.2">
+<h3 data-number="26.7.2" class="anchored" data-anchor-id="theory-of-operation"><span class="header-section-number">26.7.2</span> Theory of Operation</h3>
+<p>In Output Compare Mode, the timer on the MSPM0G3507 is first configured by selecting the clock divider and prescaler to generate the timer module clock (TIMCLK). The period of TIMCLK determines the timer’s resolution, defining how precisely time intervals can be measured. After configuration, the timer’s counter operates in one of three modes: counting up, counting down, or bidirectional (up and down). The counter’s range is from 0 (minimum value) to the value specified in the TIMx.LOAD register, which sets the maximum count.</p>
+<p>The TIMx.LOAD register serves multiple purposes. It defines the counter’s upper limit and can trigger an event to load the current counter value into a capture register.</p>
+<p>To enable Compare Mode, the TIMx.CCCTL_xy[0/1].COC bit is set to 0. In this mode, the timer continuously compares its counter value with a preset value stored in the TIMx.CC_xy[0/1] register. When the counter value matches this preset value, a compare event occurs. The CCACT_xy determines the behavior during this event [0/1] register, which allows the user to define specific actions such as:</p>
+<ul>
+<li><p>Toggling the output signal</p></li>
+<li><p>Setting the output signal high</p></li>
+<li><p>Setting the output signal low</p></li>
+</ul>
+<p>The OCTL register further controls the output behavior of the Compare/Compare block. It enables users to define the initial value of the output signal, select its source, and apply inversion if necessary. This flexibility is crucial for applications like PWM signal generation, where precise control over the signal’s timing and shape is required.</p>
+<p>In addition to primary compare events, the MSPM0G3507 supports secondary compare events. These events, such as CC2U (compare up) and CC2D (compare down), can be triggered by another Capture/Compare block within the same timer instance. This feature enables the generation of more complex signals, such as PWM outputs with higher frequencies and adjustable resolutions. For example, in bidirectional counting mode, secondary compare events can generate PWM signals with twice the frequency but half the resolution. This can benefit applications requiring fine-grained control over timing.</p>
+</section>
+</section>
+<section id="timer-interrupts" class="level2" data-number="26.8">
+<h2 data-number="26.8" class="anchored" data-anchor-id="timer-interrupts"><span class="header-section-number">26.8</span> Timer Interrupts</h2>
+<section id="overview-2" class="level3" data-number="26.8.1">
+<h3 data-number="26.8.1" class="anchored" data-anchor-id="overview-2"><span class="header-section-number">26.8.1</span> Overview</h3>
+<p>The timer modules in the MSPM0G3507 microcontroller provide robust interrupt support, enabling efficient responses to various timer-related events. Timer interrupts are crucial for real-time control and ensure precise timing in embedded applications. This section focuses on the TIMx module’s CPU interrupts and associated interrupt sources.</p>
+<p>The timer interrupts indicate to the microcontroller when specific events occur within the timer module. These interrupts facilitate tasks such as measuring elapsed time, generating precise output signals, and reacting to input changes without constant polling. This event-driven approach improves system efficiency and reduces processor load, making it fundamental to real-time embedded systems.</p>
+<p>In the MSPM0G3507, the TIMx module is an event publisher, generating events that trigger actions or notify other system parts, such as the CPU subsystem.</p>
+</section>
+<section id="interrupt-types-in-the-timer" class="level3" data-number="26.8.2">
+<h3 data-number="26.8.2" class="anchored" data-anchor-id="interrupt-types-in-the-timer"><span class="header-section-number">26.8.2</span> Interrupt Types in the Timer</h3>
+<p>The TIMx module supports multiple interrupt sources, each corresponding to specific events within the timer. These include:</p>
+<p>Zero Event Interrupt (Z)</p>
+<ul>
+<li><p>Triggered when the timer counter reaches zero.</p></li>
+<li><p>In countdown mode, this interrupt indicates the end of a counting cycle.</p></li>
+<li><p>In count-up mode, it marks the beginning of a counting cycle.</p></li>
+</ul>
+<p>Load Event Interrupt (L)</p>
+<ul>
+<li><p>Occurs when the timer counter is reloaded with a predefined value.</p></li>
+<li><p>In count-up mode, this typically indicates the end of a counting cycle.</p></li>
+<li><p>In countdown mode, it signifies the start of a new counting cycle.</p></li>
+</ul>
+<p>Capture or Compare Down Event (CCD)</p>
+<ul>
+<li><p>Triggered when the counter matches a predefined value while counting down.</p></li>
+<li><p>Specific to capture/compare channels (e.g., CCD0, CCD1, etc.).</p></li>
+<li><p>Often used in input capture mode for measuring pulse widths or external signal timing.</p></li>
+</ul>
+<p>Capture or Compare Up Event (CCU)</p>
+<ul>
+<li><p>Like CCD events, it occurs when the counter matches a predefined value while counting up.</p></li>
+<li><p>Also linked to capture/compare channels (e.g., CCU0, CCU1, etc.).</p></li>
+<li><p>Used in generating precise output signals or monitoring signal thresholds.</p></li>
+</ul>
+<p>Trigger Overflow Interrupt (TOV)</p>
+<ul>
+<li><p>Set when a trigger event is generated while the associated trigger channel is already active.</p></li>
+<li><p>Useful for detecting overflows in applications requiring precise synchronization or trigger-based actions.</p></li>
+</ul>
+</section>
+<section id="interrupt-configuration" class="level3" data-number="26.8.3">
+<h3 data-number="26.8.3" class="anchored" data-anchor-id="interrupt-configuration"><span class="header-section-number">26.8.3</span> Interrupt Configuration</h3>
+<p>Like other modules in the device, the timer module in the MSPM0G3507 uses a standardized interrupt format register structure, as shown below.</p>
+<div id="fig-illustration-of-timer-interrupt-registers" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of the standard interrupt registers used by the timer module.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-illustration-of-timer-interrupt-registers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image181.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:6.458in" alt="Diagram of the standard interrupt registers used by the timer module.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-illustration-of-timer-interrupt-registers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;26.5: Illustration of Timer Interrupt Registers
+</figcaption>
+</figure>
+</div>
+<p>This structure ensures consistency and simplifies interrupt management across different modules.</p>
+<p><u>Interrupt Mask (IMASK) Register</u></p>
+<p>The IMASK register allows each interrupt source to be individually unmasked. When unmasked, an interrupt source can pass its event to subsequent stages.</p>
+<p><u>Raw Interrupt Status (RIS) Register</u></p>
+<p>Raw interrupt events are captured in the RIS (Raw Interrupt Status) register, regardless of whether they are masked. This allows developers to monitor all event sources.</p>
+<p><u>Masked Interrupt Status (MIS) Register</u></p>
+<p>Unmasked events in the IMASK register are passed to the MIS (Masked Interrupt Status) register, which provides the final filtered view of the CPU’s active interrupts.</p>
+<p>In the Interrupt Service Routine (ISR), the specific interrupt source can be identified by reading the Interrupt Index (IIDX) register, which provides a unique identifier for the active interrupt. Alternatively, the ISR can read the MIS register, which allows developers to configure, prioritize, and handle interrupt events effectively.</p>
+</section>
+</section>
+<section id="revisiting-pwm-using-the-timer-module" class="level2" data-number="26.9">
+<h2 data-number="26.9" class="anchored" data-anchor-id="revisiting-pwm-using-the-timer-module"><span class="header-section-number">26.9</span> Revisiting PWM Using the Timer Module</h2>
+<section id="overview-3" class="level3" data-number="26.9.1">
+<h3 data-number="26.9.1" class="anchored" data-anchor-id="overview-3"><span class="header-section-number">26.9.1</span> Overview</h3>
+<p>In the previous sections, we used Pulse-Width Modulation (PWM) to control several different devices, including DC motors, servomotors, and audio buzzers. During those chapters, the focus was on understanding PWM applications and how changes in duty cycle or frequency affected the external device’s behavior. To keep the examples simple and focused on the application, the timer configuration details were intentionally hidden behind a set of helper functions.</p>
+<p>For example, when controlling a DC motor, we used functions such as motor0_pwm_init(), motor0_set_pwm_dc(), and motor0_pwm_enable() without examining how those functions generated the PWM waveform. At the time, this allowed us to focus on motor control concepts rather than the details of the Timer module.</p>
+<p>Now that we have completed our study of the Timer module, we can revisit those same functions and examine how they were implemented. This provides an opportunity to connect the PWM concepts introduced earlier with the timer hardware that ultimately generates the waveform.</p>
+<p>One of the most important lessons of embedded systems development is that high-level functions are often built from lower-level peripheral configurations. A function such as motor0_set_pwm_dc() may appear simple from the application’s perspective, but internally it must manipulate timer registers, configure output compare functionality, and route timer outputs through the IOMUX to the appropriate device pin.</p>
+<p>In this section, we will perform a detailed review of the PWM helper functions introduced earlier. Rather than treating them as black boxes, we will examine how each function interacts with the Timer A0 peripheral and how those interactions produce a PWM signal.</p>
+<p>As we examine each function, pay particular attention to how the timer clock, counter, load register, compare register, and output compare actions work together. More importantly, you should be able to create your own helper functions using the Timer module rather than relying solely on pre-written library functions.</p>
+</section>
+<section id="review-motor0_init-function" class="level3" data-number="26.9.2">
+<h3 data-number="26.9.2" class="anchored" data-anchor-id="review-motor0_init-function"><span class="header-section-number">26.9.2</span> Review motor0_init Function</h3>
+<p>Before generating a PWM signal, we must first establish the electrical interface between the MSPM0G3507 and the L293D motor driver. Recall from the DC motor section that the L293D uses three control inputs when operating a DC motor:</p>
+<ul>
+<li><p>An Enable input that determines whether the motor driver is active.</p></li>
+<li><p>Two Direction inputs that determine the direction of motor rotation.</p></li>
+</ul>
+<p>The motor0_init() function is designed with the assumption that a L293D motor driver IC is used. Therefore, this function configures the microcontroller pins used to drive these three control signals and is shown below.</p>
+<div id="lst-the-motor0-init-function-from-the-csc202-sdk" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-the-motor0-init-function-from-the-csc202-sdk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;26.3: Code for the motor0_init Function from the CSC202 SDK
+</figcaption>
+<div aria-describedby="lst-the-motor0-init-function-from-the-csc202-sdk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> motor0_init<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Set PA28 (LD0) for TIMA0_C3</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  IOMUX<span class="op">-&gt;</span>SECCFG<span class="op">.</span>PINCM<span class="op">[</span>LED0_IOMUX<span class="op">]</span> <span class="op">=</span> IOMUX_PINCM3_PF_TIMA0_CCP3 <span class="op">|</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>                                    IOMUX_PINCM_PC_CONNECTED<span class="op">;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Set PA31 (LD1) for output</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  IOMUX<span class="op">-&gt;</span>SECCFG<span class="op">.</span>PINCM<span class="op">[</span>LED1_IOMUX<span class="op">]</span> <span class="op">=</span> PINCM_GPIO_PIN_FUNC <span class="op">|</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>                                    IOMUX_PINCM_PC_CONNECTED<span class="op">;</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  GPIOA<span class="op">-&gt;</span>DOESET31_0 <span class="op">=</span> LED1_MASK<span class="op">;</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Set PB20 (LD2) for output</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  IOMUX<span class="op">-&gt;</span>SECCFG<span class="op">.</span>PINCM<span class="op">[</span>LED2_IOMUX<span class="op">]</span> <span class="op">=</span> PINCM_GPIO_PIN_FUNC <span class="op">|</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>                                    IOMUX_PINCM_PC_CONNECTED<span class="op">;</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  GPIOA<span class="op">-&gt;</span>DOESET31_0 <span class="op">=</span> LED2_MASK<span class="op">;</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* motor0_init */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<p>The first configuration repurposes LED0 (PA28) to be driven by Timer A0 Channel 3, as shown below in the IOMUX mode.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../media/image182.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="IOMUX pin function selection that assigns pin PA28 to Timer A0 channel 3 instead of GPIO."></p>
+</figure>
+</div>
+<p>Rather than functioning as a GPIO output, PA28 now becomes a timer-controlled output. This signal is connected to the Enable input of the L293D motor driver. As a result, the PWM waveform generated by Timer A0 directly controls the percentage of time that the motor driver is enabled, which in turn controls the average voltage applied to the motor.</p>
+<p>The remaining two pins are configured as ordinary GPIO outputs to control the L293D’s direction pins. These pins are connected to the two direction inputs of the L293D. Unlike the Enable input, the direction inputs do not require PWM operation. They simply determine the polarity applied to the motor and therefore the direction of rotation. Consequently, GPIO outputs are sufficient.</p>
+<p>If the motor driver IC were not used, then these two pins would not need to be configured.</p>
+</section>
+<section id="review-motor0_pwm_init-function" class="level3" data-number="26.9.3">
+<h3 data-number="26.9.3" class="anchored" data-anchor-id="review-motor0_pwm_init-function"><span class="header-section-number">26.9.3</span> Review motor0_pwm_init Function</h3>
+<p>The <code>motor0_pwm_init()</code> function performs the complete configuration of Timer A0 for PWM generation. Recall from Chapter 22 that this function was used to initialize the PWM signal that controlled the speed of the DC motor. At that time, the timer details were hidden to focus on the motor-control concepts. Now that we have completed a detailed study of the Timer module, we can examine exactly how the PWM signal was created.</p>
+<p>This function can be understood by decomposing into five logical parts:</p>
+<p>1. Timer Module Reset &amp; Enable</p>
+<p>2. Clock configuration</p>
+<p>3. Timer operating mode</p>
+<p>4. Channel configuration</p>
+<p>5. Output Compare behavior (PWM)</p>
+<p>The complete configuration of Timer A0 is shown in the listing below. However, each part is discussed in the subsections that follow.</p>
+<div id="lst-the-motor0-pwm-init-function" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-the-motor0-pwm-init-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;26.4: Code for the motor0_pwm_init Function from the CSC202 SDK
+</figcaption>
+<div aria-describedby="lst-the-motor0-pwm-init-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> motor0_pwm_init<span class="op">(</span><span class="dt">uint32_t</span> load_value<span class="op">,</span> <span class="dt">uint32_t</span> compare_value<span class="op">)</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="co">// ---------------- MODULE RESET AND ENABLE ----------------</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Reset TIMA0</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>GPRCM<span class="op">.</span>RSTCTL <span class="op">=</span> <span class="op">(</span>GPTIMER_RSTCTL_KEY_UNLOCK_W <span class="op">|</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        GPTIMER_RSTCTL_RESETSTKYCLR_CLR <span class="op">|</span> GPTIMER_RSTCTL_RESETASSERT_ASSERT<span class="op">);</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Enable power to TIMA0</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>GPRCM<span class="op">.</span>PWREN <span class="op">=</span> <span class="op">(</span>GPTIMER_PWREN_KEY_UNLOCK_W <span class="op">|</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>        GPTIMER_PWREN_ENABLE_ENABLE<span class="op">);</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  clock_delay<span class="op">(</span><span class="dv">24</span><span class="op">);</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  <span class="co">// ------------------ CLOCK CONFIGURATION  ------------------</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>CLKSEL <span class="op">=</span> <span class="op">(</span>GPTIMER_CLKSEL_BUSCLK_SEL_ENABLE <span class="op">|</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>        GPTIMER_CLKSEL_MFCLK_SEL_DISABLE <span class="op">|</span> GPTIMER_CLKSEL_LFCLK_SEL_DISABLE<span class="op">);</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>CLKDIV <span class="op">=</span> GPTIMER_CLKDIV_RATIO_DIV_BY_8<span class="op">;</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Set the pre-scale count value that divides selected clock by PCNT+1</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>  <span class="co">// TimerClock = BusCock / (DIVIDER * (PRESCALER))</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>  <span class="co">// 200,000 Hz = 40,000,000 Hz / (8 * (24 + 1))</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>COMMONREGS<span class="op">.</span>CPS <span class="op">=</span> GPTIMER_CPS_PCNT_MASK <span class="op">&amp;</span> <span class="bn">0x18</span><span class="op">;</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Enable the clock</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>COMMONREGS<span class="op">.</span>CCLKCTL <span class="op">=</span> GPTIMER_CCLKCTL_CLKEN_ENABLED<span class="op">;</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>  <span class="co">// ------------------ TIMER OPERATING MODE ------------------</span></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>  <span class="co">// When enabled, the counter is 0, the counter counts up, and repeats</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>COUNTERREGS<span class="op">.</span>CTRCTL <span class="op">=</span> <span class="op">(</span>GPTIMER_CTRCTL_CVAE_ZEROVAL <span class="op">|</span></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>        GPTIMER_CTRCTL_PLEN_DISABLED <span class="op">|</span> GPTIMER_CTRCTL_SLZERCNEZ_DISABLED <span class="op">|</span></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>        GPTIMER_CTRCTL_CM_UP <span class="op">|</span> GPTIMER_CTRCTL_REPEAT_REPEAT_1<span class="op">);</span></span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Set timer reload value</span></span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>COUNTERREGS<span class="op">.</span>LOAD <span class="op">=</span> GPTIMER_LOAD_LD_MASK <span class="op">&amp;</span> <span class="op">(</span>load_value <span class="op">-</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Set timer compare value</span></span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>COUNTERREGS<span class="op">.</span>CC_23<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> GPTIMER_CC_23_CCVAL_MASK <span class="op">&amp;</span> compare_value<span class="op">;</span></span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>  <span class="co">// ----------------- CHANNEL CONFIGURATION  -----------------</span></span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Set TIMA0_C3 as output</span></span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>COMMONREGS<span class="op">.</span>CCPD <span class="op">=(</span>GPTIMER_CCPD_C0CCP3_OUTPUT <span class="op">|</span></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>         GPTIMER_CCPD_C0CCP2_INPUT <span class="op">|</span> GPTIMER_CCPD_C0CCP1_INPUT <span class="op">|</span></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>         GPTIMER_CCPD_C0CCP0_INPUT<span class="op">);</span></span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>  <span class="co">// No interrupt is required</span></span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>CPU_INT<span class="op">.</span>IMASK <span class="op">=</span> <span class="op">(</span>GPTIMER_CPU_INT_IMASK_Z_CLR <span class="op">|</span></span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>        GPTIMER_CPU_INT_IMASK_L_CLR <span class="op">|</span> GPTIMER_CPU_INT_IMASK_CCD0_CLR <span class="op">|</span></span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>        GPTIMER_CPU_INT_IMASK_CCD1_CLR <span class="op">|</span> GPTIMER_CPU_INT_IMASK_CCU0_CLR <span class="op">|</span></span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>        GPTIMER_CPU_INT_IMASK_CCU1_CLR <span class="op">|</span> GPTIMER_CPU_INT_IMASK_F_CLR <span class="op">|</span></span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>        GPTIMER_CPU_INT_IMASK_TOV_CLR <span class="op">|</span> GPTIMER_CPU_INT_IMASK_DC_CLR <span class="op">|</span></span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>        GPTIMER_CPU_INT_IMASK_QEIERR_CLR <span class="op">|</span> GPTIMER_CPU_INT_IMASK_CCD2_CLR <span class="op">|</span></span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>        GPTIMER_CPU_INT_IMASK_CCD3_CLR <span class="op">|</span> GPTIMER_CPU_INT_IMASK_CCU2_CLR <span class="op">|</span></span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>        GPTIMER_CPU_INT_IMASK_CCU3_CLR <span class="op">|</span> GPTIMER_CPU_INT_IMASK_CCD4_CLR <span class="op">|</span></span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>        GPTIMER_CPU_INT_IMASK_CCD5_CLR <span class="op">|</span> GPTIMER_CPU_INT_IMASK_CCU4_CLR <span class="op">|</span></span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>        GPTIMER_CPU_INT_IMASK_CCU5_CLR <span class="op">|</span> GPTIMER_CPU_INT_IMASK_REPC_CLR<span class="op">);</span></span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a>  <span class="co">// ------------- OUTPUT COMPARE BEHAVIOR (PWM) -------------</span></span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Set C3 action for compare</span></span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>  <span class="co">// On Zero, set output HIGH; On Compares up, set output LOW</span></span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>COUNTERREGS<span class="op">.</span>CCACT_23<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span>GPTIMER_CCACT_23_FENACT_DISABLED <span class="op">|</span></span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a>        GPTIMER_CCACT_23_CC2UACT_DISABLED <span class="op">|</span> GPTIMER_CCACT_23_CC2DACT_DISABLED <span class="op">|</span></span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a>        GPTIMER_CCACT_23_CUACT_CCP_LOW <span class="op">|</span> GPTIMER_CCACT_23_CDACT_DISABLED <span class="op">|</span></span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a>        GPTIMER_CCACT_23_LACT_DISABLED <span class="op">|</span> GPTIMER_CCACT_23_ZACT_CCP_HIGH<span class="op">);</span></span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Set compare control for PWM func with output initially low</span></span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>COUNTERREGS<span class="op">.</span>OCTL_23<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span>GPTIMER_OCTL_23_CCPIV_LOW <span class="op">|</span></span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>        GPTIMER_OCTL_23_CCPOINV_NOINV <span class="op">|</span> GPTIMER_OCTL_23_CCPO_FUNCVAL<span class="op">);</span></span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Set to capture mode with writes to CC register has immediate effect</span></span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>COUNTERREGS<span class="op">.</span>CCCTL_23<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span>GPTIMER_CCCTL_23_CCUPD_IMMEDIATELY <span class="op">|</span></span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a>        GPTIMER_CCCTL_23_COC_COMPARE <span class="op">|</span></span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a>        GPTIMER_CCCTL_23_ZCOND_CC_TRIG_NO_EFFECT <span class="op">|</span></span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a>        GPTIMER_CCCTL_23_LCOND_CC_TRIG_NO_EFFECT <span class="op">|</span></span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a>        GPTIMER_CCCTL_23_ACOND_TIMCLK <span class="op">|</span> GPTIMER_CCCTL_23_CCOND_NOCAPTURE<span class="op">);</span></span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* motor0_pwm_init */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<section id="function-parameters" class="level4" data-number="26.9.3.1">
+<h4 data-number="26.9.3.1" class="anchored" data-anchor-id="function-parameters"><span class="header-section-number">26.9.3.1</span> Function Parameters</h4>
+<p>Before examining the timer configuration itself, it is helpful to understand the two parameters passed into the function.</p>
+<p>The load_value parameter determines the number of timer counts that make up one complete PWM period. Since the timer is configured as a repeating up-counter, the counter increments from 0 to (load_value - 1) and then automatically restarts at 0.</p>
+<p>The compare_value parameter determines when the PWM output changes state during each counting cycle. As we will see later, the output is driven HIGH when the counter is zero and driven LOW when the counter reaches the compare value. Therefore, the compare value directly controls the duty cycle of the PWM waveform.</p>
+<p>By separating the PWM period (load_value) from the duty cycle (compare_value), the same timer configuration can be reused for many different PWM applications simply by changing these two values.</p>
+</section>
+<section id="timer-module-reset-and-enable" class="level4" data-number="26.9.3.2">
+<h4 data-number="26.9.3.2" class="anchored" data-anchor-id="timer-module-reset-and-enable"><span class="header-section-number">26.9.3.2</span> Timer Module Reset and Enable</h4>
+<p>As with most peripherals on the MSPM0G3507, the timer must first be reset and powered before it can be used.</p>
+<p>The reset operation places the timer into a known state by clearing any previous configuration. After the reset completes, power is applied to the module via the PWREN register. A short delay is then inserted to allow the peripheral to become fully operational before additional configuration is performed.</p>
+<p>This initialization step is identical to the process used for many other MSPM0G3507 peripherals.</p>
+</section>
+<section id="clock-configuration" class="level4" data-number="26.9.3.3">
+<h4 data-number="26.9.3.3" class="anchored" data-anchor-id="clock-configuration"><span class="header-section-number">26.9.3.3</span> Clock Configuration</h4>
+<p>The next step is to select and configure the timer clock. We have three options: BUSCLK, MFCLK, or LFCLK. For this example, the timer uses BUSCLK as its clock source. Assuming BUSCLK operates at 40 MHz, the clock divider is configured to divide it by 8.</p>
+<p>A prescaler value of 24 is then selected, resulting in an additional division by 25. Therefore,</p>
+<p><span class="math display">\[TIMCLK = \frac{40,000,000}{8 \times 25} = 200,000\ Hz
+\]</span></p>
+<p>This means the timer increments once every 5 microseconds.</p>
+<p>The timer clock establishes the fundamental timing resolution of the PWM signal. Every timing event generated by the timer, including the PWM period and duty cycle, is ultimately based on this clock.</p>
+</section>
+<section id="timer-operating-mode" class="level4" data-number="26.9.3.4">
+<h4 data-number="26.9.3.4" class="anchored" data-anchor-id="timer-operating-mode"><span class="header-section-number">26.9.3.4</span> Timer Operating Mode</h4>
+<p>PWM generation requires the counter to repeatedly cycle through a fixed range, creating a periodic time base. Therefore, the timer is configured to repeatedly count from zero to the value stored in the LOAD register.</p>
+<p>When the counter reaches the load value, it automatically returns to zero and begins counting again. This repeating action creates the periodic nature of the PWM signal.</p>
+<p>The load_value parameter determines the PWM period.</p>
+<p>For example, if the timer clock is 200 kHz and the load value is 4000:</p>
+<p><span class="math display">\[{Period = 4000 \times 5\mu s = \ 20\ ms
+}
+\]</span>which corresponds to a PWM frequency of 50 Hz.</p>
+</section>
+<section id="channel-configuration" class="level4" data-number="26.9.3.5">
+<h4 data-number="26.9.3.5" class="anchored" data-anchor-id="channel-configuration"><span class="header-section-number">26.9.3.5</span> Channel Configuration</h4>
+<p>PWM generation requires one of the timer channels to operate as an output. As stated earlier, we are using channel 3, so it is configured as an output because LED0 was previously mapped to the TIMA0_C3 timer output through the IOMUX configuration.</p>
+<p>The remaining channels are left configured as inputs because they are not required for this application.</p>
+<p>At this point, the timer is physically connected to the output pin, but no PWM waveform is being generated yet. The waveform behavior is defined in the next section.</p>
+</section>
+<section id="output-compare-behavior-pwm" class="level4" data-number="26.9.3.6">
+<h4 data-number="26.9.3.6" class="anchored" data-anchor-id="output-compare-behavior-pwm"><span class="header-section-number">26.9.3.6</span> Output Compare Behavior (PWM)</h4>
+<p>The PWM waveform is generated using Output Compare mode. The compare value determines when the output changes state during the counting cycle.</p>
+<p>Next, the output actions are configured. This configuration specifies two important actions:</p>
+<ul>
+<li><p>When the counter returns to zero, the output is driven HIGH.</p></li>
+<li><p>When the counter reaches the compare value, the output is driven LOW.</p></li>
+</ul>
+<p>As a result, the output remains high for a portion of the counting cycle and low for the remainder. This creates the PWM waveform.</p>
+<p>For example, if the LOAD = 4000 and COMPARE = 1000, then the output remains high for 1000 timer counts and low for 3000 timer counts.</p>
+<p>The duty cycle is therefore:</p>
+<p><span class="math display">\[DutyCycle = \frac{1000}{4000} \times 100 = 25\%
+\]</span></p>
+<p>By changing only the compare value, the duty cycle can be adjusted without affecting the PWM frequency.</p>
+<p>The figure below illustrates the timer configuration process. The counter continually increases from 0 to 3,999 and resets to 0. When the counter resets to 0, the output is set high. As the counter increments, the current count is compared to the value stored in the CC register. When the counter matches the value in the CC register, the output is set low.</p>
+<div id="fig-illustration-of-the-relation-between-output" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Waveform diagram showing a counter incrementing and the output going low when the count matches the value in the CC register.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-illustration-of-the-relation-between-output-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image183.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Waveform diagram showing a counter incrementing and the output going low when the count matches the value in the CC register.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-illustration-of-the-relation-between-output-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;26.6: Illustration of the Relation between Output and Counter
+</figcaption>
+</figure>
+</div>
+<p>As shown in the figure, the output waveform is entirely determined by the interaction between the counter, the LOAD value, and the COMPARE value. The counter continuously cycles between 0 and 3999. When the counter equals zero, the output is driven high. When the counter reaches the compare value, the output is driven low. This behavior repeats continuously to form the PWM signal</p>
+<p>This is precisely the technique used in the previous section to control the DC motor’s speed. The motor speed was changed by updating the compare value while leaving the load value unchanged.</p>
+</section>
+</section>
+<section id="review-motor0_set_pwm_dc-function" class="level3" data-number="26.9.4">
+<h3 data-number="26.9.4" class="anchored" data-anchor-id="review-motor0_set_pwm_dc-function"><span class="header-section-number">26.9.4</span> Review motor0_set_pwm_dc Function</h3>
+<p>The PWM signal generated by Timer A0 provides a fixed frequency waveform, where the duty cycle determines the effective power delivered to the load. Once the timer has been configured, adjusting the duty cycle does not require reinitializing the peripheral. Instead, we only need to update the compare value that defines when the output transitions from HIGH to LOW within each PWM cycle.</p>
+<p>This is the role of the motor0_set_pwm_dc() function, as shown below.</p>
+<div id="lst-the-motor0-pwm-init-function-ch26" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-the-motor0-pwm-init-function-ch26-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;26.5: Code for the motor0_pwm_init Function from the CSC202 SDK
+</figcaption>
+<div aria-describedby="lst-the-motor0-pwm-init-function-ch26-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> motor0_set_pwm_dc<span class="op">(</span><span class="dt">uint8_t</span> duty_cycle<span class="op">)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">uint32_t</span> threshold <span class="op">=</span> <span class="op">(</span>TIMA0<span class="op">-&gt;</span>COUNTERREGS<span class="op">.</span>LOAD <span class="op">*</span> duty_cycle<span class="op">)</span> <span class="op">/</span> <span class="dv">100</span><span class="op">;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>COUNTERREGS<span class="op">.</span>CC_23<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> GPTIMER_CC_23_CCVAL_MASK <span class="op">&amp;</span> threshold<span class="op">;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* motor_set_pwm */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<p>The function accepts a duty cycle expressed as a percentage (0–100%). Internally, this percentage is converted into a timer compare value called threshold.</p>
+<p>To understand this conversion, recall that the PWM period is defined by the timer LOAD register. Since the counter counts from 0 to (LOAD − 1), the LOAD value represents the full 100% time base of the waveform.</p>
+<p>The expression: threshold = (LOAD × duty_cycle) / 100</p>
+<p>simply scales this full range into a proportional compare point. For example, if the LOAD value is 20 ms and the duty cycle is 25%, then the compare threshold is set at 5 mSeconds into the cycle.</p>
+<p>Once calculated, this threshold is written directly into the timer’s compare register (CC_23[1]). As explained in the PWM configuration section, the timer hardware automatically drives the output HIGH at the start of the cycle and LOW when the counter reaches this compare value. Therefore, updating this single register is sufficient to adjust the output duty cycle in real time.</p>
+<p><strong><u>Important Implementation Detail</u></strong></p>
+<p>Recall that the MSPM0 timer module exposes four logical channels, but the SDK groups them into two register arrays:</p>
+<ul>
+<li><p>CC_01[] → channels 0 and 1</p></li>
+<li><p>CC_23[] → channels 2 and 3</p></li>
+</ul>
+<p>Since this PWM implementation uses channel 3, the compare value is stored in CC_23[1].</p>
+<p>This abstraction is important because it highlights that the software interface does not directly map one-to-one with physical hardware registers. Instead, the SDK provides grouped access to simplify register management while still allowing fine-grained hardware control.</p>
+</section>
+<section id="review-motor0_set_pwm_count-function" class="level3" data-number="26.9.5">
+<h3 data-number="26.9.5" class="anchored" data-anchor-id="review-motor0_set_pwm_count-function"><span class="header-section-number">26.9.5</span> Review motor0_set_pwm_count Function</h3>
+<p>While the previous function converts a percentage-based duty cycle into a normalized PWM control value, there are situations where direct control of the timer compare register is desirable.</p>
+<p>The motor0_set_pwm_count() function provides this lower-level access, as shown below.</p>
+<div id="lst-the-motor0-pwm-init-function-ch26-2" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-the-motor0-pwm-init-function-ch26-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;26.6: Code for the motor0_pwm_init Function from the CSC202 SDK
+</figcaption>
+<div aria-describedby="lst-the-motor0-pwm-init-function-ch26-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> motor0_set_pwm_count<span class="op">(</span><span class="dt">uint32_t</span> count<span class="op">)</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>COUNTERREGS<span class="op">.</span>CC_23<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> GPTIMER_CC_23_CCVAL_MASK <span class="op">&amp;</span> count<span class="op">;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* motor0_set_pwm_count */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<p>In this case, the function bypasses any percentage-based calculation and directly writes a raw timer count value into the compare register.</p>
+<p>This means the caller is responsible for ensuring that the provided count value is within the valid timer range (i.e., between 0 and the LOAD value). Unlike the previous function, the software layer performs no scaling or interpretation.</p>
+<p>From the perspective of the timer hardware, this function achieves the same result as motor0_set_pwm_dc(): it sets the point in the counting cycle at which the output transitions from HIGH to LOW.</p>
+<p>However, the difference lies in the abstraction level</p>
+<ul>
+<li><p>motor0_set_pwm_dc() → high-level control (percentage-based duty cycle)</p></li>
+<li><p>motor0_set_pwm_count() → low-level control (direct timer register access)</p></li>
+</ul>
+<p>This separation is intentional. The percentage-based interface is more suitable for application-level control (such as motor speed adjustment), while the count-based interface is useful when precise timing behavior or advanced control strategies are required.</p>
+<p>These two different interfaces demonstrate an important embedded systems design principle: hardware abstraction layers should offer both convenience and control. High-level functions simplify application development, while low-level access preserves flexibility for specialized use cases.</p>
+</section>
+<section id="review-motor0_set_pwm_count-function-1" class="level3" data-number="26.9.6">
+<h3 data-number="26.9.6" class="anchored" data-anchor-id="review-motor0_set_pwm_count-function-1"><span class="header-section-number">26.9.6</span> Review motor0_set_pwm_count Function</h3>
+<p>Up to this point, we have focused on configuring the Timer A0 peripheral and updating its compare value to control the PWM duty cycle. However, there is one important missing piece: when does the timer actually begin generating the waveform, and how do we stop it safely when needed?</p>
+<p>This is handled through two simple control functions:</p>
+<ul>
+<li><p>motor0_pwm_enable()</p></li>
+<li><p>motor0_pwm_disable()</p></li>
+</ul>
+<section id="motor0_pwm_enable-function" class="level4" data-number="26.9.6.1">
+<h4 data-number="26.9.6.1" class="anchored" data-anchor-id="motor0_pwm_enable-function"><span class="header-section-number">26.9.6.1</span> motor0_pwm_enable function</h4>
+<p>When the motor0_pwm_enable function is called, the enable bit in the timer control register is set. This allows the counter to begin incrementing according to the configuration established in motor0_pwm_init().</p>
+<p>From the perspective of the timer module, enabling the counter means:</p>
+<ul>
+<li><p>The timer begins counting from its reset or current value</p></li>
+<li><p>The LOAD register defines the maximum count value</p></li>
+<li><p>The output compare logic becomes active</p></li>
+<li><p>The PWM waveform appears on the configured output pin (TIMA0_C3 in this case)</p></li>
+</ul>
+<p>It is important to note that the motor0_pwm_enable function does not reconfigure any timer settings. It simply starts executing an already-configured peripheral.</p>
+<p>The motor0_pwm_enable() function is shown below.</p>
+<div id="lst-the-motor0-pwm-enable-function" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-the-motor0-pwm-enable-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;26.7: Code for the motor0_pwm_enable Function from the CSC202 SDK
+</figcaption>
+<div aria-describedby="lst-the-motor0-pwm-enable-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> motor0_pwm_enable<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    TIMA0<span class="op">-&gt;</span>COUNTERREGS<span class="op">.</span>CTRCTL <span class="op">|=</span> <span class="op">(</span>GPTIMER_CTRCTL_EN_ENABLED<span class="op">);</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* motor_pwm_enable */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+</section>
+<section id="motor0_pwm_disable-function" class="level4" data-number="26.9.6.2">
+<h4 data-number="26.9.6.2" class="anchored" data-anchor-id="motor0_pwm_disable-function"><span class="header-section-number">26.9.6.2</span> motor0_pwm_disable function</h4>
+<p>Disabling the PWM works in the opposite way. Clearing the enable bit halts the timer counter, which immediately stops PWM generation.</p>
+<p>At this point:</p>
+<ul>
+<li><p>The counter stops incrementing</p></li>
+<li><p>Output compare events no longer occur</p></li>
+<li><p>The PWM signal on the output pin becomes static (holding its last state, depending on hardware configuration)</p></li>
+</ul>
+<p>This behavior is especially important in motor control applications. For example, disabling the PWM output is equivalent to removing the enable signal from the motor driver, effectively turning the motor off regardless of the direction pins.</p>
+<p>The motor0_pwm_disable() function is shown below.</p>
+<div id="lst-the-motor0-pwm-disable-function" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-the-motor0-pwm-disable-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;26.8: Code for the motor0_pwm_disable Function from the CSC202 SDK
+</figcaption>
+<div aria-describedby="lst-the-motor0-pwm-disable-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> motor0_pwm_disable<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    TIMA0<span class="op">-&gt;</span>COUNTERREGS<span class="op">.</span>CTRCTL <span class="op">&amp;=</span> <span class="op">~(</span>GPTIMER_CTRCTL_EN_MASK<span class="op">);</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* motor_pwm_disable */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+</section>
+</section>
+</section>
+<section id="sample-applications-periodic-interrupt" class="level2" data-number="26.10">
+<h2 data-number="26.10" class="anchored" data-anchor-id="sample-applications-periodic-interrupt"><span class="header-section-number">26.10</span> Sample Applications (Periodic Interrupt)</h2>
+<section id="overview-of-requirements" class="level3" data-number="26.10.1">
+<h3 data-number="26.10.1" class="anchored" data-anchor-id="overview-of-requirements"><span class="header-section-number">26.10.1</span> Overview of Requirements</h3>
+<p>This example demonstrates how to use a Timer module to generate a periodic interrupt that occurs once every second. Each time the interrupt occurs, LED0 changes state, causing it to blink.</p>
+<p>While the interrupt executes in the background, the main application continues to run normally. This illustrates one of the primary advantages of interrupts: time-based events can occur independently of the main program flow.</p>
+<p>It is important to note that the SysTick timer introduced earlier in this course could also be used to generate a one-second interrupt. However, the Timer module provides substantially more flexibility than SysTick. The Timer module supports multiple clock sources, programmable prescalers, multiple interrupt sources, and additional features not found in the SysTick module. This example uses only a small subset of those capabilities and serves primarily as an introduction to timer-generated interrupts.</p>
+<p>The system shall satisfy the following requirements:</p>
+<ul>
+<li><p>Configure a Timer to generate a periodic interrupt every one second.</p></li>
+<li><p>Toggle LED0 each time the interrupt occurs.</p></li>
+<li><p>Allow the main program to execute continuously while the timer interrupt operates in the background.</p></li>
+<li><p>Use the Timer Zero Event Interrupt as the interrupt source.</p></li>
+</ul>
+<p>To satisfy these requirements, Timer A0 is configured as a free-running up-counter that generates a Zero Event interrupt every 20 mSecond. The ISR counts fifty such events to create a one-second software time base used to toggle the LED.</p>
+</section>
+<section id="configuring-the-timer" class="level3" data-number="26.10.2">
+<h3 data-number="26.10.2" class="anchored" data-anchor-id="configuring-the-timer"><span class="header-section-number">26.10.2</span> Configuring the Timer</h3>
+<p>The <code>timerA0_config</code> function performs the complete configuration of Timer A0 for interrupt generation.</p>
+<p>This function can be understood by decomposing into four logical parts:</p>
+<p>1. Timer Module Reset &amp; Enable</p>
+<p>2. Clock configuration</p>
+<p>3. Timer operating mode</p>
+<p>4. Channel configuration</p>
+<p>The complete configuration of Timer A0 is shown in the listing below. However, each part is discussed in the subsections that follow.</p>
+<div id="lst-configure-timer-a0-for-periodic-interrupt" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-configure-timer-a0-for-periodic-interrupt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;26.9: Code to Configure Timer A0 for Periodic Interrupt
+</figcaption>
+<div aria-describedby="lst-configure-timer-a0-for-periodic-interrupt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> timerA0_config<span class="op">(</span><span class="dt">uint32_t</span> load_value<span class="op">)</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">// ---------------- MODULE RESET AND ENABLE ----------------</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Reset TIMA0</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>GPRCM<span class="op">.</span>RSTCTL <span class="op">=</span> <span class="op">(</span>GPTIMER_RSTCTL_KEY_UNLOCK_W <span class="op">|</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>        GPTIMER_RSTCTL_RESETSTKYCLR_CLR <span class="op">|</span> GPTIMER_RSTCTL_RESETASSERT_ASSERT<span class="op">);</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Enable power to TIMA0</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>GPRCM<span class="op">.</span>PWREN <span class="op">=</span> <span class="op">(</span>GPTIMER_PWREN_KEY_UNLOCK_W <span class="op">|</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>        GPTIMER_PWREN_ENABLE_ENABLE<span class="op">);</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>  clock_delay<span class="op">(</span><span class="dv">24</span><span class="op">);</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  <span class="co">// ------------------ CLOCK CONFIGURATION  ------------------</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Select BUSCLK as the timer clock source</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>CLKSEL <span class="op">=</span> <span class="op">(</span>GPTIMER_CLKSEL_BUSCLK_SEL_ENABLE <span class="op">|</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>                   GPTIMER_CLKSEL_MFCLK_SEL_DISABLE <span class="op">|</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>                   GPTIMER_CLKSEL_LFCLK_SEL_DISABLE<span class="op">);</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Divide BUSCLK by 8</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>CLKDIV <span class="op">=</span> GPTIMER_CLKDIV_RATIO_DIV_BY_8<span class="op">;</span></span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Additional divide-by-25 prescaler</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>COMMONREGS<span class="op">.</span>CPS <span class="op">=</span> <span class="dv">24</span><span class="op">;</span></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Enable the timer clock</span></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>COMMONREGS<span class="op">.</span>CCLKCTL <span class="op">=</span></span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>      GPTIMER_CCLKCTL_CLKEN_ENABLED<span class="op">;</span></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>  <span class="co">// ---------- TIMER OPERATING MODE ----------</span></span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Start counting from zero and continuously count upward</span></span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>COUNTERREGS<span class="op">.</span>CTRCTL <span class="op">=</span></span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>      GPTIMER_CTRCTL_CVAE_ZEROVAL <span class="op">|</span></span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>      GPTIMER_CTRCTL_CM_UP <span class="op">|</span></span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>      GPTIMER_CTRCTL_REPEAT_REPEAT_1<span class="op">;</span></span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Set timer reload value</span></span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>COUNTERREGS<span class="op">.</span>LOAD <span class="op">=</span></span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>      GPTIMER_LOAD_LD_MASK <span class="op">&amp;</span> <span class="op">(</span>load_value <span class="op">-</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Disable all interrupt sources during configuration</span></span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>CPU_INT<span class="op">.</span>IMASK <span class="op">=</span> <span class="bn">0x00000000</span><span class="op">;</span></span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>  <span class="co">// ---------- CHANNEL CONFIGURATION ----------</span></span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a>  <span class="co">// No timer channels are required for this application</span></span>
+<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>COMMONREGS<span class="op">.</span>CCPD <span class="op">=</span></span>
+<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a>      <span class="op">(</span>GPTIMER_CCPD_C0CCP3_INPUT <span class="op">|</span></span>
+<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a>       GPTIMER_CCPD_C0CCP2_INPUT <span class="op">|</span></span>
+<span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a>       GPTIMER_CCPD_C0CCP1_INPUT <span class="op">|</span></span>
+<span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a>       GPTIMER_CCPD_C0CCP0_INPUT<span class="op">);</span></span>
+<span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<section id="function-parameters-1" class="level4" data-number="26.10.2.1">
+<h4 data-number="26.10.2.1" class="anchored" data-anchor-id="function-parameters-1"><span class="header-section-number">26.10.2.1</span> Function Parameters</h4>
+<p>Before examining the timer configuration itself, it is helpful to understand the parameter passed into the function.</p>
+<p>The load_value parameter determines the number of timer counts that make up one complete timing cycle. Since the timer is configured as a repeating up-counter, the counter increments from 0 to (load_value - 1) before automatically returning to zero and beginning a new cycle.</p>
+<p>Unlike the PWM example presented earlier, this application does not require a compare value because no output waveform is being generated. Instead, the timer is used solely as a periodic time base for interrupt generation.</p>
+</section>
+<section id="timer-module-reset-and-enable-1" class="level4" data-number="26.10.2.2">
+<h4 data-number="26.10.2.2" class="anchored" data-anchor-id="timer-module-reset-and-enable-1"><span class="header-section-number">26.10.2.2</span> Timer Module Reset and Enable</h4>
+<p>As with most peripherals on the MSPM0G3507, the timer must first be reset and powered before it can be used.</p>
+<p>The reset operation places the timer into a known state by clearing any previous configuration. After the reset completes, power is applied to the module via the PWREN register. A short delay is then inserted to allow the peripheral to become fully operational before additional configuration is performed.</p>
+<p>This initialization step is identical to the process used for many other MSPM0G3507 peripherals.</p>
+</section>
+<section id="clock-configuration-1" class="level4" data-number="26.10.2.3">
+<h4 data-number="26.10.2.3" class="anchored" data-anchor-id="clock-configuration-1"><span class="header-section-number">26.10.2.3</span> Clock Configuration</h4>
+<p>The next step is to select and configure the timer clock. We have three options: BUSCLK, MFCLK, or LFCLK. For this example, the timer uses BUSCLK as its clock source. Assuming BUSCLK operates at 40 MHz, the clock divider is configured to divide it by 8.</p>
+<p>A prescaler value of 24 is then selected, resulting in an additional division by 25. Therefore,</p>
+<p><span class="math display">\[TIMCLK = \frac{40,000,000}{8 \times 25} = 200,000\ Hz
+\]</span></p>
+<p>This means the timer increments once every 5 microseconds.</p>
+<p>The timer clock establishes the fundamental timing resolution of the timer. Every timing event generated by the timer, including the interrupt period, is ultimately based on this clock.</p>
+</section>
+<section id="timer-operating-mode-1" class="level4" data-number="26.10.2.4">
+<h4 data-number="26.10.2.4" class="anchored" data-anchor-id="timer-operating-mode-1"><span class="header-section-number">26.10.2.4</span> Timer Operating Mode</h4>
+<p>In this example, we require the counter to repeatedly go through a fixed range to create a periodic interrupt. Therefore, the timer is configured to repeatedly count from zero to the value stored in the LOAD register.</p>
+<p>When the counter reaches the load value, it automatically returns to zero and begins counting again. This repeating action creates the periodic nature of the interrupt.</p>
+<p>The load_value parameter determines the interrupt period. The interrupt used in this application occurs each time the counter returns to zero, creating a periodic interrupt source.</p>
+<p>For example, if the timer clock is 200 kHz and the load value is 4000:</p>
+<p><span class="math display">\[{Period = 4000 \times 5\mu s = \ 20\ ms
+}
+\]</span>which corresponds to an interrupt frequency of 50 Hz.</p>
+<p>Since each interrupt occurs every 20 ms, fifty interrupts occur every second:</p>
+<p><span class="math display">\[\text{Interrupts~Per~Second} = \frac{1\text{~second}}{20\text{~ms}} = 50
+\]</span></p>
+<p>Rather than configuring the timer to generate a one-second interrupt directly, this example generates a 20 ms periodic interrupt and uses software to count the number of interrupt occurrences. Therefore, the constant MAX_ISR_COUNT_DELAY is configured to 50. Each time a Zero Event interrupt occurs, the ISR increments a software counter. After fifty interrupts have occurred, approximately one second has elapsed, and the LED state is updated.</p>
+<p>This approach is commonly used in embedded systems because a single high-frequency periodic interrupt can support multiple software timers with different periods.</p>
+</section>
+<section id="channel-configuration-1" class="level4" data-number="26.10.2.5">
+<h4 data-number="26.10.2.5" class="anchored" data-anchor-id="channel-configuration-1"><span class="header-section-number">26.10.2.5</span> Channel Configuration</h4>
+<p>Unlike the PWM and Input Capture examples presented earlier, this application does not require any timer-generated output signals or external signal measurements.</p>
+<p>Therefore, all capture/compare channels are configured as inputs and remain unused. The timer operates solely as an internal time base for generating periodic interrupts.</p>
+<p>This demonstrates that a Timer module can still be useful even when none of its capture/compare channels are actively used.</p>
+</section>
+</section>
+<section id="interrupt-configuration-1" class="level3" data-number="26.10.3">
+<h3 data-number="26.10.3" class="anchored" data-anchor-id="interrupt-configuration-1"><span class="header-section-number">26.10.3</span> Interrupt Configuration</h3>
+<p>The interrupt configuration is performed by the <code>timerA0_enable_interrupt()</code> function shown below.</p>
+<div id="lst-configure-timer-a0-for-interupt" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-configure-timer-a0-for-interupt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;26.10: Code to Configure Timer A0 for Interupt
+</figcaption>
+<div aria-describedby="lst-configure-timer-a0-for-interupt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> timerA0_enable_interrupt<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Clear all pre-existing interrupts that might be set</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>CPU_INT<span class="op">.</span>ICLR <span class="op">=</span> GPTIMER_CPU_INT_ICLR_DC_CLR <span class="op">|</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>                        GPTIMER_CPU_INT_ICLR_REPC_CLR <span class="op">|</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>                        GPTIMER_CPU_INT_ICLR_TOV_CLR <span class="op">|</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>                        GPTIMER_CPU_INT_ICLR_F_CLR <span class="op">|</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>                        GPTIMER_CPU_INT_ICLR_CCD0_CLR <span class="op">|</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>                        GPTIMER_CPU_INT_ICLR_CCD1_CLR <span class="op">|</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>                        GPTIMER_CPU_INT_ICLR_CCD2_CLR <span class="op">|</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>                        GPTIMER_CPU_INT_ICLR_CCD3_CLR <span class="op">|</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>                        GPTIMER_CPU_INT_ICLR_CCD4_CLR <span class="op">|</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>                        GPTIMER_CPU_INT_ICLR_CCD5_CLR <span class="op">|</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>                        GPTIMER_CPU_INT_ICLR_CCU0_CLR <span class="op">|</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>                        GPTIMER_CPU_INT_ICLR_CCU1_CLR <span class="op">|</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>                        GPTIMER_CPU_INT_ICLR_CCU2_CLR <span class="op">|</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>                        GPTIMER_CPU_INT_ICLR_CCU3_CLR <span class="op">|</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>                        GPTIMER_CPU_INT_ICLR_CCU4_CLR <span class="op">|</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>                        GPTIMER_CPU_INT_ICLR_CCU5_CLR <span class="op">|</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>                        GPTIMER_CPU_INT_ICLR_Z_CLR <span class="op">|</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>                        GPTIMER_CPU_INT_ICLR_L_CLR<span class="op">;</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Unmask conditions to allow interrupt</span></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>  TIMA0<span class="op">-&gt;</span>CPU_INT<span class="op">.</span>IMASK <span class="op">=</span>  GPTIMER_CPU_INT_IMASK_Z_SET<span class="op">;</span></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Set priority and enable</span></span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>  NVIC_SetPriority<span class="op">(</span>TIMA0_INT_IRQn<span class="op">,</span> <span class="dv">2</span><span class="op">);</span></span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>  NVIC_EnableIRQ<span class="op">(</span>TIMA0_INT_IRQn<span class="op">);</span></span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* timerA0_enable_interrupt */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<p>The first step is to clear any pending interrupt conditions that may already exist within the timer module. This ensures that a stale interrupt does not immediately trigger upon enabling the interrupt.</p>
+<p>Next, the Zero Event Interrupt is unmasked by setting the corresponding bit within the IMASK register. Recall from the Timer Interrupts section that a Zero Event occurs whenever the timer counter reaches zero.</p>
+<p>Finally, the Timer A0 interrupt is enabled within the NVIC and assigned a priority level. Once enabled, the processor will automatically invoke the Timer A0 Interrupt Service Routine whenever a Zero Event occurs.</p>
+</section>
+<section id="processing-timer-interrupts" class="level3" data-number="26.10.4">
+<h3 data-number="26.10.4" class="anchored" data-anchor-id="processing-timer-interrupts"><span class="header-section-number">26.10.4</span> Processing Timer Interrupts</h3>
+<p>The interrupt service routine (ISR) is responsible for implementing the periodic behavior required by this application. Each time the timer generates an interrupt, program execution temporarily transfers from the main application to the ISR. This allows the main program to continue executing normally while the LED flashing operation is handled periodically by the timer interrupt.</p>
+<p>Because the timer operates as dedicated hardware, it continues counting independently of the software currently executing on the CPU.</p>
+<p>Now that the interrupt has been enabled, we need to write the Interrupt Service Routine (ISR) for TIMA0. The ISR must be named TIMA0_IRQHandler(), as required by the interrupt vector table.</p>
+<p>Recall from the Timer Interrupts section that a Zero Event occurs whenever the timer counter returns to zero and begins a new counting cycle.</p>
+<p>Since multiple interrupt sources can share the same ISR, the software must determine which event caused the interrupt. One common approach is to read the Interrupt Identification Register (IIDX). Each time IIDX is read, it returns the highest-priority pending interrupt source. When no interrupts remain pending, the register returns 0.</p>
+<p>For this reason, the ISR reads the IIDX register in a loop and processes interrupt events until no further events remain pending.</p>
+<p>The ISR is implemented by TIMA0_IRQHandler, as shown below.</p>
+<div id="lst-handle-timer-interrupt" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-handle-timer-interrupt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;26.11: Code to Handle Timer Interrupt
+</figcaption>
+<div aria-describedby="lst-handle-timer-interrupt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> TIMA0_IRQHandler<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">static</span> <span class="dt">uint16_t</span> count_value <span class="op">=</span> MAX_COUNT_VALUE<span class="op">;</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">static</span> <span class="dt">uint16_t</span> isr_call_count <span class="op">=</span> MAX_ISR_COUNT_DELAY<span class="op">;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">uint32_t</span> timer_iidx<span class="op">;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">do</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="op">{</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    timer_iidx <span class="op">=</span> TIMA0<span class="op">-&gt;</span>CPU_INT<span class="op">.</span>IIDX<span class="op">;</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">switch</span> <span class="op">(</span>timer_iidx<span class="op">)</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>      <span class="co">// Check if overflow event</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>      <span class="cf">case</span> <span class="op">(</span>GPTIMER_CPU_INT_IIDX_STAT_TOV<span class="op">):</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>      <span class="co">// Check if load event</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>      <span class="cf">case</span> <span class="op">(</span>GPTIMER_CPU_INT_IIDX_STAT_L<span class="op">):</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>      <span class="co">// Check if zero event</span></span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>      <span class="cf">case</span> <span class="op">(</span>GPTIMER_CPU_INT_IIDX_STAT_Z<span class="op">):</span></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>        isr_call_count<span class="op">++;</span></span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>isr_call_count <span class="op">&gt;=</span> MAX_ISR_COUNT_DELAY<span class="op">)</span></span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>        <span class="op">{</span></span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>          isr_call_count <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a>          count_value<span class="op">--;</span></span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a>          <span class="co">// Toggle LED state</span></span>
+<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a>          toggle_leds<span class="op">();</span></span>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a>          <span class="cf">if</span> <span class="op">(</span>count_value <span class="op">==</span> <span class="dv">0</span><span class="op">)</span></span>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a>          <span class="op">{</span></span>
+<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a>            g_done <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a>          <span class="op">}</span> <span class="co">/* if */</span></span>
+<span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span>  <span class="co">/* if */</span></span>
+<span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb11-37"><a href="#cb11-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-38"><a href="#cb11-38" aria-hidden="true" tabindex="-1"></a>      <span class="co">// Check if unexpected event</span></span>
+<span id="cb11-39"><a href="#cb11-39" aria-hidden="true" tabindex="-1"></a>      <span class="cf">default</span><span class="op">:</span></span>
+<span id="cb11-40"><a href="#cb11-40" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb11-41"><a href="#cb11-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-42"><a href="#cb11-42" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="co">/* switch */</span></span>
+<span id="cb11-43"><a href="#cb11-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-44"><a href="#cb11-44" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span> <span class="cf">while</span> <span class="op">(</span>timer_iidx <span class="op">!=</span> <span class="dv">0</span><span class="op">);</span></span>
+<span id="cb11-45"><a href="#cb11-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-46"><a href="#cb11-46" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* TIMA0_IRQHandler */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<p>In this example, the ISR only needs to handle the Z (Zero) interrupt source. As discussed in the Timer Operating Mode section, the timer is configured to generate a Zero Event every 20 mSecond, corresponding to an interrupt frequency of 50 Hz. However, the application requirement is to flash the LED once per second, not fifty times per second.</p>
+<p>To accomplish this, the ISR uses the static variable isr_call_count to count the number of Zero Events that have occurred. Each time a Zero Event is received, the counter is incremented. When the counter reaches the value stored in MAX_ISR_COUNT_DELAY (50), approximately one second has elapsed. At that point, the LED state is updated, and the interrupt counter is reset to begin timing the next one-second interval.</p>
+<p>Notice that the ISR processes interrupt events by repeatedly reading the IIDX register until no interrupt sources remain pending. This approach ensures that all pending timer events are handled before returning to the interrupted code.</p>
+<p>The variable count_value is used as a simple software counter that tracks how many LED flashes remain. Each time a one-second interval expires, the value is decremented. When the count reaches zero, the global flag g_done is set, allowing the foreground application to detect that the operation has completed.</p>
+<p>Although this example performs a small amount of processing within the ISR, interrupt service routines should generally be executed as quickly as possible. Lengthy operations such as calculations, display updates, or communication processing are typically deferred to the main application. Keeping ISRs short reduces interrupt latency and improves overall system responsiveness.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/25-buzzers.html" class="pagination-link" aria-label="Audio Buzzers">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Audio Buzzers</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/27-serial-uart.html" class="pagination-link" aria-label="Serial Communication">
+        <span class="nav-page-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Serial Communication</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
