@@ -330,16 +330,16 @@ includes several key components, as illustrated in the figure below.
 
 The main components of the UART transmitter are as follows:
 
-**Data Output Pin**
+TX Data Output Pin
 
-This pin acts as the transmitter's direct link to external devices. It
+:   This pin acts as the transmitter's direct link to external devices. It
 sends each bit of data as a digital signal, representing the 0s and 1s
 in a sequence that forms the complete message. Each bit is transmitted
 serially, one at a time, to ensure proper data transmission.
 
-**4-Deep FIFO Buffer**
+4-Deep FIFO Buffer
 
-The FIFO (First In, First Out) buffer is a temporary storage queue for
+:   The FIFO (First In, First Out) buffer is a temporary storage queue for
 outgoing data. It can hold up to four bytes, giving the CPU breathing
 room to prepare data without being overwhelmed by constant
 interruptions. This buffer increases the efficiency of the transmission
@@ -351,24 +351,24 @@ frequent data handling.
 
 The TX FIFO buffer includes the following flags:
 
--   TXFF (Transmit FIFO Full): Indicates when the FIFO is full and
+-   `TXFF` (Transmit FIFO Full): Indicates when the FIFO is full and
     cannot accept more data.
 
--   TXFE (Transmit FIFO Empty): Indicates when the FIFO is empty and no
+-   `TXFE` (Transmit FIFO Empty): Indicates when the FIFO is empty and no
     data is waiting to be transmitted
 
-**10-Bit Shift Register**
+10-Bit Shift Register
 
-Although not directly accessible to the programmer, the shift register
+:   Although not directly accessible to the programmer, the shift register
 is a critical component of the transmission process. It formats data
 from the TX FIFO buffer into a complete data frame by incorporating the
 start bit, 8 data bits, and the stop bit. The shift register serially
 transmits each bit, ensuring they are sent in the correct order and at
 the correct signal timing.
 
-**TXDATA Register**
+TXDATA Register
 
-The TXDATA register is the interface between the software and the UART
+:   The TXDATA register is the interface between the software and the UART
 hardware. The programmer writes data to this register, which is then
 moved into the FIFO buffer for transmission. This register is crucial in
 initiating data transfer by allowing the software to load data into the
@@ -407,15 +407,15 @@ key components, as illustrated in the figure below.
 
 The main components of the UART receiver are as follows:
 
-**Data Input Pin**
+RX Data Input Pin
 
-The data input pin serves as the receiver's connection to external
+:   The data input pin serves as the receiver's connection to external
 devices. It captures each bit as a digital signal, translating them one
 by one into a sequence that completes the incoming message.
 
-**4-Deep FIFO Buffer**
+4-Deep FIFO Buffer
 
-The FIFO (First In, First Out) buffer is a temporary holding area for
+:   The FIFO (First In, First Out) buffer is a temporary holding area for
 received data that can store up to 4 bytes before they must be processed
 by software. This buffer helps ensure that the CPU is not overwhelmed by
 interrupts for each byte, allowing it to handle multiple bytes in a
@@ -432,18 +432,18 @@ The RX FIFO buffer includes the following flags:
 -   RXFF (Receive FIFO Full): Indicates when the FIFO is full and cannot
     accept more data.
 
-**10-Bit Shift Register**
+10-Bit Shift Register
 
-Like the TX shift register, the RX shift register is a critical
+:   Like the TX shift register, the RX shift register is a critical
 component in the reception process. It captures the incoming data frame,
 which includes the start bit, 8 data bits, and the stop bit. The shift
 register serially receives each bit, ensuring they are captured in the
 correct order and at the correct timing before being placed in the RX
 FIFO buffer for further processing.
 
-**RXDATA Register**
+RXDATA Register
 
-The RXDATA register is a read-only register that holds the received data
+:   The RXDATA register is a read-only register that holds the received data
 byte. It is solely intended for data retrieval; write operations to this
 register have no effect. This ensures the programmer can confidently
 read the incoming data without altering the received message.

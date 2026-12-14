@@ -709,16 +709,16 @@ Below, the code for timerA0_config will be presented and discussed. For
 additional flexibility, two parameters (load_value and compare_value)
 will be passed into the function as described below.
 
-**[load_value]{.underline}**
+`load_value`
 
-This is a 32-bit value that specifies the timer's maximum counter value.
+:   This is a 32-bit value that specifies the timer's maximum counter value.
 
 It determines the total measurement window before the timer stops in
 one-shot mode.
 
-**[compare_value]{.underline}**
+`compare_value`
 
-This is a 32-bit value that specifies the timing of the TRIG output
+:   This is a 32-bit value that specifies the timing of the TRIG output
 signal transition from HIGH to LOW.
 
 This value determines the width of the trigger pulse (in timer ticks)
