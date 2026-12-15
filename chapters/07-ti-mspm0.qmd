@@ -33,7 +33,7 @@ across the product line.
 The MSPM0 portfolio is categorized into three groups based on
 performance, power efficiency, and cost.
 
-**MSPM0G Series**
+#### MSPM0G Series ####
 
 At the high end, the MSPM0G microcontrollers offer a performance core
 for the most demanding applications, capable of clocking up to 80 MHz.
@@ -41,19 +41,21 @@ This line of MCUs supports hardware accelerators and Error Correction
 Code (ECC) in Flash and SRAM, making them suitable for high-performance
 and reliable applications.
 
-**MSPM0L Series**
+#### MSPM0L Series ####
 
 The MSPM0L microcontrollers are designed for ultra-low power consumption
 and offer the lowest standby current in the series. These MCUs can be
 clocked up to 32 MHz and are optimized for standby applications, such as
 sensing and monitoring, where low power consumption is critical.
 
-**MSPM0C Series**
+#### MSPM0C Series ####
 
 The MSPM0C microcontrollers can be clocked up to 32 MHz and are
 optimized for cost-sensitive applications. This group balances
 performance and affordability, making it ideal for applications where
 budget constraints are a primary concern.
+
+#### Pin Compatibility Packages ####
 
 All MCUs in these series come in various package sizes and offer
 pin-to-pin (shown by vertical columns) scalability across memory and

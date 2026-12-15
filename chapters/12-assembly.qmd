@@ -55,6 +55,8 @@ processors with minimal modification.
 
 ## ARM Thumb Instruction Set
 
+### Overview ###
+
 The Thumb instruction set, introduced in 1995 with the ARMv4
 architecture, is a subset of ARM's Instruction Set Architecture (ISA)
 designed for compactness and efficiency. The initial version, Thumb-1,
@@ -71,11 +73,13 @@ balances functionality and memory efficiency. While Thumb-1 is limited
 by its compact form factor, Thumb-2 offers greater flexibility and
 computational power.
 
-ARM processors operate in two main states: ARM state and Thumb state. In
-the ARM state, the processor executes 32-bit instructions, while in the
-Thumb state, it processes the smaller, more compact Thumb instructions.
+Some ARM architectures support two execution states: ARM state and Thumb
+state. In ARM state, the processor executes 32-bit ARM instructions, while
+in Thumb state, it executes Thumb instructions, which can be either 16 or
+32 bits long. Cortex-M processors, including the Cortex-M0+, support only
+Thumb state.
 
-### Instruction Encoding: 16-bit vs 32-bit
+### Instruction Encoding
 
 The ARM Cortex-M0+ processor reads instructions in 16-bit segments and
 decodes them to determine their size and function. This decoding process
@@ -88,10 +92,12 @@ associated operands or parameters. In the Thumb instruction set, the
 encoding of bits \[15:11\] plays a critical role in differentiating
 instruction sizes and their purposes.
 
-[32-bit Instructions]{.underline}
+### 32-bit Instructions ###
 
-If bits \[15:11\] of the fetched 16-bit segment contain any of the
-following values, the instruction is part of a 32-bit Thumb instruction.
+Thumb instructions that use a 32-bit encoding consist of two 16-bit 
+segments. The first segment contains an encoding pattern in bits \[15:11\] 
+that identifies the instruction as a 32-bit instruction. The following 
+patterns indicate this format:
 
 -   0b11101
 
@@ -113,33 +119,37 @@ next 16-bit segment to complete the instruction. This two-step fetch
 process ensures the full 32 bits are available for decoding and
 execution without disrupting the instruction flow.
 
-[16-bit Instructions]{.underline}
+### 16-bit Instructions ###
 
-If bits \[15:11\] do not match the values 0b11101, 0b11110, or 0b11111,
-the processor interprets the instruction as a 16-bit Thumb instruction.
-These instructions are more compact and are used for simpler operations,
-such as arithmetic, data transfer, or basic control flow. Their smaller
-size contributes to higher code density, making them well-suited for
-memory-constrained embedded systems.
+Thumb instructions that use a 16-bit encoding are identified by bit patterns 
+in bits \[15:11\] that do not match the patterns reserved for 32-bit 
+instructions. These instructions occupy a single 16-bit segment and support 
+many of the fundamental operations used in embedded applications.
+
+Their smaller size contributes to higher code density and reduces memory
+requirements, making them particularly useful in memory-constrained systems.
 
 ### Thumb Mode
 
-ARM processors, including those in the Cortex-M family, can operate in
-two distinct states: ARM state (also called ARM mode) and Thumb state
-(also called Thumb mode). In the ARM state, the processor executes
-32-bit instructions, while in the Thumb state, it executes the more
-compact Thumb instructions.
+ARM architectures that support both ARM and Thumb execution states use a status
+bit to identify the current execution state. In ARM state, the processor
+executes 32-bit ARM instructions, while in Thumb state, it executes 16-bit
+or 32-bit Thumb instructions.
 
-The T bit in the Current Program Status Register (CPSR) is a key
-architectural feature enabling Thumb mode. The T bit determines the
-execution state: when set (T=1), the processor operates in Thumb mode;
-when cleared (T=0), it operates in ARM mode.
+On Cortex-M processors, the Thumb state is indicated by the T bit in the
+Execution Program Status Register (EPSR), which is part of the combined
+Program Status Register (xPSR). When set (T=1), the processor executes
+Thumb instructions. Cortex-M processors do not support ARM state, so the
+T bit remains set during normal execution.
 
-The Program Counter (PC) always points to an odd address in Thumb mode.
-This ensures that the fetched instruction is aligned with the Thumb
-instructions, which are stored in memory as 16-bit or 32-bit units. This
-mode's compact code representation improves code density and reduces
-memory usage, making it highly effective in embedded systems.
+In Thumb state, instructions are stored at halfword-aligned memory addresses.
+The least significant bit (bit 0) of a function pointer or branch target
+address indicates Thumb state. This bit is not part of the actual instruction
+address; the processor uses it to identify the required execution state.
+
+The compact representation of Thumb instructions improves code density
+and reduces memory requirements, making the instruction set well-suited
+for embedded systems.
 
 ### ARM Cortex-M0+
 
@@ -168,16 +178,16 @@ The 16-bit Thumb instruction format, central to the Thumb-1 subset,
 achieves its compactness by carefully allocating bits to define the
 operation and its operands:
 
--   Category Encoding: The first few bits (typically bits \[15:12\])
+-   **Category Encoding**: The first few bits (typically bits \[15:12\])
     determine the broad category of the instruction. These bits indicate
     whether the instruction is a data-processing operation, a load/store
     operation, a branch, or another type.
 
--   Sub-opcode: Within a category, additional bits refine the operation
+-   **Sub-opcode**: Within a category, additional bits refine the operation
     further. For example, in the data-processing category, sub-opcodes
     distinguish between ADD, SUB, or MOV instructions.
 
--   Operand Encoding: The remaining bits specify the operands—registers,
+-   **Operand Encoding**: The remaining bits specify the operands—registers,
     immediate values, or addresses. However, the limited number of bits
     available for operands restricts the number of registers that can be
     directly addressed or the size of immediate values that can be
@@ -282,49 +292,98 @@ instructions.
 
 ## ARM Architecture Procedure Call Standard (AAPCS) 
 
-The ARM Architecture Procedure Call Standard (AAPCS) defines how
-functions in ARM-based systems should interact, ensuring that code from
-different sources can work together seamlessly. This is especially
-important when mixing assembly and C code. The AAPCS covers aspects such
-as how arguments are passed, results are returned, and registers are
-used during function calls.
+The ARM Architecture Procedure Call Standard (AAPCS) defines how functions
+in ARM-based systems interact, ensuring that code from different sources
+can work together. This is especially important when combining C and assembly
+code, where functions may be written by different programmers or generated by
+different compilers.
 
-When writing assembly code, the following key elements must be adhered
-to
+The AAPCS establishes conventions for passing function arguments, returning
+results, using registers, and managing the stack. By following these
+conventions, an assembly function can be called from C code, and a C
+function can be called from assembly code, without requiring the programmer
+to manage every detail of the interaction manually.
 
-**Registers**
+The following sections describe the key AAPCS conventions relevant to 
+writing assembly functions for the Cortex-M0+.
 
-General-Purpose Registers: R0 to R3 are used to pass arguments and
-return results. R4 to R11 are callee-saved registers, meaning the called
-function must preserve their values.
+### Registers ###
 
-Stack Pointer: SP (R13) points to the current stack location.
+The AAPCS assigns specific roles to processor registers during function calls. 
+Some registers are used to pass arguments and return results, while others 
+must be preserved when a function modifies them.
 
-Link Register: LR (R14) holds the return address for function calls.
++----------+-------------------------------------------------------------+
+| Register | Purpose                                                     |
++==========+=============================================================+
+| R0–R3    | Caller-saved register. Used to pass function arguments      |
+|          | and return results.                                         |
++----------+-------------------------------------------------------------+
+| R4–R8,   | Callee-saved registers. A function must preserve            |
+| R10–R11, | their original values if it modifies them.                  |
++----------+-------------------------------------------------------------+
+| R9       | Platform-specific register; use depends on the system's     |
+|          | calling convention.                                         |
++----------+-------------------------------------------------------------+
+| R12      | Scratch register used for temporary values.                 |
++----------+-------------------------------------------------------------+
+| R13 (SP) | Stack Pointer; identifies the current top of the stack.     |
++----------+-------------------------------------------------------------+
+| R14 (LR) | Link Register; holds return address when function called.   |
++----------+-------------------------------------------------------------+
+| R15 (PC) | Program Counter; address of the next instruction to fetch.  |
++----------+-------------------------------------------------------------+
 
-Program Counter: PC (R15) holds the address of the next instruction to
-be executed.
+Registers are generally classified as caller-saved or callee-saved:
 
-**Argument Passing**
+- **Caller-saved registers**: The called function may modify these registers
+ without restoring their original values. If the calling function needs to 
+ retain their values across a function call, it must save them beforehand.
+
+- **Callee-saved registers**: The called function must preserve the original 
+ values of these registers if it uses or modifies them. It typically
+ saves the original values on the stack and restores them before returning.
+
+These conventions allow functions to use registers efficiently while ensuring
+that values needed by other functions are preserved.
+
+### Argument Passing ###
 
 The first four arguments to a function are passed in registers R0 to R3.
 
 Additional arguments are passed on the stack in the order they appear in
 the function call.
 
-**Return Values**
+### Return Values ###
 
-A function's return value is placed in R0. If the return value exceeds
-32 bits, additional registers (R1, etc.) or the stack may be used.
+For functions returning a simple value that fits in 32 bits, the result is
+placed in R0. For a 64-bit integer result, the value is returned using R0
+and R1, with R0 containing the lower 32 bits and R1 containing the upper
+32 bits.
 
-**Stack Usage:**
+Larger or more complex return values may require the caller to provide
+memory in which the function stores the result. The exact convention depends
+on the return type.
 
-The stack grows downwards (i.e., towards lower memory addresses).
+When writing assembly functions that return values to C code, the result
+must be placed in the appropriate register or memory location according to
+the AAPCS
 
-The stack must be aligned to an 8-byte boundary at the point of a
-function call.
+### Stack Usage ###
 
-**Function Prologues and Epilogues**
+The stack is a region of memory used to temporarily store information, such
+as register values, local variables, and additional function arguments. The
+Stack Pointer (SP) identifies the current top of the stack.
+
+The ARM stack grows downward, meaning that allocating additional stack space
+moves the SP toward lower memory addresses. Releasing stack space moves it
+toward higher addresses.
+
+The AAPCS requires the stack to be aligned to an 8-byte boundary at public
+function interfaces. This means the SP must be divisible by 8 when a function
+is called and when it returns. 
+
+### Function Prologues and Epilogues ###
 
 In computer science, function prologues and epilogues refer to the
 sequences of instructions at the beginning and end of a function,

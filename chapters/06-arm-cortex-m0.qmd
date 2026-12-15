@@ -54,7 +54,7 @@ industries.
   fig-align="center"
 }
 
-**Cortex-A: Powering Performance-Driven Computing**
+### Cortex-A: Powering Performance-Driven Computing ###
 
 The first ARM Cortex processor, the Cortex-A8, was introduced in 2005.
 It marked a significant milestone in ARM's architecture evolution,
@@ -64,7 +64,7 @@ Cortex-A8 was designed primarily for high-performance applications such
 as smartphones, tablets, and automotive infotainment systems, laying the
 groundwork for subsequent generations of Cortex processors.
 
-**Cortex-M: Empowering Embedded Systems**
+### Cortex-M: Empowering Embedded Systems ###
 
 The introduction of the ARM Cortex-M series in 2004 marked ARM's entry
 into the microcontroller market. Engineered with a focus on efficiency
@@ -77,7 +77,7 @@ power consumption, deterministic real-time operation, and extensive
 peripheral integration, offering unmatched performance for
 resource-constrained embedded environments.
 
-**Cortex-R: Redefining Real-Time Processing**
+### Cortex-R: Redefining Real-Time Processing ###
 
 Compared with the Cortex-M series, Cortex-R processors are designed for
 applications requiring high-performance real-time processing. Tailored
@@ -91,6 +91,7 @@ mission-critical environments where failure is not an option.
 
 ## ARM Cortex M0+ Series
 
+### Overview ###
 The introduction of the ARM Cortex-M0+ processor in 2011 addressed the
 rising demand for ultra-low-power microcontroller applications, striking
 an optimal balance between energy efficiency and performance for
@@ -119,7 +120,7 @@ scalability, and performance. Within this series, the Cortex-M0+ core
 stands out for implementing two instruction sets that enhance its
 versatility and efficiency.
 
-**32-bit ARM Instruction Set**
+### 32-bit ARM Instruction Set
 
 The 32-bit ARM instruction set is the original instruction set used in
 ARM processors. Each instruction is 32-bit wide, enabling a wide range
@@ -135,7 +136,7 @@ Key features include:
     modes or immediate values, as they can encode more information in a
     single instruction.
 
-**16-bit Thumb Instruction Set**
+### 16-bit Thumb Instruction Set
 
 The 16-bit Thumb instruction set is a compressed version of the ARM
 instruction set. Each Thumb instruction is 16 bits wide, reducing code
@@ -149,7 +150,7 @@ size. This smaller instruction size offers several benefits:
     memory utilization, improving performance in memory-constrained
     environments.
 
-Thumb-2 Technology
+### Thumb-2 Technology ###
 
 The Cortex-M0+ core can execute both 32-bit ARM and 16-bit Thumb
 instructions. However, it primarily utilizes the Thumb instruction set,

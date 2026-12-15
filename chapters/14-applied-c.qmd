@@ -35,18 +35,18 @@ hardware registers and peripheral devices.
 
 C provides several bitwise operators that operate at the bit level.
 
-AND (&): Sets each bit to 1 if both are 1.
+- **AND (&)**: Sets each bit to 1 if both are 1.
 
--   OR (\|): Sets each bit to 1 if one of the bits is 1.
+- **OR (\|)**: Sets each bit to 1 if one of the bits is 1.
 
--   XOR (\^): Sets each bit to 1 if only one of the bits is 1.
+- **XOR (\^)**: Sets each bit to 1 if only one of the bits is 1.
 
--   NOT (\~): Inverts all the bits.
+- **NOT (\~)**: Inverts all the bits.
 
--   Left Shift (\<\<): Shifts bits to the left by a specified number of
+- **Left Shift (\<\<)**: Shifts bits to the left by a specified number of
     positions.
 
--   Right Shift (\>\>): Shifts bits to the right by a specified number
+-   **Right Shift (\>\>)**: Shifts bits to the right by a specified number
     of positions.
 
 Bitwise operators are commonly used with bitmasks, which are binary
@@ -160,11 +160,11 @@ register without altering the other bits.
 When working with variables or hardware registers, setting a bit is
 typically performed in three steps:
 
-Read the current value
+1. Read the current value
 
-Modify the value
+2. Modify the value
 
-Write the new value back
+3. Write the new value back
 
 This is known as a read-modify-write (RMW) operation. Therefore, to set
 a specific bit in a register, follow these steps shown below.
