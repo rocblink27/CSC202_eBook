@@ -464,24 +464,17 @@ and the receiver checks for errors. The receiver generates status bits
 to help identify transmission issues, which are stored alongside the
 received data byte in the FIFO buffer. These status bits include:
 
-**Overrun Error (OE)**
-
--   This bit is set when data is lost because the FIFO is full. It
+- **Overrun Error (OE)**: This bit is set when data is lost because the FIFO is full. It
     occurs if the software is too slow to process incoming data.
 
-**Break Error (BE)**
-
--   This bit is set when the input is held low for longer than a frame
+- **Break Error (BE)**: This bit is set when the input is held low for longer than a frame
     duration, indicating an abnormal break condition.
 
-**Parity Error (PE)**
-
--   This bit is set when a parity error is detected, indicating that the
+- **Parity Error (PE)**: This bit is set when a parity error is detected, indicating that the
     received data does not match the expected parity.
 
-**Framing Error (FE)**
-
--   This bit is set when the stop bit is incorrect, typically due to a
+- **Framing Error (FE)**: This bit is set when the stop bit is missing or
+    incorrect. This bit is set when the stop bit is incorrect, typically due to a
     baud rate mismatch or data corruption.
 
 These status bits and the received data byte are stored in the FIFO
