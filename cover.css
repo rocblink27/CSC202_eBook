@@ -1,0 +1,100 @@
+/* Cover block for index.qmd (HTML output only).
+   Colors are the MCC brand values: gold #C99700, gray #888B8D, black, white.
+   Contrast on black: white 21:1, gold about 7.9:1, gray about 6.1:1.
+   Never put white text on a gold background (about 2.7:1); use black. */
+ 
+   
+.cover {
+  background: #000000;
+  color: #ffffff;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  margin: 0 0 3rem;
+  border-bottom: 10px solid #C99700;
+}
+ 
+.cover p {
+  margin: 0;
+}
+ 
+/* Decorative strip: four bytes, 0x43 0x53 0x43 0x32 ("CSC2" in ASCII).
+   Hidden from assistive technology with aria-hidden in the markup. */
+.cover .bits {
+  display: flex;
+  gap: 0.9rem;
+  max-width: 34rem;
+  margin-bottom: 2.75rem;
+}
+ 
+.cover .byte {
+  display: flex;
+  flex: 1 1 0;
+  gap: 0.5rem;
+}
+ 
+.cover .nib {
+  display: flex;
+  flex: 1 1 0;
+  gap: 0.2rem;
+}
+ 
+/* Dotted divider at the nibble boundary, matching the register grids. */
+.cover .nib + .nib {
+  border-left: 2px dotted #888B8D;
+  padding-left: 0.5rem;
+}
+ 
+.cover .bits i,
+.cover .bits b {
+  display: block;
+  flex: 1 1 0;
+  aspect-ratio: 5 / 8;
+  box-sizing: border-box;
+  border: 2px solid #888B8D;
+  font-style: normal;
+  font-weight: normal;
+}
+ 
+.cover .bits b {
+  background: #C99700;
+  border-color: #C99700;
+}
+ 
+.cover .cover-title {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  font-size: clamp(1.7rem, 4.5vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  max-width: 34rem;
+  color: #ffffff;
+}
+ 
+.cover .cover-subtitle {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 3px solid #C99700;
+  max-width: 30rem;
+  font-size: clamp(1.1rem, 2.6vw, 1.4rem);
+  line-height: 1.4;
+  color: #ffffff;
+}
+ 
+.cover img {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  margin: 2.25rem 0 0;
+  border: 3px solid #C99700;
+}
+ 
+.cover .cover-meta {
+  margin-top: 2rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #888B8D;
+}
+ 
+.cover .cover-meta p:first-child {
+  color: #ffffff;
+}
+ 

@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>12&nbsp; Assembly Language Programming – Programming Embedded Microcontrollers in C and Assembly</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/13-c-basics.html" rel="next">
+<link href="../chapters/11-software-development.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d33b04a3ec97d9cbe7dd3f92ed9625d2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles/cover.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/12-assembly.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Assembly Language Programming</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../media/image1.png" alt="Monroe Community College, Information and Computer Technologies" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../media/image1.png" alt="Monroe Community College, Information and Computer Technologies" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Programming Embedded Microcontrollers in C and Assembly</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About these notes</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Course Overview and Transition</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-number-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction to Number Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-signed-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Unsigned and Signed Numbers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-processor-architecture.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Understanding Processor Architecture</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-embedded-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Embedded Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-arm-cortex-m0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Arm® Cortex® M0+ Microcontroller</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-ti-mspm0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Texas Instruments MSPM0+</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-mspm0-sdk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">MSPM0+ Software Development Kit (SDK)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-launchpad.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">LaunchPad Development Kit</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-csc202-board.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">CSC202 Expansion Board</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-software-development.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Fundamentals of Software Development</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-assembly.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Assembly Language Programming</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-c-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">C Language Programming Basics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-applied-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Applied C Programming</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-stack.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Understanding the Stack</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-output-devices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Interfacing with Output Devices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-input-devices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Interfacing with Input Devices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-state-machines.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Introduction to State Machines</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-1602-lcd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Interfacing a 1602 LCD Module (I2C Interface)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-interrupts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Working with Interrupts</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-adc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Analog-to-Digital Converter (ADC)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-pwm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Pulse-Width Modulation (PWM)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-dc-motors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">PWM Controlled DC Motors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-servomotors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">PWM Controlled Servomotors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-buzzers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Audio Buzzers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-timers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Timers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-serial-uart.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Serial Communication</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/28-spi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Serial Peripheral Interface (SPI)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/29-dac.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Digital-to-Analog Converter (DAC)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/30-ultrasonic-sensor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Ultrasonic Sensor (HC-SR04)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/31-appendix-a-mspm0g3507-pin-function.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix A: MSPM0G3507 Pin Function</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/32-appendix-b-coding-practices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix B: Coding Best Practices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/33-appendix-c-git-and-github.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix C: Git and GitHub</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/34-appendix-d-i2c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Appendix D: Inter-Integrated Circuit (I2C)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/35-appendix-e-transistors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Appendix E: Using Transistors</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#programming-language-levels" id="toc-programming-language-levels" class="nav-link active" data-scroll-target="#programming-language-levels"><span class="header-section-number">12.1</span> Programming Language Levels</a>
+  <ul class="collapse">
+  <li><a href="#machine-language" id="toc-machine-language" class="nav-link" data-scroll-target="#machine-language"><span class="header-section-number">12.1.1</span> Machine Language</a></li>
+  <li><a href="#assembly-language" id="toc-assembly-language" class="nav-link" data-scroll-target="#assembly-language"><span class="header-section-number">12.1.2</span> Assembly Language</a></li>
+  <li><a href="#high-level-programming-languages" id="toc-high-level-programming-languages" class="nav-link" data-scroll-target="#high-level-programming-languages"><span class="header-section-number">12.1.3</span> High-Level Programming Languages</a></li>
+  </ul></li>
+  <li><a href="#arm-thumb-instruction-set" id="toc-arm-thumb-instruction-set" class="nav-link" data-scroll-target="#arm-thumb-instruction-set"><span class="header-section-number">12.2</span> ARM Thumb Instruction Set</a>
+  <ul class="collapse">
+  <li><a href="#instruction-encoding-16-bit-vs-32-bit" id="toc-instruction-encoding-16-bit-vs-32-bit" class="nav-link" data-scroll-target="#instruction-encoding-16-bit-vs-32-bit"><span class="header-section-number">12.2.1</span> Instruction Encoding: 16-bit vs 32-bit</a></li>
+  <li><a href="#thumb-mode" id="toc-thumb-mode" class="nav-link" data-scroll-target="#thumb-mode"><span class="header-section-number">12.2.2</span> Thumb Mode</a></li>
+  <li><a href="#arm-cortex-m0" id="toc-arm-cortex-m0" class="nav-link" data-scroll-target="#arm-cortex-m0"><span class="header-section-number">12.2.3</span> ARM Cortex-M0+</a></li>
+  </ul></li>
+  <li><a href="#arm-architecture-procedure-call-standard-aapcs" id="toc-arm-architecture-procedure-call-standard-aapcs" class="nav-link" data-scroll-target="#arm-architecture-procedure-call-standard-aapcs"><span class="header-section-number">12.3</span> ARM Architecture Procedure Call Standard (AAPCS)</a></li>
+  <li><a href="#sample-assembly-program-overview" id="toc-sample-assembly-program-overview" class="nav-link" data-scroll-target="#sample-assembly-program-overview"><span class="header-section-number">12.4</span> Sample Assembly Program Overview</a></li>
+  <li><a href="#arm-assembler-directives" id="toc-arm-assembler-directives" class="nav-link" data-scroll-target="#arm-assembler-directives"><span class="header-section-number">12.5</span> ARM Assembler Directives</a>
+  <ul class="collapse">
+  <li><a href="#org" id="toc-org" class="nav-link" data-scroll-target="#org"><span class="header-section-number">12.5.1</span> ORG</a></li>
+  <li><a href="#end" id="toc-end" class="nav-link" data-scroll-target="#end"><span class="header-section-number">12.5.2</span> END</a></li>
+  <li><a href="#equ" id="toc-equ" class="nav-link" data-scroll-target="#equ"><span class="header-section-number">12.5.3</span> EQU</a></li>
+  <li><a href="#globals" id="toc-globals" class="nav-link" data-scroll-target="#globals"><span class="header-section-number">12.5.4</span> GLOBALS</a></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"><span class="header-section-number">12.5.5</span> SECTION</a></li>
+  <li><a href="#byte-short-long" id="toc-byte-short-long" class="nav-link" data-scroll-target="#byte-short-long"><span class="header-section-number">12.5.6</span> BYTE, SHORT, LONG</a></li>
+  <li><a href="#space" id="toc-space" class="nav-link" data-scroll-target="#space"><span class="header-section-number">12.5.7</span> SPACE</a></li>
+  <li><a href="#align-x" id="toc-align-x" class="nav-link" data-scroll-target="#align-x"><span class="header-section-number">12.5.8</span> ALIGN x</a></li>
+  </ul></li>
+  <li><a href="#arm-m0-address-modes" id="toc-arm-m0-address-modes" class="nav-link" data-scroll-target="#arm-m0-address-modes"><span class="header-section-number">12.6</span> ARM M0+ Address Modes</a>
+  <ul class="collapse">
+  <li><a href="#overview" id="toc-overview" class="nav-link" data-scroll-target="#overview"><span class="header-section-number">12.6.1</span> Overview</a></li>
+  <li><a href="#immediate-address-mode" id="toc-immediate-address-mode" class="nav-link" data-scroll-target="#immediate-address-mode"><span class="header-section-number">12.6.2</span> Immediate Address Mode</a></li>
+  <li><a href="#registers-address-mode" id="toc-registers-address-mode" class="nav-link" data-scroll-target="#registers-address-mode"><span class="header-section-number">12.6.3</span> Registers Address Mode</a></li>
+  <li><a href="#registers-indirect-address-mode" id="toc-registers-indirect-address-mode" class="nav-link" data-scroll-target="#registers-indirect-address-mode"><span class="header-section-number">12.6.4</span> Registers Indirect Address Mode</a></li>
+  <li><a href="#registers-indirect-with-offset-address-mode" id="toc-registers-indirect-with-offset-address-mode" class="nav-link" data-scroll-target="#registers-indirect-with-offset-address-mode"><span class="header-section-number">12.6.5</span> Registers Indirect with Offset Address Mode</a></li>
+  <li><a href="#registers-indirect-with-pre-indexing-address-mode" id="toc-registers-indirect-with-pre-indexing-address-mode" class="nav-link" data-scroll-target="#registers-indirect-with-pre-indexing-address-mode"><span class="header-section-number">12.6.6</span> Registers Indirect with Pre-Indexing Address Mode</a></li>
+  <li><a href="#registers-indirect-with-post-indexing-address-mode" id="toc-registers-indirect-with-post-indexing-address-mode" class="nav-link" data-scroll-target="#registers-indirect-with-post-indexing-address-mode"><span class="header-section-number">12.6.7</span> Registers Indirect with Post-Indexing Address Mode</a></li>
+  <li><a href="#pc-relative-address-mode" id="toc-pc-relative-address-mode" class="nav-link" data-scroll-target="#pc-relative-address-mode"><span class="header-section-number">12.6.8</span> PC Relative Address Mode</a></li>
+  </ul></li>
+  <li><a href="#sample-applications-assembly-code" id="toc-sample-applications-assembly-code" class="nav-link" data-scroll-target="#sample-applications-assembly-code"><span class="header-section-number">12.7</span> Sample Applications (Assembly code)</a>
+  <ul class="collapse">
+  <li><a href="#addition-function" id="toc-addition-function" class="nav-link" data-scroll-target="#addition-function"><span class="header-section-number">12.7.1</span> Addition Function</a></li>
+  <li><a href="#bit-set-function" id="toc-bit-set-function" class="nav-link" data-scroll-target="#bit-set-function"><span class="header-section-number">12.7.2</span> Bit Set Function</a></li>
+  <li><a href="#comparison-function" id="toc-comparison-function" class="nav-link" data-scroll-target="#comparison-function"><span class="header-section-number">12.7.3</span> Comparison Function</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Assembly Language Programming</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Before we dive into the specifics of assembly language for the ARM M0+ processor, it’s essential to understand where it fits in the programming language hierarchy. By grasping the fundamentals of assembly language and the ARM M0+ instruction set, we’ll be better equipped to program embedded microcontrollers effectively.</p>
+<p>This section is not intended to provide an in-depth review of the assembly language or mnemonics for the ARM M0+ processor. Readers are encouraged to consult the Cortex-M0+ Technical Reference Manual listed in the references.</p>
+<section id="programming-language-levels" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="programming-language-levels"><span class="header-section-number">12.1</span> Programming Language Levels</h2>
+<section id="machine-language" class="level3" data-number="12.1.1">
+<h3 data-number="12.1.1" class="anchored" data-anchor-id="machine-language"><span class="header-section-number">12.1.1</span> Machine Language</h3>
+<p>Machine language, or machine code, is the lowest level of programming. It consists entirely of binary digits (1’s and 0’s). Each machine language instruction directly corresponds to a specific operation that the processor can perform. These instructions are hardware-dependent, meaning they are tailored to the architecture of a specific processor type. Consequently, machine code written for one processor type will not run on another. Writing programs in machine language is extremely tedious and error-prone, so higher levels of abstraction are generally preferred.</p>
+</section>
+<section id="assembly-language" class="level3" data-number="12.1.2">
+<h3 data-number="12.1.2" class="anchored" data-anchor-id="assembly-language"><span class="header-section-number">12.1.2</span> Assembly Language</h3>
+<p>Assembly language serves as a more readable layer of abstraction than machine language. Instead of writing programs as long strings of binary digits, programmers use mnemonics, short, human-readable words, to represent machine instructions. For example, a programmer can use the mnemonic ADD instead of writing the binary code to add two numbers. Each assembly language instruction corresponds to a single machine language instruction, making it a one-to-one translation.</p>
+<p>An assembler is a tool that converts assembly language into machine language. Like machine language, assembly language is hardware-dependent and specifically designed for a particular processor architecture.</p>
+</section>
+<section id="high-level-programming-languages" class="level3" data-number="12.1.3">
+<h3 data-number="12.1.3" class="anchored" data-anchor-id="high-level-programming-languages"><span class="header-section-number">12.1.3</span> High-Level Programming Languages</h3>
+<p>High-level programming languages, such as C or Python, allow programmers to write instructions in a way far removed from the underlying hardware. These languages use syntax and semantics that are more understandable and easier to work with than the low-level details of machine or assembly language.</p>
+<p>A compiler translates high-level language code into assembly language, which is then assembled into machine code. Unlike assembly or machine language, high-level languages are generally hardware-independent, meaning the same high-level program can run on different types of processors with minimal modification.</p>
+</section>
+</section>
+<section id="arm-thumb-instruction-set" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="arm-thumb-instruction-set"><span class="header-section-number">12.2</span> ARM Thumb Instruction Set</h2>
+<p>The Thumb instruction set, introduced in 1995 with the ARMv4 architecture, is a subset of ARM’s Instruction Set Architecture (ISA) designed for compactness and efficiency. The initial version, Thumb-1, consists primarily of 16-bit instructions, making it well-suited for embedded systems with critical memory and code density. Thumb-1 helps achieve better memory utilization and power efficiency by reducing instruction size.</p>
+<p>In 2003, ARM introduced Thumb-2, an enhancement that added 32-bit instructions to the Thumb instruction set. This extension allows for more complex operations while retaining the space-saving benefits of 16-bit instructions. Thumb-2’s mix of 16-bit and 32-bit instructions balances functionality and memory efficiency. While Thumb-1 is limited by its compact form factor, Thumb-2 offers greater flexibility and computational power.</p>
+<p>ARM processors operate in two main states: ARM state and Thumb state. In the ARM state, the processor executes 32-bit instructions, while in the Thumb state, it processes the smaller, more compact Thumb instructions.</p>
+<section id="instruction-encoding-16-bit-vs-32-bit" class="level3" data-number="12.2.1">
+<h3 data-number="12.2.1" class="anchored" data-anchor-id="instruction-encoding-16-bit-vs-32-bit"><span class="header-section-number">12.2.1</span> Instruction Encoding: 16-bit vs 32-bit</h3>
+<p>The ARM Cortex-M0+ processor reads instructions in 16-bit segments and decodes them to determine their size and function. This decoding process examines the encoding of bits [15:11] to distinguish between 16-bit and 32-bit Thumb instructions.</p>
+<p>Encoding refers to the specific binary patterns used to represent instructions. These patterns determine the operation to perform and any associated operands or parameters. In the Thumb instruction set, the encoding of bits [15:11] plays a critical role in differentiating instruction sizes and their purposes.</p>
+<p><u>32-bit Instructions</u></p>
+<p>If bits [15:11] of the fetched 16-bit segment contain any of the following values, the instruction is part of a 32-bit Thumb instruction.</p>
+<ul>
+<li><p>0b11101</p></li>
+<li><p>0b11110</p></li>
+<li><p>0b11111</p></li>
+</ul>
+<p>These values signal that additional information follows in the next 16 bits, forming a complete 32-bit instruction. The extended encoding allows more complex operations, such as branching, function calls, or system-level tasks like memory barriers. Despite the instructions being 32-bit, they are typically stored at 2-byte (half-word) aligned memory addresses, maintaining compatibility with the processor’s fetch mechanism.</p>
+<p>When a 32-bit instruction is identified, the processor fetches the first 16-bit segment, detects the need for a second half, and then fetches the next 16-bit segment to complete the instruction. This two-step fetch process ensures the full 32 bits are available for decoding and execution without disrupting the instruction flow.</p>
+<p><u>16-bit Instructions</u></p>
+<p>If bits [15:11] do not match the values 0b11101, 0b11110, or 0b11111, the processor interprets the instruction as a 16-bit Thumb instruction. These instructions are more compact and are used for simpler operations, such as arithmetic, data transfer, or basic control flow. Their smaller size contributes to higher code density, making them well-suited for memory-constrained embedded systems.</p>
+</section>
+<section id="thumb-mode" class="level3" data-number="12.2.2">
+<h3 data-number="12.2.2" class="anchored" data-anchor-id="thumb-mode"><span class="header-section-number">12.2.2</span> Thumb Mode</h3>
+<p>ARM processors, including those in the Cortex-M family, can operate in two distinct states: ARM state (also called ARM mode) and Thumb state (also called Thumb mode). In the ARM state, the processor executes 32-bit instructions, while in the Thumb state, it executes the more compact Thumb instructions.</p>
+<p>The T bit in the Current Program Status Register (CPSR) is a key architectural feature enabling Thumb mode. The T bit determines the execution state: when set (T=1), the processor operates in Thumb mode; when cleared (T=0), it operates in ARM mode.</p>
+<p>The Program Counter (PC) always points to an odd address in Thumb mode. This ensures that the fetched instruction is aligned with the Thumb instructions, which are stored in memory as 16-bit or 32-bit units. This mode’s compact code representation improves code density and reduces memory usage, making it highly effective in embedded systems.</p>
+</section>
+<section id="arm-cortex-m0" class="level3" data-number="12.2.3">
+<h3 data-number="12.2.3" class="anchored" data-anchor-id="arm-cortex-m0"><span class="header-section-number">12.2.3</span> ARM Cortex-M0+</h3>
+<p>The ARM Cortex-M0+ processor, based on the ARMv6-M architecture, operates entirely in Thumb mode. This means it exclusively uses Thumb instructions, leveraging both 16-bit and some 32-bit encodings. Unlike other ARM processors that can switch between ARM mode and Thumb mode, the Cortex-M0+ is permanently locked in Thumb mode, simplifying its design and optimizing it for embedded applications.</p>
+<p>The exclusive use of Thumb instructions offers several benefits, including greater code density, reduced memory usage, and improved power efficiency. These features are crucial for embedded systems, where resources are often constrained. Additionally, the instruction set is optimized for the processor’s limited resources by using fewer registers and focusing on operations essential for low-power, resource-efficient applications.</p>
+<p>By focusing on 16-bit Thumb instructions and occasionally using 32-bit instructions for more complex tasks, the Cortex-M0+ strikes an effective balance between functionality and efficiency. This architecture is particularly well-suited for applications such as IoT devices, wearable technology, and low-power industrial controllers.</p>
+<p>The 16-bit Thumb instruction format, central to the Thumb-1 subset, achieves its compactness by carefully allocating bits to define the operation and its operands:</p>
+<ul>
+<li><p>Category Encoding: The first few bits (typically bits [15:12]) determine the broad category of the instruction. These bits indicate whether the instruction is a data-processing operation, a load/store operation, a branch, or another type.</p></li>
+<li><p>Sub-opcode: Within a category, additional bits refine the operation further. For example, in the data-processing category, sub-opcodes distinguish between ADD, SUB, or MOV instructions.</p></li>
+<li><p>Operand Encoding: The remaining bits specify the operands—registers, immediate values, or addresses. However, the limited number of bits available for operands restricts the number of registers that can be directly addressed or the size of immediate values that can be encoded.</p></li>
+</ul>
+<p>This structure divides 16-bit Thumb instructions into categories, as summarized below.</p>
+<div id="tbl-16-bit-thumb-instructions-categories" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-16-bit-thumb-instructions-categories-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.1: 16-bit Thumb Instructions Categories
+</figcaption>
+<div aria-describedby="tbl-16-bit-thumb-instructions-categories-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 13%">
+<col style="width: 62%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Category</th>
+<th>Primary Opcode</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Shift, add, subtract, move, and compare</td>
+<td>00xxxx</td>
+<td>These instructions enable fundamental operations like shifts, additions, subtractions, and comparisons. They are often used for bit manipulation, simple calculations, or quick condition evaluations.</td>
+</tr>
+<tr class="even">
+<td>Data Processing</td>
+<td>010000</td>
+<td>This category involves logic and arithmetic operations such as AND, ORR, and XOR. These instructions manipulate data at the register level, supporting broader computation needs.</td>
+</tr>
+<tr class="odd">
+<td>Special data instructions and branch</td>
+<td>010001</td>
+<td>These instructions perform special-purpose operations, such as moving data between high registers or exchanging execution states between ARM and Thumb modes.</td>
+</tr>
+<tr class="even">
+<td>Load from Literal Pool</td>
+<td>01001x</td>
+<td>This category provides mechanisms for loading constant values from a literal pool in memory, which programs use to reduce hardcoding.</td>
+</tr>
+<tr class="odd">
+<td>Load and Store</td>
+<td><p>0101xx</p>
+<p>011xxx</p>
+<p>100xxx</p></td>
+<td>These instructions perform single data transfers between registers and memory. They are critical for efficiently accessing or storing specific variables.</td>
+</tr>
+<tr class="even">
+<td>Generate PC-relative address</td>
+<td>10100x</td>
+<td>These instructions compute addresses relative to the current Program Counter, enabling efficient access to nearby constants or jump tables.</td>
+</tr>
+<tr class="odd">
+<td>Generate SP-relative address</td>
+<td>10101x</td>
+<td>These instructions simplify stack-based data access, which is essential for function calls and local variable storage. They are used to calculate addresses relative to the Stack Pointer.</td>
+</tr>
+<tr class="even">
+<td><p>Miscellaneous</p>
+<p>instructions</p></td>
+<td>1011xx</td>
+<td>A diverse set of specialized instructions, including processor control or stack manipulation operations, that handle specific tasks not covered by other categories.</td>
+</tr>
+<tr class="odd">
+<td>Store multiple registers</td>
+<td>11000x</td>
+<td>Facilitates saving the state of multiple registers to memory in a single instruction. This is typically used during context saving in interrupts or subroutine calls.</td>
+</tr>
+<tr class="even">
+<td>Load multiple registers</td>
+<td>11001x</td>
+<td>These instructions complement the store multiple register instructions by retrieving the state of multiple registers from memory, which is used for restoring execution contexts.</td>
+</tr>
+<tr class="odd">
+<td>Conditional branch / Supervisor Call</td>
+<td>1101xx</td>
+<td>These instructions support branching based on conditions (e.g., greater than, equal, etc.) and include Supervisor Calls (SVC) for system-level interactions.</td>
+</tr>
+<tr class="even">
+<td>Unconditional Branch</td>
+<td>11100x</td>
+<td>These instructions jump directly to a specific address without conditions, enabling non-linear program flow, such as loops and subroutine calls.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The remaining bits in each instruction determine specific operations, operands, and other parameters. While this encoding scheme maximizes code density and memory efficiency, it also imposes certain limitations. For example, many instructions are restricted to operating on the lower registers (R0–R7). These “low registers” are used for basic operations, such as arithmetic, data transfer, and function argument passing. This limitation arises from the 16-bit instruction format, which uses only three bits to encode register addresses.</p>
+<p>Some Thumb-1 instructions, however, can access the higher registers (R8–R15). These exceptions typically occur in memory access, branching, or stack operations. Despite these limitations, the compactness of Thumb-1 instructions makes them efficient for many embedded applications.</p>
+<p>Refer to the ARMv6-M Architecture Reference Manual for details on the Thumb Instruction in section A6.7, Alphabetical list of ARMv6-M Thumb instructions.</p>
+</section>
+</section>
+<section id="arm-architecture-procedure-call-standard-aapcs" class="level2" data-number="12.3">
+<h2 data-number="12.3" class="anchored" data-anchor-id="arm-architecture-procedure-call-standard-aapcs"><span class="header-section-number">12.3</span> ARM Architecture Procedure Call Standard (AAPCS)</h2>
+<p>The ARM Architecture Procedure Call Standard (AAPCS) defines how functions in ARM-based systems should interact, ensuring that code from different sources can work together seamlessly. This is especially important when mixing assembly and C code. The AAPCS covers aspects such as how arguments are passed, results are returned, and registers are used during function calls.</p>
+<p>When writing assembly code, the following key elements must be adhered to</p>
+<p><strong>Registers</strong></p>
+<p>General-Purpose Registers: R0 to R3 are used to pass arguments and return results. R4 to R11 are callee-saved registers, meaning the called function must preserve their values.</p>
+<p>Stack Pointer: SP (R13) points to the current stack location.</p>
+<p>Link Register: LR (R14) holds the return address for function calls.</p>
+<p>Program Counter: PC (R15) holds the address of the next instruction to be executed.</p>
+<p><strong>Argument Passing</strong></p>
+<p>The first four arguments to a function are passed in registers R0 to R3.</p>
+<p>Additional arguments are passed on the stack in the order they appear in the function call.</p>
+<p><strong>Return Values</strong></p>
+<p>A function’s return value is placed in R0. If the return value exceeds 32 bits, additional registers (R1, etc.) or the stack may be used.</p>
+<p><strong>Stack Usage:</strong></p>
+<p>The stack grows downwards (i.e., towards lower memory addresses).</p>
+<p>The stack must be aligned to an 8-byte boundary at the point of a function call.</p>
+<p><strong>Function Prologues and Epilogues</strong></p>
+<p>In computer science, function prologues and epilogues refer to the sequences of instructions at the beginning and end of a function, respectively. The prologue sets up the function’s execution environment, ensuring it executes correctly. Conversely, the epilogue cleans up after the function runs, ensuring that control is properly returned to the caller function.</p>
+<p>According to the AAPCS, prologues typically include saving the Link Register (LR) to the stack. This is necessary to preserve the return address. Similarly, epilogues restore the LR before returning, so the function can return to the correct address in the caller function.</p>
+<p>Additionally, the AAPCS specifies that callee-saved registers (R4 to R11) must be saved to the stack if used within the function and restored before the function returns.</p>
+</section>
+<section id="sample-assembly-program-overview" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="sample-assembly-program-overview"><span class="header-section-number">12.4</span> Sample Assembly Program Overview</h2>
+<p>A processor’s instruction set consists of instructions that the CPU can execute. This set is unique to each processor architecture. It includes basic operations such as arithmetic, data movement, logical operations, and control flow instructions. Understanding the instruction set of the ARM M0+ is crucial for writing efficient assembly programs, as it defines what the processor can do and how to control it.</p>
+<p>Let’s look at the simple ARM Cortex-M0+ assembly program below that adds two hexadecimal values (0x1A24 and 0x682B) and stores the result in a register R0.</p>
+<div id="lst-assembly-code-to-add-two-hex-values" class="gnuassembler listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-assembly-code-to-add-two-hex-values-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;12.1: Assembly Code to Add Two Hex Values
+</figcaption>
+<div aria-describedby="lst-assembly-code-to-add-two-hex-values-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">@ sample assembly program that adds the two 16-bit hex numbers together</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">@ and returns the result in register R0</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="op">//</span> This is also a comment line</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># But wait, this is also a comment line!</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">.section</span> <span class="kw">.text</span>          <span class="op">//</span> Directive to store code <span class="kw">in</span> the text section</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">.global</span> _start          <span class="op">//</span> Makes the _start label accessible from other files</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">_start:</span>                 <span class="op">//</span> creates a label so we can refer to it later</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    LDR R0<span class="op">,</span> <span class="op">=</span><span class="bn">0x1A24</span>     <span class="op">//</span> Load the immediate value <span class="bn">0x1A24</span> <span class="kw">into</span> register R0</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    LDR R1<span class="op">,</span> <span class="op">=</span><span class="bn">0x682B</span>     <span class="op">//</span> Load the immediate value <span class="bn">0x682B</span> <span class="kw">into</span> register R1</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    ADD R0<span class="op">,</span> R0<span class="op">,</span> R1      <span class="op">//</span> Add values <span class="kw">in</span> R0 <span class="kw">and</span> R1<span class="op">,</span> store the result <span class="kw">in</span> R0</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="kw">.end</span>                    <span class="op">//</span> Marks the end of the source file</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<p>ARM assembly language is generally not case-sensitive regarding instructions and register names. This means that MOV, mov, and Mov are treated the same, and similarly for registers like R0 and r0.</p>
+<p>However, following conventions and using consistent casing remains good practice for readability and maintainability. While different assemblers may have varying tolerance levels for case sensitivity, the ARM architecture is designed to be case-insensitive for these elements.</p>
+<p><strong>Comments</strong></p>
+<p>Assembly code is more readable than machine code, but still hard to read. Therefore, adding comments in assembly language is crucial for making the code understandable. Comments help the reader understand what the program does, which is especially important in assembly language, which can be less intuitive than higher-level languages.</p>
+<p>In MSPM0+, the assembler follows the GNU syntax. Therefore, multiple characters identify a text that the assembler ignores. For example, the @, pound sign (#), and // can all be used for inline comments. The comment starts with the character and continues to the end of the line. The GNU also supports /* and */ markers to identify multiline comments.</p>
+<p><strong>Assembly Directives</strong></p>
+<p>Assembler directives are instructions to the assembler, not translated into machine code. They guide the assembler in processing the source code and help define the program’s structure and organization.</p>
+<p>Assembly directives are important for controlling how your program is assembled. Therefore, we will discuss the directives later in their own section.</p>
+<p><strong>Labels</strong></p>
+<p>Labels identify addresses in the code, which can be used as targets for branches or refer to data locations.</p>
+<p>A label is a sequence of alphanumeric characters (including underscores) followed by a colon (:). Labels should start with a letter or an underscore and can be followed by letters, digits, or underscores. The colon is optional if the label is on its own line. However, it is best practice to always place the label in column 1 and to add a colon for consistency.</p>
+<p>Labels are case-sensitive and can be local or global when used with the global directive. Local labels are typically used within a single file, while global labels can be referenced from other files.</p>
+<p>In this program, <code>start</code> is a label that marks the program’s entry point, where execution begins.</p>
+<p><strong>Opcode and Operands</strong></p>
+<p>An opcode (operation code) specifies the operation to be performed, while operands are the data or addresses the instruction acts upon. The opcode and operands (if any) make up the instruction. For example, in the instruction <code>LDR R0, =0x1A24</code> above, the <code>LDR</code> is the opcode (load register), and <code>R0</code> and <code>=0x1A24</code> are the operands.</p>
+<p>The operands’ values can be specific in various notations, such as hexadecimal (prefixed with <code>0x</code>), binary (prefixed with <code>0b</code>), octal (prefixed with <code>0</code>), or decimal (no prefix).</p>
+</section>
+<section id="arm-assembler-directives" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="arm-assembler-directives"><span class="header-section-number">12.5</span> ARM Assembler Directives</h2>
+<p>Assembler directives are special instructions in assembly language that guide the assembler but do not generate machine code themselves. They are used to define and manage various aspects of the assembly process, such as organizing the program’s structure, setting up memory layouts, and defining constants and symbols. These directives often start with a dot (.) in many assembly languages, including ARM assembly. This dot is a convention that helps distinguish directives from actual instructions, although not all directives require this prefix. Some directives may be used across different assembly languages, but their syntax and implementation can vary by assembler.</p>
+<p>Understanding and properly using these directives is crucial for writing well-structured, efficient assembly programs for the ARM Cortex-M0+ microcontroller. Although assembly language can be more complex than high-level languages, it offers precise control over hardware and enables optimized programming for embedded systems.</p>
+<p>Below are explanations of some commonly used ARM assembly directives. Note that the dot prefix is omitted in the discussion below unless the directive is used in code, but directives are presented in uppercase for clarity.</p>
+<section id="org" class="level3" data-number="12.5.1">
+<h3 data-number="12.5.1" class="anchored" data-anchor-id="org"><span class="header-section-number">12.5.1</span> ORG</h3>
+<p>The ORG directive specifies the address where subsequent instructions or data should be placed in memory. It is used to set the starting address for a block of code or data. For example,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>.ORG <span class="bn">0x1000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>instructs the assembler to place the following code or data at memory address 0x1000.</p>
+</section>
+<section id="end" class="level3" data-number="12.5.2">
+<h3 data-number="12.5.2" class="anchored" data-anchor-id="end"><span class="header-section-number">12.5.2</span> END</h3>
+<p>The END directive marks the conclusion of the assembly source file. It signals to the assembler that no more instructions or data follow this directive. This is essential for properly terminating the assembly process.</p>
+</section>
+<section id="equ" class="level3" data-number="12.5.3">
+<h3 data-number="12.5.3" class="anchored" data-anchor-id="equ"><span class="header-section-number">12.5.3</span> EQU</h3>
+<p>The EQU directive defines a symbolic constant that can be used throughout the assembly code. This improves code readability and maintainability by allowing meaningful names for constant values. The Assembler does a global substitution of a symbolic name with a value. For instance,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>.EQU MAX_VALUE<span class="op">,</span><span class="bn">0xFF</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>defines MAX_VALUE as 0xFF, and any instance of MAX_VALUE in the code will be replaced with 0xFF by the assembler</p>
+</section>
+<section id="globals" class="level3" data-number="12.5.4">
+<h3 data-number="12.5.4" class="anchored" data-anchor-id="globals"><span class="header-section-number">12.5.4</span> GLOBALS</h3>
+<p>The GLOBAL directive declares a symbol as global, making it accessible from other files or modules. This is particularly useful when accessing variables or labels across different source files. For example, if you want to access an assembly function from a C file, you will declare the function’s label as GLOBAL in your assembly code.</p>
+<p>For instance,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>.GLOBAL  my_adder</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>With the GLOBAL directive, you could now call the assembly my_adder from a C program.</p>
+</section>
+<section id="section" class="level3" data-number="12.5.5">
+<h3 data-number="12.5.5" class="anchored" data-anchor-id="section"><span class="header-section-number">12.5.5</span> SECTION</h3>
+<p>The SECTION directive designates a specific block of code or data. This helps organize the code into logical segments and enables the linker to adjust or relocate the section’s address. The section name follows the SECTION directive, and while the prefix is optional, it is typically used to indicate the section type. Some common section names include:</p>
+<p><strong>TEXT</strong></p>
+<p>The TEXT section specifies that the following section contains executable instructions. This section is typically placed in the ROM. For example, the statement</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>.SECTION <span class="kw">.text</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Tells the assembler that everything that follows should be placed with the .text section.</p>
+<p><strong>DATA</strong></p>
+<p>The DATA section specifies a section containing initialized data placed in RAM. This is where variables might be defined. For example, the statement</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>.SECTION <span class="kw">.data</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Tells the assembler that everything that follows should be placed with the .data section.</p>
+<p><strong>RODATA</strong></p>
+<p>The RODATA section specifies a section for read-only data, such as constants, placed in ROM. For example, the statement</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>.SECTION <span class="kw">.rodata</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Tells the assembler that everything that follows should be placed with the .rodata section.</p>
+</section>
+<section id="byte-short-long" class="level3" data-number="12.5.6">
+<h3 data-number="12.5.6" class="anchored" data-anchor-id="byte-short-long"><span class="header-section-number">12.5.6</span> BYTE, SHORT, LONG</h3>
+<p>The BYTE, SHORT, and LONG directives reserve and initialize memory space. In the examples below, each directive also allows a label, which captures the address of the reserved space for later reference in the program.</p>
+<p><strong>BYTE</strong></p>
+<p>The directive specifies that a single byte of memory should be reserved. For example, the statement</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mask:</span> .BYTE <span class="bn">0x78</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This tells the assembler to reserve a byte of memory and initialize it to 0x78. If multiple bytes were to be defined, additional values could be listed separated by commas.</p>
+<p><strong>SHORT</strong></p>
+<p>The directive specifies that space for a single 16-bit memory value should be reserved. For example, the statement</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mask:</span> .SHORT <span class="bn">0x5678</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This tells the assembler to reserve a space for a 16-bit value and initialize it to 0x5678. If multiple bytes were to be defined, additional values could be listed, separated by commas.</p>
+<p><strong>LONG</strong></p>
+<p>The directive specifies that space for a single 32-bit memory should be reserved. For example, the statement</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mask:</span> .LONG <span class="bn">0x12345678</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This tells the assembler to reserve a space for a 32-bit value and initialize it to 0x12345678. If multiple bytes were to be defined, additional values could be listed separated by commas.</p>
+</section>
+<section id="space" class="level3" data-number="12.5.7">
+<h3 data-number="12.5.7" class="anchored" data-anchor-id="space"><span class="header-section-number">12.5.7</span> SPACE</h3>
+<p>The SPACE directive reserves a specified number of bytes in memory. This is akin to defining a variable. The number following the SPACE directive indicates the number of bytes reserved in memory. For example, the statement</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">buffer:</span>      .SPACE    <span class="dv">4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Tells the assembler to reserve 4 bytes of memory and record that address in the label buffer.</p>
+</section>
+<section id="align-x" class="level3" data-number="12.5.8">
+<h3 data-number="12.5.8" class="anchored" data-anchor-id="align-x"><span class="header-section-number">12.5.8</span> ALIGN x</h3>
+<p>The ALIGN directive ensures the next data or instruction is aligned at a specified boundary. The alignment value x must be a power of 2, indicating the number of bytes to which the data or instruction should be aligned. For example, the statement</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>.ALIGN    <span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>It tells the assembler to align the next location to a half-word boundary (2 bytes), skipping 0 to 3 bytes as necessary to achieve the alignment.</p>
+</section>
+</section>
+<section id="arm-m0-address-modes" class="level2" data-number="12.6">
+<h2 data-number="12.6" class="anchored" data-anchor-id="arm-m0-address-modes"><span class="header-section-number">12.6</span> ARM M0+ Address Modes</h2>
+<section id="overview" class="level3" data-number="12.6.1">
+<h3 data-number="12.6.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">12.6.1</span> Overview</h3>
+<p>Addressing modes are techniques used by processors to determine the effective address where data or instructions are stored in memory. They define how an instruction’s operand is specified and accessed. In assembly language, addressing modes are crucial because they directly determine how instructions access data, which in turn affects code efficiency and flexibility.</p>
+<p>The effective address is the actual memory address where the data is stored. It is computed based on the instruction’s addressing mode. The effective address tells the processor where to find or store the data it needs to work with. Understanding and choosing the appropriate addressing mode is key to writing efficient and effective assembly code.</p>
+<p>Different addressing modes offer varying levels of complexity. While additional addressing modes enable more sophisticated and flexible instructions, they also increase hardware complexity. This complexity can affect the processor’s performance and design. The choice of addressing mode often involves a trade-off between the richness of instruction set capabilities and the simplicity of the hardware design.</p>
+<p>Before exploring the address modes, it’s important to understand how numerical values are represented in the ARM Cortex-M0+ assembly language. The assembly language uses various prefix notations to indicate the type or context of numerical values, particularly when dealing with immediate values or loading data into registers.</p>
+<p><strong>Hexadecimal (Base 16)</strong></p>
+<p>Prefix with 0x. For example, 0xFF represents the decimal value 255.</p>
+<p><strong>Binary (Base 2)</strong></p>
+<p>Prefix with 0b. For example, 0b1101 represents the decimal value 13.</p>
+<p><strong>Decimal (Base 10)</strong></p>
+<p>No prefix is typically required for decimal values. For example, 100 represents the decimal value of 100.</p>
+<p><strong>Octal (Base 8)</strong></p>
+<p>Prefix with 0 (zero). For example, 017 represents the octal value 15 in decimal.</p>
+<p><strong>Immediate Values (Using #)</strong></p>
+<p>The # prefix indicates an immediate value in an instruction. Immediate values are constants directly embedded in the instruction. For example, MOV R0, #5 moves the immediate value 5 into register R0. This is crucial for instructions that do not require loading data from memory but instead work with a constant value.</p>
+<p><strong>Load Value (Using =)</strong></p>
+<p>The = prefix is used in pseudo-instructions to load a value into a register. For example, LDR R0, =0x1000 loads the address 0x1000 into register R0. This is especially helpful when dealing with large constants or addresses that might not fit into the immediate field of instruction.</p>
+</section>
+<section id="immediate-address-mode" class="level3" data-number="12.6.2">
+<h3 data-number="12.6.2" class="anchored" data-anchor-id="immediate-address-mode"><span class="header-section-number">12.6.2</span> Immediate Address Mode</h3>
+<p>Immediate Address Mode is one of the simplest addressing modes. The operand is a constant value directly specified within the instruction in this mode. The operand is not stored in memory but is embedded directly into the instruction. This means the value used by the instruction is explicitly specified in the instruction code rather than fetched from memory.</p>
+<p>In the ARM assembly language, immediate values in instructions are identified by the # symbol. This symbol precedes the constant value and indicates that it is an immediate operand rather than a memory address.</p>
+<p>Immediate Address Mode is particularly useful for operations that frequently use a constant value, as it provides straightforward, fast access to the operand without requiring additional memory access. However, it is limited by the size of the immediate value that can be encoded directly in the instruction</p>
+<p>Below are a few examples:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>MOV R1<span class="op">,</span> <span class="co">#30       // Load immediate decimal value 30 into R1</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>MOV R0<span class="op">,</span> <span class="co">#0x10     // Load the immediate hex value 0x10 into R0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="registers-address-mode" class="level3" data-number="12.6.3">
+<h3 data-number="12.6.3" class="anchored" data-anchor-id="registers-address-mode"><span class="header-section-number">12.6.3</span> Registers Address Mode</h3>
+<p>Register Address Mode is a straightforward addressing mode in which the operand is specified as a register rather than a memory location. In this mode, the data is held in one of the processor’s registers, and the instruction operates directly on that register. Register Address Mode simplifies data access since registers are typically faster than memory locations.</p>
+<p>In ARM assembly language, Register Address Mode operands are specified by register names such as R0, R1, R2, etc. No additional symbols or memory addresses are used, which makes this addressing mode one of the simplest and fastest methods for accessing data.</p>
+<p>Register Address Mode has the advantage of speed and simplicity. Accessing data from registers is generally faster than accessing data from memory because registers are part of the CPU’s internal architecture. Instructions using registers are often simpler and more efficient, leading to more compact and faster code execution.</p>
+<p>However, the processor architecture limits the number of available registers, which can impact the number of variables or data points held simultaneously in registers. In addition, Register Address Mode does not allow direct access to memory locations; it only operates with the contents of registers</p>
+<p>Below are a few examples:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>MOV     R0<span class="op">,</span> R1        <span class="op">//</span> Move value of R1 <span class="kw">into</span> R0</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>ADD     R0<span class="op">,</span> R0<span class="op">,</span> R1    <span class="op">//</span> R0 <span class="op">=</span> R0 <span class="op">+</span> R1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="registers-indirect-address-mode" class="level3" data-number="12.6.4">
+<h3 data-number="12.6.4" class="anchored" data-anchor-id="registers-indirect-address-mode"><span class="header-section-number">12.6.4</span> Registers Indirect Address Mode</h3>
+<p>The Register Indirect Address Mode is a versatile addressing mode in which the address of the operand is held in a register. Instead of specifying the operand’s address directly in the instruction, this mode uses a register to store the operandis address. To access the operand, the processor performs a sequence of operations:</p>
+<ul>
+<li><p><strong><em>Read the Instruction</em></strong>: The CPU first reads the instruction to identify which register contains the address (pointer register).</p></li>
+<li><p><strong><em>Read the Pointer Register</em></strong>: The CPU then reads the value stored in the pointer register to obtain the operand’s effective address.</p></li>
+<li><p><strong><em>Read Memory</em></strong>: Finally, the CPU accesses the memory at the obtained address to retrieve or store the operand.</p></li>
+</ul>
+<p>The Register Indirect Address Mode is indicated by placing square brackets [ ] around the register name in the instruction. This notation signifies that the register holds an address rather than the operand value.</p>
+<p>Register Indirect Address Mode provides flexibility by allowing dynamic access to memory locations through a pointer register, which is particularly useful for accessing elements of data structures. However, it has some limitations, such as requiring multiple memory operations to access the operand—one to read the instruction, one to read the pointer register, and one to access the memory at the computed address—making it slightly more complex than direct addressing modes.</p>
+<p>Below are a few examples:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>LDR R0<span class="op">,</span> <span class="op">[</span>R1<span class="op">]</span>       <span class="op">//</span> Load the value from the address <span class="kw">in</span> R1 <span class="kw">into</span> R0</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>STR R0<span class="op">,</span> <span class="op">[</span>R1<span class="op">]</span>       <span class="op">//</span> Store the value <span class="kw">in</span> R0 <span class="kw">into</span> the address <span class="kw">in</span> R1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="registers-indirect-with-offset-address-mode" class="level3" data-number="12.6.5">
+<h3 data-number="12.6.5" class="anchored" data-anchor-id="registers-indirect-with-offset-address-mode"><span class="header-section-number">12.6.5</span> Registers Indirect with Offset Address Mode</h3>
+<p>Register Indirect with Offset Address Mode is an extension of Register Indirect Address Mode that allows the operand’s effective address to be computed by adding a constant literal offset to the address stored in a register. This mode combines the flexibility of register-based addressing with the ability to specify a fixed offset directly.</p>
+<p>In this addressing mode, the effective address is calculated by adding a constant offset to the value in the pointer register. The offset is a literal value included in the instruction, which allows for more precise addressing within a memory region.</p>
+<p>To identify this mode, the register and offset are enclosed in square brackets [ ], with the offset specified using the # symbol.</p>
+<p>Register Indirect with Offset Address Mode as outlined below:</p>
+<ul>
+<li><p><strong><em>Read the Instruction</em></strong>: The CPU reads the instruction to determine the pointer register and the literal offset.</p></li>
+<li><p><strong><em>Compute the Effective Address</em></strong>: The effective address is calculated by adding the offset to the value in the pointer register.</p></li>
+<li><p><strong><em>Access Memory</em></strong>: The CPU then accesses the memory at the computed effective address to retrieve or store the operand.</p></li>
+</ul>
+<p>This addressing mode is useful for accessing elements in arrays or structures by adding a fixed offset to a base address.</p>
+<p>Register Indirect with Offset Address Mode offers flexible, efficient memory access by allowing the effective address to be computed as a fixed offset added to the value in a base register, which is useful for accessing data structures such as arrays. However, it can be more complex to use than Register Indirect Address Mode due to the additional step of computing the effective address with the offset, and the instruction format may limit the range of the offset.</p>
+<p>Below are a few examples:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>LDR R0<span class="op">,</span> <span class="op">[</span>R1<span class="op">,</span> <span class="co">#4] // Load the value from the address (R1 + 4) into R0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="registers-indirect-with-pre-indexing-address-mode" class="level3" data-number="12.6.6">
+<h3 data-number="12.6.6" class="anchored" data-anchor-id="registers-indirect-with-pre-indexing-address-mode"><span class="header-section-number">12.6.6</span> Registers Indirect with Pre-Indexing Address Mode</h3>
+<p>Register Indirect with Pre-Indexing Address Mode is an extension of Register Indirect Address Mode that not only accesses memory using a base address stored in a register but also updates the base register with a new address computed by adding a literal offset. This mode is useful for scenarios where you want to access data at a specific offset and update the register to reflect the new address.</p>
+<p>In this mode, the operand’s effective address is computed by adding a constant offset to the value in the base register. After accessing the memory at the computed address, the base register is updated to hold the new address, including the offset.</p>
+<p>The registered name is enclosed in square brackets [ ] to identify this addressing mode, followed by an exclamation mark!</p>
+<p>Register Indirect with Offset Address Mode as outlined below:</p>
+<ul>
+<li><p><strong><em>Read the Instruction</em></strong>: The CPU reads the instruction to determine the base register and the literal offset.</p></li>
+<li><p><strong><em>Compute the Effective Address</em></strong>: The effective address is calculated by adding the offset to the value in the base register.</p></li>
+<li><p><strong><em>Access Memory</em></strong>: The CPU then accesses the memory at the computed effective address to retrieve or store the operand.</p></li>
+<li><p><strong><em>Update the Base Register</em></strong>: After the memory access, the base register is updated with the new address, the original base address plus the offset.</p></li>
+</ul>
+<p>Register Indirect with Pre-Indexing Address Mode efficiently combines memory access and register updates in a single instruction, simplifying operations involving sequential data processing and reducing the need for additional instructions. However, its dual functionality of accessing memory and updating the base register can add complexity to the code. The instruction format limits the offset size, which can restrict addressable ranges.</p>
+<p>Below are a few examples:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>LDR R0<span class="op">,</span> <span class="op">[</span>R1<span class="op">,</span> <span class="co">#4]!   // Load the value from address (R1 + 4) into R0</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>                    <span class="op">//</span> <span class="kw">and</span> update R1 to be <span class="op">(</span>R1 <span class="op">+</span> <span class="dv">4</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="registers-indirect-with-post-indexing-address-mode" class="level3" data-number="12.6.7">
+<h3 data-number="12.6.7" class="anchored" data-anchor-id="registers-indirect-with-post-indexing-address-mode"><span class="header-section-number">12.6.7</span> Registers Indirect with Post-Indexing Address Mode</h3>
+<p>Register Indirect with Post-Indexing Address Mode is a powerful addressing mode used in assembly language that combines memory access with register updating. In this mode, the operand is accessed from a memory address specified by a base register, and then the base register is updated by adding a literal offset. This approach is particularly useful for iterating over data structures or buffers where each data access involves processing elements sequentially.</p>
+<p>To use this mode, the register containing the base address is read to fetch the operand. After the operand is accessed, the register is updated with the new address by adding the specified offset. The notation for this mode uses square brackets [ ] around the register name and places the literal offset outside the brackets.</p>
+<p>Register Indirect with Post-Indexing Address Mode simplifies sequential data access by combining memory read/write operations with automatic register updates, making the code more compact and efficient. However, it can be complex due to its dual functionality of accessing memory and updating the register. The instruction format limits the offset size, which may restrict the range of addressable locations.</p>
+<p>Below are a few examples:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>LDR R0<span class="op">,</span> <span class="op">[</span>R1<span class="op">],</span> <span class="co">#4    // Load the value from address R1 into R0</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>                    <span class="op">//</span> <span class="kw">and</span> then update R1 to R1 <span class="op">+</span> <span class="dv">4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="pc-relative-address-mode" class="level3" data-number="12.6.8">
+<h3 data-number="12.6.8" class="anchored" data-anchor-id="pc-relative-address-mode"><span class="header-section-number">12.6.8</span> PC Relative Address Mode</h3>
+<p>PC Relative Address Mode is a specialized addressing mode where the operand is accessed relative to the current program counter (PC) value, typically used for branching and accessing data close to the current instruction. This mode uses the PC register (R15) as a base pointer to compute the effective address of the operand. The address is computed by adding an offset to the current PC value, allowing the program to branch to different locations or load data close to the current instruction.</p>
+<p>In ARM assembly language, this mode is identified through branch instructions such as B, BL, BEQ, BNE, etc., or when using the PC as a base register for memory access. The offset specified in the instruction is relative to the PC, allowing operations to be performed based on the current code’s position.</p>
+<p>Below are a few examples:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>B label             <span class="op">//</span> Branch to the address stored <span class="kw">in</span> <span class="ch">'l</span>abel'</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>BNE <span class="kw">loop</span>            <span class="op">//</span> Branch to <span class="ch">'l</span>oop<span class="ch">' </span>if <span class="kw">not</span> equal</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>LDR R0<span class="op">,</span> <span class="op">[</span>PC<span class="op">,</span> <span class="co">#8]    // Load data from address (PC + 8 bytes) into R0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>When dealing with constants or immediate values that are too large to fit directly within an instruction’s encoding fields, ARM assembly uses PC-Relative Address Mode via what is known as Literal Pool Addressing. The assembler generates a literal pool—a block of memory that holds these large constants—offset from the current PC.</p>
+<p>Below is an example using the Literal Pool.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>LDR R0<span class="op">,</span> <span class="op">=</span><span class="bn">0x1234</span> <span class="op">//</span> Load the constant <span class="bn">0x1234</span> <span class="kw">into</span> R0</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This instruction uses a pseudo-instruction where = indicates that the value 0x1234 will be handled via a literal pool. The assembler creates a literal pool with this constant and generates code to load the value from this pool into R0. The LDR instruction cannot directly encode the constant 0x1234 because of the instruction format’s size limitations. Instead, the assembler places the constant in a literal pool (using the WORD directive) relative to the current PC. The instruction then loads the value from this literal pool.</p>
+<p>PC Relative Address Mode provides a flexible way to access data and branches relative to the current PC, facilitating code branching and data retrieval close to the instruction. It supports efficient handling of constants through literal pools, enabling larger immediate values via an indirect approach. However, it is constrained by the offset limits and the requirement to manage literal pools for large constants, which can affect code layout and complexity</p>
+</section>
+</section>
+<section id="sample-applications-assembly-code" class="level2" data-number="12.7">
+<h2 data-number="12.7" class="anchored" data-anchor-id="sample-applications-assembly-code"><span class="header-section-number">12.7</span> Sample Applications (Assembly code)</h2>
+<section id="addition-function" class="level3" data-number="12.7.1">
+<h3 data-number="12.7.1" class="anchored" data-anchor-id="addition-function"><span class="header-section-number">12.7.1</span> Addition Function</h3>
+<section id="overview-of-requirements" class="level4" data-number="12.7.1.1">
+<h4 data-number="12.7.1.1" class="anchored" data-anchor-id="overview-of-requirements"><span class="header-section-number">12.7.1.1</span> Overview of Requirements</h4>
+<p>In this example, we will write an ARM Cortex-M0+ assembly function named add_16bit_numbers that performs the following tasks.</p>
+<ul>
+<li><p>Accept two 16-bit hexadecimal numbers as input parameters.</p></li>
+<li><p>Add the two numbers together.</p></li>
+<li><p>Return the sum of the two parameters.</p></li>
+</ul>
+<p>The next section presents the complete assembly implementation of the function for the ARM Cortex-M0+ processor. Each line of code is labeled and explained in the walkthrough that follows</p>
+</section>
+<section id="assembly-code-listing" class="level4" data-number="12.7.1.2">
+<h4 data-number="12.7.1.2" class="anchored" data-anchor-id="assembly-code-listing"><span class="header-section-number">12.7.1.2</span> Assembly Code Listing</h4>
+<p>Below is the complete ARM Cortex-M0+ assembly function that performs this operation, followed by a detailed explanation of each part.</p>
+<div id="lst-example-of-assembly-code-for-adder" class="gnuassembler listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-example-of-assembly-code-for-adder-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;12.2: Example of Assembly Code for Adder
+</figcaption>
+<div aria-describedby="lst-example-of-assembly-code-for-adder-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">.thumb</span>                          <span class="op">//</span> <span class="op">[</span><span class="dv">1</span><span class="op">]</span> Generate Thumb instructions</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="kw">.global</span> add_16bit_numbers       <span class="op">//</span> <span class="op">[</span><span class="dv">2</span><span class="op">]</span> Make function visible to other modules</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="fu">add_16bit_numbers:</span>              <span class="op">//</span> <span class="op">[</span><span class="dv">3</span><span class="op">]</span> Function entry point</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    ADDS R0<span class="op">,</span> R0<span class="op">,</span> R1             <span class="op">//</span> <span class="op">[</span><span class="dv">4</span><span class="op">]</span> Add the two parameters</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    BX   LR                     <span class="op">//</span> <span class="op">[</span><span class="dv">5</span><span class="op">]</span> Return to the calling function</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+</section>
+<section id="explanation-of-the-assembly-code" class="level4" data-number="12.7.1.3">
+<h4 data-number="12.7.1.3" class="anchored" data-anchor-id="explanation-of-the-assembly-code"><span class="header-section-number">12.7.1.3</span> Explanation of the Assembly Code</h4>
+<p><strong>[1] Thumb Directive</strong></p>
+<p>The <code>.thumb</code> directive instructs the assembler to generate Thumb instructions. The Cortex-M0+ processor executes Thumb instructions, which provide a compact instruction format that helps reduce program memory requirements.</p>
+<p><strong>[2] Global Directive</strong></p>
+<p>The <code>.global add_16bit_numbers</code> directive makes the function visible outside the current source file. This allows the function to be called from C programs or other assembly modules.</p>
+<p><strong>[3] Function Label</strong></p>
+<p>The label <code>add_16bit_numbers:</code> marks the starting address of the function. When the function is called, execution begins at this location.</p>
+<p><strong>[4] Add the Parameters</strong></p>
+<p>To understand how the ADD instruction works, we must first understand how the function receives its input parameters.</p>
+<p>The ARM Architecture Procedure Call Standard (AAPCS) defines this register usage convention and also specifies that R0 is used to return the function result.</p>
+<p>Since the add_16bit_numbers(operand_A, operand_B) accepts two parameters, they are held in registers R0 and R1, respectively.</p>
+<p>The instruction</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>ADDS r0<span class="op">,</span> r0<span class="op">,</span> r1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>adds the value in R1 to the value in R0 and stores the result in R0.</p>
+<p>For example:</p>
+<pre class="text"><code>R0 = 0x1234
+R1 = 0x5678</code></pre>
+<p>After execution:</p>
+<pre class="text"><code>R0 = 0x68AC</code></pre>
+<p>Because R0 is also the designated return value register, the result is already in the correct location when the function completes.</p>
+<p>The S suffix indicates that the instruction updates the processor’s condition flags (Negative, Zero, Carry, and Overflow) in the Program Status Register (PSR). These flags are used later by conditional branch instructions such as BEQ and BNE.</p>
+<p><strong>[5] Return to the Caller</strong></p>
+<p>The BX LR instruction branches to the address in the link register (LR). This address is where the function should return after completing its execution, effectively ending the function call and returning control to the calling code with the result of the addition in r0.</p>
+</section>
+</section>
+<section id="bit-set-function" class="level3" data-number="12.7.2">
+<h3 data-number="12.7.2" class="anchored" data-anchor-id="bit-set-function"><span class="header-section-number">12.7.2</span> Bit Set Function</h3>
+<section id="overview-of-requirements-1" class="level4" data-number="12.7.2.1">
+<h4 data-number="12.7.2.1" class="anchored" data-anchor-id="overview-of-requirements-1"><span class="header-section-number">12.7.2.1</span> Overview of Requirements</h4>
+<p>In this example, we will write an ARM Cortex-M0+ assembly function named <code>set_bits</code> that performs the following tasks.</p>
+<ul>
+<li><p>Accept a 32-bit register value as the first input parameter.</p></li>
+<li><p>Accept a 32-bit bit mask as the second input parameter.</p></li>
+<li><p>Set one or more bits in the register value using a bitwise OR operation.</p></li>
+<li><p>Return the modified register value.</p></li>
+</ul>
+<p>The assembly implementation of the set_bits function is shown below.</p>
+</section>
+<section id="assembly-code-listing-1" class="level4" data-number="12.7.2.2">
+<h4 data-number="12.7.2.2" class="anchored" data-anchor-id="assembly-code-listing-1"><span class="header-section-number">12.7.2.2</span> Assembly Code Listing</h4>
+<p>Below is the complete ARM Cortex-M0+ assembly function that performs this operation.</p>
+<div id="lst-example-of-assembly-code-for-setting-bits" class="gnuassembler listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-example-of-assembly-code-for-setting-bits-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;12.3: Example of Assembly Code for Setting Bits
+</figcaption>
+<div aria-describedby="lst-example-of-assembly-code-for-setting-bits-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">.thumb</span>                          <span class="op">//</span> <span class="op">[</span><span class="dv">1</span><span class="op">]</span> Generate Thumb instructions</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="kw">.global</span> set_bits                <span class="op">//</span> <span class="op">[</span><span class="dv">2</span><span class="op">]</span> Make function visible to other modules</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="fu">set_bits:</span>                       <span class="op">//</span> <span class="op">[</span><span class="dv">3</span><span class="op">]</span> Function entry point</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>    ORRS R0<span class="op">,</span> R0<span class="op">,</span> R1             <span class="op">//</span> <span class="op">[</span><span class="dv">4</span><span class="op">]</span> Set bits specified by the mask</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>    BX   LR                     <span class="op">//</span> <span class="op">[</span><span class="dv">5</span><span class="op">]</span> Return to the calling function</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+</section>
+<section id="code-walkthrough" class="level4" data-number="12.7.2.3">
+<h4 data-number="12.7.2.3" class="anchored" data-anchor-id="code-walkthrough"><span class="header-section-number">12.7.2.3</span> Code Walkthrough</h4>
+<p><strong>[1] Thumb Directive</strong></p>
+<p>The <code>.thumb</code> directive instructs the assembler to generate Thumb instructions. The Cortex-M0+ processor executes Thumb instructions, which provide a compact instruction format that helps reduce program memory requirements.</p>
+<p><strong>[2] Global Directive</strong></p>
+<p>The <code>.global set_bits</code> directive makes the function visible outside the current source file. This allows the function to be called from C programs or other assembly modules.</p>
+<p><strong>[3] Function Label</strong></p>
+<p>The label <code>set_bits:</code> marks the starting address of the function. When the function is called, execution begins at this location.</p>
+<p><strong>[4] Set Bits Using a Mask</strong></p>
+<p>To understand how the ORR instruction works, we must first understand how the function receives its input parameters.</p>
+<p>This function follows the ARM Architecture Procedure Call Standard (AAPCS), in which the first parameter is passed in R0 and the second in R1.</p>
+<p>If the function is called as:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>set_bits<span class="op">(</span>reg_value<span class="op">,</span> mask<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>then <code>reg_value</code> is passed in R0 and <code>mask</code> is passed in R1.</p>
+<p>The instruction</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>ORRS R0<span class="op">,</span> R0<span class="op">,</span> R1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>performs a bitwise OR operation between the values in R0 and R1 and stores the result back into R0.</p>
+<p>For example:</p>
+<pre class="text"><code>R0 = 0x00000005    // Register value
+R1 = 0x00000002    // Bit mask</code></pre>
+<p>The binary representation of these values is:</p>
+<pre class="text"><code>R0 = 00000101
+R1 = 00000010</code></pre>
+<p>The ORR instruction performs the following operation:</p>
+<pre class="text"><code>  00000101
+| 00000010
+  --------
+  00000111</code></pre>
+<p>After execution:</p>
+<pre class="text"><code>R0 = 0x00000007</code></pre>
+<p>Any bit that is set to 1 in the mask will also be set to 1 in the result. Bits that are already set remain unchanged.</p>
+<p>Because R0 is defined by the AAPCS as the return-value register, the result is automatically available to the calling function.</p>
+<p>The <strong>S suffix</strong> indicates that the instruction updates the processor condition flags (Negative, Zero, Carry, and Overflow) in the Program Status Register (PSR).</p>
+<p>These flags are used by conditional branch instructions such as <strong>BEQ</strong> and <strong>BNE</strong>, which will be introduced in later examples.</p>
+<p><strong>[5] Return to the Caller</strong></p>
+<p>The BX LR instruction branches to the address in the link register (LR). This address is where the function should return after completing its execution, effectively ending the function call and returning control to the calling code with the result in r0.</p>
+</section>
+</section>
+<section id="comparison-function" class="level3" data-number="12.7.3">
+<h3 data-number="12.7.3" class="anchored" data-anchor-id="comparison-function"><span class="header-section-number">12.7.3</span> Comparison Function</h3>
+<section id="overview-of-requirements-2" class="level4" data-number="12.7.3.1">
+<h4 data-number="12.7.3.1" class="anchored" data-anchor-id="overview-of-requirements-2"><span class="header-section-number">12.7.3.1</span> Overview of Requirements</h4>
+<p>In this example, we will write an ARM Cortex-M0+ assembly function named compare that performs the following tasks.</p>
+<ul>
+<li><p>Accept two values: Value A in register R0, Value B in register R1</p></li>
+<li><p>Return TRUE (1) if Value A is greater than Value B; Return FALSE (0) otherwise.</p></li>
+</ul>
+<p>This example introduces comparison instructions, conditional branching, and function return values.</p>
+<p>The assembly implementation of the <code>preserve_register</code> function is shown below.</p>
+</section>
+<section id="assembly-code-listing-2" class="level4" data-number="12.7.3.2">
+<h4 data-number="12.7.3.2" class="anchored" data-anchor-id="assembly-code-listing-2"><span class="header-section-number">12.7.3.2</span> Assembly Code Listing</h4>
+<p>Below is the complete ARM Cortex-M0+ assembly function that performs this operation.</p>
+<div id="lst-example-of-assembly-code-using-cmp" class="gnuassembler listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-example-of-assembly-code-using-cmp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;12.4: Example of Assembly Code Using CMP
+</figcaption>
+<div aria-describedby="lst-example-of-assembly-code-using-cmp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="kw">.thumb</span>                          <span class="op">//</span> <span class="op">[</span><span class="dv">1</span><span class="op">]</span> Generate Thumb instructions</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="kw">.global</span> compare                 <span class="op">//</span> <span class="op">[</span><span class="dv">2</span><span class="op">]</span> Make function visible to other modules</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="kw">.equ</span> TRUE<span class="op">,</span>  <span class="dv">1</span>                   <span class="op">//</span> <span class="op">[</span><span class="dv">3</span><span class="op">]</span> Create symbolic constant for TRUE</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="kw">.equ</span> FALSE<span class="op">,</span> <span class="dv">0</span>                   <span class="op">//</span> <span class="op">[</span><span class="dv">4</span><span class="op">]</span> Create symbolic constant for FALSE</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a><span class="fu">compare:</span>                        <span class="op">//</span> <span class="op">[</span><span class="dv">5</span><span class="op">]</span> Function entry point</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>    CMP  R0<span class="op">,</span> R1                 <span class="op">//</span> <span class="op">[</span><span class="dv">6</span><span class="op">]</span> Compare A <span class="kw">and</span> B</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>    BLE  not_greater            <span class="op">//</span> <span class="op">[</span><span class="dv">7</span><span class="op">]</span> if A <span class="op">&lt;=</span> B then branch to label</span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>    MOVS R0<span class="op">,</span> <span class="co">#TRUE              // [8] Move TRUE into return register</span></span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>    BX   LR                     <span class="op">//</span> <span class="op">[</span><span class="dv">9</span><span class="op">]</span> Return to the calling function</span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a><span class="fu">not_greater:</span>                    <span class="op">//</span> <span class="op">[</span><span class="dv">10</span><span class="op">]</span> Branch target</span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a>    MOVS R0<span class="op">,</span> <span class="co">#FALSE             // [11] Move FALSE into return register</span></span>
+<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a>    BX   LR                     <span class="op">//</span> <span class="op">[</span><span class="dv">12</span><span class="op">]</span> Return to the calling function</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+</section>
+<section id="code-walkthrough-1" class="level4" data-number="12.7.3.3">
+<h4 data-number="12.7.3.3" class="anchored" data-anchor-id="code-walkthrough-1"><span class="header-section-number">12.7.3.3</span> Code Walkthrough</h4>
+<p>[1] Thumb Directive</p>
+<p>The .thumb directive instructs the assembler to generate Thumb instructions. The Cortex-M0+ processor executes Thumb instructions, which use a compact instruction format that reduces memory usage.</p>
+<p>[2] Global Directive</p>
+<p>The .global preserve_register directive makes the function visible outside the current source file. This allows the function to be called from C programs or other assembly modules.</p>
+<p>[3] and [4] Symbolic Constants</p>
+<p>The equ directives create symbolic constants named TRUE and FALSE. The assembler replaces every occurrence of TRUE with the value 1 and every occurrence of FALSE with the value 0 during assembly.</p>
+<p>Using symbolic constants improves code readability because the purpose of the values is immediately clear. For example, MOVS R0, #TRUE is easier to understand and clearly indicates that the function returns the Boolean TRUE value.</p>
+<p>[5] Function Label</p>
+<p>The label compare: marks the starting address of the function. Execution begins at this location when the function is called.</p>
+<p>[6] Compare the Values</p>
+<p>The CMP instruction compares the values stored in registers R0 and R1. Internally, the CMP instruction performs a subtraction (R0 - R1). The result of the subtraction is not stored anywhere. Instead, the instruction updates the condition flags in the Program Status Register (PSR).</p>
+<p>Recall that the PSR flags are: Negative (N), Zero (Z), Carry (C), and Overflow (V).</p>
+<p>[7] Conditional Branch</p>
+<p>The BLE instruction means Branch if Less Than or Equal. Rather than performing another comparison, BLE examines the condition flags that were set by the previous CMP instruction.</p>
+<p>For the comparison performed by the CMP instruction, BLE branches when R0 is less than or equal to R1. If either condition is true, execution jumps to the label not_greater.</p>
+<p>Notice that the branch decision is based entirely on the condition flags stored in the PSR. The CMP instruction sets the flags, and BLE tests those flags to determine whether the branch should be taken.</p>
+<p>For the special case where the two values are equal, the subtraction produces a result of zero and the Z (Zero) flag is set. BLE recognizes this condition and branches to not_greater.</p>
+<p>[8] Return TRUE</p>
+<p>If the branch is not taken, then the value in R0 is greater than the value in R1. Therefore, the symbolic constant TRUE (1) is moved into register R0.</p>
+<p>The # symbol indicates that the operand is an immediate value and the actual constant value is encoded directly within the instruction.</p>
+<p>[9] Return to the Calling Function</p>
+<p>The Link Register (LR) contains the return address that was automatically stored when the function was called. Therefore, the instruction BX LR returns control to the calling function.</p>
+<p>[10] Branch Target</p>
+<p>The label not_greater: marks the location where execution continues when the BLE instruction takes the branch.</p>
+<p>[11] Return FALSE</p>
+<p>If the branch is taken, then the value in R0 is less than or equal to the value in R1. Therefore, the symbolic constant FALSE (0) is moved into register R0.</p>
+<p>Again, the # symbol indicates that the operand is an immediate value, and the actual constant value is encoded directly within the instruction.</p>
+<p>[9] Return to the Calling Function</p>
+<p>The Link Register (LR) contains the return address that was automatically stored when the function was called. Therefore, the instruction BX LR returns control to the calling function.</p>
+<p>This example demonstrates how the CMP instruction sets condition flags in the PSR, how a conditional branch uses those flags to make a decision, and how symbolic constants improve code readability.</p>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/11-software-development.html" class="pagination-link" aria-label="Fundamentals of Software Development">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Fundamentals of Software Development</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/13-c-basics.html" class="pagination-link" aria-label="C Language Programming Basics">
+        <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">C Language Programming Basics</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
