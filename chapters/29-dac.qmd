@@ -1,14 +1,14 @@
 # Digital-to-Analog Converter (DAC)
-
+ 
 ## Overview
-
+ 
 In the previous section, we explored Analog-to-Digital Converters
 (ADCs), which bridge the analog and digital worlds. These devices
 convert continuous, real-world signals into discrete digital
 representations that computers can process, enabling digital systems to
 interact with analog signals. This transformation is fundamental for
 applications such as sensor readings and audio processing.
-
+ 
 We will focus on the complementary technology that allows digital
 systems to influence the analog world: the Digital-to-Analog Converter
 (DAC). While ADCs convert continuous analog inputs into discrete digital
@@ -18,95 +18,76 @@ in a discrete environment where information is represented using binary
 values—0s and 1s. Although digital systems excel at processing, storing,
 and transmitting data, they require a means to interact with continuous,
 real-world signals. This is where DACs become essential.
-
+ 
 DACs are critical in numerous embedded system applications where digital
 outputs must be translated into analog actions. Some key applications
 include:
-
-**Audio Output**
-
-DACs convert digital audio data into analog signals that can drive
-speakers or headphones, enabling sound playback.
-
-**Signal Generation**
-
-DACs generate analog waveforms for testing, simulation, or signal
-processing applications.
-
-**Control Systems**
-
-DACs produce analog control signals for actuators, motors, and other
-components, facilitating dynamic control in systems such as robotics and
-automation.
-
-**Communication**
-
-DACs convert digital data into analog signals for transmission over
-various communication media.
-
+ 
+-   **Audio Output:** DACs convert digital audio data into analog
+    signals that can drive speakers or headphones, enabling sound
+    playback.
+ 
+-   **Signal Generation:** DACs generate analog waveforms for testing,
+    simulation, or signal processing applications.
+ 
+-   **Control Systems:** DACs produce analog control signals for
+    actuators, motors, and other components, facilitating dynamic
+    control in systems such as robotics and automation.
+ 
+-   **Communication:** DACs convert digital data into analog signals
+    for transmission over various communication media.
+ 
 ## DAC Fundamentals
-
+ 
 A Digital-to-Analog Converter (DAC) is an electronic device that
 converts a digital signal into an analog signal, allowing digital
 systems such as microcontrollers and computers to produce analog outputs
 crucial for many real-world applications. The core process of a DAC
 involves converting a binary number (digital input) into an analog
 output through a series of steps.
-
+ 
 DACs convert a binary number (digital input) into an analog output. The
 process involves the following steps:
-
-1\) Digital Input
-
--   The DAC receives a binary number from a digital system, typically
-    represented as a series of 0s and 1s.
-
-2\) Conversion Process
-
--   The DAC translates this digital number into a corresponding analog
-    value, a voltage or a current.
-
-3\) Analog Output
-
--   The resulting analog signal is a continuous waveform or level that
-    can be used in various applications.
-
-    DACs come in several types, each with its own architecture and
-    application. The main types of DACs are:
-
-1\) Binary Weighted DACs
-
--   Utilize resistors with weights corresponding to each bit of the
-    digital input.
-
-2\) R-2R Ladder DACs
-
--   Employ a network of resistors to convert digital values into a
-    continuous analog output.
-
-3\) Sigma-Delta DACs
-
--   Use oversampling and noise shaping to achieve high-resolution analog
-    signals.
-
+ 
+1.  **Digital Input:** The DAC receives a binary number from a digital
+    system, typically represented as a series of 0s and 1s.
+ 
+2.  **Conversion Process:** The DAC translates this digital number into
+    a corresponding analog value, a voltage or a current.
+ 
+3.  **Analog Output:** The resulting analog signal is a continuous
+    waveform or level that can be used in various applications.
+ 
+DACs come in several types, each with its own architecture and
+application. The main types of DACs are:
+ 
+-   **Binary Weighted DACs:** Utilize resistors with weights
+    corresponding to each bit of the digital input.
+ 
+-   **R-2R Ladder DACs:** Employ a network of resistors to convert
+    digital values into a continuous analog output.
+ 
+-   **Sigma-Delta DACs:** Use oversampling and noise shaping to achieve
+    high-resolution analog signals.
+ 
 ## MSPM0G3507 DAC
-
+ 
 The MSPM0G3507 microcontroller features a single 12-bit
 Digital-to-Analog Converter called DAC0. This DAC accepts 12-bit data
 and converts it into an analog signal with minimal CPU involvement,
 improving the efficiency of applications that require analog output. The
 DAC supports voltage output resolution conversions in either 8-bit or
 12-bit formats, accommodating various precision requirements.
-
+ 
 The figure below shows the functional block diagram of the DAC module.
-
-![Supper Set of MSPM0 IO Pin](../media/image205.png){
+ 
+![Functional Block Diagram of the DAC Module](../media/image205.png){
   #fig-supper-set-of-mspm0-io-pin-ch29
   fig-alt="Functional block diagram of the DAC module."
   width="7.276in"
   fig-align="center"
 }
-
+ 
 Key features of the DAC include its 12-bit core, which supports straight
 binary and two's complement data formats. In the straight-binary format,
 the full-scale output value is 0xFFF at 12-bit resolution and 0xFF at
@@ -117,19 +98,19 @@ format, the output range is shifted; for instance, a DAC data value of
 of 0x0 represents the mid-scale output voltage, while a value of 0x7FF
 in the 12-bit resolution setting and 0x7F in the 8-bit resolution
 setting corresponds to the full-scale output voltage.
-
+ 
 The DAC output can be connected to internal analog modules OPA, ADC &
 COMP, or the DAC_OUT pin.
-
+ 
 Within the SDK for MSPM0+ microcontrollers, TI provides the file
 hw_dac12.h to simplify working with the DAC. This file provides
 definitions for programming structures and constants, enabling access to
-all registers and bits specifically tailored for MSPM0350x devices.
-
+all registers and bits specifically tailored for MSPM0G350x devices.
+ 
 ## Exploring the CSC202 SDK
-
+ 
 ### Overview
-
+ 
 An SDK (Software Development Kit) has been provided to simplify working
 with the CSC202 Expansion Board and avoid manually managing each bit and
 register that controls the outputs. The SDK contains routines that
@@ -138,27 +119,235 @@ microcontroller and the CSC202 Expansion Board. These functions are
 available in the default project directory, making it easier to interact
 with various modules without dealing directly with low-level hardware
 registers.
-
+ 
 Below is a table of functions useful for working with output devices.
-
-  -----------------------------------------------------------------------
-  Function Prototype         General Description Overview
-  -------------------------- --------------------------------------------
-  TBD                             
-
-                             
-
-                             
-
-                             
-  -----------------------------------------------------------------------
-
+ 
+| Function Prototype                   | General Description Overview                                                                                                                                                        |
+|--------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `void dac_init(void)`                | Resets and powers up DAC0, then configures it for 12-bit, straight-binary data with the output routed to the DAC_OUT pin. The DAC is left disabled until `dac_enable()` is called. |
+| `void dac_enable(void)`              | Turns the DAC on so that it drives its output.                                                                                                                                      |
+| `void dac_disable(void)`             | Turns the DAC off.                                                                                                                                                                  |
+| `void dac_write_data(uint16_t data)` | Writes a 12-bit value (0 to 4095) to the DAC data register to set the output voltage.                                                                                               |
+ 
 : CSC202 Support Functions for the DAC {#tbl-csc202-support-functions-for-the-dac}
-
-### TBD
-
-Under construction
-
+ 
+### Using the DAC Functions
+ 
+Using the DAC takes three steps: initialize it once, enable it, and then
+write data to it whenever the output voltage needs to change.
+ 
+#### Initializing the DAC
+ 
+The function `dac_init()` performs the setup that must happen before the
+DAC can be used. It does the following, in order:
+ 
+1.  Resets the DAC0 peripheral.
+ 
+2.  Enables power to the DAC0 peripheral.
+ 
+3.  Waits for the peripheral to power up
+    (`clock_delay(PERIPHERAL_PWR_UP_DELAY)`).
+ 
+4.  Writes the four DAC control registers (CTL0 through CTL3).
+ 
+The settings written to the control registers are summarized in
+@tbl-dac-init-settings.
+ 
+| Register | Settings Used in `dac_init()` | What the Settings Do |
+|-------------|----------------------------|-------------------------------|
+| CTL0 | `DFM_BINARY`, `RES__12BITS`, `ENABLE_CLR` | Selects straight-binary data format and 12-bit resolution. The DAC is left disabled. |
+| CTL1 | `OPS_OUT0`, `REFSP_VDDA`, `REFSN_VSSA`, `AMPHIZ_HIZ`, `AMPEN_ENABLE` | Sends the output to the DAC_OUT pin, uses VDDA as the positive reference and VSSA as the negative reference, and enables the output buffer. |
+| CTL2 | `DMATRIGEN_CLR`, `FIFOTRIGSEL_STIM`, `FIFOTH_LOW`, `FIFOEN_CLR` | Turns off the DMA trigger and the FIFO. These features are not used in this chapter. |
+| CTL3 | `STIMCONFIG__500SPS`, `STIMEN_CLR` | Sets the sample time generator to 500 samples per second and leaves it off. It is not used in this chapter. |
+ 
+: DAC Settings Applied by `dac_init()` {#tbl-dac-init-settings}
+ 
+Because the CSC202 SDK uses the VDDA supply (3.3 V on the LaunchPad) as
+the positive reference and VSSA (0 V) as the negative reference, the
+output can range from 0 V up to approximately 3.3 V.
+ 
+::: {.callout-note}
+`dac_init()` leaves the DAC **disabled** (`ENABLE_CLR`). You must call
+`dac_enable()` after `dac_init()`, or the DAC will not produce an
+output.
+:::
+ 
+#### Enabling and Disabling the DAC
+ 
+The function `dac_enable()` sets the ENABLE bit in the CTL0 register
+(`DAC0->CTL0 |= DAC12_CTL0_ENABLE_SET`), and `dac_disable()` clears it
+(`DAC0->CTL0 &= ~DAC12_CTL0_ENABLE_MASK`). Only the ENABLE bit changes;
+the rest of the CTL0 settings are left alone.
+ 
+#### Writing Data to the DAC
+ 
+The function `dac_write_data()` copies a value into the DAC0 data
+register (`DAC0->DATA0`). Because the DAC is configured for 12-bit
+straight-binary data, the value should be between 0x000 (0) and 0xFFF
+(4095). The output voltage follows this relationship:
+ 
+$$V_{OUT} \approx V_{REF} \times \frac{DATA}{4096}$$
+ 
+where $V_{REF}$ is the 3.3 V supply (VDDA) and $DATA$ is the 12-bit
+value written to the DAC. One step of the DAC (one least significant
+bit) is about 3.3 V / 4096 ≈ 0.8 mV. @tbl-dac-example-values shows a few
+example values.
+ 
+| DAC Data (Hex) | DAC Data (Decimal) | Approximate Output Voltage |
+|:--------------:|:------------------:|:--------------------------:|
+| 0x000          | 0                  | 0 V                        |
+| 0x400          | 1024               | 0.825 V                    |
+| 0x800          | 2048               | 1.65 V                     |
+| 0xC00          | 3072               | 2.475 V                    |
+| 0xFFF          | 4095               | 3.299 V                    |
+ 
+: Example DAC Values Assuming VDDA = 3.3 V {#tbl-dac-example-values}
+ 
+These are ideal values. A real DAC has small offset and gain errors, and
+the output buffer cannot drive the output all the way to either supply
+rail, so expect the measured voltage to differ slightly, especially near
+0 V and 3.3 V.
+ 
 ## Sample Application (C code)
-
-[\*\*\*\*\*\* PLACE HOLDER FOR FUTURE CODE \*\*\*\*\*\*]{.mark}
+ 
+### Overview
+ 
+This example combines the ADC from the previous section with the DAC.
+The program reads the voltage from the potentiometer on the CSC202
+Expansion Board using the ADC, then sends the same value out through the
+DAC. The DAC output drives a small analog voltage gauge, so turning the
+potentiometer moves the needle.
+ 
+Because both the ADC and the DAC use 12 bits, a value read from the ADC
+(0 to 4095) can be written directly to the DAC with no scaling. The
+voltage on the gauge follows the voltage on the potentiometer.
+ 
+::: {.callout-note}
+This example assumes the ADC is configured for 12-bit results. If the
+ADC is configured for a lower resolution, the value must be scaled up
+before it is written to the DAC.
+:::
+ 
+### Hardware
+ 
+The circuit uses the following connections:
+ 
+-   The potentiometer on the CSC202 Expansion Board is the analog input
+    to the ADC.
+ 
+-   The analog voltage gauge connects between the DAC_OUT pin and
+    ground. Use a series resistor sized for the full-scale current of
+    your gauge so that the DAC output is not asked to supply more
+    current than it can deliver.
+ 
+### Program Flow
+ 
+The program performs the following steps:
+ 
+1.  Initialize the clock and the LaunchPad I/O.
+ 
+2.  Initialize the ADC and the DAC, then enable the DAC.
+ 
+3.  Repeat forever:
+ 
+    -   Read the potentiometer voltage with the ADC.
+ 
+    -   Write the value to the DAC.
+ 
+    -   Wait briefly before reading again.
+ 
+### Code
+ 
+<!-- TODO: confirm the ADC, clock, LaunchPad, and delay function names
+     (clock_init_40mhz, launchpad_gpio_init, adc_init, adc_in,
+     msec_delay), the header file names, and the ADC channel for the
+     potentiometer against the CSC202 SDK and the ADC chapter. -->
+ 
+```c
+#include <stdint.h>
+#include <stdbool.h>
+#include "ti/devices/msp/msp.h"
+#include "clock.h"
+#include "LaunchPad.h"
+#include "adc.h"
+#include "dac.h"
+ 
+#define POT_ADC_CHANNEL    (0)      // ADC channel wired to the potentiometer
+#define DAC_MAX_VALUE      (0xFFF)  // Largest 12-bit DAC value (4095)
+#define LOOP_DELAY_MS      (10)     // Time between readings in milliseconds
+ 
+//-----------------------------------------------------------------------------
+// DESCRIPTION:
+//    This program reads the potentiometer voltage with the ADC and outputs
+//    the same voltage through the DAC to drive a small analog voltage gauge.
+//
+// INPUT PARAMETERS:
+//    none
+//
+// OUTPUT PARAMETERS:
+//    none
+//
+// RETURN:
+//    none
+// -----------------------------------------------------------------------------
+int main(void)
+{
+  uint16_t pot_value;
+ 
+  clock_init_40mhz();
+  launchpad_gpio_init();
+ 
+  adc_init();
+  dac_init();
+  dac_enable();
+ 
+  while (true)
+  {
+    // Read the potentiometer (12-bit result, 0 to 4095)
+    pot_value = (adc_in(POT_ADC_CHANNEL));
+ 
+    // Keep the value within the 12-bit range of the DAC
+    if ((pot_value) > (DAC_MAX_VALUE))
+    {
+      pot_value = (DAC_MAX_VALUE);
+    }
+ 
+    // Send the same value out to the voltage gauge
+    dac_write_data(pot_value);
+ 
+    msec_delay(LOOP_DELAY_MS);
+  }
+} /* main */
+```
+ 
+### How It Works
+ 
+The program first initializes the clock and the LaunchPad I/O, and then
+initializes the ADC and DAC. The call to `dac_enable()` is required
+because `dac_init()` leaves the DAC disabled.
+ 
+Inside the infinite loop, `adc_in()` returns the potentiometer reading
+as a number from 0 to 4095, which represents a voltage from 0 V to
+approximately 3.3 V. The `if` statement makes sure the value never
+exceeds the largest value the DAC accepts, and `dac_write_data()` then
+sets the DAC output to that value. The short delay keeps the program
+from reading the potentiometer far more often than the gauge needle can
+move.
+ 
+With the potentiometer turned fully one way, the gauge should read zero.
+As the potentiometer is turned toward the other end, the DAC output
+rises toward approximately 3.3 V and the needle moves to full scale.
+ 
+### Things to Try
+ 
+Try the following variations:
+ 
+-   Output only half of the potentiometer voltage by shifting the value
+    right one bit before writing it to the DAC.
+ 
+-   Reverse the gauge so that it reads full scale when the potentiometer
+    is at zero, by subtracting the value from `DAC_MAX_VALUE`.
+ 
+-   Use a multimeter to measure the DAC_OUT pin and compare the measured
+    voltage to the values in @tbl-dac-example-values.
+ 
