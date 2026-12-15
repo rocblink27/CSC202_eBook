@@ -29,7 +29,7 @@ The SPI physical layer consists of four primary signal lines:
 -   **`MOSI` (Master Out Slave In):** The MOSI signal is a dedicated
     channel that carries data from the master to the slave. Since this
     line is shared between all slave devices, only the selected slave
-    “listens” to the MISO line, while the inactive slaves ignore the
+    “listens” to the MOSI line, while the inactive slaves ignore the
     data.
  
 -   **`MISO` (Master In Slave Out):** The MISO signal is a dedicated
@@ -171,7 +171,7 @@ challenges arise. Here, the system must ensure that only one master
 controls the bus at any given time, requiring additional logic to manage
 bus access. However, in most applications, a single master controlling
 multiple slaves is sufficient, and SPI's straightforward architecture
-makes it easy to implement and troubleshoot
+makes it easy to implement and troubleshoot.
  
 ## SPI Modes
  
@@ -369,7 +369,7 @@ the RX Data Register.
 ## Sample Application (C code)
  
 The SDK creates a C struct in the
-file.\\source\\ti\\devices\\msp\\peripheral\\hw_spi.h to overlay the SPI
+file `.\source\ti\devices\msp\peripheral\hw_spi.h` to overlay the SPI
 registers. In addition, the file creates #defines for all the bits.
  
 The MSPM0G3507 has two separate SPI modules: SPI0 and SPI1. The first
@@ -384,7 +384,7 @@ module.
   fig-align="center"
 }
  
-For the reset operation, bits 31-24 of the RSTCLR are the unlock key and
+For the reset operation, bits 31-24 of the RSTCTL are the unlock key and
 must be 0xB1. The RESETSTKYCLR bit (bit 1) clears the RESETSTKY bit in
 the STAT register, indicating whether the port has been reset. Setting
 bit 0 will perform the reset operation. The code to reset the SPI module
@@ -400,7 +400,7 @@ SPI1->GPRCM.RSTCTL = (GPTIMER_RSTCTL_KEY_UNLOCK_W |
 The next step is to activate both ports, which is done via the PWREN
 register (shown below) within the SPI module.
  
-![PWEN Register within the SPI Module](../media/image74.png){
+![PWREN Register within the SPI Module](../media/image74.png){
   #fig-pwren-register
   fig-alt="Register diagram showing the PWREN power enable fields, including the unlock key and port enable bit."
   width="7.276in"
@@ -420,8 +420,8 @@ clock_delay(24);
 ```
  
 Since the SPI requires four pins (SCLK, MOSI, MISO, and CS), we
-configure identify the pins we want to use for SPI. Referring to the
-MSPM0G3507 Pin Function Table in Appendix A, we set the PF to mode to
+configure the pins we want to use for SPI. Referring to the MSPM0G3507 Pin
+Function Table in Appendix A, we set the PF to the approprairte mode to
 select the SPI functionality for the desired pins. The code for this is
 below.
  
