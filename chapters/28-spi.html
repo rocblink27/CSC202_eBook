@@ -452,7 +452,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="spi-architecture" class="level2" data-number="28.3">
 <h2 data-number="28.3" class="anchored" data-anchor-id="spi-architecture"><span class="header-section-number">28.3</span> SPI Architecture</h2>
 <p>At its core, SPI is built on a master-slave (Controller-Peripheral) configuration, a model that defines the roles and responsibilities of the connected devices. In SPI, the Master/Controller device controls the communication process. Below is a diagram illustrating the master connected to a single slave.</p>
-<div id="fig-spi" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram showing SPI connections between a master and   slave, including SCLK, MOSI, MISO, and CS signals." data-fig-align="center">
+<div id="fig-spi" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram showing SPI connections between a master and   slave, including SCLK, MOSI, MISO, and CS signals.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-spi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image195.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5.276in" alt="Diagram showing SPI connections between a master and   slave, including SCLK, MOSI, MISO, and CS signals.">
@@ -465,7 +465,7 @@ Figure&nbsp;28.1: Illustration of SPI Master/Controller with Single Slave/Periph
 <p>The master/controller generates the clock signal (SCLK) that synchronizes device data transfer. This device also communicates by asserting the Slave Select (SS) or Chip Select (CS) line, which activates the desired slave device. This allows the master to communicate with multiple slave devices on the same bus, one at a time, by controlling the SS/CS lines.</p>
 <p>Each slave device in the system is passive and waits for the master to select it before responding. When the SS/CS line is asserted, the selected slave device listens to the data on the Master Out Slave In (MOSI) line and sends its response to the Master In Slave Out (MISO) line. This simplicity in design makes SPI both powerful and efficient, particularly in systems where the master must control multiple peripherals, such as sensors, displays, or memory devices.</p>
 <p>In some systems, multiple slave devices can be connected to the same SPI bus, allowing the master to communicate with each one as needed as shown in the figure below. This requires careful management of the SS/CS lines to prevent bus conflicts, ensuring that only one slave is active at any given time.</p>
-<div id="fig-spi-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram showing SPI connections between a master and   multiple slaves, including SCLK, MOSI, MISO, and CS signals." data-fig-align="center">
+<div id="fig-spi-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram showing SPI connections between a master and   multiple slaves, including SCLK, MOSI, MISO, and CS signals.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-spi-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image196.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5.276in" alt="Diagram showing SPI connections between a master and   multiple slaves, including SCLK, MOSI, MISO, and CS signals.">
@@ -499,7 +499,7 @@ Table&nbsp;28.1: Summary of SPI Modes (CPOL and CPHA)
 </figure>
 </div>
 <p>The figure below illustrates all four SPI modes at once, which may make it seem more complex than it actually is.</p>
-<div id="fig-spi-3" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram showing SPI timing characteristics for each mode." data-fig-align="center">
+<div id="fig-spi-3" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram showing SPI timing characteristics for each mode.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-spi-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image198.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Diagram showing SPI timing characteristics for each mode.">
@@ -533,7 +533,7 @@ Figure&nbsp;28.3: Illustration of Timing Diagram for SPI Modes
 <h2 data-number="28.6" class="anchored" data-anchor-id="mspm0g3507"><span class="header-section-number">28.6</span> MSPM0G3507</h2>
 <p>The Serial Peripheral Interface (SPI) module on the MSPM0G3507 provides a versatile, high-speed serial communication interface for connecting the microcontroller to various peripheral devices, such as sensors, memory chips, ADCs, and DACs. The SPI module supports master and slave configurations, allowing it to be used as either a controller or a peripheral, depending on the system design.</p>
 <p>A block diagram of the SPI module is shown below.</p>
-<div id="fig-spi-function-block" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Block diagram of the MSPM0G3507 SPI peripheral, showing its internal functional sections and connections." data-fig-align="center">
+<div id="fig-spi-function-block" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Block diagram of the MSPM0G3507 SPI peripheral, showing its internal functional sections and connections.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-spi-function-block-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image199.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Block diagram of the MSPM0G3507 SPI peripheral, showing its internal functional sections and connections.">
@@ -565,7 +565,7 @@ Figure&nbsp;28.4: SPI Function Block Diagram
 <section id="high-level-overview-of-operation" class="level3" data-number="28.6.2">
 <h3 data-number="28.6.2" class="anchored" data-anchor-id="high-level-overview-of-operation"><span class="header-section-number">28.6.2</span> High-Level Overview of Operation</h3>
 <p>Below is a simplified block diagram of the SPI module with the MSPM0G3507.</p>
-<div id="fig-spi-simplified-block" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Simplified block diagram showing the main functional components and signal flow of the MSPM0G3507 SPI module." data-fig-align="center">
+<div id="fig-spi-simplified-block" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Simplified block diagram showing the main functional components and signal flow of the MSPM0G3507 SPI module.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-spi-simplified-block-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image200.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Simplified block diagram showing the main functional components and signal flow of the MSPM0G3507 SPI module.">
@@ -585,7 +585,7 @@ Figure&nbsp;28.5: SPI Simplified Block Diagram
 <h2 data-number="28.7" class="anchored" data-anchor-id="sample-application-c-code"><span class="header-section-number">28.7</span> Sample Application (C code)</h2>
 <p>The SDK creates a C struct in the file <code>.\source\ti\devices\msp\peripheral\hw_spi.h</code> to overlay the SPI registers. In addition, the file creates #defines for all the bits.</p>
 <p>The MSPM0G3507 has two separate SPI modules: SPI0 and SPI1. The first step is to reset and activate the SPI module we wish to use. The reset should only be done once. We refer to the RSTCTL register within the SPI module.</p>
-<div id="fig-rstctl-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram showing the RSTCTL reset control fields, including the unlock key and reset control bits." data-fig-align="center">
+<div id="fig-rstctl-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram showing the RSTCTL reset control fields, including the unlock key and reset control bits.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-rstctl-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image72.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram showing the RSTCTL reset control fields, including the unlock key and reset control bits.">
@@ -610,7 +610,7 @@ Listing&nbsp;28.1: Code Example to Reset the SPI Modules
 </figure>
 </div>
 <p>The next step is to activate both ports, which is done via the PWREN register (shown below) within the SPI module.</p>
-<div id="fig-pwren-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram showing the PWREN power enable fields, including the unlock key and port enable bit." data-fig-align="center">
+<div id="fig-pwren-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram showing the PWREN power enable fields, including the unlock key and port enable bit.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pwren-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image74.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram showing the PWREN power enable fields, including the unlock key and port enable bit.">
