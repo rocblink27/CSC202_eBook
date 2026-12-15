@@ -665,21 +665,11 @@ Figure&nbsp;27.10: Illustration of UART Receiver Section
 <p>The reception process begins when the UART detects the start bit, which is a transition from high to low. The receiver then synchronizes its shift register with the incoming data and shifts the bits in the order they were transmitted: from the Least Significant Bit (LSB) to the Most Significant Bit (MSB). The receiver uses the same clock as the transmitter, enabling oversampling to enhance data reliability.</p>
 <p>Upon detecting the start bit’s high-to-low transition, the UART waits for a short interval, determined by the oversampling rate, before sampling the incoming bits. This ensures accurate detection of each bit.</p>
 <p>After receiving the entire frame, the start and stop bits are discarded, and the receiver checks for errors. The receiver generates status bits to help identify transmission issues, which are stored alongside the received data byte in the FIFO buffer. These status bits include:</p>
-<p><strong>Overrun Error (OE)</strong></p>
 <ul>
-<li>This bit is set when data is lost because the FIFO is full. It occurs if the software is too slow to process incoming data.</li>
-</ul>
-<p><strong>Break Error (BE)</strong></p>
-<ul>
-<li>This bit is set when the input is held low for longer than a frame duration, indicating an abnormal break condition.</li>
-</ul>
-<p><strong>Parity Error (PE)</strong></p>
-<ul>
-<li>This bit is set when a parity error is detected, indicating that the received data does not match the expected parity.</li>
-</ul>
-<p><strong>Framing Error (FE)</strong></p>
-<ul>
-<li>This bit is set when the stop bit is incorrect, typically due to a baud rate mismatch or data corruption.</li>
+<li><p><strong>Overrun Error (OE)</strong>: This bit is set when data is lost because the FIFO is full. It occurs if the software is too slow to process incoming data.</p></li>
+<li><p><strong>Break Error (BE)</strong>: This bit is set when the input is held low for longer than a frame duration, indicating an abnormal break condition.</p></li>
+<li><p><strong>Parity Error (PE)</strong>: This bit is set when a parity error is detected, indicating that the received data does not match the expected parity.</p></li>
+<li><p><strong>Framing Error (FE)</strong>: This bit is set when the stop bit is missing or incorrect. This bit is set when the stop bit is incorrect, typically due to a baud rate mismatch or data corruption.</p></li>
 </ul>
 <p>These status bits&nbsp;and the received data byte are stored in the FIFO buffer, allowing the software to read and process them as needed.</p>
 <p>Now that we’ve explored the various UART flags and their functions, it’s useful to have a quick reference guide to consolidate the information. The table below summarizes the key UART flags, including the shorthand names and full descriptions. This table can help you easily recall each flag’s role when working with UART communication in your code, especially when debugging or configuring the UART settings.</p>

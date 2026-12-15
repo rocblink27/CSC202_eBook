@@ -480,19 +480,15 @@ Figure&nbsp;23.4: L293D Motor Driver IC
 </figure>
 </div>
 <p>The key input pins are&nbsp;defined below.</p>
-<p><strong><u>Input 1, Input 2; Input 3, Input 4</u></strong></p>
-<p>These pins control the H-bridge switches and determine the direction of motor spin. They are driven by GPIO pins from a microcontroller to set the motor’s direction.</p>
-<p>Inputs 1 and 2 control the motor connected to outputs 1 and 2.</p>
-<p>Inputs 3 and 4 control the motor connected to outputs 3 and 4.</p>
-<p><strong><u>Enable 1, 2; Enable 3, 4</u></strong></p>
-<p>These pins connect to a PWM signal from the microcontroller, enabling speed control of the motors.</p>
-<p>Enable1, 2 control the motor connected to outputs 1 and 2.</p>
-<p>Enable3, 4 to control the motor connected to outputs 3 and 4.</p>
-<p><strong><u>VCC2 (</u></strong>V<sub>Motor</sub>)</p>
-<p>This power supply pin powers the motor. It can be connected to an external voltage source, typically 4.5 V to 36 V, and has&nbsp;a maximum output current of 600 mA per channel.</p>
+<ul>
+<li><p><strong>Input 1, Input 2; Input 3, Input 4</strong>: These pins control the H-bridge switches and determine the direction of motor spin. They are driven by GPIO pins from a microcontroller to set the motor’s direction. Inputs 1 and 2 control the motor connected to outputs 1 and 2. Inputs 3 and 4 control the motor connected to outputs 3 and 4.</p></li>
+<li><p><strong>Enable 1, 2; Enable 3, 4</strong>: These pins connect to a PWM signal from the microcontroller, enabling speed control of the motors. Enable1, 2 control the motor connected to outputs 1 and 2. Enable3, 4 to control the motor connected to outputs 3 and 4.</p></li>
+<li><p><strong>VCC2 (V<sub>Motor</sub>)</strong>: This power supply pin powers the motor. It can be connected to an external voltage source, typically 4.5 V to 36 V, and has&nbsp;a maximum output current of 600 mA per channel.</p></li>
+</ul>
 <p>The voltage applied to this pin directly affects the motor’s speed and torque, making it essential for effective motor control in various applications.</p>
-<p><strong><u>VCC1 (Vdd)</u></strong></p>
-<p>This pin provides the internal logic voltage supply and is usually connected to the same voltage as the microcontroller’s GPIO pins. For the MSPM0G3507, this would be 3.3 VDC.</p>
+<ul>
+<li><strong>VCC1 (V<sub>dd</sub>)</strong>: This pin provides the internal logic voltage supply and is usually connected to the same voltage as the microcontroller’s GPIO pins. For the MSPM0G3507, this would be 3.3 VDC.</li>
+</ul>
 <p>Using the L293D’s two H-bridges enables it to control the speed and direction of two motors simultaneously, as illustrated in the figure below.</p>
 <div id="fig-illustration-of-l293d-configuration" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of an L293D motor driver connected to two DC motors.">
 <figure class="quarto-float quarto-float-fig figure">

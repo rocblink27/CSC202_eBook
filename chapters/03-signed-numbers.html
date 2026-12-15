@@ -406,7 +406,7 @@ window.Quarto = {
 <h2 data-number="3.1" class="anchored" data-anchor-id="range-of-unsigned-numbers"><span class="header-section-number">3.1</span> Range of Unsigned Numbers</h2>
 <p>An unsigned number is a numerical value representing a magnitude without indicating a direction. It is commonly used to represent non-negative quantities, such as count values, measurements, or other non-negative values.</p>
 <p>&nbsp;When we consider an unsigned number represented in decimals, for example, the number of digits or positions determines the range of values that can be expressed. If an infinite number of digits or positions are available, the number line extends to positive infinity, as shown below.</p>
-<div id="fig-unsigned-unbounded" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A number line extends from zero indefinitely in the positive   direction." data-fig-align="center">
+<div id="fig-unsigned-unbounded" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A number line extends from zero indefinitely in the positive   direction.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-unsigned-unbounded-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image5.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5.276in" alt="A number line extends from zero indefinitely in the positive   direction.">
@@ -419,7 +419,7 @@ Figure&nbsp;3.1: Illustration Unbound Unsigned Number
 <p>In practical terms, this means there is no upper limit to the magnitude of the number that can be represented. In the decimal system, numbers such as 1, 10, 100, 1000, and so on illustrate this concept. As we add more digits, the magnitude of the number increases without bounds.</p>
 <p>However, in many real-world scenarios, we often work with a finite number of positions or digits to represent numbers. This limitation imposes a finite range of values that can be expressed. For instance, in a digital system with a fixed number of bits to represent an unsigned number, the maximum value is determined by the number of bits available. When the maximum value is reached, any attempt to increase the number further results in overflow, which wraps around to zero.</p>
 <p>For example, in an 8-bit binary system, the unsigned numbers range from 0 to 2<sup>8</sup>− 1 = 255. Beyond 255, overflow occurs, and the count restarts from 0, as illustrated by the figure below. This finite range is inherent to the representation and limits the precision and magnitude of the values that can be handled.</p>
-<div id="fig-unsigned-bounded" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A finite unsigned number line wraps from its maximum value back to   zero." data-fig-align="center">
+<div id="fig-unsigned-bounded" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A finite unsigned number line wraps from its maximum value back to   zero.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-unsigned-bounded-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image6.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.276in" alt="A finite unsigned number line wraps from its maximum value back to   zero.">
@@ -435,7 +435,7 @@ Figure&nbsp;3.2: Illustration Bounded Unsigned Number
 <p>Signed numbers are crucial in numerical representation, especially in computer science and mathematics. A signed number is a numerical value that can be positive, negative, or zero. Unlike unsigned numbers, signed numbers explicitly denote the polarity of the value, indicating whether it lies on the positive or negative side of the number line.</p>
 <p>Using signed numbers can be beneficial for controlling direction, such as in applications involving movement or navigation systems. By assigning positive values to represent forward movement and negative values to represent backward movement, signed numbers provide a natural and intuitive way to encode directional information.</p>
 <p>When we consider a signed number represented in decimals, for example, the number of digits or positions determines the range of values that can be expressed. If an infinite number of digits or positions are available, the number line extends from negative infinity to positive infinity, as shown below.</p>
-<div id="fig-signed-unbounded" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A number line extends indefinitely in both the negative and positive   directions." data-fig-align="center">
+<div id="fig-signed-unbounded" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A number line extends indefinitely in both the negative and positive   directions.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-signed-unbounded-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image7.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:6.276in" alt="A number line extends indefinitely in both the negative and positive   directions.">
@@ -448,7 +448,7 @@ Figure&nbsp;3.3: Illustration Unbound Signed Number
 <p>Like unsigned numbers, this means there is no lower or upper limit to the magnitude of the number that can be represented. As we add more digits, the magnitude of the number increases without bounds.</p>
 <p>As stated, we often work with a finite number of positions or digits in many real-world scenarios to represent numbers. This limitation imposes a finite range of values that can be expressed. For instance, in a digital system with a fixed number of bits to represent an unsigned number, the maximum value is determined by the number of bits available. When the maximum value is reached, any attempt to increase the number further results in overflow, which wraps around to the negative value.</p>
 <p>For example, in an 8-bit binary system, the signed numbers range from -2<sup>7</sup> to 2<sup>7</sup>− 1 or -128 to 127. Beyond 127, overflow occurs as the count wraps into negative numbers, as illustrated in the figure below.</p>
-<div id="fig-signed-bounded" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A finite signed number line wraps from its maximum positive value to   its minimum negative value." data-fig-align="center">
+<div id="fig-signed-bounded" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A finite signed number line wraps from its maximum positive value to   its minimum negative value.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-signed-bounded-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image8.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.276in" alt="A finite signed number line wraps from its maximum positive value to   its minimum negative value.">
@@ -469,7 +469,7 @@ Figure&nbsp;3.4: Illustration Bounded Signed Number
 <p><span class="math display">\[\frac{1}{2}\  = \ 0\ r\ 1\]</span></p>
 <p>Therefore, from long division, we know that 13 is 0000_1101 in binary. Since the problem states that we are working with an 8-bit signed number, we must add leading 0s to show all 8 digits.</p>
 <p>Next, we complement the bits and add 1 to determine the two’s complement. The resulting number is the binary representation of the decimal number -13. The figure below illustrates the conversion process.</p>
-<div id="fig-signed-bounded-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="An illustration of the conversion of 13 to -13 using 2's complement." data-fig-align="center">
+<div id="fig-signed-bounded-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="An illustration of the conversion of 13 to -13 using 2's complement.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-signed-bounded-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image9.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5.276in" alt="An illustration of the conversion of 13 to -13 using 2's complement.">
