@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f3f0c40ce2409499d4f07798bebdda59.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-46b0c06558afa0a9d0d8182c9c457d09.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -381,7 +381,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview"><span class="header-section-number">28.1</span> Overview</a></li>
-  <li><a href="#physical-layer" id="toc-physical-layer" class="nav-link" data-scroll-target="#physical-layer"><span class="header-section-number">28.2</span> Physical layer</a>
+  <li><a href="#physical-layer" id="toc-physical-layer" class="nav-link" data-scroll-target="#physical-layer"><span class="header-section-number">28.2</span> Physical Layer</a>
   <ul class="collapse">
   <li><a href="#signal-names" id="toc-signal-names" class="nav-link" data-scroll-target="#signal-names"><span class="header-section-number">28.2.1</span> Signal Names</a></li>
   <li><a href="#evolution-of-spi-terminology" id="toc-evolution-of-spi-terminology" class="nav-link" data-scroll-target="#evolution-of-spi-terminology"><span class="header-section-number">28.2.2</span> Evolution of SPI Terminology</a></li>
@@ -392,7 +392,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#spi-modes" id="toc-spi-modes" class="nav-link" data-scroll-target="#spi-modes"><span class="header-section-number">28.4</span> SPI Modes</a></li>
   <li><a href="#spi-protocol" id="toc-spi-protocol" class="nav-link" data-scroll-target="#spi-protocol"><span class="header-section-number">28.5</span> SPI Protocol</a></li>
-  <li><a href="#mspm0g3507" id="toc-mspm0g3507" class="nav-link" data-scroll-target="#mspm0g3507"><span class="header-section-number">28.6</span> MSPM0G3507</a></li>
+  <li><a href="#mspm0g3507" id="toc-mspm0g3507" class="nav-link" data-scroll-target="#mspm0g3507"><span class="header-section-number">28.6</span> MSPM0G3507</a>
+  <ul class="collapse">
+  <li><a href="#important-terminology-differences" id="toc-important-terminology-differences" class="nav-link" data-scroll-target="#important-terminology-differences"><span class="header-section-number">28.6.1</span> Important Terminology Differences</a></li>
+  <li><a href="#high-level-overview-of-operation" id="toc-high-level-overview-of-operation" class="nav-link" data-scroll-target="#high-level-overview-of-operation"><span class="header-section-number">28.6.2</span> High-Level Overview of Operation</a></li>
+  </ul></li>
   <li><a href="#sample-application-c-code" id="toc-sample-application-c-code" class="nav-link" data-scroll-target="#sample-application-c-code"><span class="header-section-number">28.7</span> Sample Application (C code)</a></li>
   </ul>
 </nav>
@@ -426,28 +430,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>This protocol is particularly advantageous in embedded systems where real-time data acquisition is critical. SPI is often used for communicating with high-speed sensors, interfacing with memory chips, and driving graphical displays, making it a popular choice for applications that require fast, reliable data exchange.</p>
 </section>
 <section id="physical-layer" class="level2" data-number="28.2">
-<h2 data-number="28.2" class="anchored" data-anchor-id="physical-layer"><span class="header-section-number">28.2</span> Physical layer</h2>
+<h2 data-number="28.2" class="anchored" data-anchor-id="physical-layer"><span class="header-section-number">28.2</span> Physical Layer</h2>
 <section id="signal-names" class="level3" data-number="28.2.1">
 <h3 data-number="28.2.1" class="anchored" data-anchor-id="signal-names"><span class="header-section-number">28.2.1</span> Signal Names</h3>
 <p>The SPI physical layer consists of four primary signal lines:</p>
-<dl>
-<dt><code>MOSI</code> (Master Out Slave In)</dt>
-<dd>
-<p>The MOSI signal is a dedicated channel that carries data from the master to the slave. Since this line is shared between all slave devices, only the selected slave “listens” to the MISO line, while the inactive slaves ignore the data.</p>
-</dd>
-<dt><code>MISO</code> (Master In Slave Out)</dt>
-<dd>
-<p>The MISO signal is a dedicated channel that carries data from the slave to the master. Since this line is shared between all slave devices, only the selected slave actively drives the MISO line, while others remain inactive.</p>
-</dd>
-<dt><code>SCLK</code> (Serial Clock)</dt>
-<dd>
-<p>The SCLK signal is a clock signal generated by the master device to synchronize the data transfer between the master and the slave(s). The clock pulses determine the timing of when bits of data are transmitted and received. This allows both the master and slave devices to stay synchronized.</p>
-</dd>
-<dt><code>SS/CS</code> (Slave Select/Chip Select)</dt>
-<dd>
-<p>The SS/CS signal is used to select which slave device the master communicates with at any given time. The SS/CS line is typically active low, meaning the slave device is selected when the SS/CS signal is pulled low (0 V). When the line is high (typically 3.3 V), the slave is deselected, and it does not engage in data transfer. In systems with multiple slaves, the master controls the SS/CS signal to ensure that only one slave is selected at a time.</p>
-</dd>
-</dl>
+<ul>
+<li><p><strong><code>MOSI</code> (Master Out Slave In):</strong> The MOSI signal is a dedicated channel that carries data from the master to the slave. Since this line is shared between all slave devices, only the selected slave “listens” to the MISO line, while the inactive slaves ignore the data.</p></li>
+<li><p><strong><code>MISO</code> (Master In Slave Out):</strong> The MISO signal is a dedicated channel that carries data from the slave to the master. Since this line is shared between all slave devices, only the selected slave actively drives the MISO line, while others remain inactive.</p></li>
+<li><p><strong><code>SCLK</code> (Serial Clock):</strong> The SCLK signal is a clock signal generated by the master device to synchronize the data transfer between the master and the slave(s). The clock pulses determine the timing of when bits of data are transmitted and received. This allows both the master and slave devices to stay synchronized.</p></li>
+<li><p><strong><code>SS/CS</code> (Slave Select/Chip Select):</strong> The SS/CS signal is used to select which slave device the master communicates with at any given time. The SS/CS line is typically active low, meaning the slave device is selected when the SS/CS signal is pulled low (0 V). When the line is high (typically 3.3 V), the slave is deselected, and it does not engage in data transfer. In systems with multiple slaves, the master controls the SS/CS signal to ensure that only one slave is selected at a time.</p></li>
+</ul>
 <p>The traditional SPI (Serial Peripheral Interface) protocol uses the terms Master and Slave to describe the roles of devices in communication, with the Master controlling data flow and the Slave responding to the Master’s commands. However, these terms have come under scrutiny due to their historical connotations, prompting a shift toward more neutral alternatives.</p>
 </section>
 <section id="evolution-of-spi-terminology" class="level3" data-number="28.2.2">
@@ -460,7 +452,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="spi-architecture" class="level2" data-number="28.3">
 <h2 data-number="28.3" class="anchored" data-anchor-id="spi-architecture"><span class="header-section-number">28.3</span> SPI Architecture</h2>
 <p>At its core, SPI is built on a master-slave (Controller-Peripheral) configuration, a model that defines the roles and responsibilities of the connected devices. In SPI, the Master/Controller device controls the communication process. Below is a diagram illustrating the master connected to a single slave.</p>
-<div id="fig-spi" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram showing SPI connections between a master and   slave, including SCLK, MOSI, MISO, and CS signals." data-fig-align="center">
+<div id="fig-spi" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram showing SPI connections between a master and   slave, including SCLK, MOSI, MISO, and CS signals.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-spi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image195.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5.276in" alt="Diagram showing SPI connections between a master and   slave, including SCLK, MOSI, MISO, and CS signals.">
@@ -473,7 +465,7 @@ Figure&nbsp;28.1: Illustration of SPI Master/Controller with Single Slave/Periph
 <p>The master/controller generates the clock signal (SCLK) that synchronizes device data transfer. This device also communicates by asserting the Slave Select (SS) or Chip Select (CS) line, which activates the desired slave device. This allows the master to communicate with multiple slave devices on the same bus, one at a time, by controlling the SS/CS lines.</p>
 <p>Each slave device in the system is passive and waits for the master to select it before responding. When the SS/CS line is asserted, the selected slave device listens to the data on the Master Out Slave In (MOSI) line and sends its response to the Master In Slave Out (MISO) line. This simplicity in design makes SPI both powerful and efficient, particularly in systems where the master must control multiple peripherals, such as sensors, displays, or memory devices.</p>
 <p>In some systems, multiple slave devices can be connected to the same SPI bus, allowing the master to communicate with each one as needed as shown in the figure below. This requires careful management of the SS/CS lines to prevent bus conflicts, ensuring that only one slave is active at any given time.</p>
-<div id="fig-spi-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram showing SPI connections between a master and   multiple slaves, including SCLK, MOSI, MISO, and CS signals." data-fig-align="center">
+<div id="fig-spi-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram showing SPI connections between a master and   multiple slaves, including SCLK, MOSI, MISO, and CS signals.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-spi-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image196.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5.276in" alt="Diagram showing SPI connections between a master and   multiple slaves, including SCLK, MOSI, MISO, and CS signals.">
@@ -496,7 +488,7 @@ Figure&nbsp;28.2: Illustration of SPI Master/Controller with Multiple Slave/Peri
 <section id="spi-modes" class="level2" data-number="28.4">
 <h2 data-number="28.4" class="anchored" data-anchor-id="spi-modes"><span class="header-section-number">28.4</span> SPI Modes</h2>
 <p>SPI operates in four modes, determined by the clock polarity (CPOL) and clock phase (CPHA) settings. The CPOL determines how the clock behaves during idle periods and CPHA (Clock Phase) determines when data is sampled. These modes define how data is sampled relative to the clock signal and are summarized in the table below.</p>
-<div id="tbl-summary-of-spi-modes-spol-and-spha" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" data-fig-alt="Table summarizing the four SPI modes and the clock polarity (CPOL) and clock phase (CPHA) setting of each mode.">
+<div id="tbl-summary-of-spi-modes-spol-and-spha" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-alt="Table summarizing the four SPI modes and the clock polarity (CPOL) and clock phase (CPHA) setting of each mode." data-fig-align="center">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-summary-of-spi-modes-spol-and-spha-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;28.1: Summary of SPI Modes (CPOL and CPHA)
@@ -507,7 +499,7 @@ Table&nbsp;28.1: Summary of SPI Modes (CPOL and CPHA)
 </figure>
 </div>
 <p>The figure below illustrates all four SPI modes at once, which may make it seem more complex than it actually is.</p>
-<div id="fig-spi-3" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram showing SPI timing characteristics for each mode." data-fig-align="center">
+<div id="fig-spi-3" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram showing SPI timing characteristics for each mode.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-spi-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image198.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Diagram showing SPI timing characteristics for each mode.">
@@ -517,13 +509,13 @@ Figure&nbsp;28.3: Illustration of Timing Diagram for SPI Modes
 </figcaption>
 </figure>
 </div>
-<p>At the top of the waveform, we see the SPI clock. Depending on how the clock polarity (CPOL) is configured, there are two possible clock behaviors.</p>
+<p>At the top of the waveform, we see the SPI clock. Depending on how the clock polarity (CPOL) is configured, there are two possible clock behaviors:</p>
 <ul>
 <li><p>When CPOL = 0, the clock idles low when no SPI transmission is active and goes high when the transmission starts.</p></li>
 <li><p>When CPOL = 1, the clock idles high when no SPI transmission is active and goes low when the transmission begins.</p></li>
 </ul>
 <p>This difference in clock polarity results in different leading and trailing edges of the clock, which are shown as pink (leading edge) and blue (trailing edge) in the diagram. While we often refer to clock edges as “rising” or “falling” because the clock polarity changes the edge type, it’s more appropriate to refer to them as “leading” and “trailing” edges in this context.</p>
-<p>Below the SPI clock, we see the MOSI and MISO data lines. These lines are shown twice: once when the clock phase (CPHA) is 0 (top waveform pair) and again when the phase is 1 (bottom waveform pair). This is where the distinction between leading (pink line) and trailing (blue line) edges becomes crucial.</p>
+<p>Below the SPI clock, we see the MOSI and MISO data lines. These lines are shown twice: once when the clock phase (CPHA) is 0 (top waveform pair) and again when the phase is 1 (bottom waveform pair). This is where the distinction between leading (pink line) and trailing (blue line) edges becomes crucial. The two phase settings behave as follows:</p>
 <ul>
 <li><p>When CPHA = 0, the data must already be driven onto the data lines because it is sampled on the leading edge.</p></li>
 <li><p>When CPHA = 1, the data is sampled on the trailing edge, meaning the data must be stable and ready to be read only after the clock transition to the trailing edge.</p></li>
@@ -541,7 +533,7 @@ Figure&nbsp;28.3: Illustration of Timing Diagram for SPI Modes
 <h2 data-number="28.6" class="anchored" data-anchor-id="mspm0g3507"><span class="header-section-number">28.6</span> MSPM0G3507</h2>
 <p>The Serial Peripheral Interface (SPI) module on the MSPM0G3507 provides a versatile, high-speed serial communication interface for connecting the microcontroller to various peripheral devices, such as sensors, memory chips, ADCs, and DACs. The SPI module supports master and slave configurations, allowing it to be used as either a controller or a peripheral, depending on the system design.</p>
 <p>A block diagram of the SPI module is shown below.</p>
-<div id="fig-spi-function-block" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Block diagram of the MSPM0G3507 SPI peripheral, showing its internal functional sections and connections." data-fig-align="center">
+<div id="fig-spi-function-block" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Block diagram of the MSPM0G3507 SPI peripheral, showing its internal functional sections and connections.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-spi-function-block-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image199.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Block diagram of the MSPM0G3507 SPI peripheral, showing its internal functional sections and connections.">
@@ -561,16 +553,19 @@ Figure&nbsp;28.4: SPI Function Block Diagram
 <li><p>Parity support for data integrity via the PTEN and PREN bits in the CTL1 register.</p></li>
 </ul>
 <p>Please refer to the MSPM0 G-Series 80-MHz Microcontrollers Technical Reference Manual for complete details on the SPI configuration, clock control, and operation.</p>
-<p><strong>Important Terminology Differences</strong></p>
-<p>In the MSPM0G3507, the Clock Polarity (CPOL) and Clock Phase (CPHA) are controlled by the SPO and SPH bits in the CTL0 register, respectively. These terms might differ from the generic terms used above. Here’s the correspondence between the terms used in the MSPM0G3507 and the traditional CPOL/CPHA configuration.</p>
+<section id="important-terminology-differences" class="level3" data-number="28.6.1">
+<h3 data-number="28.6.1" class="anchored" data-anchor-id="important-terminology-differences"><span class="header-section-number">28.6.1</span> Important Terminology Differences</h3>
+<p>In the MSPM0G3507, the Clock Polarity (CPOL) and Clock Phase (CPHA) are controlled by the SPO and SPH bits in the CTL0 register, respectively. These terms might differ from the generic terms used above. Here’s the correspondence between the terms used in the MSPM0G3507 and the traditional CPOL/CPHA configuration:</p>
 <ul>
-<li><p>SPO corresponds to CPOL (Clock Polarity), defining whether the clock idles high or low.</p></li>
-<li><p>SPH corresponds to CPHA (Clock Phase), defining which edge of the clock is used to sample the data.</p></li>
+<li><p><strong>SPO:</strong> Corresponds to CPOL (Clock Polarity), defining whether the clock idles high or low.</p></li>
+<li><p><strong>SPH:</strong> Corresponds to CPHA (Clock Phase), defining which edge of the clock is used to sample the data.</p></li>
 </ul>
 <p>The reader is referred to the MSPM0 G-Series 80-MHz Microcontrollers Technical Reference Manual, which provides detailed timing diagrams showing the various SPI Modes.</p>
-<p><strong>High-Level Overview of Operation</strong></p>
+</section>
+<section id="high-level-overview-of-operation" class="level3" data-number="28.6.2">
+<h3 data-number="28.6.2" class="anchored" data-anchor-id="high-level-overview-of-operation"><span class="header-section-number">28.6.2</span> High-Level Overview of Operation</h3>
 <p>Below is a simplified block diagram of the SPI module with the MSPM0G3507.</p>
-<div id="fig-spi-simplified-block" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Simplified block diagram showing the main functional components and signal flow of the MSPM0G3507 SPI module." data-fig-align="center">
+<div id="fig-spi-simplified-block" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Simplified block diagram showing the main functional components and signal flow of the MSPM0G3507 SPI module.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-spi-simplified-block-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image200.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Simplified block diagram showing the main functional components and signal flow of the MSPM0G3507 SPI module.">
@@ -585,11 +580,12 @@ Figure&nbsp;28.5: SPI Simplified Block Diagram
 <p>Data is shifted into and out of the shift register during an SPI transfer. Once all data is transmitted, the newly received data is moved into the RX FIFO. The TX and RX FIFOs provide a buffer between the SPI module and the processor, relaxing the core’s timing requirements for handling the SPI transfer. This buffer allows the processor to read the received data at its own pace without worrying about data loss.</p>
 <p>To read the received data, the processor checks the RX FIFO status using the RFE (Receive FIFO Empty) flag to ensure it is not empty. If the FIFO is not empty, the processor can continue reading the received data from the RX Data Register.</p>
 </section>
+</section>
 <section id="sample-application-c-code" class="level2" data-number="28.7">
 <h2 data-number="28.7" class="anchored" data-anchor-id="sample-application-c-code"><span class="header-section-number">28.7</span> Sample Application (C code)</h2>
 <p>The SDK creates a C struct in the file.\source\ti\devices\msp\peripheral\hw_spi.h to overlay the SPI registers. In addition, the file creates #defines for all the bits.</p>
 <p>The MSPM0G3507 has two separate SPI modules: SPI0 and SPI1. The first step is to reset and activate the SPI module we wish to use. The reset should only be done once. We refer to the RSTCTL register within the SPI module.</p>
-<div id="fig-rstctl-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram showing the RSTCTL reset control fields, including the unlock key and reset control bits." data-fig-align="center">
+<div id="fig-rstctl-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram showing the RSTCTL reset control fields, including the unlock key and reset control bits.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-rstctl-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image72.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram showing the RSTCTL reset control fields, including the unlock key and reset control bits.">
@@ -614,7 +610,7 @@ Listing&nbsp;28.1: Code Example to Reset the SPI Modules
 </figure>
 </div>
 <p>The next step is to activate both ports, which is done via the PWREN register (shown below) within the SPI module.</p>
-<div id="fig-pwren-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram showing the PWREN power enable fields, including the unlock key and port enable bit." data-fig-align="center">
+<div id="fig-pwren-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram showing the PWREN power enable fields, including the unlock key and port enable bit.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pwren-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image74.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram showing the PWREN power enable fields, including the unlock key and port enable bit.">
@@ -634,7 +630,7 @@ Listing&nbsp;28.2: Code Example to Activate the SPI Modules
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Enable power to SPI1</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>SPI1<span class="op">-&gt;</span>GPRCM<span class="op">.</span>PWREN <span class="op">=</span> <span class="op">(</span>GPTIMER_PWREN_KEY_UNLOCK_W <span class="op">|</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>                     GPTIMER_PWREN_ENABLE_ENABLE<span class="op">);</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a> </span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>clock_delay<span class="op">(</span><span class="dv">24</span><span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
@@ -648,13 +644,13 @@ Listing&nbsp;28.3: Code Example to Configure SPI Pins in IOMUX Module
 <div aria-describedby="lst-configure-spi-pins-in-iomux-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>IOMUX<span class="op">-&gt;</span>SECCFG<span class="op">.</span>PINCM<span class="op">[</span>LP_SPI_CLK_IOMUX<span class="op">]</span> <span class="op">=</span> <span class="op">(</span>IOMUX_PINCM_PC_CONNECTED <span class="op">|</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>                                         LP_SPI_CLK_PFMODE<span class="op">);</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a> </span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>IOMUX<span class="op">-&gt;</span>SECCFG<span class="op">.</span>PINCM<span class="op">[</span>LP_SPI_MOSI_IOMUX<span class="op">]</span> <span class="op">=</span> <span class="op">(</span>IOMUX_PINCM_PC_CONNECTED <span class="op">|</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>                                          LP_SPI_MOSI_PFMODE<span class="op">);</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a> </span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>IOMUX<span class="op">-&gt;</span>SECCFG<span class="op">.</span>PINCM<span class="op">[</span>LP_SPI_MISO_IOMUX<span class="op">]</span> <span class="op">=</span> <span class="op">(</span>IOMUX_PINCM_PC_CONNECTED <span class="op">|</span></span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>                                          IOMUX_PINCM_INENA_ENABLE <span class="op">|</span> LP_SPI_MISO_PFMODE<span class="op">);</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a> </span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>IOMUX<span class="op">-&gt;</span>SECCFG<span class="op">.</span>PINCM<span class="op">[</span>LP_SPI_CS0_IOMUX<span class="op">]</span> <span class="op">=</span> <span class="op">(</span>IOMUX_PINCM_PC_CONNECTED <span class="op">|</span></span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>                                         LP_SPI_CS0_PFMODE<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -672,16 +668,16 @@ Listing&nbsp;28.4: Code Example to Configure SPI Module
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Select BusClk (SysClk) source for SPI module</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>SPI1<span class="op">-&gt;</span>CLKSEL <span class="op">=</span> <span class="op">(</span>SPI_CLKSEL_SYSCLK_SEL_ENABLE <span class="op">|</span> SPI_CLKSEL_MFCLK_SEL_DISABLE <span class="op">|</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                SPI_CLKSEL_LFCLK_SEL_DISABLE<span class="op">);</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a> </span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">// Set clock division</span></span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>SPI1<span class="op">-&gt;</span>CLKDIV <span class="op">=</span> SPI_CLKDIV_RATIO_DIV_BY_8<span class="op">;</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a> </span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="pp">#define PD0_CPUCLK_CLKDIV   </span><span class="dv">2</span><span class="pp">     </span><span class="co">// PD0 BUSCLK is half of CPUCLK</span></span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="pp">#define PD1_CPUCLK_CLKDIV   </span><span class="dv">1</span><span class="pp">     </span><span class="co">// PD1 BUSCLK is same as CPUCLK</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a> </span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co">// Both SPI modules are on PD1</span></span>
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="dt">uint32_t</span> bus_clock <span class="op">=</span> get_bus_clock_freq<span class="op">()</span> <span class="op">/</span> PD1_CPUCLK_CLKDIV<span class="op">;</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a> </span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co">// Set clock prescaler to get final SPI clock frequency</span></span>
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co">// SPIClk = (BusClock / (CLKDIV * (SCR+1)*2) = 40 MHz/(8 * (1+1) * 2) = 1.25 MHz</span></span>
 <span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>bus_clock <span class="op">==</span> <span class="fl">16E6</span><span class="op">)</span></span>
@@ -696,13 +692,13 @@ Listing&nbsp;28.4: Code Example to Configure SPI Module
 <span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
 <span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>  SPI1<span class="op">-&gt;</span>CLKCTL <span class="op">=</span> <span class="dv">2</span><span class="op">;</span></span>
 <span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* else */</span></span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a> </span>
 <span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="co">// Configure SPI control register 0</span></span>
 <span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>SPI1<span class="op">-&gt;</span>CTL0 <span class="op">=</span> <span class="op">(</span>SPI_CTL0_CSCLR_DISABLE <span class="op">|</span> SPI_CTL0_CSSEL_CSSEL_0 <span class="op">|</span></span>
 <span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>              SPI_CTL0_SPH_FIRST <span class="op">|</span> SPI_CTL0_SPO_LOW <span class="op">|</span></span>
 <span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>              SPI_CTL0_PACKEN_DISABLED <span class="op">|</span> SPI_CTL0_FRF_MOTOROLA_4WIRE <span class="op">|</span></span>
 <span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>              SPI_CTL0_DSS_DSS_8<span class="op">);</span></span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a> </span>
 <span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a><span class="co">// Configure SPI control register 1</span></span>
 <span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>SPI1<span class="op">-&gt;</span>CTL1 <span class="op">=</span> <span class="op">(</span>SPI_CTL1_RXTIMEOUT_MINIMUM <span class="op">|</span> SPI_CTL1_REPEATTX_DISABLE <span class="op">|</span></span>
 <span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>              SPI_CTL1_CDMODE_MINIMUM <span class="op">|</span> SPI_CTL1_CDENABLE_DISABLE <span class="op">|</span></span>

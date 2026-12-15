@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -48,7 +83,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f3f0c40ce2409499d4f07798bebdda59.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-46b0c06558afa0a9d0d8182c9c457d09.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -77,6 +112,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles/cover.css">
 </head>
@@ -351,9 +415,17 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#exploring-the-csc202-sdk" id="toc-exploring-the-csc202-sdk" class="nav-link" data-scroll-target="#exploring-the-csc202-sdk"><span class="header-section-number">29.4</span> Exploring the CSC202 SDK</a>
   <ul class="collapse">
   <li><a href="#overview-1" id="toc-overview-1" class="nav-link" data-scroll-target="#overview-1"><span class="header-section-number">29.4.1</span> Overview</a></li>
-  <li><a href="#tbd" id="toc-tbd" class="nav-link" data-scroll-target="#tbd"><span class="header-section-number">29.4.2</span> TBD</a></li>
+  <li><a href="#using-the-dac-functions" id="toc-using-the-dac-functions" class="nav-link" data-scroll-target="#using-the-dac-functions"><span class="header-section-number">29.4.2</span> Using the DAC Functions</a></li>
   </ul></li>
-  <li><a href="#sample-application-c-code" id="toc-sample-application-c-code" class="nav-link" data-scroll-target="#sample-application-c-code"><span class="header-section-number">29.5</span> Sample Application (C code)</a></li>
+  <li><a href="#sample-application-c-code" id="toc-sample-application-c-code" class="nav-link" data-scroll-target="#sample-application-c-code"><span class="header-section-number">29.5</span> Sample Application (C code)</a>
+  <ul class="collapse">
+  <li><a href="#overview-2" id="toc-overview-2" class="nav-link" data-scroll-target="#overview-2"><span class="header-section-number">29.5.1</span> Overview</a></li>
+  <li><a href="#hardware" id="toc-hardware" class="nav-link" data-scroll-target="#hardware"><span class="header-section-number">29.5.2</span> Hardware</a></li>
+  <li><a href="#program-flow" id="toc-program-flow" class="nav-link" data-scroll-target="#program-flow"><span class="header-section-number">29.5.3</span> Program Flow</a></li>
+  <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code"><span class="header-section-number">29.5.4</span> Code</a></li>
+  <li><a href="#how-it-works" id="toc-how-it-works" class="nav-link" data-scroll-target="#how-it-works"><span class="header-section-number">29.5.5</span> How It Works</a></li>
+  <li><a href="#things-to-try" id="toc-things-to-try" class="nav-link" data-scroll-target="#things-to-try"><span class="header-section-number">29.5.6</span> Things to Try</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -384,43 +456,27 @@ ul.task-list li input[type="checkbox"] {
 <p>In the previous section, we explored Analog-to-Digital Converters (ADCs), which bridge the analog and digital worlds. These devices convert continuous, real-world signals into discrete digital representations that computers can process, enabling digital systems to interact with analog signals. This transformation is fundamental for applications such as sensor readings and audio processing.</p>
 <p>We will focus on the complementary technology that allows digital systems to influence the analog world: the Digital-to-Analog Converter (DAC). While ADCs convert continuous analog inputs into discrete digital outputs, DACs perform the opposite function. They convert discrete digital values into continuous analog signals. Digital systems operate in a discrete environment where information is represented using binary values—0s and 1s. Although digital systems excel at processing, storing, and transmitting data, they require a means to interact with continuous, real-world signals. This is where DACs become essential.</p>
 <p>DACs are critical in numerous embedded system applications where digital outputs must be translated into analog actions. Some key applications include:</p>
-<p><strong>Audio Output</strong></p>
-<p>DACs convert digital audio data into analog signals that can drive speakers or headphones, enabling sound playback.</p>
-<p><strong>Signal Generation</strong></p>
-<p>DACs generate analog waveforms for testing, simulation, or signal processing applications.</p>
-<p><strong>Control Systems</strong></p>
-<p>DACs produce analog control signals for actuators, motors, and other components, facilitating dynamic control in systems such as robotics and automation.</p>
-<p><strong>Communication</strong></p>
-<p>DACs convert digital data into analog signals for transmission over various communication media.</p>
+<ul>
+<li><p><strong>Audio Output:</strong> DACs convert digital audio data into analog signals that can drive speakers or headphones, enabling sound playback.</p></li>
+<li><p><strong>Signal Generation:</strong> DACs generate analog waveforms for testing, simulation, or signal processing applications.</p></li>
+<li><p><strong>Control Systems:</strong> DACs produce analog control signals for actuators, motors, and other components, facilitating dynamic control in systems such as robotics and automation.</p></li>
+<li><p><strong>Communication:</strong> DACs convert digital data into analog signals for transmission over various communication media.</p></li>
+</ul>
 </section>
 <section id="dac-fundamentals" class="level2" data-number="29.2">
 <h2 data-number="29.2" class="anchored" data-anchor-id="dac-fundamentals"><span class="header-section-number">29.2</span> DAC Fundamentals</h2>
 <p>A Digital-to-Analog Converter (DAC) is an electronic device that converts a digital signal into an analog signal, allowing digital systems such as microcontrollers and computers to produce analog outputs crucial for many real-world applications. The core process of a DAC involves converting a binary number (digital input) into an analog output through a series of steps.</p>
 <p>DACs convert a binary number (digital input) into an analog output. The process involves the following steps:</p>
-<p>1) Digital Input</p>
+<ol type="1">
+<li><p><strong>Digital Input:</strong> The DAC receives a binary number from a digital system, typically represented as a series of 0s and 1s.</p></li>
+<li><p><strong>Conversion Process:</strong> The DAC translates this digital number into a corresponding analog value, a voltage or a current.</p></li>
+<li><p><strong>Analog Output:</strong> The resulting analog signal is a continuous waveform or level that can be used in various applications.</p></li>
+</ol>
+<p>DACs come in several types, each with its own architecture and application. The main types of DACs are:</p>
 <ul>
-<li>The DAC receives a binary number from a digital system, typically represented as a series of 0s and 1s.</li>
-</ul>
-<p>2) Conversion Process</p>
-<ul>
-<li>The DAC translates this digital number into a corresponding analog value, a voltage or a current.</li>
-</ul>
-<p>3) Analog Output</p>
-<ul>
-<li><p>The resulting analog signal is a continuous waveform or level that can be used in various applications.</p>
-<p>DACs come in several types, each with its own architecture and application. The main types of DACs are:</p></li>
-</ul>
-<p>1) Binary Weighted DACs</p>
-<ul>
-<li>Utilize resistors with weights corresponding to each bit of the digital input.</li>
-</ul>
-<p>2) R-2R Ladder DACs</p>
-<ul>
-<li>Employ a network of resistors to convert digital values into a continuous analog output.</li>
-</ul>
-<p>3) Sigma-Delta DACs</p>
-<ul>
-<li>Use oversampling and noise shaping to achieve high-resolution analog signals.</li>
+<li><p><strong>Binary Weighted DACs:</strong> Utilize resistors with weights corresponding to each bit of the digital input.</p></li>
+<li><p><strong>R-2R Ladder DACs:</strong> Employ a network of resistors to convert digital values into a continuous analog output.</p></li>
+<li><p><strong>Sigma-Delta DACs:</strong> Use oversampling and noise shaping to achieve high-resolution analog signals.</p></li>
 </ul>
 </section>
 <section id="mspm0g3507-dac" class="level2" data-number="29.3">
@@ -433,13 +489,13 @@ ul.task-list li input[type="checkbox"] {
 <img src="../media/image205.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Functional block diagram of the DAC module.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-supper-set-of-mspm0-io-pin-ch29-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;29.1: Supper Set of MSPM0 IO Pin
+Figure&nbsp;29.1: Functional Block Diagram of the DAC Module
 </figcaption>
 </figure>
 </div>
 <p>Key features of the DAC include its 12-bit core, which supports straight binary and two’s complement data formats. In the straight-binary format, the full-scale output value is 0xFFF at 12-bit resolution and 0xFF at 8-bit resolution. Conversely, when using the two’s-complement data format, the output range is shifted; for instance, a DAC data value of 0x800 (-2048) in the 12-bit resolution setting and 0x80 (-128) in the 8-bit resolution setting results in 0 voltage out. In this case, a value of 0x0 represents the mid-scale output voltage, while a value of 0x7FF in the 12-bit resolution setting and 0x7F in the 8-bit resolution setting corresponds to the full-scale output voltage.</p>
 <p>The DAC output can be connected to internal analog modules OPA, ADC &amp; COMP, or the DAC_OUT pin.</p>
-<p>Within the SDK for MSPM0+ microcontrollers, TI provides the file hw_dac12.h to simplify working with the DAC. This file provides definitions for programming structures and constants, enabling access to all registers and bits specifically tailored for MSPM0350x devices.</p>
+<p>Within the SDK for MSPM0+ microcontrollers, TI provides the file hw_dac12.h to simplify working with the DAC. This file provides definitions for programming structures and constants, enabling access to all registers and bits specifically tailored for MSPM0G350x devices.</p>
 </section>
 <section id="exploring-the-csc202-sdk" class="level2" data-number="29.4">
 <h2 data-number="29.4" class="anchored" data-anchor-id="exploring-the-csc202-sdk"><span class="header-section-number">29.4</span> Exploring the CSC202 SDK</h2>
@@ -455,19 +511,31 @@ Table&nbsp;29.1: CSC202 Support Functions for the DAC
 <div aria-describedby="tbl-csc202-support-functions-for-the-dac-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 36%">
-<col style="width: 60%">
+<col style="width: 17%">
+<col style="width: 82%">
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Function Prototype</th>
-<th style="text-align: left;">General Description Overview</th>
+<th>Function Prototype</th>
+<th>General Description Overview</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">TBD</td>
-<td style="text-align: left;"></td>
+<td><code>void dac_init(void)</code></td>
+<td>Resets and powers up DAC0, then configures it for 12-bit, straight-binary data with the output routed to the DAC_OUT pin. The DAC is left disabled until <code>dac_enable()</code> is called.</td>
+</tr>
+<tr class="even">
+<td><code>void dac_enable(void)</code></td>
+<td>Turns the DAC on so that it drives its output.</td>
+</tr>
+<tr class="odd">
+<td><code>void dac_disable(void)</code></td>
+<td>Turns the DAC off.</td>
+</tr>
+<tr class="even">
+<td><code>void dac_write_data(uint16_t data)</code></td>
+<td>Writes a 12-bit value (0 to 4095) to the DAC data register to set the output voltage.</td>
 </tr>
 </tbody>
 </table>
@@ -475,16 +543,257 @@ Table&nbsp;29.1: CSC202 Support Functions for the DAC
 </figure>
 </div>
 </section>
-<section id="tbd" class="level3" data-number="29.4.2">
-<h3 data-number="29.4.2" class="anchored" data-anchor-id="tbd"><span class="header-section-number">29.4.2</span> TBD</h3>
-<p>Under construction</p>
+<section id="using-the-dac-functions" class="level3" data-number="29.4.2">
+<h3 data-number="29.4.2" class="anchored" data-anchor-id="using-the-dac-functions"><span class="header-section-number">29.4.2</span> Using the DAC Functions</h3>
+<p>Using the DAC takes three steps: initialize it once, enable it, and then write data to it whenever the output voltage needs to change.</p>
+<section id="initializing-the-dac" class="level4" data-number="29.4.2.1">
+<h4 data-number="29.4.2.1" class="anchored" data-anchor-id="initializing-the-dac"><span class="header-section-number">29.4.2.1</span> Initializing the DAC</h4>
+<p>The function <code>dac_init()</code> performs the setup that must happen before the DAC can be used. It does the following, in order:</p>
+<ol type="1">
+<li><p>Resets the DAC0 peripheral.</p></li>
+<li><p>Enables power to the DAC0 peripheral.</p></li>
+<li><p>Waits for the peripheral to power up (<code>clock_delay(PERIPHERAL_PWR_UP_DELAY)</code>).</p></li>
+<li><p>Writes the four DAC control registers (CTL0 through CTL3).</p></li>
+</ol>
+<p>The settings written to the control registers are summarized in <a href="#tbl-dac-init-settings" class="quarto-xref">Table&nbsp;<span>29.2</span></a>.</p>
+<div id="tbl-dac-init-settings" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dac-init-settings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;29.2: DAC Settings Applied by <code>dac_init()</code>
+</figcaption>
+<div aria-describedby="tbl-dac-init-settings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 38%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Register</th>
+<th>Settings Used in <code>dac_init()</code></th>
+<th>What the Settings Do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CTL0</td>
+<td><code>DFM_BINARY</code>, <code>RES__12BITS</code>, <code>ENABLE_CLR</code></td>
+<td>Selects straight-binary data format and 12-bit resolution. The DAC is left disabled.</td>
+</tr>
+<tr class="even">
+<td>CTL1</td>
+<td><code>OPS_OUT0</code>, <code>REFSP_VDDA</code>, <code>REFSN_VSSA</code>, <code>AMPHIZ_HIZ</code>, <code>AMPEN_ENABLE</code></td>
+<td>Sends the output to the DAC_OUT pin, uses VDDA as the positive reference and VSSA as the negative reference, and enables the output buffer.</td>
+</tr>
+<tr class="odd">
+<td>CTL2</td>
+<td><code>DMATRIGEN_CLR</code>, <code>FIFOTRIGSEL_STIM</code>, <code>FIFOTH_LOW</code>, <code>FIFOEN_CLR</code></td>
+<td>Turns off the DMA trigger and the FIFO. These features are not used in this chapter.</td>
+</tr>
+<tr class="even">
+<td>CTL3</td>
+<td><code>STIMCONFIG__500SPS</code>, <code>STIMEN_CLR</code></td>
+<td>Sets the sample time generator to 500 samples per second and leaves it off. It is not used in this chapter.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Because the CSC202 SDK uses the VDDA supply (3.3 V on the LaunchPad) as the positive reference and VSSA (0 V) as the negative reference, the output can range from 0 V up to approximately 3.3 V.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>dac_init()</code> leaves the DAC <strong>disabled</strong> (<code>ENABLE_CLR</code>). You must call <code>dac_enable()</code> after <code>dac_init()</code>, or the DAC will not produce an output.</p>
+</div>
+</div>
+</section>
+<section id="enabling-and-disabling-the-dac" class="level4" data-number="29.4.2.2">
+<h4 data-number="29.4.2.2" class="anchored" data-anchor-id="enabling-and-disabling-the-dac"><span class="header-section-number">29.4.2.2</span> Enabling and Disabling the DAC</h4>
+<p>The function <code>dac_enable()</code> sets the ENABLE bit in the CTL0 register (<code>DAC0-&gt;CTL0 |= DAC12_CTL0_ENABLE_SET</code>), and <code>dac_disable()</code> clears it (<code>DAC0-&gt;CTL0 &amp;= ~DAC12_CTL0_ENABLE_MASK</code>). Only the ENABLE bit changes; the rest of the CTL0 settings are left alone.</p>
+</section>
+<section id="writing-data-to-the-dac" class="level4" data-number="29.4.2.3">
+<h4 data-number="29.4.2.3" class="anchored" data-anchor-id="writing-data-to-the-dac"><span class="header-section-number">29.4.2.3</span> Writing Data to the DAC</h4>
+<p>The function <code>dac_write_data()</code> copies a value into the DAC0 data register (<code>DAC0-&gt;DATA0</code>). Because the DAC is configured for 12-bit straight-binary data, the value should be between 0x000 (0) and 0xFFF (4095). The output voltage follows this relationship:</p>
+<p><span class="math display">\[V_{OUT} \approx V_{REF} \times \frac{DATA}{4096}\]</span></p>
+<p>where <span class="math inline">\(V_{REF}\)</span> is the 3.3 V supply (VDDA) and <span class="math inline">\(DATA\)</span> is the 12-bit value written to the DAC. One step of the DAC (one least significant bit) is about 3.3 V / 4096 ≈ 0.8 mV. <a href="#tbl-dac-example-values" class="quarto-xref">Table&nbsp;<span>29.3</span></a> shows a few example values.</p>
+<div id="tbl-dac-example-values" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dac-example-values-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;29.3: Example DAC Values Assuming VDDA = 3.3 V
+</figcaption>
+<div aria-describedby="tbl-dac-example-values-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">DAC Data (Hex)</th>
+<th style="text-align: center;">DAC Data (Decimal)</th>
+<th style="text-align: center;">Approximate Output Voltage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0x000</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0 V</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0x400</td>
+<td style="text-align: center;">1024</td>
+<td style="text-align: center;">0.825 V</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">0x800</td>
+<td style="text-align: center;">2048</td>
+<td style="text-align: center;">1.65 V</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0xC00</td>
+<td style="text-align: center;">3072</td>
+<td style="text-align: center;">2.475 V</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">0xFFF</td>
+<td style="text-align: center;">4095</td>
+<td style="text-align: center;">3.299 V</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>These are ideal values. A real DAC has small offset and gain errors, and the output buffer cannot drive the output all the way to either supply rail, so expect the measured voltage to differ slightly, especially near 0 V and 3.3 V.</p>
+</section>
 </section>
 </section>
 <section id="sample-application-c-code" class="level2" data-number="29.5">
 <h2 data-number="29.5" class="anchored" data-anchor-id="sample-application-c-code"><span class="header-section-number">29.5</span> Sample Application (C code)</h2>
-<p><mark>****** PLACE HOLDER FOR FUTURE CODE ******</mark></p>
+<section id="overview-2" class="level3" data-number="29.5.1">
+<h3 data-number="29.5.1" class="anchored" data-anchor-id="overview-2"><span class="header-section-number">29.5.1</span> Overview</h3>
+<p>This example combines the ADC from the previous section with the DAC. The program reads the voltage from the potentiometer on the CSC202 Expansion Board using the ADC, then sends the same value out through the DAC. The DAC output drives a small analog voltage gauge, so turning the potentiometer moves the needle.</p>
+<p>Because both the ADC and the DAC use 12 bits, a value read from the ADC (0 to 4095) can be written directly to the DAC with no scaling. The voltage on the gauge follows the voltage on the potentiometer.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This example assumes the ADC is configured for 12-bit results. If the ADC is configured for a lower resolution, the value must be scaled up before it is written to the DAC.</p>
+</div>
+</div>
+</section>
+<section id="hardware" class="level3" data-number="29.5.2">
+<h3 data-number="29.5.2" class="anchored" data-anchor-id="hardware"><span class="header-section-number">29.5.2</span> Hardware</h3>
+<p>The circuit uses the following connections:</p>
+<ul>
+<li><p>The potentiometer on the CSC202 Expansion Board is the analog input to the ADC.</p></li>
+<li><p>The analog voltage gauge connects between the DAC_OUT pin and ground. Use a series resistor sized for the full-scale current of your gauge so that the DAC output is not asked to supply more current than it can deliver.</p></li>
+</ul>
+</section>
+<section id="program-flow" class="level3" data-number="29.5.3">
+<h3 data-number="29.5.3" class="anchored" data-anchor-id="program-flow"><span class="header-section-number">29.5.3</span> Program Flow</h3>
+<p>The program performs the following steps:</p>
+<ol type="1">
+<li><p>Initialize the clock and the LaunchPad I/O.</p></li>
+<li><p>Initialize the ADC and the DAC, then enable the DAC.</p></li>
+<li><p>Repeat forever:</p>
+<ul>
+<li><p>Read the potentiometer voltage with the ADC.</p></li>
+<li><p>Write the value to the DAC.</p></li>
+<li><p>Wait briefly before reading again.</p></li>
+</ul></li>
+</ol>
+</section>
+<section id="code" class="level3" data-number="29.5.4">
+<h3 data-number="29.5.4" class="anchored" data-anchor-id="code"><span class="header-section-number">29.5.4</span> Code</h3>
+<!-- TODO: confirm the ADC, clock, LaunchPad, and delay function names
+     (clock_init_40mhz, launchpad_gpio_init, adc_init, adc_in,
+     msec_delay), the header file names, and the ADC channel for the
+     potentiometer against the CSC202 SDK and the ADC chapter. -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdint.h&gt;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdbool.h&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">"ti/devices/msp/msp.h"</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">"clock.h"</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">"LaunchPad.h"</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">"adc.h"</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">"dac.h"</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="pp">#define POT_ADC_CHANNEL    </span><span class="op">(</span><span class="dv">0</span><span class="op">)</span><span class="pp">      </span><span class="co">// ADC channel wired to the potentiometer</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="pp">#define DAC_MAX_VALUE      </span><span class="op">(</span><span class="bn">0xFFF</span><span class="op">)</span><span class="pp">  </span><span class="co">// Largest 12-bit DAC value (4095)</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="pp">#define LOOP_DELAY_MS      </span><span class="op">(</span><span class="dv">10</span><span class="op">)</span><span class="pp">     </span><span class="co">// Time between readings in milliseconds</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">//-----------------------------------------------------------------------------</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co">// DESCRIPTION:</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co">//    This program reads the potentiometer voltage with the ADC and outputs</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co">//    the same voltage through the DAC to drive a small analog voltage gauge.</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co">//</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co">// INPUT PARAMETERS:</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co">//    none</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co">//</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co">// OUTPUT PARAMETERS:</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co">//    none</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co">//</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co">// RETURN:</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="co">//    none</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="co">// -----------------------------------------------------------------------------</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  <span class="dt">uint16_t</span> pot_value<span class="op">;</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  clock_init_40mhz<span class="op">();</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  launchpad_gpio_init<span class="op">();</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>  adc_init<span class="op">();</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  dac_init<span class="op">();</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  dac_enable<span class="op">();</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>  <span class="cf">while</span> <span class="op">(</span><span class="kw">true</span><span class="op">)</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>  <span class="op">{</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Read the potentiometer (12-bit result, 0 to 4095)</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>    pot_value <span class="op">=</span> <span class="op">(</span>adc_in<span class="op">(</span>POT_ADC_CHANNEL<span class="op">));</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Keep the value within the 12-bit range of the DAC</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">((</span>pot_value<span class="op">)</span> <span class="op">&gt;</span> <span class="op">(</span>DAC_MAX_VALUE<span class="op">))</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>      pot_value <span class="op">=</span> <span class="op">(</span>DAC_MAX_VALUE<span class="op">);</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Send the same value out to the voltage gauge</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>    dac_write_data<span class="op">(</span>pot_value<span class="op">);</span></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>    msec_delay<span class="op">(</span>LOOP_DELAY_MS<span class="op">);</span></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* main */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="how-it-works" class="level3" data-number="29.5.5">
+<h3 data-number="29.5.5" class="anchored" data-anchor-id="how-it-works"><span class="header-section-number">29.5.5</span> How It Works</h3>
+<p>The program first initializes the clock and the LaunchPad I/O, and then initializes the ADC and DAC. The call to <code>dac_enable()</code> is required because <code>dac_init()</code> leaves the DAC disabled.</p>
+<p>Inside the infinite loop, <code>adc_in()</code> returns the potentiometer reading as a number from 0 to 4095, which represents a voltage from 0 V to approximately 3.3 V. The <code>if</code> statement makes sure the value never exceeds the largest value the DAC accepts, and <code>dac_write_data()</code> then sets the DAC output to that value. The short delay keeps the program from reading the potentiometer far more often than the gauge needle can move.</p>
+<p>With the potentiometer turned fully one way, the gauge should read zero. As the potentiometer is turned toward the other end, the DAC output rises toward approximately 3.3 V and the needle moves to full scale.</p>
+</section>
+<section id="things-to-try" class="level3" data-number="29.5.6">
+<h3 data-number="29.5.6" class="anchored" data-anchor-id="things-to-try"><span class="header-section-number">29.5.6</span> Things to Try</h3>
+<p>Try the following variations:</p>
+<ul>
+<li><p>Output only half of the potentiometer voltage by shifting the value right one bit before writing it to the DAC.</p></li>
+<li><p>Reverse the gauge so that it reads full scale when the potentiometer is at zero, by subtracting the value from <code>DAC_MAX_VALUE</code>.</p></li>
+<li><p>Use a multimeter to measure the DAC_OUT pin and compare the measured voltage to the values in <a href="#tbl-dac-example-values" class="quarto-xref">Table&nbsp;<span>29.3</span></a>.</p></li>
+</ul>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
