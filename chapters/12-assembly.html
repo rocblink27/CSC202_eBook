@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-d33b04a3ec97d9cbe7dd3f92ed9625d2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-46b0c06558afa0a9d0d8182c9c457d09.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -388,11 +388,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#arm-thumb-instruction-set" id="toc-arm-thumb-instruction-set" class="nav-link" data-scroll-target="#arm-thumb-instruction-set"><span class="header-section-number">12.2</span> ARM Thumb Instruction Set</a>
   <ul class="collapse">
-  <li><a href="#instruction-encoding-16-bit-vs-32-bit" id="toc-instruction-encoding-16-bit-vs-32-bit" class="nav-link" data-scroll-target="#instruction-encoding-16-bit-vs-32-bit"><span class="header-section-number">12.2.1</span> Instruction Encoding: 16-bit vs 32-bit</a></li>
-  <li><a href="#thumb-mode" id="toc-thumb-mode" class="nav-link" data-scroll-target="#thumb-mode"><span class="header-section-number">12.2.2</span> Thumb Mode</a></li>
-  <li><a href="#arm-cortex-m0" id="toc-arm-cortex-m0" class="nav-link" data-scroll-target="#arm-cortex-m0"><span class="header-section-number">12.2.3</span> ARM Cortex-M0+</a></li>
+  <li><a href="#overview" id="toc-overview" class="nav-link" data-scroll-target="#overview"><span class="header-section-number">12.2.1</span> Overview</a></li>
+  <li><a href="#instruction-encoding" id="toc-instruction-encoding" class="nav-link" data-scroll-target="#instruction-encoding"><span class="header-section-number">12.2.2</span> Instruction Encoding</a></li>
+  <li><a href="#bit-instructions" id="toc-bit-instructions" class="nav-link" data-scroll-target="#bit-instructions"><span class="header-section-number">12.2.3</span> 32-bit Instructions</a></li>
+  <li><a href="#bit-instructions-1" id="toc-bit-instructions-1" class="nav-link" data-scroll-target="#bit-instructions-1"><span class="header-section-number">12.2.4</span> 16-bit Instructions</a></li>
+  <li><a href="#thumb-mode" id="toc-thumb-mode" class="nav-link" data-scroll-target="#thumb-mode"><span class="header-section-number">12.2.5</span> Thumb Mode</a></li>
+  <li><a href="#arm-cortex-m0" id="toc-arm-cortex-m0" class="nav-link" data-scroll-target="#arm-cortex-m0"><span class="header-section-number">12.2.6</span> ARM Cortex-M0+</a></li>
   </ul></li>
-  <li><a href="#arm-architecture-procedure-call-standard-aapcs" id="toc-arm-architecture-procedure-call-standard-aapcs" class="nav-link" data-scroll-target="#arm-architecture-procedure-call-standard-aapcs"><span class="header-section-number">12.3</span> ARM Architecture Procedure Call Standard (AAPCS)</a></li>
+  <li><a href="#arm-architecture-procedure-call-standard-aapcs" id="toc-arm-architecture-procedure-call-standard-aapcs" class="nav-link" data-scroll-target="#arm-architecture-procedure-call-standard-aapcs"><span class="header-section-number">12.3</span> ARM Architecture Procedure Call Standard (AAPCS)</a>
+  <ul class="collapse">
+  <li><a href="#registers" id="toc-registers" class="nav-link" data-scroll-target="#registers"><span class="header-section-number">12.3.1</span> Registers</a></li>
+  <li><a href="#argument-passing" id="toc-argument-passing" class="nav-link" data-scroll-target="#argument-passing"><span class="header-section-number">12.3.2</span> Argument Passing</a></li>
+  <li><a href="#return-values" id="toc-return-values" class="nav-link" data-scroll-target="#return-values"><span class="header-section-number">12.3.3</span> Return Values</a></li>
+  <li><a href="#stack-usage" id="toc-stack-usage" class="nav-link" data-scroll-target="#stack-usage"><span class="header-section-number">12.3.4</span> Stack Usage</a></li>
+  <li><a href="#function-prologues-and-epilogues" id="toc-function-prologues-and-epilogues" class="nav-link" data-scroll-target="#function-prologues-and-epilogues"><span class="header-section-number">12.3.5</span> Function Prologues and Epilogues</a></li>
+  </ul></li>
   <li><a href="#sample-assembly-program-overview" id="toc-sample-assembly-program-overview" class="nav-link" data-scroll-target="#sample-assembly-program-overview"><span class="header-section-number">12.4</span> Sample Assembly Program Overview</a></li>
   <li><a href="#arm-assembler-directives" id="toc-arm-assembler-directives" class="nav-link" data-scroll-target="#arm-assembler-directives"><span class="header-section-number">12.5</span> ARM Assembler Directives</a>
   <ul class="collapse">
@@ -407,7 +417,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#arm-m0-address-modes" id="toc-arm-m0-address-modes" class="nav-link" data-scroll-target="#arm-m0-address-modes"><span class="header-section-number">12.6</span> ARM M0+ Address Modes</a>
   <ul class="collapse">
-  <li><a href="#overview" id="toc-overview" class="nav-link" data-scroll-target="#overview"><span class="header-section-number">12.6.1</span> Overview</a></li>
+  <li><a href="#overview-1" id="toc-overview-1" class="nav-link" data-scroll-target="#overview-1"><span class="header-section-number">12.6.1</span> Overview</a></li>
   <li><a href="#immediate-address-mode" id="toc-immediate-address-mode" class="nav-link" data-scroll-target="#immediate-address-mode"><span class="header-section-number">12.6.2</span> Immediate Address Mode</a></li>
   <li><a href="#registers-address-mode" id="toc-registers-address-mode" class="nav-link" data-scroll-target="#registers-address-mode"><span class="header-section-number">12.6.3</span> Registers Address Mode</a></li>
   <li><a href="#registers-indirect-address-mode" id="toc-registers-indirect-address-mode" class="nav-link" data-scroll-target="#registers-indirect-address-mode"><span class="header-section-number">12.6.4</span> Registers Indirect Address Mode</a></li>
@@ -468,15 +478,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="arm-thumb-instruction-set" class="level2" data-number="12.2">
 <h2 data-number="12.2" class="anchored" data-anchor-id="arm-thumb-instruction-set"><span class="header-section-number">12.2</span> ARM Thumb Instruction Set</h2>
+<section id="overview" class="level3" data-number="12.2.1">
+<h3 data-number="12.2.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">12.2.1</span> Overview</h3>
 <p>The Thumb instruction set, introduced in 1995 with the ARMv4 architecture, is a subset of ARM’s Instruction Set Architecture (ISA) designed for compactness and efficiency. The initial version, Thumb-1, consists primarily of 16-bit instructions, making it well-suited for embedded systems with critical memory and code density. Thumb-1 helps achieve better memory utilization and power efficiency by reducing instruction size.</p>
 <p>In 2003, ARM introduced Thumb-2, an enhancement that added 32-bit instructions to the Thumb instruction set. This extension allows for more complex operations while retaining the space-saving benefits of 16-bit instructions. Thumb-2’s mix of 16-bit and 32-bit instructions balances functionality and memory efficiency. While Thumb-1 is limited by its compact form factor, Thumb-2 offers greater flexibility and computational power.</p>
-<p>ARM processors operate in two main states: ARM state and Thumb state. In the ARM state, the processor executes 32-bit instructions, while in the Thumb state, it processes the smaller, more compact Thumb instructions.</p>
-<section id="instruction-encoding-16-bit-vs-32-bit" class="level3" data-number="12.2.1">
-<h3 data-number="12.2.1" class="anchored" data-anchor-id="instruction-encoding-16-bit-vs-32-bit"><span class="header-section-number">12.2.1</span> Instruction Encoding: 16-bit vs 32-bit</h3>
+<p>Some ARM architectures support two execution states: ARM state and Thumb state. In ARM state, the processor executes 32-bit ARM instructions, while in Thumb state, it executes Thumb instructions, which can be either 16 or 32 bits long. Cortex-M processors, including the Cortex-M0+, support only Thumb state.</p>
+</section>
+<section id="instruction-encoding" class="level3" data-number="12.2.2">
+<h3 data-number="12.2.2" class="anchored" data-anchor-id="instruction-encoding"><span class="header-section-number">12.2.2</span> Instruction Encoding</h3>
 <p>The ARM Cortex-M0+ processor reads instructions in 16-bit segments and decodes them to determine their size and function. This decoding process examines the encoding of bits [15:11] to distinguish between 16-bit and 32-bit Thumb instructions.</p>
 <p>Encoding refers to the specific binary patterns used to represent instructions. These patterns determine the operation to perform and any associated operands or parameters. In the Thumb instruction set, the encoding of bits [15:11] plays a critical role in differentiating instruction sizes and their purposes.</p>
-<p><u>32-bit Instructions</u></p>
-<p>If bits [15:11] of the fetched 16-bit segment contain any of the following values, the instruction is part of a 32-bit Thumb instruction.</p>
+</section>
+<section id="bit-instructions" class="level3" data-number="12.2.3">
+<h3 data-number="12.2.3" class="anchored" data-anchor-id="bit-instructions"><span class="header-section-number">12.2.3</span> 32-bit Instructions</h3>
+<p>Thumb instructions that use a 32-bit encoding consist of two 16-bit segments. The first segment contains an encoding pattern in bits [15:11] that identifies the instruction as a 32-bit instruction. The following patterns indicate this format:</p>
 <ul>
 <li><p>0b11101</p></li>
 <li><p>0b11110</p></li>
@@ -484,25 +499,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p>These values signal that additional information follows in the next 16 bits, forming a complete 32-bit instruction. The extended encoding allows more complex operations, such as branching, function calls, or system-level tasks like memory barriers. Despite the instructions being 32-bit, they are typically stored at 2-byte (half-word) aligned memory addresses, maintaining compatibility with the processor’s fetch mechanism.</p>
 <p>When a 32-bit instruction is identified, the processor fetches the first 16-bit segment, detects the need for a second half, and then fetches the next 16-bit segment to complete the instruction. This two-step fetch process ensures the full 32 bits are available for decoding and execution without disrupting the instruction flow.</p>
-<p><u>16-bit Instructions</u></p>
-<p>If bits [15:11] do not match the values 0b11101, 0b11110, or 0b11111, the processor interprets the instruction as a 16-bit Thumb instruction. These instructions are more compact and are used for simpler operations, such as arithmetic, data transfer, or basic control flow. Their smaller size contributes to higher code density, making them well-suited for memory-constrained embedded systems.</p>
 </section>
-<section id="thumb-mode" class="level3" data-number="12.2.2">
-<h3 data-number="12.2.2" class="anchored" data-anchor-id="thumb-mode"><span class="header-section-number">12.2.2</span> Thumb Mode</h3>
-<p>ARM processors, including those in the Cortex-M family, can operate in two distinct states: ARM state (also called ARM mode) and Thumb state (also called Thumb mode). In the ARM state, the processor executes 32-bit instructions, while in the Thumb state, it executes the more compact Thumb instructions.</p>
-<p>The T bit in the Current Program Status Register (CPSR) is a key architectural feature enabling Thumb mode. The T bit determines the execution state: when set (T=1), the processor operates in Thumb mode; when cleared (T=0), it operates in ARM mode.</p>
-<p>The Program Counter (PC) always points to an odd address in Thumb mode. This ensures that the fetched instruction is aligned with the Thumb instructions, which are stored in memory as 16-bit or 32-bit units. This mode’s compact code representation improves code density and reduces memory usage, making it highly effective in embedded systems.</p>
+<section id="bit-instructions-1" class="level3" data-number="12.2.4">
+<h3 data-number="12.2.4" class="anchored" data-anchor-id="bit-instructions-1"><span class="header-section-number">12.2.4</span> 16-bit Instructions</h3>
+<p>Thumb instructions that use a 16-bit encoding are identified by bit patterns in bits [15:11] that do not match the patterns reserved for 32-bit instructions. These instructions occupy a single 16-bit segment and support many of the fundamental operations used in embedded applications.</p>
+<p>Their smaller size contributes to higher code density and reduces memory requirements, making them particularly useful in memory-constrained systems.</p>
 </section>
-<section id="arm-cortex-m0" class="level3" data-number="12.2.3">
-<h3 data-number="12.2.3" class="anchored" data-anchor-id="arm-cortex-m0"><span class="header-section-number">12.2.3</span> ARM Cortex-M0+</h3>
+<section id="thumb-mode" class="level3" data-number="12.2.5">
+<h3 data-number="12.2.5" class="anchored" data-anchor-id="thumb-mode"><span class="header-section-number">12.2.5</span> Thumb Mode</h3>
+<p>ARM architectures that support both ARM and Thumb execution states use a status bit to identify the current execution state. In ARM state, the processor executes 32-bit ARM instructions, while in Thumb state, it executes 16-bit or 32-bit Thumb instructions.</p>
+<p>On Cortex-M processors, the Thumb state is indicated by the T bit in the Execution Program Status Register (EPSR), which is part of the combined Program Status Register (xPSR). When set (T=1), the processor executes Thumb instructions. Cortex-M processors do not support ARM state, so the T bit remains set during normal execution.</p>
+<p>In Thumb state, instructions are stored at halfword-aligned memory addresses. The least significant bit (bit 0) of a function pointer or branch target address indicates Thumb state. This bit is not part of the actual instruction address; the processor uses it to identify the required execution state.</p>
+<p>The compact representation of Thumb instructions improves code density and reduces memory requirements, making the instruction set well-suited for embedded systems.</p>
+</section>
+<section id="arm-cortex-m0" class="level3" data-number="12.2.6">
+<h3 data-number="12.2.6" class="anchored" data-anchor-id="arm-cortex-m0"><span class="header-section-number">12.2.6</span> ARM Cortex-M0+</h3>
 <p>The ARM Cortex-M0+ processor, based on the ARMv6-M architecture, operates entirely in Thumb mode. This means it exclusively uses Thumb instructions, leveraging both 16-bit and some 32-bit encodings. Unlike other ARM processors that can switch between ARM mode and Thumb mode, the Cortex-M0+ is permanently locked in Thumb mode, simplifying its design and optimizing it for embedded applications.</p>
 <p>The exclusive use of Thumb instructions offers several benefits, including greater code density, reduced memory usage, and improved power efficiency. These features are crucial for embedded systems, where resources are often constrained. Additionally, the instruction set is optimized for the processor’s limited resources by using fewer registers and focusing on operations essential for low-power, resource-efficient applications.</p>
 <p>By focusing on 16-bit Thumb instructions and occasionally using 32-bit instructions for more complex tasks, the Cortex-M0+ strikes an effective balance between functionality and efficiency. This architecture is particularly well-suited for applications such as IoT devices, wearable technology, and low-power industrial controllers.</p>
 <p>The 16-bit Thumb instruction format, central to the Thumb-1 subset, achieves its compactness by carefully allocating bits to define the operation and its operands:</p>
 <ul>
-<li><p>Category Encoding: The first few bits (typically bits [15:12]) determine the broad category of the instruction. These bits indicate whether the instruction is a data-processing operation, a load/store operation, a branch, or another type.</p></li>
-<li><p>Sub-opcode: Within a category, additional bits refine the operation further. For example, in the data-processing category, sub-opcodes distinguish between ADD, SUB, or MOV instructions.</p></li>
-<li><p>Operand Encoding: The remaining bits specify the operands—registers, immediate values, or addresses. However, the limited number of bits available for operands restricts the number of registers that can be directly addressed or the size of immediate values that can be encoded.</p></li>
+<li><p><strong>Category Encoding</strong>: The first few bits (typically bits [15:12]) determine the broad category of the instruction. These bits indicate whether the instruction is a data-processing operation, a load/store operation, a branch, or another type.</p></li>
+<li><p><strong>Sub-opcode</strong>: Within a category, additional bits refine the operation further. For example, in the data-processing category, sub-opcodes distinguish between ADD, SUB, or MOV instructions.</p></li>
+<li><p><strong>Operand Encoding</strong>: The remaining bits specify the operands—registers, immediate values, or addresses. However, the limited number of bits available for operands restricts the number of registers that can be directly addressed or the size of immediate values that can be encoded.</p></li>
 </ul>
 <p>This structure divides 16-bit Thumb instructions into categories, as summarized below.</p>
 <div id="tbl-16-bit-thumb-instructions-categories" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -600,25 +619,84 @@ Table&nbsp;12.1: 16-bit Thumb Instructions Categories
 </section>
 <section id="arm-architecture-procedure-call-standard-aapcs" class="level2" data-number="12.3">
 <h2 data-number="12.3" class="anchored" data-anchor-id="arm-architecture-procedure-call-standard-aapcs"><span class="header-section-number">12.3</span> ARM Architecture Procedure Call Standard (AAPCS)</h2>
-<p>The ARM Architecture Procedure Call Standard (AAPCS) defines how functions in ARM-based systems should interact, ensuring that code from different sources can work together seamlessly. This is especially important when mixing assembly and C code. The AAPCS covers aspects such as how arguments are passed, results are returned, and registers are used during function calls.</p>
-<p>When writing assembly code, the following key elements must be adhered to</p>
-<p><strong>Registers</strong></p>
-<p>General-Purpose Registers: R0 to R3 are used to pass arguments and return results. R4 to R11 are callee-saved registers, meaning the called function must preserve their values.</p>
-<p>Stack Pointer: SP (R13) points to the current stack location.</p>
-<p>Link Register: LR (R14) holds the return address for function calls.</p>
-<p>Program Counter: PC (R15) holds the address of the next instruction to be executed.</p>
-<p><strong>Argument Passing</strong></p>
+<p>The ARM Architecture Procedure Call Standard (AAPCS) defines how functions in ARM-based systems interact, ensuring that code from different sources can work together. This is especially important when combining C and assembly code, where functions may be written by different programmers or generated by different compilers.</p>
+<p>The AAPCS establishes conventions for passing function arguments, returning results, using registers, and managing the stack. By following these conventions, an assembly function can be called from C code, and a C function can be called from assembly code, without requiring the programmer to manage every detail of the interaction manually.</p>
+<p>The following sections describe the key AAPCS conventions relevant to writing assembly functions for the Cortex-M0+.</p>
+<section id="registers" class="level3" data-number="12.3.1">
+<h3 data-number="12.3.1" class="anchored" data-anchor-id="registers"><span class="header-section-number">12.3.1</span> Registers</h3>
+<p>The AAPCS assigns specific roles to processor registers during function calls. Some registers are used to pass arguments and return results, while others must be preserved when a function modifies them.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 84%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Register</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R0–R3</td>
+<td>Caller-saved register. Used to pass function arguments and return results.</td>
+</tr>
+<tr class="even">
+<td>R4–R8, R10–R11,</td>
+<td>Callee-saved registers. A function must preserve their original values if it modifies them.</td>
+</tr>
+<tr class="odd">
+<td>R9</td>
+<td>Platform-specific register; use depends on the system’s calling convention.</td>
+</tr>
+<tr class="even">
+<td>R12</td>
+<td>Scratch register used for temporary values.</td>
+</tr>
+<tr class="odd">
+<td>R13 (SP)</td>
+<td>Stack Pointer; identifies the current top of the stack.</td>
+</tr>
+<tr class="even">
+<td>R14 (LR)</td>
+<td>Link Register; holds return address when function called.</td>
+</tr>
+<tr class="odd">
+<td>R15 (PC)</td>
+<td>Program Counter; address of the next instruction to fetch.</td>
+</tr>
+</tbody>
+</table>
+<p>Registers are generally classified as caller-saved or callee-saved:</p>
+<ul>
+<li><p><strong>Caller-saved registers</strong>: The called function may modify these registers without restoring their original values. If the calling function needs to retain their values across a function call, it must save them beforehand.</p></li>
+<li><p><strong>Callee-saved registers</strong>: The called function must preserve the original values of these registers if it uses or modifies them. It typically saves the original values on the stack and restores them before returning.</p></li>
+</ul>
+<p>These conventions allow functions to use registers efficiently while ensuring that values needed by other functions are preserved.</p>
+</section>
+<section id="argument-passing" class="level3" data-number="12.3.2">
+<h3 data-number="12.3.2" class="anchored" data-anchor-id="argument-passing"><span class="header-section-number">12.3.2</span> Argument Passing</h3>
 <p>The first four arguments to a function are passed in registers R0 to R3.</p>
 <p>Additional arguments are passed on the stack in the order they appear in the function call.</p>
-<p><strong>Return Values</strong></p>
-<p>A function’s return value is placed in R0. If the return value exceeds 32 bits, additional registers (R1, etc.) or the stack may be used.</p>
-<p><strong>Stack Usage:</strong></p>
-<p>The stack grows downwards (i.e., towards lower memory addresses).</p>
-<p>The stack must be aligned to an 8-byte boundary at the point of a function call.</p>
-<p><strong>Function Prologues and Epilogues</strong></p>
+</section>
+<section id="return-values" class="level3" data-number="12.3.3">
+<h3 data-number="12.3.3" class="anchored" data-anchor-id="return-values"><span class="header-section-number">12.3.3</span> Return Values</h3>
+<p>For functions returning a simple value that fits in 32 bits, the result is placed in R0. For a 64-bit integer result, the value is returned using R0 and R1, with R0 containing the lower 32 bits and R1 containing the upper 32 bits.</p>
+<p>Larger or more complex return values may require the caller to provide memory in which the function stores the result. The exact convention depends on the return type.</p>
+<p>When writing assembly functions that return values to C code, the result must be placed in the appropriate register or memory location according to the AAPCS</p>
+</section>
+<section id="stack-usage" class="level3" data-number="12.3.4">
+<h3 data-number="12.3.4" class="anchored" data-anchor-id="stack-usage"><span class="header-section-number">12.3.4</span> Stack Usage</h3>
+<p>The stack is a region of memory used to temporarily store information, such as register values, local variables, and additional function arguments. The Stack Pointer (SP) identifies the current top of the stack.</p>
+<p>The ARM stack grows downward, meaning that allocating additional stack space moves the SP toward lower memory addresses. Releasing stack space moves it toward higher addresses.</p>
+<p>The AAPCS requires the stack to be aligned to an 8-byte boundary at public function interfaces. This means the SP must be divisible by 8 when a function is called and when it returns.</p>
+</section>
+<section id="function-prologues-and-epilogues" class="level3" data-number="12.3.5">
+<h3 data-number="12.3.5" class="anchored" data-anchor-id="function-prologues-and-epilogues"><span class="header-section-number">12.3.5</span> Function Prologues and Epilogues</h3>
 <p>In computer science, function prologues and epilogues refer to the sequences of instructions at the beginning and end of a function, respectively. The prologue sets up the function’s execution environment, ensuring it executes correctly. Conversely, the epilogue cleans up after the function runs, ensuring that control is properly returned to the caller function.</p>
 <p>According to the AAPCS, prologues typically include saving the Link Register (LR) to the stack. This is necessary to preserve the return address. Similarly, epilogues restore the LR before returning, so the function can return to the correct address in the caller function.</p>
 <p>Additionally, the AAPCS specifies that callee-saved registers (R4 to R11) must be saved to the stack if used within the function and restored before the function returns.</p>
+</section>
 </section>
 <section id="sample-assembly-program-overview" class="level2" data-number="12.4">
 <h2 data-number="12.4" class="anchored" data-anchor-id="sample-assembly-program-overview"><span class="header-section-number">12.4</span> Sample Assembly Program Overview</h2>
@@ -739,8 +817,8 @@ Listing&nbsp;12.1: Assembly Code to Add Two Hex Values
 </section>
 <section id="arm-m0-address-modes" class="level2" data-number="12.6">
 <h2 data-number="12.6" class="anchored" data-anchor-id="arm-m0-address-modes"><span class="header-section-number">12.6</span> ARM M0+ Address Modes</h2>
-<section id="overview" class="level3" data-number="12.6.1">
-<h3 data-number="12.6.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">12.6.1</span> Overview</h3>
+<section id="overview-1" class="level3" data-number="12.6.1">
+<h3 data-number="12.6.1" class="anchored" data-anchor-id="overview-1"><span class="header-section-number">12.6.1</span> Overview</h3>
 <p>Addressing modes are techniques used by processors to determine the effective address where data or instructions are stored in memory. They define how an instruction’s operand is specified and accessed. In assembly language, addressing modes are crucial because they directly determine how instructions access data, which in turn affects code efficiency and flexibility.</p>
 <p>The effective address is the actual memory address where the data is stored. It is computed based on the instruction’s addressing mode. The effective address tells the processor where to find or store the data it needs to work with. Understanding and choosing the appropriate addressing mode is key to writing efficient and effective assembly code.</p>
 <p>Different addressing modes offer varying levels of complexity. While additional addressing modes enable more sophisticated and flexible instructions, they also increase hardware complexity. This complexity can affect the processor’s performance and design. The choice of addressing mode often involves a trade-off between the richness of instruction set capabilities and the simplicity of the hardware design.</p>

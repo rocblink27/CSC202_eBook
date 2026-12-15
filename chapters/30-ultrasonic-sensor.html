@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-d33b04a3ec97d9cbe7dd3f92ed9625d2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-46b0c06558afa0a9d0d8182c9c457d09.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -491,7 +491,7 @@ window.Quarto = {
 </ul>
 <p>However, always check the datasheet from your ultrasonic module manufacturer for your device’s technical specifications.</p>
 <p>Despite minor differences among various versions of the SR04, the basic interface remains consistent. The HC-SR04 Ultrasonic Ranging Module uses four main pins for operation: VCC, Trig, Echo, and GND, as shown below.</p>
-<div id="fig-hc-sr04-ultrasonic-sensor-module" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Photograph of an HC-SR04 ultrasonic sensor module with its four pins labeled VCC, Trig, Echo and GND." data-fig-align="center">
+<div id="fig-hc-sr04-ultrasonic-sensor-module" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Photograph of an HC-SR04 ultrasonic sensor module with its four pins labeled VCC, Trig, Echo and GND.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-hc-sr04-ultrasonic-sensor-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image206.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:2.958in" alt="Photograph of an HC-SR04 ultrasonic sensor module with its four pins labeled VCC, Trig, Echo and GND.">
@@ -554,7 +554,7 @@ Table&nbsp;30.1: Pin Description for the HC-SR04
 <section id="theory-of-operation" class="level2" data-number="30.3">
 <h2 data-number="30.3" class="anchored" data-anchor-id="theory-of-operation"><span class="header-section-number">30.3</span> Theory of Operation</h2>
 <p>The HC-SR04 Ultrasonic Ranging Module operates on the principle of ultrasonic wave reflection, measuring distance by emitting sound waves and analyzing the time it takes for them to reflect off an object, as shown below.</p>
-<div id="fig-illustration-of-operation" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of an ultrasonic pulse (in red) traveling from the module to an object and its echo reflecting back." data-fig-align="center">
+<div id="fig-illustration-of-operation" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of an ultrasonic pulse (in red) traveling from the module to an object and its echo reflecting back.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-operation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image207.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:4.646in" alt="Diagram of an ultrasonic pulse (in red) traveling from the module to an object and its echo reflecting back.">
@@ -566,7 +566,7 @@ Figure&nbsp;30.2: Illustration of Operation
 </div>
 <p>On the left, the module emits an ultrasonic pulse (shown in red), which travels toward the object on the right. The pulse hits the object and is reflected to the module (shown in blue). The receiver detects this reflected wave. This process of emission, reflection, and reception is crucial for distance measurement.</p>
 <p>The timing of the SR04 waveforms is in the diagram below.</p>
-<div id="fig-illustration-of-sr04-timing-waveform" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Timing diagram of the HC-SR04 showing the Trig pulse, the ultrasonic burst the module sends, and the resulting Echo pulse." data-fig-align="center">
+<div id="fig-illustration-of-sr04-timing-waveform" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Timing diagram of the HC-SR04 showing the Trig pulse, the ultrasonic burst the module sends, and the resulting Echo pulse.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-sr04-timing-waveform-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image208.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Timing diagram of the HC-SR04 showing the Trig pulse, the ultrasonic burst the module sends, and the resulting Echo pulse.">
@@ -605,7 +605,7 @@ Warning
 </div>
 </div>
 <p>Below is an illustration of the circuit showing the connections. Note that the figure below includes an optional voltage divider circuit to shift the 5 V signal to 3.3 V.</p>
-<div id="fig-illustration-of-connections" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Circuit diagram connecting the HC-SR04 to the microcontroller with an optional voltage divider that reduces the 5 V ECHO signal to 3.3 V." data-fig-align="center">
+<div id="fig-illustration-of-connections" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Circuit diagram connecting the HC-SR04 to the microcontroller with an optional voltage divider that reduces the 5 V ECHO signal to 3.3 V.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-connections-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image209.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Circuit diagram connecting the HC-SR04 to the microcontroller with an optional voltage divider that reduces the 5 V ECHO signal to 3.3 V.">
@@ -623,7 +623,7 @@ Figure&nbsp;30.4: Illustration of Connections
 <h4 data-number="30.4.2.1" class="anchored" data-anchor-id="triggering-the-sensor"><span class="header-section-number">30.4.2.1</span> Triggering the Sensor</h4>
 <p>To start a measurement, the Trig pin should already be held low, then briefly brought high for at least 10 microseconds. The exact timing is not critical as long as the high pulse lasts at least 10 microseconds.</p>
 <p>The flowchart below illustrates the steps involved in triggering the sensor.</p>
-<div id="fig-triggering-sequence" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Flowchart of the steps to trigger the HC-SR04: set the Trig pin high, wait 10 microseconds, then set it low." data-fig-align="center">
+<div id="fig-triggering-sequence" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Flowchart of the steps to trigger the HC-SR04: set the Trig pin high, wait 10 microseconds, then set it low.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-triggering-sequence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image210.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.5in" alt="Flowchart of the steps to trigger the HC-SR04: set the Trig pin high, wait 10 microseconds, then set it low.">
@@ -652,7 +652,7 @@ Warning
 <h4 data-number="30.4.2.2" class="anchored" data-anchor-id="receiving-the-echo"><span class="header-section-number">30.4.2.2</span> Receiving the Echo</h4>
 <p>The receiver captures the reflected waves. The Echo pin then generates a pulse whose duration corresponds to the time it takes for the ultrasonic wave to travel to the object and back. The duration of this pulse corresponds to the distance between the HC-SR04 and the object.</p>
 <p>The flowchart below illustrates the steps involved in monitoring the ECHO signal. Note that this is a blocking function that continuously polls the ECHO pin’s status. First, it waits for the ECHO pin to go high (e.g., rising edge), then waits for it to go low (e.g., falling edge).</p>
-<div id="fig-monitoring-echo-sequence" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Flowchart of monitoring the ECHO pin: wait for the rising edge, then the falling edge, with a timeout to prevent hanging." data-fig-align="center">
+<div id="fig-monitoring-echo-sequence" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Flowchart of monitoring the ECHO pin: wait for the rising edge, then the falling edge, with a timeout to prevent hanging.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-monitoring-echo-sequence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image211.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Flowchart of monitoring the ECHO pin: wait for the rising edge, then the falling edge, with a timeout to prevent hanging.">
@@ -681,7 +681,7 @@ Figure&nbsp;30.6: Monitoring Echo Sequence
 <h4 data-number="30.4.2.4" class="anchored" data-anchor-id="repeating-the-process"><span class="header-section-number">30.4.2.4</span> Repeating the Process</h4>
 <p>After calculating the distance, you can repeat the process as often as needed by pulsing the TRIG signal and initiating a new measurement cycle. This repeated-measurement capability is particularly useful for applications that require continuous distance monitoring, such as robotic navigation or object detection.</p>
 <p>The flowchart below illustrates the high-level process for taking multiple measurements.</p>
-<div id="fig-high-level-process" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Flowchart of the high-level process for taking multiple distance measurements." data-fig-align="center">
+<div id="fig-high-level-process" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Flowchart of the high-level process for taking multiple distance measurements.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-high-level-process-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image212.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Flowchart of the high-level process for taking multiple distance measurements.">
@@ -717,7 +717,7 @@ Figure&nbsp;30.7: High-Level Process
 <li><p>If the ECHO pin is low in the ISR, then you can assume a falling edge has occurred, so record the end time and calculate the pulse width.</p></li>
 </ul>
 <p>The flowchart below illustrates the logic for handling both edges using a shared interrupt function.</p>
-<div id="fig-flowchart-with-edge-detection" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Flowchart showing how a shared interrupt function handles both the rising and falling edges of the ECHO signal." data-fig-align="center">
+<div id="fig-flowchart-with-edge-detection" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Flowchart showing how a shared interrupt function handles both the rising and falling edges of the ECHO signal.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-flowchart-with-edge-detection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image213.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5.354in" alt="Flowchart showing how a shared interrupt function handles both the rising and falling edges of the ECHO signal.">
@@ -781,7 +781,7 @@ Figure&nbsp;30.8: Flowchart with Edge Detection
 <li><p>Because the timer is reset by the ECHO rising edge, we must prevent the TRIG output from being generated a second time when the counter returns to zero.</p></li>
 </ul>
 <p>Below is a high-level timing diagram illustrating how the Timer module is used to both generate the TRIG pulse and measure the width of the ECHO pulse.</p>
-<div id="fig-timer-counter-relationship-with-trig" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Timing diagram showing the timer counter generating the TRIG pulse and measuring the width of the ECHO pulse." data-fig-align="center">
+<div id="fig-timer-counter-relationship-with-trig" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Timing diagram showing the timer counter generating the TRIG pulse and measuring the width of the ECHO pulse.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-timer-counter-relationship-with-trig-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image214.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Timing diagram showing the timer counter generating the TRIG pulse and measuring the width of the ECHO pulse.">

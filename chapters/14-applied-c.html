@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-d33b04a3ec97d9cbe7dd3f92ed9625d2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-46b0c06558afa0a9d0d8182c9c457d09.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -438,13 +438,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 data-number="14.2.1" class="anchored" data-anchor-id="overview-1"><span class="header-section-number">14.2.1</span> Overview</h3>
 <p>Bitwise operations are a fundamental aspect of programming embedded microcontrollers. They allow direct manipulation of individual bits within a byte or word, which is essential for efficiently controlling hardware registers and peripheral devices.</p>
 <p>C provides several bitwise operators that operate at the bit level.</p>
-<p>AND (&amp;): Sets each bit to 1 if both are 1.</p>
 <ul>
-<li><p>OR (|): Sets each bit to 1 if one of the bits is 1.</p></li>
-<li><p>XOR (^): Sets each bit to 1 if only one of the bits is 1.</p></li>
-<li><p>NOT (~): Inverts all the bits.</p></li>
-<li><p>Left Shift (&lt;&lt;): Shifts bits to the left by a specified number of positions.</p></li>
-<li><p>Right Shift (&gt;&gt;): Shifts bits to the right by a specified number of positions.</p></li>
+<li><p><strong>AND (&amp;)</strong>: Sets each bit to 1 if both are 1.</p></li>
+<li><p><strong>OR (|)</strong>: Sets each bit to 1 if one of the bits is 1.</p></li>
+<li><p><strong>XOR (^)</strong>: Sets each bit to 1 if only one of the bits is 1.</p></li>
+<li><p><strong>NOT (~)</strong>: Inverts all the bits.</p></li>
+<li><p><strong>Left Shift (&lt;&lt;)</strong>: Shifts bits to the left by a specified number of positions.</p></li>
+<li><p><strong>Right Shift (&gt;&gt;)</strong>: Shifts bits to the right by a specified number of positions.</p></li>
 </ul>
 <p>Bitwise operators are commonly used with bitmasks, which are binary values that select specific bits within a register. Together, bitwise operators and masks allow software to set, clear, toggle, and test individual bits without affecting the remaining bits.</p>
 <p>These techniques are especially important in embedded systems, where hardware features are often controlled through memory-mapped registers. Each bit within a register may correspond to a specific hardware function, such as enabling a peripheral, controlling an output pin, or indicating a status condition.</p>
@@ -488,7 +488,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 data-number="14.2.4" class="anchored" data-anchor-id="setting-a-bit"><span class="header-section-number">14.2.4</span> Setting a Bit</h3>
 <p>We sometimes say: “set the bit on,” “set the bit to 1,” or “set the bit” to mean the same thing – after the operation, we want the bit to be a logic-1.</p>
 <p>The OR logic function is crucial because it directly influences how bitwise operations set individual bits. Here’s a quick summary of the OR logic function based on your truth table.</p>
-<div id="fig-appliedcprogramming-1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Truth table listing the input combinations and resulting output    for the or truth table." data-fig-align="center">
+<div id="fig-appliedcprogramming-1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Truth table listing the input combinations and resulting output    for the or truth table.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-appliedcprogramming-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image48.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:1.5in" alt="Truth table listing the input combinations and resulting output    for the or truth table.">
@@ -500,9 +500,11 @@ Figure&nbsp;14.1: OR Truth Table
 </div>
 <p>The result of an OR operation is 1 if at least one of the input bits is 1. This behavior is fundamental in setting specific bits in a register without altering the other bits.</p>
 <p>When working with variables or hardware registers, setting a bit is typically performed in three steps:</p>
-<p>Read the current value</p>
-<p>Modify the value</p>
-<p>Write the new value back</p>
+<ol type="1">
+<li><p>Read the current value</p></li>
+<li><p>Modify the value</p></li>
+<li><p>Write the new value back</p></li>
+</ol>
 <p>This is known as a read-modify-write (RMW) operation. Therefore, to set a specific bit in a register, follow these steps shown below.</p>
 <div id="lst-sample-code-to-set-a-bit-using-rmw-operation" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
@@ -532,7 +534,7 @@ Listing&nbsp;14.1: Sample Code to Set a Bit using RMW Operation
 <h3 data-number="14.2.5" class="anchored" data-anchor-id="clearing-a-bit"><span class="header-section-number">14.2.5</span> Clearing a Bit</h3>
 <p>We sometimes say:&nbsp;“Clear the bit off,” “Clear the bit to 0,” “Set the bit to 0,” or “Clear the bit” to mean the same thing – after the operation, we want the bit to be a logic-0.</p>
 <p>The AND logic function is crucial because it directly influences how bitwise operations clear individual bits. Here’s a quick summary of the AND logic function based on your truth table.</p>
-<div id="fig-appliedcprogramming-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Truth table listing the input combinations and resulting output for the and truth table." data-fig-align="center">
+<div id="fig-appliedcprogramming-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Truth table listing the input combinations and resulting output for the and truth table.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-appliedcprogramming-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image49.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:1.5in" alt="Truth table listing the input combinations and resulting output for the and truth table.">
@@ -573,7 +575,7 @@ Listing&nbsp;14.2: Sample Code to Clear a Bit using RMW Operation
 <section id="toggling-a-bit" class="level3" data-number="14.2.6">
 <h3 data-number="14.2.6" class="anchored" data-anchor-id="toggling-a-bit"><span class="header-section-number">14.2.6</span> Toggling a Bit</h3>
 <p>The XOR logic function is crucial because it directly influences how bitwise operations modify individual bits. Here’s a quick summary of the XOR logic function based on your truth table.</p>
-<div id="fig-appliedcprogramming-3" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Truth table listing the input combinations and resulting output    for the xor truth table." data-fig-align="center">
+<div id="fig-appliedcprogramming-3" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Truth table listing the input combinations and resulting output    for the xor truth table.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-appliedcprogramming-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image50.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:1.5in" alt="Truth table listing the input combinations and resulting output    for the xor truth table.">

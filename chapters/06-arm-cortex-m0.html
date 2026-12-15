@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-d33b04a3ec97d9cbe7dd3f92ed9625d2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-46b0c06558afa0a9d0d8182c9c457d09.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -346,8 +346,19 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#introduction-to-arm-ltd" id="toc-introduction-to-arm-ltd" class="nav-link active" data-scroll-target="#introduction-to-arm-ltd"><span class="header-section-number">6.1</span> Introduction to ARM Ltd</a></li>
-  <li><a href="#arm-cortex-series" id="toc-arm-cortex-series" class="nav-link" data-scroll-target="#arm-cortex-series"><span class="header-section-number">6.2</span> ARM Cortex Series</a></li>
-  <li><a href="#arm-cortex-m0-series" id="toc-arm-cortex-m0-series" class="nav-link" data-scroll-target="#arm-cortex-m0-series"><span class="header-section-number">6.3</span> ARM Cortex M0+ Series</a></li>
+  <li><a href="#arm-cortex-series" id="toc-arm-cortex-series" class="nav-link" data-scroll-target="#arm-cortex-series"><span class="header-section-number">6.2</span> ARM Cortex Series</a>
+  <ul class="collapse">
+  <li><a href="#cortex-a-powering-performance-driven-computing" id="toc-cortex-a-powering-performance-driven-computing" class="nav-link" data-scroll-target="#cortex-a-powering-performance-driven-computing"><span class="header-section-number">6.2.1</span> Cortex-A: Powering Performance-Driven Computing</a></li>
+  <li><a href="#cortex-m-empowering-embedded-systems" id="toc-cortex-m-empowering-embedded-systems" class="nav-link" data-scroll-target="#cortex-m-empowering-embedded-systems"><span class="header-section-number">6.2.2</span> Cortex-M: Empowering Embedded Systems</a></li>
+  <li><a href="#cortex-r-redefining-real-time-processing" id="toc-cortex-r-redefining-real-time-processing" class="nav-link" data-scroll-target="#cortex-r-redefining-real-time-processing"><span class="header-section-number">6.2.3</span> Cortex-R: Redefining Real-Time Processing</a></li>
+  </ul></li>
+  <li><a href="#arm-cortex-m0-series" id="toc-arm-cortex-m0-series" class="nav-link" data-scroll-target="#arm-cortex-m0-series"><span class="header-section-number">6.3</span> ARM Cortex M0+ Series</a>
+  <ul class="collapse">
+  <li><a href="#overview" id="toc-overview" class="nav-link" data-scroll-target="#overview"><span class="header-section-number">6.3.1</span> Overview</a></li>
+  <li><a href="#bit-arm-instruction-set" id="toc-bit-arm-instruction-set" class="nav-link" data-scroll-target="#bit-arm-instruction-set"><span class="header-section-number">6.3.2</span> 32-bit ARM Instruction Set</a></li>
+  <li><a href="#bit-thumb-instruction-set" id="toc-bit-thumb-instruction-set" class="nav-link" data-scroll-target="#bit-thumb-instruction-set"><span class="header-section-number">6.3.3</span> 16-bit Thumb Instruction Set</a></li>
+  <li><a href="#thumb-2-technology" id="toc-thumb-2-technology" class="nav-link" data-scroll-target="#thumb-2-technology"><span class="header-section-number">6.3.4</span> Thumb-2 Technology</a></li>
+  </ul></li>
   <li><a href="#arm-m0-programming-model" id="toc-arm-m0-programming-model" class="nav-link" data-scroll-target="#arm-m0-programming-model"><span class="header-section-number">6.4</span> ARM M0+ Programming Model</a></li>
   </ul>
 </nav>
@@ -386,7 +397,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 data-number="6.2" class="anchored" data-anchor-id="arm-cortex-series"><span class="header-section-number">6.2</span> ARM Cortex Series</h2>
 <p>The ARM Cortex architecture promotes efficiency, scalability, and performance optimization. A modular, extensible design supports diverse applications and performance requirements, empowering developers and engineers to create solutions tailored to specific use cases and industries.</p>
 <p>At the heart of this series lie three distinct variants: Cortex-A, Cortex-M, and Cortex-R, each catering to specific use cases and industries.</p>
-<div id="fig-arm-processors-roadmap" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Comparison of ARM Cortex-A, Cortex-R, and Cortex-M processor families by relative capability and performance." data-fig-align="center">
+<div id="fig-arm-processors-roadmap" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Comparison of ARM Cortex-A, Cortex-R, and Cortex-M processor families by relative capability and performance.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-arm-processors-roadmap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image17.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Comparison of ARM Cortex-A, Cortex-R, and Cortex-M processor families by relative capability and performance.">
@@ -396,15 +407,23 @@ Figure&nbsp;6.1: ARM processor families positioned by system capability and perf
 </figcaption>
 </figure>
 </div>
-<p><strong>Cortex-A: Powering Performance-Driven Computing</strong></p>
+<section id="cortex-a-powering-performance-driven-computing" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="cortex-a-powering-performance-driven-computing"><span class="header-section-number">6.2.1</span> Cortex-A: Powering Performance-Driven Computing</h3>
 <p>The first ARM Cortex processor, the Cortex-A8, was introduced in 2005. It marked a significant milestone in ARM’s architecture evolution, introducing features that significantly enhanced performance and multimedia capabilities compared to previous ARM architectures. The Cortex-A8 was designed primarily for high-performance applications such as smartphones, tablets, and automotive infotainment systems, laying the groundwork for subsequent generations of Cortex processors.</p>
-<p><strong>Cortex-M: Empowering Embedded Systems</strong></p>
+</section>
+<section id="cortex-m-empowering-embedded-systems" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="cortex-m-empowering-embedded-systems"><span class="header-section-number">6.2.2</span> Cortex-M: Empowering Embedded Systems</h3>
 <p>The introduction of the ARM Cortex-M series in 2004 marked ARM’s entry into the microcontroller market. Engineered with a focus on efficiency and scalability, Cortex-M processors are optimized for embedded systems where power consumption, real-time responsiveness, and cost-effectiveness reign supreme. Widely adopted across diverse applications, from IoT devices and wearables to automotive control systems and industrial automation, Cortex-M processors boast ultra-low power consumption, deterministic real-time operation, and extensive peripheral integration, offering unmatched performance for resource-constrained embedded environments.</p>
-<p><strong>Cortex-R: Redefining Real-Time Processing</strong></p>
+</section>
+<section id="cortex-r-redefining-real-time-processing" class="level3" data-number="6.2.3">
+<h3 data-number="6.2.3" class="anchored" data-anchor-id="cortex-r-redefining-real-time-processing"><span class="header-section-number">6.2.3</span> Cortex-R: Redefining Real-Time Processing</h3>
 <p>Compared with the Cortex-M series, Cortex-R processors are designed for applications requiring high-performance real-time processing. Tailored to meet the stringent demands of real-time applications in domains such as automotive safety systems, industrial control, and telecommunications infrastructure, Cortex-R processors excel in delivering deterministic execution and rapid response times. Equipped with features such as advanced memory management, error detection, and fault tolerance, Cortex-R processors ensure robust, reliable operation in mission-critical environments where failure is not an option.</p>
+</section>
 </section>
 <section id="arm-cortex-m0-series" class="level2" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="arm-cortex-m0-series"><span class="header-section-number">6.3</span> ARM Cortex M0+ Series</h2>
+<section id="overview" class="level3" data-number="6.3.1">
+<h3 data-number="6.3.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">6.3.1</span> Overview</h3>
 <p>The introduction of the ARM Cortex-M0+ processor in 2011 addressed the rising demand for ultra-low-power microcontroller applications, striking an optimal balance between energy efficiency and performance for embedded systems. Building on the success of its predecessor, the Cortex-M0+ architecture further solidified ARM’s position as a leader in embedded computing.</p>
 <p>The ARM Cortex M0+ series processors are 32-bit processors and follow the ARM architecture’s convention, where:</p>
 <ul>
@@ -414,25 +433,32 @@ Figure&nbsp;6.1: ARM processor families positioned by system capability and perf
 </ul>
 <p>The Instruction Set Architecture (ISA) is a formal specification that describes the behavior of a computer’s processor from a programmer’s perspective. It defines the instructions the processor can execute, the data types, the registers, the addressing modes, the memory architecture, and the input/output model. Essentially, the ISA serves as the interface between software and hardware.</p>
 <p>The ARM Cortex series processors are designed for efficiency, scalability, and performance. Within this series, the Cortex-M0+ core stands out for implementing two instruction sets that enhance its versatility and efficiency.</p>
-<p><strong>32-bit ARM Instruction Set</strong></p>
+</section>
+<section id="bit-arm-instruction-set" class="level3" data-number="6.3.2">
+<h3 data-number="6.3.2" class="anchored" data-anchor-id="bit-arm-instruction-set"><span class="header-section-number">6.3.2</span> 32-bit ARM Instruction Set</h3>
 <p>The 32-bit ARM instruction set is the original instruction set used in ARM processors. Each instruction is 32-bit wide, enabling a wide range of operations and greater programming flexibility.</p>
 <p>Key features include:</p>
 <ul>
 <li><p>Comprehensive Functionality: Supports complex arithmetic operations, data manipulation, control flow instructions, and more.</p></li>
 <li><p>Efficiency for Complex Operations: 32-bit instructions can be more efficient for certain operations that require complex addressing modes or immediate values, as they can encode more information in a single instruction.</p></li>
 </ul>
-<p><strong>16-bit Thumb Instruction Set</strong></p>
+</section>
+<section id="bit-thumb-instruction-set" class="level3" data-number="6.3.3">
+<h3 data-number="6.3.3" class="anchored" data-anchor-id="bit-thumb-instruction-set"><span class="header-section-number">6.3.3</span> 16-bit Thumb Instruction Set</h3>
 <p>The 16-bit Thumb instruction set is a compressed version of the ARM instruction set. Each Thumb instruction is 16 bits wide, reducing code size. This smaller instruction size offers several benefits:</p>
 <ul>
 <li><p>Improved Code Density: More instructions can fit into the same memory space, which is particularly beneficial for embedded systems with limited memory.</p></li>
 <li><p>Enhanced Memory Utilization: The reduced code size allows for better memory utilization, improving performance in memory-constrained environments.</p></li>
 </ul>
-<p>Thumb-2 Technology</p>
+</section>
+<section id="thumb-2-technology" class="level3" data-number="6.3.4">
+<h3 data-number="6.3.4" class="anchored" data-anchor-id="thumb-2-technology"><span class="header-section-number">6.3.4</span> Thumb-2 Technology</h3>
 <p>The Cortex-M0+ core can execute both 32-bit ARM and 16-bit Thumb instructions. However, it primarily utilizes the Thumb instruction set, specifically leveraging Thumb-2 technology. Thumb-2 technology allows the interleaving of 16-bit and 32-bit instructions, combining the benefits of both:</p>
 <ul>
 <li><p>Mix of Dense Code and High Performance: Thumb-2 enables a mix of high-density 16-bit and more powerful 32-bit instructions, optimizing code size and execution efficiency.</p></li>
 <li><p>Flexibility and Efficiency: This interleaving provides the flexibility to choose the most appropriate instruction size for a given task, improving overall system performance and efficiency.</p></li>
 </ul>
+</section>
 </section>
 <section id="arm-m0-programming-model" class="level2" data-number="6.4">
 <h2 data-number="6.4" class="anchored" data-anchor-id="arm-m0-programming-model"><span class="header-section-number">6.4</span> ARM M0+ Programming Model</h2>
@@ -450,7 +476,7 @@ Figure&nbsp;6.1: ARM processor families positioned by system capability and perf
 <p>It is worth mentioning here that Traps are another mechanism for handling exceptional conditions, such as division by zero or invalid memory access. They are synchronous and occur at specific points during program execution. Although traps are important for managing critical errors and exceptions in more complex systems, for this course, we will keep the focus on interrupts. This approach simplifies our study by concentrating on handling routine events that are more relevant to bare-metal programming with the MSPM0G3507.</p>
 <p>The ARM Cortex-M0+ processor features a simplified instruction set to improve efficiency and reduce power consumption. It supports the ARMv6-M architecture, which includes a subset of the ARMv7-M architecture instructions. Specifically, the Cortex-M0+ supports around 56 instructions. This architecture supports 16-bit Thumb instructions, optimized for reduced code size and increased efficiency in embedded systems. Therefore, understanding the programming model guides developers in writing efficient code optimally utilizing the microcontroller’s hardware capabilities.</p>
 <p>We will first look at the M0+ registers. As stated earlier, the Registers are high-speed storage inside the CPU. The registers&nbsp;for M0+ are depicted in the figure below.</p>
-<div id="fig-msp-m0-registers" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of the MSP M0+ registers R0 to R15 along with the PSR, PRIMASK and CONTROL registers." data-fig-align="center">
+<div id="fig-msp-m0-registers" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of the MSP M0+ registers R0 to R15 along with the PSR, PRIMASK and CONTROL registers.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-msp-m0-registers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image18.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5.312in" alt="Diagram of the MSP M0+ registers R0 to R15 along with the PSR, PRIMASK and CONTROL registers.">
@@ -469,7 +495,7 @@ Figure&nbsp;6.2: MSP M0+ Registers
 <p>R14 is the link register (LR) that stores the return address when a function is called or an interrupt occurs. This allows the program to return to the exact memory location where the program execution changed.</p>
 <p>R15 is the Program Counter (PC), which points to the next instruction to be fetched from memory, advancing each time an instruction is fetched.</p>
 <p>Additionally, there are three status registers: APSR, IPSR, and EPSR, which collectively form the Program Status Register (PSR). They provide information about the results of previous ALU operations and play a crucial role in program execution.</p>
-<div id="fig-armcortexm0-3" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram showing the MSP M0+ program status register and its individual status fields." data-fig-align="center">
+<div id="fig-armcortexm0-3" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram showing the MSP M0+ program status register and its individual status fields.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-armcortexm0-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image19.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Diagram showing the MSP M0+ program status register and its individual status fields.">

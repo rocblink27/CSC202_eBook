@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-d33b04a3ec97d9cbe7dd3f92ed9625d2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-46b0c06558afa0a9d0d8182c9c457d09.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -390,12 +390,20 @@ ul.task-list li input[type="checkbox"] {
 <h3 data-number="7.1.1" class="anchored" data-anchor-id="m0-portfolio"><span class="header-section-number">7.1.1</span> M0+ Portfolio</h3>
 <p>Texas Instruments offers three families of ARM Cortex-M0+ microcontrollers under the MSPM0 platform. Although these devices target different applications, they share a common architecture and development environment, allowing software and hardware designs to scale easily across the product line.</p>
 <p>The MSPM0 portfolio is categorized into three groups based on performance, power efficiency, and cost.</p>
-<p><strong>MSPM0G Series</strong></p>
+<section id="mspm0g-series" class="level4" data-number="7.1.1.1">
+<h4 data-number="7.1.1.1" class="anchored" data-anchor-id="mspm0g-series"><span class="header-section-number">7.1.1.1</span> MSPM0G Series</h4>
 <p>At the high end, the MSPM0G microcontrollers offer a performance core for the most demanding applications, capable of clocking up to 80 MHz. This line of MCUs supports hardware accelerators and Error Correction Code (ECC) in Flash and SRAM, making them suitable for high-performance and reliable applications.</p>
-<p><strong>MSPM0L Series</strong></p>
+</section>
+<section id="mspm0l-series" class="level4" data-number="7.1.1.2">
+<h4 data-number="7.1.1.2" class="anchored" data-anchor-id="mspm0l-series"><span class="header-section-number">7.1.1.2</span> MSPM0L Series</h4>
 <p>The MSPM0L microcontrollers are designed for ultra-low power consumption and offer the lowest standby current in the series. These MCUs can be clocked up to 32 MHz and are optimized for standby applications, such as sensing and monitoring, where low power consumption is critical.</p>
-<p><strong>MSPM0C Series</strong></p>
+</section>
+<section id="mspm0c-series" class="level4" data-number="7.1.1.3">
+<h4 data-number="7.1.1.3" class="anchored" data-anchor-id="mspm0c-series"><span class="header-section-number">7.1.1.3</span> MSPM0C Series</h4>
 <p>The MSPM0C microcontrollers can be clocked up to 32 MHz and are optimized for cost-sensitive applications. This group balances performance and affordability, making it ideal for applications where budget constraints are a primary concern.</p>
+</section>
+<section id="pin-compatibility-packages" class="level4" data-number="7.1.1.4">
+<h4 data-number="7.1.1.4" class="anchored" data-anchor-id="pin-compatibility-packages"><span class="header-section-number">7.1.1.4</span> Pin Compatibility Packages</h4>
 <p>All MCUs in these series come in various package sizes and offer pin-to-pin (shown by vertical columns) scalability across memory and packages.</p>
 <p>The figure below organizes the MSPM0G and MSPM0L devices according to:</p>
 <ul>
@@ -416,6 +424,7 @@ Figure&nbsp;7.1: Texas Instruments MSPM0+ Portfolio
 <p>Notice that devices in the same vertical column often share a similar pinout. This pin-to-pin compatibility allows designers to start with a smaller, lower-cost device and later migrate to a larger memory version with minimal redesign.</p>
 <p>For example, suppose a prototype uses an MSPM0L1305 device with 32 kB of Flash memory. If additional program memory is needed later, the design can often be upgraded to an MSPM0L1306 (64 kB) or MSPM0L1307 (128 kB) in the same package while maintaining a similar hardware design.</p>
 <p>This scalability reduces development risk and allows engineers to select only the resources required for a given application.</p>
+</section>
 </section>
 <section id="mspm0-device-naming-convention" class="level3" data-number="7.1.2">
 <h3 data-number="7.1.2" class="anchored" data-anchor-id="mspm0-device-naming-convention"><span class="header-section-number">7.1.2</span> MSPM0 Device Naming Convention</h3>
