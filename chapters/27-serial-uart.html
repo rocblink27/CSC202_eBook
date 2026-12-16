@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -75,15 +75,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../chapters/26-timers.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ef8478a320741e61420e0ad8d2e45e96.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-46b0c06558afa0a9d0d8182c9c457d09.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-63add990335c549aa2d6a53acec89594.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -116,17 +115,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../styles/cover.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-sidebar floating quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+  <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/27-serial-uart.html"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Serial Communication</span></a></li></ol></nav>
-        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/27-serial-uart.html"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Serial Communication</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -137,7 +136,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
       <a href="../index.html" class="sidebar-logo-link">
       <img src="../media/image1.png" alt="Monroe Community College, Information and Computer Technologies" class="sidebar-logo light-content py-0 d-lg-inline d-none">
@@ -376,7 +375,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+        <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -407,7 +406,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -436,7 +435,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 data-number="27.2" class="anchored" data-anchor-id="parallel-communication-review"><span class="header-section-number">27.2</span> Parallel Communication Review</h2>
 <p>Before diving into serial communication, it’s helpful to revisit parallel communication.</p>
 <p>In parallel communication, let’s assume we want to send 8 bits of data (1 byte) from one device to another. As shown in the figure below, we could have 8 data lines, a clock line, and a ground reference line.</p>
-<div id="fig-illustration-of-parallel-communication" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of parallel communication between two devices using eight data lines, a clock line and a ground line.">
+<div id="fig-illustration-of-parallel-communication" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of parallel communication between two devices using eight data lines, a clock line and a ground line." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-parallel-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image184.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.5in" alt="Diagram of parallel communication between two devices using eight data lines, a clock line and a ground line.">
@@ -450,7 +449,7 @@ Figure&nbsp;27.1: Illustration of Parallel Communication
 <p>The clock line signals when the receiver can read the byte. When the transmitter changes the data, it shifts the clock from low to high, signaling the receiver that it can now read the byte. The clock signal can shift from low-to-high, from high-to-low, or in either direction, as long as the transmitter and receiver agree. The clock keeps the transmitter and receiver synchronized.</p>
 <p>Parallel communication is great for transmitting large quantities of data over short distances at high speeds. However, as more bytes need to be transmitted simultaneously, more wires and pins are required, increasing the interface’s cost. Issues such as synchronization and crosstalk become more pronounced at longer transmission distances, making this method impractical.</p>
 <p>To illustrate the synchronization problem, imagine a group driving from Rochester, NY, to Los Angeles, CA. If everyone starts simultaneously, they’ll likely encounter different delays and won’t arrive at the same time. This mirrors the issue in parallel communication, where data must arrive simultaneously for accurate interpretation. This analogy illustrates the synchronization problem. In parallel communication, the data must arrive simultaneously for correct interpretation.</p>
-<div id="fig-illustration-of-a-serial-communication" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of serial communication in which data bits are sent one after another over a single data line.">
+<div id="fig-illustration-of-a-serial-communication" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of serial communication in which data bits are sent one after another over a single data line." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-a-serial-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image185.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:4in" alt="Diagram of serial communication in which data bits are sent one after another over a single data line.">
@@ -475,7 +474,7 @@ Figure&nbsp;27.2: Illustration of a Serial Communication
 <section id="simplex-communication" class="level3" data-number="27.3.2">
 <h3 data-number="27.3.2" class="anchored" data-anchor-id="simplex-communication"><span class="header-section-number">27.3.2</span> Simplex Communication</h3>
 <p>In simplex communication, data flows in only one direction. The transmitter receives no feedback, and the receiver cannot return data to the transmitter. A common example of simplex communication is a TV or radio broadcast, where the signal is transmitted from the broadcaster to the receiver. There is no return communication from the receiver to the broadcaster. The figure below illustrates the flow of data in a simplex communication system.</p>
-<div id="fig-illustration-of-a-simplex-communication" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of simplex communication in which data flows in one direction only, from transmitter to receiver.">
+<div id="fig-illustration-of-a-simplex-communication" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of simplex communication in which data flows in one direction only, from transmitter to receiver." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-a-simplex-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image186.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.156in" alt="Diagram of simplex communication in which data flows in one direction only, from transmitter to receiver.">
@@ -489,7 +488,7 @@ Figure&nbsp;27.3: Illustration of a Simplex Communication
 <section id="half-duplex-communication" class="level3" data-number="27.3.3">
 <h3 data-number="27.3.3" class="anchored" data-anchor-id="half-duplex-communication"><span class="header-section-number">27.3.3</span> Half-Duplex Communication</h3>
 <p>In half-duplex communication, data can flow in both directions&nbsp;but not simultaneously. Devices can alternate between sending and receiving data, but&nbsp;cannot transmit and receive simultaneously. A classic example of half-duplex communication is a walkie-talkie. One person speaks while the other listens, but both can switch roles when needed. The figure below illustrates the data flow in simplex communication.</p>
-<div id="fig-illustration-of-a-half-duplex-communication" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of half-duplex communication in which two devices share a line and take turns transmitting.">
+<div id="fig-illustration-of-a-half-duplex-communication" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of half-duplex communication in which two devices share a line and take turns transmitting." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-a-half-duplex-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image187.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.115in" alt="Diagram of half-duplex communication in which two devices share a line and take turns transmitting.">
@@ -503,7 +502,7 @@ Figure&nbsp;27.4: Illustration of a Half-Duplex Communication
 <section id="full-duplex-communication" class="level3" data-number="27.3.4">
 <h3 data-number="27.3.4" class="anchored" data-anchor-id="full-duplex-communication"><span class="header-section-number">27.3.4</span> Full-Duplex Communication</h3>
 <p>In full-duplex communication, data flows in both directions simultaneously. This enables real-time, two-way communication, as seen in telephone conversations, where both parties can speak and listen simultaneously. Full-duplex communication is used in modern systems such as Zoom calls, video conferencing, and cellular networks, enabling simultaneous transmission and reception, enabling smooth, uninterrupted communication. This differs from half-duplex systems, where each party must take turns transmitting and receiving. The figure below illustrates full-duplex communication, showing how data flows bidirectionally simultaneously.</p>
-<div id="fig-illustration-of-a-full-duplex-communication" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of full-duplex communication in which two devices send and receive at the same time on separate lines.">
+<div id="fig-illustration-of-a-full-duplex-communication" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of full-duplex communication in which two devices send and receive at the same time on separate lines." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-a-full-duplex-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image188.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.146in" alt="Diagram of full-duplex communication in which two devices send and receive at the same time on separate lines.">
@@ -521,7 +520,7 @@ Figure&nbsp;27.5: Illustration of a full-duplex Communication
 <p>Serial transmission involves sending one bit at a time, spreading the data over time. The total number of bits transmitted per second is called the baud rate. The reciprocal of the baud rate is the bit time, the time required to send one bit. The transmitter and receiver operate at the same frequency but use separate hardware to generate their clocks.</p>
 <p>A START bit is used to agree on the start of the transmission. When no transmission occurs, the data line remains high, indicating the IDLE state. The start bit is defined as the first falling edge of the data line, signaling the start of a transmission frame.</p>
 <p>The STOP bit indicates the end of the frame and returns the data line to a high (IDLE) state. Sometimes, a UART is configured to add a second STOP bit to give the receiver time to prepare for the next frame.</p>
-<div id="fig-illustration-of-a-serial-communication-frame" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Timing diagram of a serial communication frame showing the idle line, start bit, data bits and stop bit.">
+<div id="fig-illustration-of-a-serial-communication-frame" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Timing diagram of a serial communication frame showing the idle line, start bit, data bits and stop bit." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-a-serial-communication-frame-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image189.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Timing diagram of a serial communication frame showing the idle line, start bit, data bits and stop bit.">
@@ -536,7 +535,7 @@ Figure&nbsp;27.6: Illustration of a Serial Communication Frame
 <p>Parity provides error detection only and does not correct errors. If a single bit (or any odd number of bit errors) occurs during transmission, the parity check will fail, and the error can be detected. However, if an even number of bits are altered, the parity may still appear correct, and the error will go undetected.</p>
 <p>While simple and efficient, parity is a limited error-detection method and is typically used in systems where low overhead is more important than high reliability.</p>
 <p>Below is an example of a UART frame showing the placement of the parity bit within the serial data stream.</p>
-<div id="fig-illustration-of-a-serial-communication-ch27" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Timing diagram of a serial communication frame with a parity bit placed between the data bits and the stop bit.">
+<div id="fig-illustration-of-a-serial-communication-ch27" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Timing diagram of a serial communication frame with a parity bit placed between the data bits and the stop bit." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-a-serial-communication-ch27-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image190.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Timing diagram of a serial communication frame with a parity bit placed between the data bits and the stop bit.">
@@ -556,7 +555,7 @@ Figure&nbsp;27.7: Illustration of a Serial Communication Frame with Parity
 <p>RS-232, established in 1960 by the Electronics Industry Association (EIA), has been a foundational standard for serial communication. Over the years, it has undergone several revisions to adapt to evolving technological needs. Notable updates include RS-232C in 1969, RS-232D in 1987, and RS-232E (EIA/TIA-232-E) in 1991/1992. The most recent update was TIA-232-F, released in September 1997, which served as the final revision of the RS-232 standard.</p>
 <p>It specifies various voltage levels for the physical layer output, with the maximum driver output voltage ranging from -25 V to +25 V. Common voltages include ±15 VDC, ±12 VDC, 5 VDC, and 3.3 VDC.</p>
 <p>In the RS-232 standard, a voltage more negative than -3 V at the receiver input is interpreted as logic 1, often referred to as a MARK state. In comparison, a voltage above +3 V is interpreted as a logic 0, known as a SPACE state. The figure below illustrates this.</p>
-<div id="fig-illustration-waveform-of-rs-232" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Waveform of an RS-232 signal in which a negative voltage represents logic 1 (MARK) and a voltage above +3 V represents logic 0 (SPACE).">
+<div id="fig-illustration-waveform-of-rs-232" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Waveform of an RS-232 signal in which a negative voltage represents logic 1 (MARK) and a voltage above +3 V represents logic 0 (SPACE)." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-waveform-of-rs-232-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image191.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Waveform of an RS-232 signal in which a negative voltage represents logic 1 (MARK) and a voltage above +3 V represents logic 0 (SPACE).">
@@ -584,7 +583,7 @@ Figure&nbsp;27.8: Illustration Waveform of RS-232
 <section id="transmitter-operation" class="level3" data-number="27.6.2">
 <h3 data-number="27.6.2" class="anchored" data-anchor-id="transmitter-operation"><span class="header-section-number">27.6.2</span> Transmitter Operation</h3>
 <p>Now, let us focus on the transmitter portion of the UART. The UART transmitter section of the MSPM0G3507 is responsible for sending data frames from the microcontroller to an external device. The transmitter includes several key components, as illustrated in the figure below.</p>
-<div id="fig-illustration-of-uart-transmitter-section" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Block diagram of the UART transmitter section showing its main components.">
+<div id="fig-illustration-of-uart-transmitter-section" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Block diagram of the UART transmitter section showing its main components." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-uart-transmitter-section-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image192.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:6.01in" alt="Block diagram of the UART transmitter section showing its main components.">
@@ -626,7 +625,7 @@ Figure&nbsp;27.9: Illustration of UART Transmitter Section
 <section id="receiver-operation" class="level3" data-number="27.6.3">
 <h3 data-number="27.6.3" class="anchored" data-anchor-id="receiver-operation"><span class="header-section-number">27.6.3</span> Receiver Operation</h3>
 <p>Now, let us&nbsp;focus on the receiver portion of the UART. The UART receiver section in the MSPM0G3507 is responsible for receiving data frames from the microcontroller to an external device. The receiver includes several key components, as illustrated in the figure below.</p>
-<div id="fig-illustration-of-uart-receiver-section" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Block diagram of the UART receiver section showing its main components.">
+<div id="fig-illustration-of-uart-receiver-section" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Block diagram of the UART receiver section showing its main components." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-uart-receiver-section-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image193.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5.833in" alt="Block diagram of the UART receiver section showing its main components.">
@@ -938,8 +937,7 @@ Listing&nbsp;27.1: Code Example Demostrate LCD and UART
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -948,69 +946,8 @@ Listing&nbsp;27.1: Code Example Demostrate LCD and UART
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1024,7 +961,6 @@ Listing&nbsp;27.1: Code Example Demostrate LCD and UART
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1187,54 +1123,44 @@ Listing&nbsp;27.1: Code Example Demostrate LCD and UART
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1333,10 +1259,7 @@ Listing&nbsp;27.1: Code Example Demostrate LCD and UART
     }
   });
   </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script>
-<nav class="page-navigation" aria-label="Page">
+<nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../chapters/26-timers.html" class="pagination-link" aria-label="Timers">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Timers</span></span>

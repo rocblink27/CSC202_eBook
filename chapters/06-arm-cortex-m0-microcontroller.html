@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Arm® Cortex® M0+ Microcontroller – Programming Embedded Microcontrollers in C and Assembly</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/07-texas-instruments-mspm0.html" rel="next">
+<link href="../chapters/05-embedded-systems.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-7d12340ff33711d829f263a8f78f14fd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles/cover.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/06-arm-cortex-m0-microcontroller.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Arm® Cortex® M0+ Microcontroller</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../media/image1.png" alt="Monroe Community College, Information and Computer Technologies" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../media/image1.png" alt="Monroe Community College, Information and Computer Technologies" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Programming Embedded Microcontrollers in C and Assembly</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About these notes</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-course-overview-and-transition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Course Overview and Transition</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-introduction-to-number-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction to Number Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-unsigned-and-signed-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Unsigned and Signed Numbers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-understanding-processor-architecture.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Understanding Processor Architecture</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-embedded-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Embedded Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-arm-cortex-m0-microcontroller.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Arm® Cortex® M0+ Microcontroller</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-texas-instruments-mspm0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Texas Instruments MSPM0+</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-mspm0-software-development-kit-sdk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">MSPM0+ Software Development Kit (SDK)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-launchpad-development-kit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">LaunchPad Development Kit</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-csc202-expansion-board.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">CSC202 Expansion Board</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-fundamentals-of-software-development.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Fundamentals of Software Development</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-assembly-language-programming.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Assembly Language Programming</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-c-language-programming-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">C Language Programming Basics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-applied-c-programming.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Applied C Programming</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-understanding-the-stack.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Understanding the Stack</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-interfacing-with-output-devices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Interfacing with Output Devices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-interfacing-with-input-devices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Interfacing with Input Devices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-introduction-to-state-machines.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Introduction to State Machines</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-interfacing-a-1602-lcd-module-i2c-interface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Interfacing a 1602 LCD Module (I2C Interface)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-working-with-interrupts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Working with Interrupts</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-analog-to-digital-converter-adc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Analog-to-Digital Converter (ADC)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-pulse-width-modulation-pwm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Pulse-Width Modulation (PWM)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-pwm-controlled-dc-motors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">PWM Controlled DC Motors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-pwm-controlled-servomotors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">PWM Controlled Servomotors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-audio-buzzers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Audio Buzzers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-timers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Timers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-serial-communication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Serial Communication</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/28-serial-peripheral-interface-spi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Serial Peripheral Interface (SPI)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/29-digital-to-analog-converter-dac.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Digital-to-Analog Converter (DAC)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/30-ultrasonic-sensor-hc-sr04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Ultrasonic Sensor (HC-SR04)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/31-appendix-a-mspm0g3507-pin-function.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix A: MSPM0G3507 Pin Function</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/32-appendix-b-coding-best-practices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix B: Coding Best Practices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/33-appendix-c-git-and-github.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix C: Git and GitHub</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/34-appendix-d-inter-integrated-circuit-i2c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Appendix D: Inter-Integrated Circuit (I2C)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/35-appendix-e-using-transistors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Appendix E: Using Transistors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/36-appendix-f-glossary-of-terminology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Appendix F: Glossary of Terminology</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction-to-arm-ltd" id="toc-introduction-to-arm-ltd" class="nav-link active" data-scroll-target="#introduction-to-arm-ltd"><span class="header-section-number">6.1</span> Introduction to ARM Ltd</a></li>
+  <li><a href="#arm-cortex-series" id="toc-arm-cortex-series" class="nav-link" data-scroll-target="#arm-cortex-series"><span class="header-section-number">6.2</span> ARM Cortex Series</a></li>
+  <li><a href="#arm-cortex-m0-series" id="toc-arm-cortex-m0-series" class="nav-link" data-scroll-target="#arm-cortex-m0-series"><span class="header-section-number">6.3</span> ARM Cortex M0+ Series</a></li>
+  <li><a href="#arm-m0-programming-model" id="toc-arm-m0-programming-model" class="nav-link" data-scroll-target="#arm-m0-programming-model"><span class="header-section-number">6.4</span> ARM M0+ Programming Model</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Arm® Cortex® M0+ Microcontroller</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction-to-arm-ltd" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="introduction-to-arm-ltd"><span class="header-section-number">6.1</span> Introduction to ARM Ltd</h2>
+<p>ARM Ltd.&nbsp;stands as a trailblazer in modern computing and digital innovation. Established in 1990 as Advanced RISC Machines Ltd., ARM has become a global leader in semiconductor intellectual property (IP) and processor design. Specializing in ARM processor cores, the company has carved out a distinct niche in the computing industry, competing alongside heavyweight processors from industry giants such as IBM, Intel, and AMD. What sets ARM processors apart is their exceptional balance of computational power and low heat generation, making them particularly well-suited for embedded applications in devices such as smartphones, tablets, and smart appliances.</p>
+<p>It’s important to note that ARM Ltd.&nbsp;does not manufacture processors directly. Instead, it licenses its ARM CPU cores to other companies, such as Texas Instruments and Broadcom, which then fabricate the processor chips.</p>
+<p>At the heart of ARM’s success lies its expertise in developing Reduced Instruction Set Computing (RISC) architecture. This architectural approach emphasizes simplicity and efficiency in instruction execution, a philosophy that has propelled ARM to the forefront of embedded computing and mobile devices.</p>
+<p>The company’s influence on the digital landscape is profound, from the inception of ARM’s groundbreaking ARM architecture to the widespread adoption of its processor designs across smartphones, tablets, wearables, and IoT devices. With a diverse portfolio of processor cores tailored to varying performance and power requirements, ARM’s technology forms the backbone of modern life’s devices and systems.</p>
+<p>This section is not intended to provide an in-depth review of the ARM M0+ processor. Readers are encouraged to consult the Cortex-M0+ Technical Reference Manual listed in the references</p>
+</section>
+<section id="arm-cortex-series" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="arm-cortex-series"><span class="header-section-number">6.2</span> ARM Cortex Series</h2>
+<p>The ARM Cortex architecture promotes efficiency, scalability, and performance optimization. A modular, extensible design supports diverse applications and performance requirements, empowering developers and engineers to create solutions tailored to specific use cases and industries.</p>
+<p>At the heart of this series lie three distinct variants: Cortex-A, Cortex-M, and Cortex-R, each catering to specific use cases and industries.</p>
+<div id="fig-arm-processors-roadmap" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Comparison of ARM Cortex-A, Cortex-R, and Cortex-M processor families by relative capability and performance.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-arm-processors-roadmap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image17.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Comparison of ARM Cortex-A, Cortex-R, and Cortex-M processor families by relative capability and performance.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-arm-processors-roadmap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.1: ARM processor families positioned by system capability and performance. Adapted from ARM Cortex-M for Beginners, figure 1, p.&nbsp;3 (<a href="chapter-01.qmd#references">References)</a>.
+</figcaption>
+</figure>
+</div>
+<p><strong>Cortex-A: Powering Performance-Driven Computing</strong></p>
+<p>The first ARM Cortex processor, the Cortex-A8, was introduced in 2005. It marked a significant milestone in ARM’s architecture evolution, introducing features that significantly enhanced performance and multimedia capabilities compared to previous ARM architectures. The Cortex-A8 was designed primarily for high-performance applications such as smartphones, tablets, and automotive infotainment systems, laying the groundwork for subsequent generations of Cortex processors.</p>
+<p><strong>Cortex-M: Empowering Embedded Systems</strong></p>
+<p>The introduction of the ARM Cortex-M series in 2004 marked ARM’s entry into the microcontroller market. Engineered with a focus on efficiency and scalability, Cortex-M processors are optimized for embedded systems where power consumption, real-time responsiveness, and cost-effectiveness reign supreme. Widely adopted across diverse applications, from IoT devices and wearables to automotive control systems and industrial automation, Cortex-M processors boast ultra-low power consumption, deterministic real-time operation, and extensive peripheral integration, offering unmatched performance for resource-constrained embedded environments.</p>
+<p><strong>Cortex-R: Redefining Real-Time Processing</strong></p>
+<p>Compared with the Cortex-M series, Cortex-R processors are designed for applications requiring high-performance real-time processing. Tailored to meet the stringent demands of real-time applications in domains such as automotive safety systems, industrial control, and telecommunications infrastructure, Cortex-R processors excel in delivering deterministic execution and rapid response times. Equipped with features such as advanced memory management, error detection, and fault tolerance, Cortex-R processors ensure robust, reliable operation in mission-critical environments where failure is not an option.</p>
+</section>
+<section id="arm-cortex-m0-series" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="arm-cortex-m0-series"><span class="header-section-number">6.3</span> ARM Cortex M0+ Series</h2>
+<p>The introduction of the ARM Cortex-M0+ processor in 2011 addressed the rising demand for ultra-low-power microcontroller applications, striking an optimal balance between energy efficiency and performance for embedded systems. Building on the success of its predecessor, the Cortex-M0+ architecture further solidified ARM’s position as a leader in embedded computing.</p>
+<p>The ARM Cortex M0+ series processors are 32-bit processors and follow the ARM architecture’s convention, where:</p>
+<ul>
+<li><p><strong>Byte</strong> means 8 bits.</p></li>
+<li><p><strong>Halfword</strong> means 16 bits (two bytes).</p></li>
+<li><p><strong>Word</strong> means 32 bits (four bytes).</p></li>
+</ul>
+<p>The Instruction Set Architecture (ISA) is a formal specification that describes the behavior of a computer’s processor from a programmer’s perspective. It defines the instructions the processor can execute, the data types, the registers, the addressing modes, the memory architecture, and the input/output model. Essentially, the ISA serves as the interface between software and hardware.</p>
+<p>The ARM Cortex series processors are designed for efficiency, scalability, and performance. Within this series, the Cortex-M0+ core stands out for implementing two instruction sets that enhance its versatility and efficiency.</p>
+<p><strong>32-bit ARM Instruction Set</strong></p>
+<p>The 32-bit ARM instruction set is the original instruction set used in ARM processors. Each instruction is 32-bit wide, enabling a wide range of operations and greater programming flexibility.</p>
+<p>Key features include:</p>
+<ul>
+<li><p>Comprehensive Functionality: Supports complex arithmetic operations, data manipulation, control flow instructions, and more.</p></li>
+<li><p>Efficiency for Complex Operations: 32-bit instructions can be more efficient for certain operations that require complex addressing modes or immediate values, as they can encode more information in a single instruction.</p></li>
+</ul>
+<p><strong>16-bit Thumb Instruction Set</strong></p>
+<p>The 16-bit Thumb instruction set is a compressed version of the ARM instruction set. Each Thumb instruction is 16 bits wide, reducing code size. This smaller instruction size offers several benefits:</p>
+<ul>
+<li><p>Improved Code Density: More instructions can fit into the same memory space, which is particularly beneficial for embedded systems with limited memory.</p></li>
+<li><p>Enhanced Memory Utilization: The reduced code size allows for better memory utilization, improving performance in memory-constrained environments.</p></li>
+</ul>
+<p>Thumb-2 Technology</p>
+<p>The Cortex-M0+ core can execute both 32-bit ARM and 16-bit Thumb instructions. However, it primarily utilizes the Thumb instruction set, specifically leveraging Thumb-2 technology. Thumb-2 technology allows the interleaving of 16-bit and 32-bit instructions, combining the benefits of both:</p>
+<ul>
+<li><p>Mix of Dense Code and High Performance: Thumb-2 enables a mix of high-density 16-bit and more powerful 32-bit instructions, optimizing code size and execution efficiency.</p></li>
+<li><p>Flexibility and Efficiency: This interleaving provides the flexibility to choose the most appropriate instruction size for a given task, improving overall system performance and efficiency.</p></li>
+</ul>
+</section>
+<section id="arm-m0-programming-model" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="arm-m0-programming-model"><span class="header-section-number">6.4</span> ARM M0+ Programming Model</h2>
+<p>Before delving into programming a microcontroller, it’s essential to grasp the programming model. This model comprises a set of rules, conventions, and architectural features that dictate how software interacts with the microcontroller’s hardware components. Key aspects of the programming model include:</p>
+<p><strong>Registers</strong></p>
+<p>Microcontrollers have a set of registers that control various aspects, such as peripheral configuration settings, status flags, and data transfer. These registers are essential for software to access and manipulate hardware functionalities effectively.</p>
+<p><strong>Instruction Set Architecture (ISA</strong>)</p>
+<p>The ISA defines the instructions a microcontroller can execute, including arithmetic and logic operations, data movement, control flow, and peripheral interactions.</p>
+<p><strong>Input/Output Operations</strong></p>
+<p>Microcontrollers communicate with external devices through input/output (I/O) operations. This involves transferring data via communication protocols such as SPI, I2C, and UART to interface with external components.</p>
+<p><strong>Memory Organization</strong></p>
+<p>The programming model defines how memory is organized within the microcontroller, including program memory (e.g., Flash), data memory (e.g., RAM), and special function registers (SFRs) used to control peripherals.</p>
+<p><strong>Interrupts and Interrupt Handling</strong></p>
+<p>Microcontrollers handle interrupts that require immediate attention, such as external signals or timer overflows. The programming model specifies how interrupts are prioritized, serviced, and managed by interrupt service routines (ISRs).</p>
+<p>It is worth mentioning here that Traps are another mechanism for handling exceptional conditions, such as division by zero or invalid memory access. They are synchronous and occur at specific points during program execution. Although traps are important for managing critical errors and exceptions in more complex systems, for this course, we will keep the focus on interrupts. This approach simplifies our study by concentrating on handling routine events that are more relevant to bare-metal programming with the MSPM0G3507.</p>
+<p>The ARM Cortex-M0+ processor features a simplified instruction set to improve efficiency and reduce power consumption. It supports the ARMv6-M architecture, which includes a subset of the ARMv7-M architecture instructions. Specifically, the Cortex-M0+ supports around 56 instructions. This architecture supports 16-bit Thumb instructions, optimized for reduced code size and increased efficiency in embedded systems. Therefore, understanding the programming model guides developers in writing efficient code optimally utilizing the microcontroller’s hardware capabilities.</p>
+<p>We will first look at the M0+ registers. As stated earlier, the Registers are high-speed storage inside the CPU. The registers&nbsp;for M0+ are depicted in the figure below.</p>
+<div id="fig-msp-m0-registers" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of the MSP M0+ registers R0 to R15 along with the PSR, PRIMASK and CONTROL registers.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-msp-m0-registers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image18.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5.312in" alt="Diagram of the MSP M0+ registers R0 to R15 along with the PSR, PRIMASK and CONTROL registers.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-msp-m0-registers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.2: MSP M0+ Registers
+</figcaption>
+</figure>
+</div>
+<p>R0 – R12</p>
+<p>R0 to R12 are general-purpose registers that contain either data or addresses.</p>
+<p>According to the ARM Architecture Procedure Call Standard (AAPCS), R0-R3 are commonly used to pass function parameters in C programming. The AAPCS also states that we place the return parameter in Register R0.</p>
+<p>R13 – R15</p>
+<p>Registers R13 through R15 are special-purpose registers.</p>
+<p>R13 is the stack pointer (SP) that points to the top element on the stack. The stack is a LIFO data structure used to store temporary data. The stack is accessible only by 32-bit, so the SP is also word-aligned.</p>
+<p>R14 is the link register (LR) that stores the return address when a function is called or an interrupt occurs. This allows the program to return to the exact memory location where the program execution changed.</p>
+<p>R15 is the Program Counter (PC), which points to the next instruction to be fetched from memory, advancing each time an instruction is fetched.</p>
+<p>Additionally, there are three status registers: APSR, IPSR, and EPSR, which collectively form the Program Status Register (PSR). They provide information about the results of previous ALU operations and play a crucial role in program execution.</p>
+<div id="fig-armcortexm0-3" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram showing the MSP M0+ program status register and its individual status fields.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-armcortexm0-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image19.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Diagram showing the MSP M0+ program status register and its individual status fields.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-armcortexm0-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.3: MSP M0+ Program Status Register
+</figcaption>
+</figure>
+</div>
+<p>These registers can be accessed individually or combined via the <strong>Program Status Register</strong>&nbsp;(PSR). The N, Z, V, and C bits indicate the result of a previous ALU operation. Generally, the <strong>N bit</strong>&nbsp;is set after an arithmetical or logical operation, which signifies whether the result is negative. Similarly, the <strong>Z bit</strong>&nbsp;is set if the result is zero. The <strong>C bit</strong>&nbsp;means carry and is set on an unsigned overflow; the <strong>V bit</strong>&nbsp;signifies signed overflow.</p>
+<p>The PRIMASK (Priority Mask) register controls interrupt masking. Specifically, the PRIMASK register includes a single bit, BIT0 (PM), which serves as a global mask control for all interrupt requests. When the PM bit is cleared to 0, interrupts are enabled, allowing the processor to respond to interrupt requests. Conversely, setting the PM bit to 1 disables all interrupts, effectively masking them and preventing the processor from handling any interrupt requests.</p>
+<p>This functionality is crucial for managing interrupt priorities and ensuring critical code sections can execute without interruption. The value of the PM bit can be altered using the CPS (Change Processor State) instruction, which provides a mechanism to modify the interrupt mask status as needed during program execution. Thus, the PRIMASK register and its PM bit offer a simple yet powerful way to control global interrupt behavior in embedded systems.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/05-embedded-systems.html" class="pagination-link" aria-label="Embedded Systems">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Embedded Systems</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/07-texas-instruments-mspm0.html" class="pagination-link" aria-label="Texas Instruments MSPM0+">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Texas Instruments MSPM0+</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

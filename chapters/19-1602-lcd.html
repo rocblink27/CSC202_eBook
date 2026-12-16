@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -75,15 +75,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../chapters/18-state-machines.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ef8478a320741e61420e0ad8d2e45e96.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-46b0c06558afa0a9d0d8182c9c457d09.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-63add990335c549aa2d6a53acec89594.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -116,17 +115,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../styles/cover.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-sidebar floating quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+  <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/19-1602-lcd.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Interfacing a 1602 LCD Module (I2C Interface)</span></a></li></ol></nav>
-        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/19-1602-lcd.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Interfacing a 1602 LCD Module (I2C Interface)</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -137,7 +136,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
       <a href="../index.html" class="sidebar-logo-link">
       <img src="../media/image1.png" alt="Monroe Community College, Information and Computer Technologies" class="sidebar-logo light-content py-0 d-lg-inline d-none">
@@ -376,7 +375,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+        <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -398,7 +397,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -427,7 +426,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="types-of-1602-lcd-modules" class="level2" data-number="19.2">
 <h2 data-number="19.2" class="anchored" data-anchor-id="types-of-1602-lcd-modules"><span class="header-section-number">19.2</span> Types of 1602 LCD Modules</h2>
 <p>Before delving into the specifics of interfacing, it’s important to understand that there are two primary types of 1602 LCD modules available on the market: those equipped with an I2C daughter board on the back of the module and those with integrated I2C functionality, as shown below.</p>
-<div id="fig-lcd-module-with-i2c-daughter-board-left" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Photographs of the backs of two 1602 LCD modules: one with a separate I2C daughter board attached (left) and one with the I2C circuitry built into the module (right)." data-fig-align="center">
+<div id="fig-lcd-module-with-i2c-daughter-board-left" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Photographs of the backs of two 1602 LCD modules: one with a separate I2C daughter board attached (left) and one with the I2C circuitry built into the module (right).">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-lcd-module-with-i2c-daughter-board-left-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image102.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Photographs of the backs of two 1602 LCD modules: one with a separate I2C daughter board attached (left) and one with the I2C circuitry built into the module (right).">
@@ -446,7 +445,7 @@ Figure&nbsp;19.1: LCD Module with I2C Daughter Board (left) and Integrated I2C (
 <p>Communicating with the Hitachi HD44780 LCD Controller/Driver over a 4-bit data bus is also possible.</p>
 <p>The signal RS (Register Select) selects either the LCD control register (RS = 0) or the LCD data register (RS = 1). The read/write signal R/W is set to 1 for a read operation and 0 for a write operation. Data or instruction codes are written on the falling edge of E, and E must be high for a read operation.</p>
 <p>The HD44780 has its own instruction set, shown in the table below. (For a complete datasheet, visit <a href="https://www.crystalfontz.com/controllers/Hitachi/HD44780/" class="uri">https://www.crystalfontz.com/controllers/Hitachi/HD44780/</a>.)</p>
-<div id="tbl-hd44780-instructions-set" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" data-fig-alt="Table of the HD44780 instruction set listing each instruction with its RS, R/W and DB7 to DB0 pin settings and a short description of what it does.">
+<div id="tbl-hd44780-instructions-set" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-alt="Table of the HD44780 instruction set listing each instruction with its RS, R/W and DB7 to DB0 pin settings and a short description of what it does." data-fig-align="center">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hd44780-instructions-set-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;19.1: HD44780 Instructions Set
@@ -459,7 +458,7 @@ Table&nbsp;19.1: HD44780 Instructions Set
 <p>The first eight are instruction codes written to the LCD control register with RS = 0 and R/W = 0, as shown in the table. The last entry in the table shows the format of the busy flag and address counter when reading from the LCD control register with RS = 0 and R/W = 1.</p>
 <p>The HD44780 contains a 128-byte data display memory (DDRAM) that holds the ASCII codes of the characters displayed on the LCD. The DDRAM address is set using the “Set DDRAM Address” instruction, with address 0 corresponding to the display’s home position. After setting the address, subsequent data writes store the ASCII code of the character to be displayed at the specified DDRAM address, and the address is incremented automatically for the next character.</p>
 <p>The figure below illustrates how the 1602 LCD screen overlays the DDRAM.</p>
-<div id="fig-illustration-of-how-1602-lcd-screen" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram showing how the 16-character by 2-line LCD screen overlays the larger DDRAM address space of the HD44780 controller." data-fig-align="center">
+<div id="fig-illustration-of-how-1602-lcd-screen" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram showing how the 16-character by 2-line LCD screen overlays the larger DDRAM address space of the HD44780 controller.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-how-1602-lcd-screen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image104.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.24in" alt="Diagram showing how the 16-character by 2-line LCD screen overlays the larger DDRAM address space of the HD44780 controller.">
@@ -479,7 +478,7 @@ Figure&nbsp;19.2: Illustration of How 1602 LCD Screen Overlays DDRAM
 <h2 data-number="19.4" class="anchored" data-anchor-id="pcf8574-8-bit-io-expander-for-i2c"><span class="header-section-number">19.4</span> PCF8574 8-bit IO Expander for I2C</h2>
 <p>Due to the microcontroller’s limited number of GPIO pins, we will use an I2C-controlled LCD module equipped with the PCF8574 I/O expander IC. This approach simplifies the LCD’s connection and control, making it more feasible to integrate with the microcontroller.</p>
 <p>The 1602 LCD module, featuring 16 columns and 2 rows, is popular&nbsp;for displaying alphanumeric characters. To efficiently interface this LCD with the processor with the fewest pins, we leverage the PCF8574 IC, a general-purpose I/O expander that the microcontroller communicates with over I2C. A high-level block diagram of PCF8574 is shown below.</p>
-<div id="fig-pcf8574-block-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Block diagram of the PCF8574 I/O expander showing its I2C interface on one side and its eight parallel I/O pins on the other." data-fig-align="center">
+<div id="fig-pcf8574-block-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Block diagram of the PCF8574 I/O expander showing its I2C interface on one side and its eight parallel I/O pins on the other.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pcf8574-block-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image105.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5in" alt="Block diagram of the PCF8574 I/O expander showing its I2C interface on one side and its eight parallel I/O pins on the other.">
@@ -498,7 +497,7 @@ Figure&nbsp;19.3: PCF8574 Block Diagram
 <li><p><strong>P4 to P7 Pins</strong>: These pins are connected to the data lines D4 to D7 of the LCD module.</p></li>
 </ul>
 <p>A schematic diagram showing these connections is provided below.</p>
-<div id="fig-pcf8574-connections-to-lcd-module" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Schematic showing how the PCF8574 pins connect to the control and data lines of the LCD module." data-fig-align="center">
+<div id="fig-pcf8574-connections-to-lcd-module" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Schematic showing how the PCF8574 pins connect to the control and data lines of the LCD module.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pcf8574-connections-to-lcd-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image106.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5.5in" alt="Schematic showing how the PCF8574 pins connect to the control and data lines of the LCD module.">
@@ -513,7 +512,7 @@ Figure&nbsp;19.4: PCF8574 Connections to LCD Module
 <h2 data-number="19.5" class="anchored" data-anchor-id="lcd-module-configuration"><span class="header-section-number">19.5</span> LCD Module Configuration</h2>
 <p>Configuring the 1602 LCD module involves a sequence of initialization commands to set the display’s operating mode and ensure proper functionality. This process is crucial for ensuring the LCD interacts correctly with the processor. This section discusses the steps in configuring the LCD and explains the provided code that performs this initialization.</p>
 <p>The 1602 LCD module can operate in either 8-bit or 4-bit mode, and the configuration steps are slightly different depending on the mode. In our case, we use 4-bit mode to conserve GPIO pins, allowing us to interface with the LCD using fewer data lines. The initialization sequence involves sending a series of commands to configure the LCD’s operating mode, display settings, and entry mode, as shown below.</p>
-<div id="fig-lcd1602-4-bit-configuration-procedure" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Flowchart of the six-step procedure for configuring the LCD1602 in 4-bit mode." data-fig-align="center">
+<div id="fig-lcd1602-4-bit-configuration-procedure" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Flowchart of the six-step procedure for configuring the LCD1602 in 4-bit mode.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-lcd1602-4-bit-configuration-procedure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image107.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.6in" alt="Flowchart of the six-step procedure for configuring the LCD1602 in 4-bit mode.">
@@ -582,7 +581,7 @@ Figure&nbsp;19.5: LCD1602 4-bit Configuration Procedure
 <p>2) Bit Shifting and Masking:</p>
 <p>Each nibble must be shifted into the upper half (bits 7–4) of the I2C byte. The control signals (EN, R/W, RS) must then be logically OR’ed into bits 3-0 of the byte. This ensures that each I2C write operation constructs the full 8-bit value the PCF8574 needs to assert the correct LCD control lines and transmit the nibble.</p>
 <p>To ensure proper communication with the LCD1602 module, we must closely follow the timing constraints outlined in its datasheet. The figures below are taken from the Tinsharp TC1602B-01 datasheet, commonly included with the Freenove RFID kit.</p>
-<div id="fig-lcd1602-write-mode-timing-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Timing diagram for a write to the LCD1602 showing the relationships among the RS, R/W, enable and data signals." data-fig-align="center">
+<div id="fig-lcd1602-write-mode-timing-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Timing diagram for a write to the LCD1602 showing the relationships among the RS, R/W, enable and data signals.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-lcd1602-write-mode-timing-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image108.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Timing diagram for a write to the LCD1602 showing the relationships among the RS, R/W, enable and data signals.">
@@ -592,7 +591,7 @@ Figure&nbsp;19.6: LCD1602 Write Mode Timing Diagram
 </figcaption>
 </figure>
 </div>
-<div id="fig-lcd1602-ac-timing-characteristics" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Table of AC timing characteristics for the LCD1602 listing the minimum and maximum times for write operations." data-fig-align="center">
+<div id="fig-lcd1602-ac-timing-characteristics" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Table of AC timing characteristics for the LCD1602 listing the minimum and maximum times for write operations.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-lcd1602-ac-timing-characteristics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image109.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Table of AC timing characteristics for the LCD1602 listing the minimum and maximum times for write operations.">
@@ -619,7 +618,7 @@ Figure&nbsp;19.7: LCD1602 AC Timing Characteristics
 <li><p>One transfer to set the EN bit low (to complete the write cycle).</p></li>
 </ul>
 <p>The I2C transfer of a single byte to the LCD is shown in the flowchart below.</p>
-<div id="fig-software-steps-to-write-a-byte-to-lcd-module" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Flowchart of the software steps that write one byte to the LCD module over I2C." data-fig-align="center">
+<div id="fig-software-steps-to-write-a-byte-to-lcd-module" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Flowchart of the software steps that write one byte to the LCD module over I2C.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-software-steps-to-write-a-byte-to-lcd-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image110.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Flowchart of the software steps that write one byte to the LCD module over I2C.">
@@ -645,7 +644,7 @@ Figure&nbsp;19.8: Software Steps to Write a Byte to LCD Module
 <li><p>One optional transfer to deassert RS/RW or prepare for the next operation</p></li>
 </ul>
 <p>The figure below shows the actual waveform generated by these I2C operations. The red arrows indicate individual I2C transactions. Although the flowchart describes five required transfers, the waveform shows six transactions. This sixth transfer may optionally be used to de-assert the RS and R/W lines or may represent the start of the next command sequence.</p>
-<div id="fig-illustration-of-waveform-created-via-i2c" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Illustration of the waveform produced when one byte is written to the LCD through six I2C transfers." data-fig-align="center">
+<div id="fig-illustration-of-waveform-created-via-i2c" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Illustration of the waveform produced when one byte is written to the LCD through six I2C transfers.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-waveform-created-via-i2c-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image111.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Illustration of the waveform produced when one byte is written to the LCD through six I2C transfers.">
@@ -661,7 +660,7 @@ Figure&nbsp;19.9: Illustration of Waveform Created via I2C Transfers
 <h2 data-number="19.7" class="anchored" data-anchor-id="sample-application-c-code"><span class="header-section-number">19.7</span> Sample Application (C code)</h2>
 <p>The SDK creates a C struct in the file <code>.\source\ti\devices\\msp\peripheral\hw_i2c.h</code> to overlay the I2C registers. In addition, the file creates #defines for all the bits.</p>
 <p>The MSPM0G3507 has two separate I2C modules: I2C0 and I2C1. The first step is to reset and activate the I2C module we wish to use. The reset should only be done once. We refer to the RSTCTL register within the I2C module.</p>
-<div id="fig-rstctl-register-within-the-i2c-module" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of RSTCTL in the I2C module: bits 31 to 24 hold   the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT." data-fig-align="center">
+<div id="fig-rstctl-register-within-the-i2c-module" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of RSTCTL in the I2C module: bits 31 to 24 hold   the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-rstctl-register-within-the-i2c-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image72.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of RSTCTL in the I2C module: bits 31 to 24 hold   the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT.">
@@ -676,7 +675,7 @@ Figure&nbsp;19.10: RSTCTL Register within the I2C Module
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>I2C_INST<span class="op">-&gt;</span>GPRCM<span class="op">.</span>RSTCTL <span class="op">=</span> <span class="op">(</span>I2C_RSTCTL_KEY_UNLOCK_W <span class="op">|</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>                          I2C_RSTCTL_RESETSTKYCLR_CLR <span class="op">|</span> I2C_RSTCTL_RESETASSERT_ASSERT<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The next step is activating both ports, which is done with the PWREN register (shown below) within the I2C module.</p>
-<div id="fig-pwen-register-within-the-i2c-module" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of PWREN in the I2C module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit." data-fig-align="center">
+<div id="fig-pwen-register-within-the-i2c-module" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of PWREN in the I2C module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pwen-register-within-the-i2c-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image74.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of PWREN in the I2C module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit.">
@@ -1001,8 +1000,7 @@ Listing&nbsp;19.2: Code Example to Write Integers to the LCD Module
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1011,69 +1009,8 @@ Listing&nbsp;19.2: Code Example to Write Integers to the LCD Module
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1087,7 +1024,6 @@ Listing&nbsp;19.2: Code Example to Write Integers to the LCD Module
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1250,54 +1186,44 @@ Listing&nbsp;19.2: Code Example to Write Integers to the LCD Module
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1396,10 +1322,7 @@ Listing&nbsp;19.2: Code Example to Write Integers to the LCD Module
     }
   });
   </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script>
-<nav class="page-navigation" aria-label="Page">
+<nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../chapters/18-state-machines.html" class="pagination-link" aria-label="Introduction to State Machines">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Introduction to State Machines</span></span>

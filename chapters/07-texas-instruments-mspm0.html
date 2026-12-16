@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Texas Instruments MSPM0+ – Programming Embedded Microcontrollers in C and Assembly</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/08-mspm0-software-development-kit-sdk.html" rel="next">
+<link href="../chapters/06-arm-cortex-m0-microcontroller.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-e3b8650b7fafd4318b89c48c1c3c5853.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/07-texas-instruments-mspm0.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Texas Instruments MSPM0+</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../media/image1.png" alt="Monroe Community College, Information and Computer Technologies" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../media/image1.png" alt="Monroe Community College, Information and Computer Technologies" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Programming Embedded Microcontrollers in C and Assembly</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About these notes</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-course-overview-and-transition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Course Overview and Transition</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-introduction-to-number-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction to Number Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-unsigned-and-signed-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Unsigned and Signed Numbers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-understanding-processor-architecture.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Understanding Processor Architecture</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-embedded-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Embedded Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-arm-cortex-m0-microcontroller.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Arm® Cortex® M0+ Microcontroller</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-texas-instruments-mspm0.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Texas Instruments MSPM0+</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-mspm0-software-development-kit-sdk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">MSPM0+ Software Development Kit (SDK)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-launchpad-development-kit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">LaunchPad Development Kit</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-csc202-expansion-board.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">CSC202 Expansion Board</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-fundamentals-of-software-development.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Fundamentals of Software Development</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-assembly-language-programming.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Assembly Language Programming</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-c-language-programming-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">C Language Programming Basics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-applied-c-programming.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Applied C Programming</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-understanding-the-stack.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Understanding the Stack</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-interfacing-with-output-devices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Interfacing with Output Devices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-interfacing-with-input-devices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Interfacing with Input Devices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-introduction-to-state-machines.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Introduction to State Machines</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-interfacing-a-1602-lcd-module-i2c-interface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Interfacing a 1602 LCD Module (I2C Interface)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-working-with-interrupts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Working with Interrupts</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-analog-to-digital-converter-adc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Analog-to-Digital Converter (ADC)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-pulse-width-modulation-pwm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Pulse-Width Modulation (PWM)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-pwm-controlled-dc-motors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">PWM Controlled DC Motors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-pwm-controlled-servomotors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">PWM Controlled Servomotors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-audio-buzzers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Audio Buzzers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-timers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Timers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-serial-communication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Serial Communication</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/28-serial-peripheral-interface-spi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Serial Peripheral Interface (SPI)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/29-digital-to-analog-converter-dac.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Digital-to-Analog Converter (DAC)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/30-ultrasonic-sensor-hc-sr04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Ultrasonic Sensor (HC-SR04)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/31-appendix-a-mspm0g3507-pin-function.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix A: MSPM0G3507 Pin Function</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/32-appendix-b-coding-best-practices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix B: Coding Best Practices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/33-appendix-c-git-and-github.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix C: Git and GitHub</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/34-appendix-d-inter-integrated-circuit-i2c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Appendix D: Inter-Integrated Circuit (I2C)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/35-appendix-e-using-transistors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Appendix E: Using Transistors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/36-appendix-f-glossary-of-terminology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Appendix F: Glossary of Terminology</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#mspm0-device-families-and-selection" id="toc-mspm0-device-families-and-selection" class="nav-link active" data-scroll-target="#mspm0-device-families-and-selection"><span class="header-section-number">7.1</span> MSPM0 Device Families and Selection</a>
+  <ul class="collapse">
+  <li><a href="#m0-portfolio" id="toc-m0-portfolio" class="nav-link" data-scroll-target="#m0-portfolio"><span class="header-section-number">7.1.1</span> M0+ Portfolio</a></li>
+  <li><a href="#mspm0-device-naming-convention" id="toc-mspm0-device-naming-convention" class="nav-link" data-scroll-target="#mspm0-device-naming-convention"><span class="header-section-number">7.1.2</span> MSPM0 Device Naming Convention</a></li>
+  </ul></li>
+  <li><a href="#mspm0g350x-device-family" id="toc-mspm0g350x-device-family" class="nav-link" data-scroll-target="#mspm0g350x-device-family"><span class="header-section-number">7.2</span> MSPM0G350x Device Family</a></li>
+  <li><a href="#mspm0g3507-memory-map" id="toc-mspm0g3507-memory-map" class="nav-link" data-scroll-target="#mspm0g3507-memory-map"><span class="header-section-number">7.3</span> MSPM0G3507 Memory Map</a></li>
+  <li><a href="#interfacing-with-the-external-world" id="toc-interfacing-with-the-external-world" class="nav-link" data-scroll-target="#interfacing-with-the-external-world"><span class="header-section-number">7.4</span> Interfacing with the external world</a></li>
+  <li><a href="#mspm0g3507-gpio-details" id="toc-mspm0g3507-gpio-details" class="nav-link" data-scroll-target="#mspm0g3507-gpio-details"><span class="header-section-number">7.5</span> MSPM0G3507 GPIO Details</a></li>
+  <li><a href="#alternative-pin-functions" id="toc-alternative-pin-functions" class="nav-link" data-scroll-target="#alternative-pin-functions"><span class="header-section-number">7.6</span> Alternative Pin Functions</a></li>
+  <li><a href="#clock-module" id="toc-clock-module" class="nav-link" data-scroll-target="#clock-module"><span class="header-section-number">7.7</span> Clock Module</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Texas Instruments MSPM0+</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="mspm0-device-families-and-selection" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="mspm0-device-families-and-selection"><span class="header-section-number">7.1</span> MSPM0 Device Families and Selection</h2>
+<p>The MSPM0 family is Texas Instruments’ portfolio of ARM Cortex-M0+ microcontrollers. Although all MSPM0 devices share a common processor architecture and software development environment, they are available in a variety of performance levels, memory sizes, peripheral configurations, and package options. This lets designers select a device that best matches a particular application’s requirements while maintaining compatibility across the product family.</p>
+<p>When selecting a microcontroller, engineers must consider processing performance, power consumption, memory capacity, available peripherals, and package size. To address these diverse requirements, Texas Instruments organizes the MSPM0 portfolio into several device families, each optimized for a different balance of performance, power, and cost.</p>
+<p>This section introduces the MSPM0 device portfolio and explains how Texas Instruments identifies individual devices through its part-number naming convention. Understanding the portfolio structure and naming scheme will help you quickly identify suitable devices and interpret key features directly from their names.</p>
+<section id="m0-portfolio" class="level3" data-number="7.1.1">
+<h3 data-number="7.1.1" class="anchored" data-anchor-id="m0-portfolio"><span class="header-section-number">7.1.1</span> M0+ Portfolio</h3>
+<p>Texas Instruments offers three families of ARM Cortex-M0+ microcontrollers under the MSPM0 platform. Although these devices target different applications, they share a common architecture and development environment, allowing software and hardware designs to scale easily across the product line.</p>
+<p>The MSPM0 portfolio is categorized into three groups based on performance, power efficiency, and cost.</p>
+<p><strong>MSPM0G Series</strong></p>
+<p>At the high end, the MSPM0G microcontrollers offer a performance core for the most demanding applications, capable of clocking up to 80 MHz. This line of MCUs supports hardware accelerators and Error Correction Code (ECC) in Flash and SRAM, making them suitable for high-performance and reliable applications.</p>
+<p><strong>MSPM0L Series</strong></p>
+<p>The MSPM0L microcontrollers are designed for ultra-low power consumption and offer the lowest standby current in the series. These MCUs can be clocked up to 32 MHz and are optimized for standby applications, such as sensing and monitoring, where low power consumption is critical.</p>
+<p><strong>MSPM0C Series</strong></p>
+<p>The MSPM0C microcontrollers can be clocked up to 32 MHz and are optimized for cost-sensitive applications. This group balances performance and affordability, making it ideal for applications where budget constraints are a primary concern.</p>
+<p>All MCUs in these series come in various package sizes and offer pin-to-pin (shown by vertical columns) scalability across memory and packages.</p>
+<p>The figure below organizes the MSPM0G and MSPM0L devices according to:</p>
+<ul>
+<li><p>Vertical axis: Flash memory size</p></li>
+<li><p>Horizontal axis: Package size (number of pins)</p></li>
+<li><p>Color: Device family</p></li>
+</ul>
+<div id="fig-texasinstrumentsmspm0-1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram illustrating texas instruments mspm0+ portfolio.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-texasinstrumentsmspm0-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image20.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:6.276in" alt="Diagram illustrating texas instruments mspm0+ portfolio.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-texasinstrumentsmspm0-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.1: Texas Instruments MSPM0+ Portfolio
+</figcaption>
+</figure>
+</div>
+<p>Notice that devices in the same vertical column often share a similar pinout. This pin-to-pin compatibility allows designers to start with a smaller, lower-cost device and later migrate to a larger memory version with minimal redesign.</p>
+<p>For example, suppose a prototype uses an MSPM0L1305 device with 32 kB of Flash memory. If additional program memory is needed later, the design can often be upgraded to an MSPM0L1306 (64 kB) or MSPM0L1307 (128 kB) in the same package while maintaining a similar hardware design.</p>
+<p>This scalability reduces development risk and allows engineers to select only the resources required for a given application.</p>
+</section>
+<section id="mspm0-device-naming-convention" class="level3" data-number="7.1.2">
+<h3 data-number="7.1.2" class="anchored" data-anchor-id="mspm0-device-naming-convention"><span class="header-section-number">7.1.2</span> MSPM0 Device Naming Convention</h3>
+<p>Texas Instruments uses a structured naming convention for MSPM0 microcontrollers. Each character or group of characters in the part number provides information about the device family, performance level, peripheral set, memory size, operating temperature range, and package type.</p>
+<p>Consider the device with the part number MSPM0G3507SPM.</p>
+<p>The meaning of each field is summarized in the table below.</p>
+<div id="tbl-mspm0-device-configuration-matrix" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mspm0-device-configuration-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.1: MSPM0 Device Configuration Matrix
+</figcaption>
+<div aria-describedby="tbl-mspm0-device-configuration-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 25%">
+<col style="width: 44%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">FIELD</th>
+<th style="text-align: left;">EXAMPLE</th>
+<th style="text-align: left;">DESCRIPTION</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Product Family</td>
+<td style="text-align: left;">MSPM0</td>
+<td style="text-align: left;">ARM Cortex-M0+ microcontroller family</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CPU Frequency Class</td>
+<td style="text-align: left;">G</td>
+<td style="text-align: left;">Maximum CPU frequency and device family</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Features / Interfaces</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Digital peripheral feature set</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Analog Features</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Analog peripheral feature set</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unique Sub-ID</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">Device variant identifier</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Flash Memory Size</td>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">Program Flash memory capacity</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Temperature Rating</td>
+<td style="text-align: left;">S</td>
+<td style="text-align: left;">Qualified operating temperature range</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Packages</td>
+<td style="text-align: left;">PM</td>
+<td style="text-align: left;">Physical package type</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The MSPM0 part number can be interpreted by decoding each field; however, the valid combinations of these fields are constrained by the device configuration matrix shown in the table below.</p>
+<div id="tbl-mspm0-device-naming-constraints" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mspm0-device-naming-constraints-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.2: MSPM0 Device Naming Constraints
+</figcaption>
+<div aria-describedby="tbl-mspm0-device-naming-constraints-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 12%">
+<col style="width: 9%">
+<col style="width: 15%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">CPU Frequency</th>
+<th style="text-align: left;">Features / Interfaces</th>
+<th style="text-align: left;">Analog Features</th>
+<th style="text-align: left;">Unique Sub-ID</th>
+<th style="text-align: left;">Flash Size</th>
+<th style="text-align: left;">Temperature</th>
+<th style="text-align: left;">Packages</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">C: 24 MHz</td>
+<td style="text-align: left;">1: Standard</td>
+<td style="text-align: left;">1: ADC</td>
+<td style="text-align: left;">0: Standard</td>
+<td style="text-align: left;">4: 16 kB</td>
+<td style="text-align: left;">T: -40 to 105°C</td>
+<td style="text-align: left;">DYY: SOT16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">L: 32 MHz</td>
+<td style="text-align: left;">2: LCD</td>
+<td style="text-align: left;">2: ADC + comparator</td>
+<td style="text-align: left;">4: TIAs</td>
+<td style="text-align: left;">5: 32 kB</td>
+<td style="text-align: left;">S: -40 to 125°C</td>
+<td style="text-align: left;">DGS20: VSSOP20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">G: 80 MHz</td>
+<td style="text-align: left;">3: CAN</td>
+<td style="text-align: left;">3: ADC + opamps + comparator</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">6: 64 kB</td>
+<td style="text-align: left;">Q: -40 to 125°C</td>
+<td style="text-align: left;">RHB: QFN32</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">4: USB</td>
+<td style="text-align: left;">5: dual ADC + opamps + comparator + DAC</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">7: 128 kB</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">PM: QFP64</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">5–7: combinations</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">RGZ: QFN48</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Using the table above, the MSPM0G3507SPM part number can be decoded to identify the device’s key characteristics. The decoding process is shown below.</p>
+<ul>
+<li><p>MSPM0 → Cortex-M0+ family</p></li>
+<li><p>G → CPU frequency class (80 MHz device family)</p></li>
+<li><p>3 → CAN feature set</p></li>
+<li><p>5 → Analog configuration (ADC + op-amps + comparator + DAC)</p></li>
+<li><p>0 → Standard variant</p></li>
+<li><p>7 → 128 kB Flash</p></li>
+<li><p>S → −40°C to 125°C</p></li>
+<li><p>PM → QFP package</p></li>
+</ul>
+<p>Therefore, MSPM0G3507SPM is a high-performance MSPM0 device with CAN support, advanced analog peripherals, 128 kB of Flash memory, an industrial temperature range, and QFP packaging.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Not all combinations shown in the table above represent valid MSPM0 devices. The MSPM0 part number encodes a constrained set of valid device configurations in which CPU class, peripheral set, memory size, temperature rating, and package type must follow predefined combinations defined by Texas Instruments.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="mspm0g350x-device-family" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="mspm0g350x-device-family"><span class="header-section-number">7.2</span> MSPM0G350x Device Family</h2>
+<p>All MSPM0G-series microcontrollers share a common Arm® Cortex®-M0+ platform, while differing in memory configuration, peripheral set, and package options. The G-series represents the high-performance segment of the MSPM0 portfolio, operating at up to 80 MHz and supporting a broad range of digital and analog peripherals.</p>
+<p>The MSPM0G350x subgroup includes devices that share a common peripheral architecture and are differentiated primarily by Flash memory size and package configuration. This scalability allows designers to select a device that best matches application requirements while maintaining hardware and software compatibility within the family.</p>
+<p>The figure below shows a functional block diagram for the MSPM0G350x device.</p>
+<div id="fig-texasinstrumentsmspm0-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram showing the organization and labeled components    of the mspm0g350x functional block diagram.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-texasinstrumentsmspm0-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image21.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:4.276in" alt="Diagram showing the organization and labeled components    of the mspm0g350x functional block diagram.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-texasinstrumentsmspm0-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.2: MSPM0G350x Functional Block Diagram
+</figcaption>
+</figure>
+</div>
+<p>For CSC202, we will use the MSPM0G3507 microcontroller. The MSPM0G3507 operates from a 1.62 V to 3.6 V supply range and integrates the following key subsystems. This device provides 128 kB of embedded flash program memory with built-in error-correction code (ECC) and 32 kB of SRAM with a hardware parity option. The MCUs also incorporate a memory protection unit, a 7-channel DMA, a math accelerator, and a variety of high-performance analog modules, such as:</p>
+<ul>
+<li><p>Two 12-bit 4-MSPS ADCs with a configurable internal shared voltage reference</p></li>
+<li><p>One 12-bit 1-MSPS DAC</p></li>
+<li><p>Three high-speed comparators with built-in reference DACs</p></li>
+<li><p>Two zero-drift zero-crossover op-amps with programmable gain</p></li>
+<li><p>One general-purpose amplifier</p></li>
+</ul>
+<p>These devices also offer intelligent digital modules, including:</p>
+<ul>
+<li><p>Two 16-bit advanced control timers</p></li>
+<li><p>Five general-purpose timers (one 16-bit general-purpose timer for the QEI interface, two 16-bit general-purpose timers for STANDBY mode, and one 32-bit general-purpose timer)</p></li>
+<li><p>Two windowed watchdog timers</p></li>
+<li><p>One RTC with alarm and calendar modes</p></li>
+</ul>
+<p>Additionally, these devices provide data integrity and encryption modules (AES, CRC, TRNG) and enhanced communication interfaces (four UARTs, two I2C, two SPI, CAN 2.0/FD).</p>
+<p>In CSC202, the MSPM0G3507 in an LQFP package with 60 GPIO pins is used as the reference device throughout the laboratory exercises.</p>
+<p>To understand how these memory resources are organized within the device, the next section presents the MSPM0G3507 memory map.</p>
+</section>
+<section id="mspm0g3507-memory-map" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="mspm0g3507-memory-map"><span class="header-section-number">7.3</span> MSPM0G3507 Memory Map</h2>
+<p>A memory map is a visual representation or conceptual layout of the memory resources available within the microcontroller’s address space. It provides a structured view of how the memory is organized and allocated for various purposes. A memory map typically includes information about memory regions and addresses.</p>
+<p>All Cortex-M microcontrollers share a similar memory map, but each device differs slightly in memory capacity and the types of I/O modules available. The MSPM0G3507 memory is illustrated below.</p>
+<div id="fig-texasinstrumentsmspm0-3" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram showing the organization and labeled components of the mspm0g3507 memory map.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-texasinstrumentsmspm0-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image22.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.276in" alt="Diagram showing the organization and labeled components of the mspm0g3507 memory map.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-texasinstrumentsmspm0-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.3: MSPM0G3507 Memory Map
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="interfacing-with-the-external-world" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="interfacing-with-the-external-world"><span class="header-section-number">7.4</span> Interfacing with the external world</h2>
+<p>Any embedded system must interact with the external world. A pin on the microcontroller chip (IC) must be connected to accomplish this. These pins can either input or output data, depending on whether the data enters or exits the MCU. For example, output pins allow the system to affect its environment, such as turning on an LED or driving a motor. Input pins allow external information, like sensor data or user input, to enter the system.</p>
+<p>Sometimes, a collection of I/O pins associated with a function is called a port. If a pin can be configured as an input or output in software, it is called a General-Purpose Input/Output (GPIO) pin. Unlike dedicated pins that serve a specific direction (e.g., input or output), GPIO pins are flexible and can be programmed as inputs or outputs.</p>
+<p>To support this programmability, each GPIO pin has a tristate buffer that can be enabled and disabled. A tristate driver is a digital fundamental logic device (a triangle-shaped logic gate) that can be turned on, off, or in a high-impedance state with a control signal. A control signal is provided to enable or disable the tristate buffer.</p>
+<p>The figure below shows that the control signal is asserted to logic 1, enabling the tristate driver to pass the data to the pin as an output.</p>
+<div id="fig-texasinstrumentsmspm0-4" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram illustrating illustration of tristate buffer enabled.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-texasinstrumentsmspm0-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image23.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.276in" alt="Diagram illustrating illustration of tristate buffer enabled.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-texasinstrumentsmspm0-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.4: Illustration of Tristate Buffer Enabled
+</figcaption>
+</figure>
+</div>
+<p>When disabled, the tristate buffer enters a high-impedance state in which the pin is electrically disconnected from the driver, allowing it to be used as an input, as shown below. This allows the pin to be used as an input to read, for example, a switch.</p>
+<div id="fig-texasinstrumentsmspm0-5" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram illustrating illustration of tristate buffer disabled.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-texasinstrumentsmspm0-5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image24.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.276in" alt="Diagram illustrating illustration of tristate buffer disabled.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-texasinstrumentsmspm0-5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.5: Illustration of Tristate Buffer Disabled
+</figcaption>
+</figure>
+</div>
+<p>The figures above illustrate how a pin on the microcontroller can be dynamically configured as an input or output. We will revisit this concept of GPIO later when we explore configuring the MSPM0G3507 microcontroller to interface with external circuitry in greater detail.</p>
+</section>
+<section id="mspm0g3507-gpio-details" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="mspm0g3507-gpio-details"><span class="header-section-number">7.5</span> MSPM0G3507 GPIO Details</h2>
+<p>The MSPM0G3507 microcontroller has two general-purpose I/O (GPIO) ports: Port A and Port B. Port A has 32 pins, and Port B has 28 pins. The number of GPIO pins available depends on the device package type and pin multiplexing configuration. The larger the package, the more GPIO pins it can support. The MSPM0G3507 is available in a 64-pin QFP package, with 60 pins designated as general-purpose I/O.</p>
+<p>The pins are named systematically:</p>
+<ul>
+<li><p>Port A pins are labeled PA0 to PA31</p></li>
+<li><p>Port B pins are labeled PB0 to PB27</p></li>
+</ul>
+<p>For example, PA18 refers to Port A, pin 18.</p>
+<p>It is critical to note that all pins on the MSPM0G3507 can support only a maximum input voltage of 3.3 V. However, specific pins (PA0 and PA1) are designed to be 5-volt tolerant. This means that while most GPIO pins should not be exposed to voltages higher than 3.3 volts, PA0 and PA1 can safely handle input voltages up to 5 volts without damage.</p>
+</section>
+<section id="alternative-pin-functions" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="alternative-pin-functions"><span class="header-section-number">7.6</span> Alternative Pin Functions</h2>
+<p>The MSPM0G3507 microcontroller is designed to handle a range of tasks through its versatile pins. A pin’s primary function is to perform General Purpose Input/Output (GPIO). However, each pin can also be configured to perform one or more alternate functions. The I/O pins on the MSPM0G3507 microcontroller can interface with a wide range of module blocks, including:</p>
+<ul>
+<li><p>UART (Universal Asynchronous Receiver/Transmitter): Facilitates serial communication</p></li>
+<li><p>SPI (Serial Peripheral Interface): Enables synchronous serial communication</p></li>
+<li><p>IIC (Inter-Integrated Circuit): Supports communication between integrated circuits</p></li>
+<li><p>Timer: Handles periodic interruptions, input capture, and pulse width modulation (PWM)</p></li>
+<li><p>ADC (Analog to Digital Converter): Converts analog signals to digital data</p></li>
+<li><p>Analog Op Amp: Functions as an analog amplifier</p></li>
+<li><p>Analog Comparator: Compares two analog signals</p></li>
+<li><p>DAC (Digital to Analog Converter): Converts digital data to analog signals</p></li>
+</ul>
+<p>While understanding these alternate functions is crucial, we will delve into the specifics later when we discuss configuring the MSPM0G3507 for specific applications. For now, we will be content with establishing a high-level foundational understanding of the MSPM0 microcontroller. Next, we will introduce the LaunchPad Development Kit, which will be extensively used in our practical applications.</p>
+</section>
+<section id="clock-module" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="clock-module"><span class="header-section-number">7.7</span> Clock Module</h2>
+<p>The clock module is a critical component of a microcontroller, serving as the heartbeat that regulates the timing of all system operations. Understanding the clock generation mechanism in the TI MSPM0G3507 microcontroller is crucial because it directly influences applications’ performance, power consumption, and overall functionality. The clock module determines how quickly or slowly the microcontroller executes instructions, interacts with modules, and processes data. Therefore, understanding the clock module’s limitations and overall configurability is essential for optimizing performance and power consumption in embedded applications.</p>
+<p>In this section, we will explore the clock module of the MSPM0G3507, which comprises four main sources, as illustrated in the high-level block diagram below.</p>
+<div id="fig-texasinstrumentsmspm0-6" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram showing the organization and labeled components of   the high-level block diagram of mspm0g clock module.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-texasinstrumentsmspm0-6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../media/image25.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:6.276in" alt="Diagram showing the organization and labeled components of   the high-level block diagram of mspm0g clock module.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-texasinstrumentsmspm0-6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.6: High-Level Block Diagram of MSPM0G Clock Module
+</figcaption>
+</figure>
+</div>
+<p>Starting from the top left corner of the figure, the internal Low-Frequency Oscillator (LFOSC) provides a 32-kilohertz clock signal. This low-speed clock is essential for maintaining basic module functions and supporting low-power modes.</p>
+<p>Next, the System Oscillator (SYSOSC), located in the lower third of the figure, operates between 4 MHz and 32 MHz and provides a high-speed clock signal to the system. The Phase-Locked Loop (PLL) multiplies the SYSOSC frequency to generate the system’s maximum operating frequency of 80 MHz.</p>
+<p>Additionally, the MSPM0G3507 supports external crystals for both high and low frequencies, named HFXT (High-Frequency Crystal) and LFXT (Low-Frequency Crystal), respectively. These external inputs offer additional flexibility by using precise external clock sources rather than internal oscillators. Furthermore, the microcontroller supports receiving a digital clock signal.</p>
+<p>Finally, the MSPM0G3507 can be configured to run from any of these sources. The microcontroller includes multiple multiplexers (MUXes) and dividers on different clock buses, offering a high degree of configurability in clock generation. This flexibility is designed to meet the clock-frequency requirements of various modules and to manage clock frequency across different power modes.</p>
+<p>The MSPM0G3507’s clock tree is divided into several sub-clock domains, each catering to specific parts of the microcontroller. Key clock domains include LFCLK (Low-Frequency Clock) and ULPCLK (Ultra-Low-Power Clock), which drive the modules on Power Domain 0 (PD0); MCLK (Main Clock), which drives the modules on Power Domain 1 (PD1); and CPUCLK, which drives the CPU.</p>
+<p>LFCLK is related to the low-frequency clock sources within the microcontroller. It typically involves clocks that operate at lower frequencies, often used for low-power or low-speed modules. These clocks are usually derived from sources like the internal low-frequency oscillator or an external low-frequency source.</p>
+<p>ULPCLK is associated with the microcontroller’s ultra-low-power subsystem. This clock manages the modules and functions designed to operate in ultra-low-power modes, ensuring that the ULP subsystem continues to function while the microcontroller’s main core is in a low-power state.</p>
+<p>In MSPM0G3507, MCLK and CPUCLK operate at the same frequency, meaning the CPU executes instructions at the same rate as the main system clock. It’s important to note that while the system can operate at a maximum frequency of 80 MHz, certain low-speed modules and Power Domain 0 (PD0) have a maximum input clock frequency of only 40 MHz. Additional clock domains may be created from these clock sources to support various modules.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/06-arm-cortex-m0-microcontroller.html" class="pagination-link" aria-label="Arm® Cortex® M0+ Microcontroller">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Arm® Cortex® M0+ Microcontroller</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/08-mspm0-software-development-kit-sdk.html" class="pagination-link" aria-label="MSPM0+ Software Development Kit (SDK)">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">MSPM0+ Software Development Kit (SDK)</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
