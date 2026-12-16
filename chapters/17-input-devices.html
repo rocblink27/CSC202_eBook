@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-ba31d79d541d2e44cc5a6af1ca4ddb13.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f3f0c40ce2409499d4f07798bebdda59.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -453,7 +453,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="dip-switch" class="level2" data-number="17.4">
 <h2 data-number="17.4" class="anchored" data-anchor-id="dip-switch"><span class="header-section-number">17.4</span> DIP Switch</h2>
 <p>DIP switches, or Dual In-Line Package switches, have been used since the 1970s as electromechanical devices to configure electronic circuits manually. These switches are often mounted on a PCB or breadboard, enabling users to set or change various operational modes or configurations for electronic devices. A DIP switch comprises a series of individual switches packaged together. Each switch operates as a single-pole single-throw (SPST) switch, having two positions: ON or OFF. The ON position completes the electrical circuit, while the OFF position breaks it. Common types of DIP switches include slide, piano, and rotary actuators. This course will focus on the slide DIP switch shown in the figure below, which uses a sliding mechanism to toggle between its two states.</p>
-<div id="fig-interfacingwithinputdevices-1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Image identifying the physical components and layout of the example of dip switch with 8 switches.">
+<div id="fig-interfacingwithinputdevices-1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Image identifying the physical components and layout of the example of dip switch with 8 switches." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-interfacingwithinputdevices-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image80.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.5in" alt="Image identifying the physical components and layout of the example of dip switch with 8 switches.">
@@ -469,7 +469,7 @@ Figure&nbsp;17.1: Example of DIP Switch with 8 Switches
 <h2 data-number="17.5" class="anchored" data-anchor-id="interfacing-a-microcontroller-with-switches-pushbuttons"><span class="header-section-number">17.5</span> Interfacing a Microcontroller with Switches &amp; Pushbuttons</h2>
 <p>Two primary configurations are commonly used when interfacing a microcontroller to switches and pushbuttons: active-high and active-low. Understanding these configurations is essential for accurate detection of input signals and reliable circuit behavior.</p>
 <p>In an active high configuration (shown in the figure below), the microcontroller reads a high voltage (logic 1) when the switch is pressed and a low voltage (logic 0) when it is not pressed. In this setup, a pull-down resistor keeps the microcontroller pin at a stable low logic level when the switch opens. When the switch is closed, it directly connects the microcontroller pin to the high-voltage (VCC) rail, resulting in a logic high (1) reading.</p>
-<div id="fig-interfacingwithinputdevices-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Schematic showing the wiring, signals, and connections for active high switched configuration and logic.">
+<div id="fig-interfacingwithinputdevices-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Schematic showing the wiring, signals, and connections for active high switched configuration and logic." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-interfacingwithinputdevices-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image81.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7in" alt="Schematic showing the wiring, signals, and connections for active high switched configuration and logic.">
@@ -480,7 +480,7 @@ Figure&nbsp;17.2: Active High Switched Configuration and Logic
 </figure>
 </div>
 <p>In contrast, in an active low configuration (as shown in the figure below), the processor reads a low voltage (logic 0) when the switch is pressed and a high voltage (logic 1) when it is not pressed. In this setup, a pull-up resistor keeps the microcontroller pin at a stable high logic level when the switch opens. When the switch is closed, it directly connects the microcontroller pin to ground (GND), resulting in a logic low (0) reading.</p>
-<div id="fig-interfacingwithinputdevices-3" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Schematic showing the wiring, signals, and connections for active low switched configuration and logic.">
+<div id="fig-interfacingwithinputdevices-3" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Schematic showing the wiring, signals, and connections for active low switched configuration and logic." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-interfacingwithinputdevices-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image82.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7in" alt="Schematic showing the wiring, signals, and connections for active low switched configuration and logic.">
@@ -499,7 +499,7 @@ Figure&nbsp;17.3: Active Low Switched Configuration and Logic
 <p>On the CSC202 Expansion Board, the DIP switches are connected to the high side of the switch. This means that when a switch is in the OFF position, it is open, and the microcontroller port reads a high logic level. Conversely, when the switch is in the ON position, it closes the circuit, pulling the port low. This configuration is often called an “active low” switch because the ON position produces a logic 0.</p>
 <p>It is also important to note that the DIP switches on the CSC202 Expansion Board are labeled from 1 to 4, from left to right. However, this course will follow the convention in which Switch 4 represents the Least Significant Bit (LSB) and Switch 1 represents the Most Significant Bit (MSB), with Switch 4 corresponding to bit 0 of the binary value.</p>
 <p>In addition to the DIP switches, the CSC202 Expansion Board has two momentary pushbuttons that are normally open. These two pushbuttons are connected in parallel with the DIP switches labeled 3 and 4, as shown in the figure below.</p>
-<div id="fig-interfacingwithinputdevices-4" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Image identifying the physical components and layout of the CSC202 expansion board switches and pushbuttons.">
+<div id="fig-interfacingwithinputdevices-4" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Image identifying the physical components and layout of the CSC202 expansion board switches and pushbuttons." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-interfacingwithinputdevices-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image83.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:6in" alt="Image identifying the physical components and layout of the CSC202 expansion board switches and pushbuttons.">
@@ -515,7 +515,7 @@ Figure&nbsp;17.4: CSC202 Expansion Board Switches and Pushbuttons
 <h2 data-number="17.7" class="anchored" data-anchor-id="switches-bouncing-and-debouncing"><span class="header-section-number">17.7</span> Switches Bouncing and Debouncing</h2>
 <p>When working with physical switches in embedded systems, engineers often encounter a phenomenon known as switch bounce. This occurrence, called contact bounce or chatter, makes reliable signal detection and processing difficult.</p>
 <p>Switch bounce manifests as a temporary and rapid fluctuation in the electrical signal output when a mechanical switch transitions from one state to another. The bouncing effect arises from the switch’s inherent mechanical properties, including the physical motion of its contacts and the elasticity of its materials. The contacts bounce during a switch transition, causing intermittent electrical connections, as shown below.</p>
-<div id="fig-interfacingwithinputdevices-5" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Timing diagram illustrating the signal behavior for the signal transition due to switch bounce.">
+<div id="fig-interfacingwithinputdevices-5" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Timing diagram illustrating the signal behavior for the signal transition due to switch bounce." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-interfacingwithinputdevices-5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image84.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:4in" alt="Timing diagram illustrating the signal behavior for the signal transition due to switch bounce.">
@@ -561,7 +561,7 @@ Listing&nbsp;17.1: Code Example for Software Debouncing of a Pushbutton
 <h2 data-number="17.8" class="anchored" data-anchor-id="introduction-to-the-iomux---input-path"><span class="header-section-number">17.8</span> Introduction to the IOMUX - Input Path</h2>
 <p>The IOMUX also manages the input path, allowing signals from physical I/O pins to be routed to internal peripherals. Just as the output path selects which peripheral controls a pin, the input path selects which peripheral receives the signal from a pin.</p>
 <p>The following diagram illustrates a <strong>simplified model of the IOMUX input path</strong>. It focuses on how an electrical signal received at the physical I/O pin passes through the input logic before reaching an internal peripheral.</p>
-<div id="fig-msp0-iomux-input-path-1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Simplified block diagram showing the input path from the   physical MSPM0 I/O pin through the input logic and multiplexer   to an internal peripheral.">
+<div id="fig-msp0-iomux-input-path-1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Simplified block diagram showing the input path from the   physical MSPM0 I/O pin through the input logic and multiplexer   to an internal peripheral." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-msp0-iomux-input-path-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image87.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Simplified block diagram showing the input path from the   physical MSPM0 I/O pin through the input logic and multiplexer   to an internal peripheral.">
@@ -636,7 +636,7 @@ Table&nbsp;17.1: PINCM Fields That Control the Input Path
 <h2 data-number="17.9" class="anchored" data-anchor-id="combining-the-input-and-output-paths"><span class="header-section-number">17.9</span> Combining the Input and Output Paths</h2>
 <p>The input and output paths are two parts of the same IOMUX. Although they perform different functions, they share the same physical I/O pin and are controlled through fields in the same PINCM register.</p>
 <p>The following diagram combines the simplified input and output models to illustrate how signals travel in both directions between the physical I/O pin and internal peripherals.</p>
-<div id="fig-interfacingwithoutputdevices-17" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Simplified block diagram showing the combined input and output paths of the MSPM0 IOMUX, including peripheral selection, input and output logic, driver circuitry, and the physical I/O pin.">
+<div id="fig-interfacingwithoutputdevices-17" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Simplified block diagram showing the combined input and output paths of the MSPM0 IOMUX, including peripheral selection, input and output logic, driver circuitry, and the physical I/O pin." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-interfacingwithoutputdevices-17-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image88.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Simplified block diagram showing the combined input and output paths of the MSPM0 IOMUX, including peripheral selection, input and output logic, driver circuitry, and the physical I/O pin.">
@@ -676,7 +676,7 @@ Important
 <p><strong>GPIO Glitch Filter on the MSPM0G3507</strong></p>
 <p>To address issues such as switch bounce and transient noise, the MSPM0G3507 microcontroller provides a GPIO glitch filter. This feature helps to suppress brief glitches, ensuring that only stable input changes are registered by the system. The glitch filter works by synchronizing the GPIO signal to a stable clock source and filtering out fluctuations shorter than a configured threshold.</p>
 <p>The GPIO glitch filter on the MSPM0G3507 is shown below.</p>
-<div id="fig-interfacingwithinputdevices-6" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram illustrating gpio input glitch filtering and synchronization.">
+<div id="fig-interfacingwithinputdevices-6" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram illustrating gpio input glitch filtering and synchronization." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-interfacingwithinputdevices-6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image85.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:6.5in" alt="Diagram illustrating gpio input glitch filtering and synchronization.">
@@ -708,7 +708,7 @@ Figure&nbsp;17.8: GPIO Input Glitch Filtering and Synchronization
 <p>Recall that the SDK <code>mspm0g350x.h</code> file provides definitions for programming structures and constants, enabling access to all registers and bits specifically tailored for MSPM0350x devices. Specifically, this file contains a typedef enum for the IOMUX_PINCM. To find the correct PINCMx for our application, refer to the appendix or the IOMUX.pdf provided on the Brightspace course website.</p>
 <p>In this example, we will configure the LP_MSPM0G3507 LaunchPad to detect if SW1 or SW2 is pressed or down. The program will display a message on the terminal indicating which button was pressed.</p>
 <p>Before we can start, we must identify the pin number, port number, and bit number for each switch in the schematic shown below.</p>
-<div id="fig-interfacingwithinputdevices-7" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Image identifying the physical components and layout of the SW1 and SW2 on launchpad.">
+<div id="fig-interfacingwithinputdevices-7" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Image identifying the physical components and layout of the SW1 and SW2 on launchpad." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-interfacingwithinputdevices-7-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image86.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.6in" alt="Image identifying the physical components and layout of the SW1 and SW2 on launchpad.">
@@ -882,7 +882,7 @@ Listing&nbsp;17.6: Code Example for Primary Task for Monitoring LaunchPad Switch
 <p>To address this limitation, the 4x4 matrix keypad provides a more efficient way to interface with multiple switches. Instead of dedicating 16 GPIO pins, the matrix keypad uses only 8 GPIO pins—4 for the rows and 4 for the columns. This grid layout drastically reduces the required GPIO pins while managing all 16 switches. The matrix keypad simplifies wiring and makes the overall board layout more compact and organized by requiring only 8 connections instead of 16.</p>
 <p>The matrix design is scalable, allowing it to handle more switches by adding rows and columns, with a predictable increase in the required GPIO pins. For example, a 5x5 keypad would require 10 GPIO pins (5 rows and 5 columns), demonstrating the flexibility of this approach.</p>
 <p>The 4x4 matrix keypad is arranged similarly to a telephone keypad, making it intuitive and user-friendly. Its layout is shown below.</p>
-<div id="fig-interfacingwithinputdevices-8" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Image identifying the physical components and layout of the 4x4 keypad and row/column layout.">
+<div id="fig-interfacingwithinputdevices-8" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Image identifying the physical components and layout of the 4x4 keypad and row/column layout." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-interfacingwithinputdevices-8-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image91.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:6in" alt="Image identifying the physical components and layout of the 4x4 keypad and row/column layout.">
@@ -906,7 +906,7 @@ Figure&nbsp;17.10: 4x4 Keypad and Row/Column Layout
 <p>This setup requires only 8 GPIO pins to interface with a microcontroller like the MSPM0G3507—4 for the rows and 4 for the columns.</p>
 <p>While the matrix keypad reduces the number of GPIO pins required, it introduces complexity in detecting which key is pressed. The keypad functions by connecting rows and columns through the individual pushbuttons. The microcontroller must identify the active row and column to determine which key was pressed.</p>
 <p>Each pushbutton connects a specific row to a specific column in the matrix. When a button is pressed, it establishes a connection between a row and a column, allowing the microcontroller to determine the active row and column based on the pressed button. For example, if switch 5 is pressed, rows 1 and columns are connected as shown below.</p>
-<div id="fig-interfacingwithinputdevices-9" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram illustrating 4x4 key 5 pressed – columns 1 and row 1 connected.">
+<div id="fig-interfacingwithinputdevices-9" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram illustrating 4x4 key 5 pressed – columns 1 and row 1 connected." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-interfacingwithinputdevices-9-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image92.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:6in" alt="Diagram illustrating 4x4 key 5 pressed – columns 1 and row 1 connected.">
@@ -917,7 +917,7 @@ Figure&nbsp;17.11: 4x4 Key 5 Pressed – Columns 1 and Row 1 Connected
 </figure>
 </div>
 <p>Typically, the rows are kept high by default using internal or external pull-up resistors, as shown below. Thus, when no buttons are pressed, the voltage level on the rows remains high.</p>
-<div id="fig-interfacingwithinputdevices-10" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram illustrating rows with pull-up resistors.">
+<div id="fig-interfacingwithinputdevices-10" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram illustrating rows with pull-up resistors." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-interfacingwithinputdevices-10-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image93.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Diagram illustrating rows with pull-up resistors.">
@@ -928,7 +928,7 @@ Figure&nbsp;17.12: Rows with Pull-up Resistors
 </figure>
 </div>
 <p>Assuming the microcontroller drives all columns low simultaneously. Then, a button is pressed to connect a column to a row so the microcontroller can sense it. However, determining the exact key pressed can be challenging. For example, suppose all columns are driven low, and the microcontroller detects a low voltage on row 2. In that case, it doesn’t immediately indicate which specific key is pressed, because row 2 connects to multiple columns (e.g., keys 7, 8, 9, and C), as shown below.</p>
-<div id="fig-interfacingwithinputdevices-11" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram illustrating key 8 pressed.">
+<div id="fig-interfacingwithinputdevices-11" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram illustrating key 8 pressed." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-interfacingwithinputdevices-11-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image94.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Diagram illustrating key 8 pressed.">

@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-ba31d79d541d2e44cc5a6af1ca4ddb13.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f3f0c40ce2409499d4f07798bebdda59.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -407,7 +407,7 @@ window.Quarto = {
 <p>When connecting microcontrollers or microprocessors, such as the MSPM0G3507 or Raspberry Pi, to external peripherals, we quickly encounter a limitation: GPIO pins can supply only a small amount of current, which is insufficient for powering larger devices like motors, buzzers, or relays.</p>
 <p>This is where transistors are useful. You can think of a transistor as a switch controlled by a digital signal from the processor. When “on,” the transistor allows a much larger current to flow through it. The key point is that the processor only needs to send a small control signal to activate it. In essence, a transistor uses a small input signal to control a larger current, which is why transistors are often described as electronic switches or amplifiers.</p>
 <p>A transistor is a three-terminal semiconductor device. The terminals are commonly labeled as shown below</p>
-<div id="fig-transistor-and-schematic-symbols" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of a three-terminal transistor with its terminals labeled, alongside its schematic symbols." data-fig-align="center">
+<div id="fig-transistor-and-schematic-symbols" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of a three-terminal transistor with its terminals labeled, alongside its schematic symbols.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-transistor-and-schematic-symbols-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image233.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:6in" alt="Diagram of a three-terminal transistor with its terminals labeled, alongside its schematic symbols.">
@@ -423,7 +423,7 @@ Figure&nbsp;35.1: Transistor and Schematic Symbols
 <h2 data-number="35.2" class="anchored" data-anchor-id="low-side-switch-with-npn-transistor"><span class="header-section-number">35.2</span> Low-Side Switch with NPN Transistor</h2>
 <p>A common general-purpose NPN transistor is the S8050 and 2N3904. One of the most common ways to use a transistor with a processor is to act as a low-side switch. In this configuration, the transistor is placed between the load and ground.</p>
 <p>The switching configuration is shown in the figure below.</p>
-<div id="fig-low-switching-configuration" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Circuit diagram of a transistor used as a low-side switch, with a GPIO pin driving the base through a resistor." data-fig-align="center">
+<div id="fig-low-switching-configuration" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Circuit diagram of a transistor used as a low-side switch, with a GPIO pin driving the base through a resistor.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-low-switching-configuration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image234.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:4in" alt="Circuit diagram of a transistor used as a low-side switch, with a GPIO pin driving the base through a resistor.">
@@ -461,7 +461,7 @@ Figure&nbsp;35.2: Low-Switching Configuration
 <h2 data-number="35.3" class="anchored" data-anchor-id="high-side-switch-with-pnp-transistor"><span class="header-section-number">35.3</span> High-Side Switch with PNP Transistor</h2>
 <p>A PNP transistor works similarly to an NPN transistor but is often used in a high-side switch configuration. In this setup, the transistor is placed between the power supply and the load, rather than between the load and ground. This configuration is useful when the load needs to be grounded directly, or when you’re switching power to multiple devices that share a common ground.</p>
 <p>The switching configuration is shown in the figure below.</p>
-<div id="fig-high-switching-configuration" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Circuit diagram of a transistor used as a high-side switch, with a base resistor between the GPIO pin and the transistor." data-fig-align="center">
+<div id="fig-high-switching-configuration" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Circuit diagram of a transistor used as a high-side switch, with a base resistor between the GPIO pin and the transistor.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-high-switching-configuration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image235.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:4in" alt="Circuit diagram of a transistor used as a high-side switch, with a base resistor between the GPIO pin and the transistor.">
@@ -495,7 +495,7 @@ Figure&nbsp;35.3: High-Switching Configuration
 <p>A MOSFET (Metal-Oxide-Semiconductor Field-Effect Transistor) works similarly to a regular transistor but uses voltage at the gate instead of current at the base to turn on.</p>
 <p>For microcontroller-based switching, the most common configuration is an N-channel MOSFET used as a low-side switch. While P-channel MOSFETs are used for high-side switching, we’ll focus only on N-channel types here for simplicity.</p>
 <p>An N-channel is also a three-terminal semiconductor device. The terminals are commonly labeled as shown in the diagram below.</p>
-<div id="fig-n-channel-mosfet-and-schematic-symbols" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of an N-channel MOSFET with its gate, drain and source terminals labeled, alongside its schematic symbol." data-fig-align="center">
+<div id="fig-n-channel-mosfet-and-schematic-symbols" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of an N-channel MOSFET with its gate, drain and source terminals labeled, alongside its schematic symbol.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-n-channel-mosfet-and-schematic-symbols-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image236.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:4in" alt="Diagram of an N-channel MOSFET with its gate, drain and source terminals labeled, alongside its schematic symbol.">
