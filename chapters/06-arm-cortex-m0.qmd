@@ -54,9 +54,9 @@ industries.
   fig-align="center"
 }
 
-### Cortex-A: Powering Performance-Driven Computing ###
+### Cortex-A: Powering Performance-Driven Computing
 
-The first ARM Cortex processor, the Cortex-A8, was introduced in 2005.
+The ARM Cortex processor, the Cortex-A8, was introduced in 2005.
 It marked a significant milestone in ARM's architecture evolution,
 introducing features that significantly enhanced performance and
 multimedia capabilities compared to previous ARM architectures. The
@@ -64,7 +64,7 @@ Cortex-A8 was designed primarily for high-performance applications such
 as smartphones, tablets, and automotive infotainment systems, laying the
 groundwork for subsequent generations of Cortex processors.
 
-### Cortex-M: Empowering Embedded Systems ###
+### Cortex-M: Empowering Embedded Systems
 
 The introduction of the ARM Cortex-M series in 2004 marked ARM's entry
 into the microcontroller market. Engineered with a focus on efficiency
@@ -77,7 +77,7 @@ power consumption, deterministic real-time operation, and extensive
 peripheral integration, offering unmatched performance for
 resource-constrained embedded environments.
 
-### Cortex-R: Redefining Real-Time Processing ###
+### Cortex-R: Redefining Real-Time Processing
 
 Compared with the Cortex-M series, Cortex-R processors are designed for
 applications requiring high-performance real-time processing. Tailored
@@ -91,7 +91,8 @@ mission-critical environments where failure is not an option.
 
 ## ARM Cortex M0+ Series
 
-### Overview ###
+### Cortex-M0+ Overview
+
 The introduction of the ARM Cortex-M0+ processor in 2011 addressed the
 rising demand for ultra-low-power microcontroller applications, striking
 an optimal balance between energy efficiency and performance for
@@ -128,10 +129,10 @@ of operations and greater programming flexibility.
 
 Key features include:
 
--   Comprehensive Functionality: Supports complex arithmetic operations,
+-   **Comprehensive Functionality:** Supports complex arithmetic operations,
     data manipulation, control flow instructions, and more.
 
--   Efficiency for Complex Operations: 32-bit instructions can be more
+-   **Efficiency for Complex Operations:** 32-bit instructions can be more
     efficient for certain operations that require complex addressing
     modes or immediate values, as they can encode more information in a
     single instruction.
@@ -171,42 +172,33 @@ benefits of both:
 Before delving into programming a microcontroller, it's essential to
 grasp the programming model. This model comprises a set of rules,
 conventions, and architectural features that dictate how software
-interacts with the microcontroller's hardware components. Key aspects of
-the programming model include:
+interacts with the microcontroller's hardware components. 
 
-**Registers**
+Key aspects of the programming model include:
 
-Microcontrollers have a set of registers that control various aspects,
-such as peripheral configuration settings, status flags, and data
-transfer. These registers are essential for software to access and
+-   **Registers:** Microcontrollers have a set of registers that control 
+  various aspects, such as peripheral configuration settings, status flags,
+  and data transfer. These registers are essential for software to access and
 manipulate hardware functionalities effectively.
 
-**Instruction Set Architecture (ISA**)
+-   **Instruction Set Architecture (ISA):** The ISA defines the instructions 
+    a microcontroller can execute, including arithmetic and logic operations, 
+    data movement, control flow, and peripheral interactions.
 
-The ISA defines the instructions a microcontroller can execute,
-including arithmetic and logic operations, data movement, control flow,
-and peripheral interactions.
+-   **Input/Output Operations**: Microcontrollers communicate with external
+    devices through input/output (I/O) operations. This involves transferring
+    data via communication protocols such as SPI, I2C, and UART to interface
+    with external components.
 
-**Input/Output Operations**
+-   **Memory Organization**: The programming model defines how memory is 
+    organized within the microcontroller, including program memory 
+    (e.g., Flash), data memory (e.g., RAM), and special function registers
+    (SFRs) used to control peripherals.
 
-Microcontrollers communicate with external devices through input/output
-(I/O) operations. This involves transferring data via communication
-protocols such as SPI, I2C, and UART to interface with external
-components.
-
-**Memory Organization**
-
-The programming model defines how memory is organized within the
-microcontroller, including program memory (e.g., Flash), data memory
-(e.g., RAM), and special function registers (SFRs) used to control
-peripherals.
-
-**Interrupts and Interrupt Handling**
-
-Microcontrollers handle interrupts that require immediate attention,
-such as external signals or timer overflows. The programming model
-specifies how interrupts are prioritized, serviced, and managed by
-interrupt service routines (ISRs).
+-   **Interrupts and Interrupt Handling**: Microcontrollers handle interrupts 
+    that require immediate attention, such as external signals or timer
+    overflows. The programming model specifies how interrupts are 
+    prioritized, serviced, and managed by interrupt service routines (ISRs).
 
 It is worth mentioning here that Traps are another mechanism for
 handling exceptional conditions, such as division by zero or invalid
@@ -238,7 +230,7 @@ are depicted in the figure below.
   fig-align="center"
 }
 
-R0 – R12
+### General-Purpose Registers (R0 – R12)
 
 R0 to R12 are general-purpose registers that contain either data or
 addresses.
@@ -247,7 +239,7 @@ According to the ARM Architecture Procedure Call Standard (AAPCS), R0-R3
 are commonly used to pass function parameters in C programming. The
 AAPCS also states that we place the return parameter in Register R0.
 
-R13 – R15
+### Special-Purpose Registers (R13 – R15)
 
 Registers R13 through R15 are special-purpose registers.
 
@@ -261,6 +253,8 @@ return to the exact memory location where the program execution changed.
 
 R15 is the Program Counter (PC), which points to the next instruction to
 be fetched from memory, advancing each time an instruction is fetched.
+
+### Program Status Register (PSR)
 
 Additionally, there are three status registers: APSR, IPSR, and EPSR,
 which collectively form the Program Status Register (PSR). They provide
@@ -281,6 +275,8 @@ after an arithmetical or logical operation, which signifies whether the
 result is negative. Similarly, the **Z bit** is set if the result is
 zero. The **C bit** means carry and is set on an unsigned overflow; the
 **V bit** signifies signed overflow.
+
+#### PRIMASK Register
 
 The PRIMASK (Priority Mask) register controls interrupt masking.
 Specifically, the PRIMASK register includes a single bit, BIT0 (PM),
