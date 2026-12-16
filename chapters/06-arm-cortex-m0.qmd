@@ -33,7 +33,7 @@ forms the backbone of modern life's devices and systems.
 
 This section is not intended to provide an in-depth review of the ARM
 M0+ processor. Readers are encouraged to consult the Cortex-M0+
-Technical Reference Manual listed in the references
+Technical Reference Manual listed in the references.
 
 ## ARM Cortex Series
 
@@ -56,7 +56,7 @@ industries.
 
 ### Cortex-A: Powering Performance-Driven Computing
 
-The ARM Cortex processor, the Cortex-A8, was introduced in 2005.
+The Cortex-A8, introduced in 2005, was the first Cortex-A processor.
 It marked a significant milestone in ARM's architecture evolution,
 introducing features that significantly enhanced performance and
 multimedia capabilities compared to previous ARM architectures. The
@@ -148,28 +148,28 @@ The 16-bit Thumb instruction set is a compressed version of the ARM
 instruction set. Each Thumb instruction is 16 bits wide, reducing code
 size. This smaller instruction size offers several benefits:
 
--   Improved Code Density: More instructions can fit into the same
+-   **Improved Code Density:** More instructions can fit into the same
     memory space, which is particularly beneficial for embedded systems
     with limited memory.
 
--   Enhanced Memory Utilization: The reduced code size allows for better
+-   **Enhanced Memory Utilization:** The reduced code size allows for better
     memory utilization, improving performance in memory-constrained
     environments.
 
-### Thumb-2 Technology ###
+### Thumb-2 Technology
 
-The Cortex-M0+ core execute only the 16-bit Thumb instructions. It has no ARM
+The Cortex-M0+ core execute the Thumb-2 instructions. It has no ARM 
 state and cannot execute 32-bit ARM instructions. Most of its
 instructions are 16-bit Thumb instructions, and it uses Thumb-2
-technology only to a limited degree, adding a small number of 32-bit
+technology only to a limited degree, adding a small number of 32-bit Thumb-2
 instructions. Thumb-2 technology allows the interleaving of 16-bit and
 32-bit instructions, combining the benefits of both:
 
--   Mix of Dense Code and High Performance: Thumb-2 enables a mix of
+-   **Mix of Dense Code and High Performance:** Thumb-2 enables a mix of
     high-density 16-bit and more powerful 32-bit instructions,
     optimizing code size and execution efficiency.
 
--   Flexibility and Efficiency: This interleaving provides the
+-   **Flexibility and Efficiency:** This interleaving provides the
     flexibility to choose the most appropriate instruction size for a
     given task, improving overall system performance and efficiency.
 
@@ -191,17 +191,17 @@ manipulate hardware functionalities effectively.
     a microcontroller can execute, including arithmetic and logic operations, 
     data movement, control flow, and peripheral interactions.
 
--   **Input/Output Operations**: Microcontrollers communicate with external
+-   **Input/Output Operations:** Microcontrollers communicate with external
     devices through input/output (I/O) operations. This involves transferring
     data via communication protocols such as SPI, I2C, and UART to interface
     with external components.
 
--   **Memory Organization**: The programming model defines how memory is 
+-   **Memory Organization:** The programming model defines how memory is 
     organized within the microcontroller, including program memory 
     (e.g., Flash), data memory (e.g., RAM), and special function registers
     (SFRs) used to control peripherals.
 
--   **Interrupts and Interrupt Handling**: Microcontrollers handle interrupts 
+-   **Interrupts and Interrupt Handling:** Microcontrollers handle interrupts 
     that require immediate attention, such as external signals or timer
     overflows. The programming model specifies how interrupts are 
     prioritized, serviced, and managed by interrupt service routines (ISRs).
@@ -262,10 +262,13 @@ be fetched from memory, advancing each time an instruction is fetched.
 
 ### Program Status Register (PSR)
 
-Additionally, there are three status registers: APSR, IPSR, and EPSR,
-which collectively form the Program Status Register (PSR). They provide
-information about the results of previous ALU operations and play a
-crucial role in program execution.
+The Program Status Register (PSR) combines three status registers: the
+Application PSR (APSR), the Interrupt PSR (IPSR), and the Execution PSR
+(EPSR). The APSR holds the condition flags that report the result of
+previous ALU operations, the IPSR holds the number of the exception
+currently being handled, and the EPSR holds the Thumb state bit. Together
+they play a crucial role in program execution.
+
 
 ![MSP M0+ Program Status Register](../media/image19.png){
   #fig-armcortexm0-3
@@ -274,15 +277,19 @@ crucial role in program execution.
   fig-align="center"
 }
 
-These registers can be accessed individually or combined via the
-**Program Status Register** (PSR). The N, Z, V, and C bits indicate the
-result of a previous ALU operation. Generally, the **N bit** is set
-after an arithmetical or logical operation, which signifies whether the
-result is negative. Similarly, the **Z bit** is set if the result is
-zero. The **C bit** means carry and is set on an unsigned overflow; the
-**V bit** signifies signed overflow.
+These registers can be accessed individually or combined as the PSR.
+The N, Z, V, and C bits in the APSR indicate the result of a previous
+ALU operation:
 
-#### PRIMASK Register
+-   **N (Negative):** Set when the result is negative.
+
+-   **Z (Zero):** Set when the result is zero.
+
+-   **C (Carry):** Set on an unsigned overflow (a carry out of the result).
+
+-   **V (Overflow):** Set on a signed overflow.
+
+### PRIMASK Register
 
 The PRIMASK (Priority Mask) register controls interrupt masking.
 Specifically, the PRIMASK register includes a single bit, BIT0 (PM),

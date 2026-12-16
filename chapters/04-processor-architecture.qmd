@@ -3,15 +3,15 @@
 Before diving into the specifics of microcontrollers, let's clarify some
 essential terms you will frequently encounter in this field.
 
-## Essential Terms 
+## Essential Terms
 
-**Processor**
+### Processor
 
 The term "processor" is often used generically to refer to a computer or
 system's main Integrated Circuit (IC). There are typically two types of
 processors: microprocessors and microcontrollers.
 
-**Microprocessor (MPU)**
+### Microprocessor (MPU)
 
 A microprocessor is an integrated circuit (IC) that serves as a computer
 system's central processing unit (CPU), responsible for executing
@@ -29,7 +29,7 @@ applications.
   fig-align="center"
 }
 
-**Microcontroller (MCU)**
+### Microcontroller (MCU)
 
 A microcontroller is a compact integrated circuit (IC) that controls
 specific operations in an embedded system. It typically includes a CPU,
@@ -76,7 +76,7 @@ a microcontroller.
   High power requirements / High   Low power requirements / Low heat
   heat generation                  generation
 
-  Optimized for instructional      Optimized for low latency /
+  Optimized for instruction        Optimized for low latency /
   throughput                       deterministic response
 
   The cost of IC is spent on       The cost of the IC is spent on adding
@@ -85,7 +85,7 @@ a microcontroller.
 
 : Differences Between Microprocessor and Microcontroller {#tbl-differences-between-microprocessor}
 
-**Central Processing Unit (CPU)**
+### Central Processing Unit (CPU)
 
 The CPU is the primary component of a computer that performs most of the
 processing. It executes instructions from programs, performs arithmetic
@@ -93,7 +93,7 @@ and logical operations, and manages data flow. In embedded systems, the
 CPU can be part of a microprocessor or integrated within a
 microcontroller.
 
-**Floating Point Unit (FPU)**
+### Floating Point Unit (FPU)
 
 An FPU (Floating Point Unit) is a specialized unit or coprocessor within
 the CPU that offloads the computationally intensive task of handling
@@ -103,7 +103,7 @@ computing, graphics, and engineering simulations. The FPU performs
 arithmetic operations such as addition, subtraction, multiplication, and
 division on floating-point numbers.
 
-**Graphical Processing Unit (GPU)**
+### Graphics Processing Unit (GPU)
 
 A GPU is a specialized processor designed to handle the complex
 mathematical calculations required for rendering images, videos, and
@@ -123,7 +123,7 @@ Within the CPU, there are three main components:
   fig-align="center"
 }
 
-Arithmetic Logic Unit (ALU):
+### Arithmetic Logic Unit (ALU):
 
 The ALU is a critical CPU component for performing arithmetic and
 logical operations on data. It's essentially the "number cruncher" of
@@ -135,7 +135,7 @@ ALU can perform logical operations, such as AND, OR, XOR, and NOT. These
 operations manipulate binary data at the bit level and are essential for
 bitwise operations, Boolean algebra, and conditional branching.
 
-Control Unit (CU):
+### Control Unit (CU):
 
 The CU manages and coordinates instruction execution during program
 execution. It ensures that instructions are fetched from memory,
@@ -143,7 +143,7 @@ decoded, and executed in the correct sequence, following the program's
 logic. The CU is responsible for directing the flow of data between
 components and handling control signals.
 
-Registers
+### Registers
 
 Registers are small, high-speed storage locations within the CPU that
 temporarily hold data currently being processed or about to be
@@ -151,7 +151,7 @@ processed. They act as working memory during program execution.
 Registers can be divided into two categories: special-purpose registers
 and general-purpose registers.
 
-**Special-Purpose Registers**
+#### Special-Purpose Registers
 
 Special-purpose registers are designed for specific tasks or functions
 within the CPU. They serve specialized roles in managing the CPU's
@@ -177,7 +177,7 @@ operations performed by the CPU. Depending on the CPU architecture,
 flags might include the zero flag (Z), carry flag (C), overflow flag
 (V), and others.
 
-**General-Purpose Registers**
+#### General-Purpose Registers
 
 General-purpose registers are versatile and can be used for various
 tasks during program execution. Unlike special-purpose registers, they
@@ -187,8 +187,6 @@ intermediate results, perform arithmetic calculations, handle memory
 operations, and more. The number and size of general-purpose registers
 vary based on the CPU architecture.
 
-General-purpose registers are often used for arithmetic calculations,
-data manipulation, memory operations, and holding intermediate results.
 The number and size of general-purpose registers vary depending on the
 CPU architecture.
 
@@ -210,24 +208,18 @@ peripherals such as memory and I/O devices.
 The wires within a bus can be categorized into subcategories based on
 three primary functions:
 
-**Address Bus**
+- **Address Bus:** The CPU utilizes the address bus to specify the memory or
+  I/O port address of the data it intends to read from or write to. It determines
+  the range of memory addresses or I/O ports that are accessible to the
+  CPU.
 
-The CPU utilizes the address bus to specify the memory or I/O port
-address of the data it intends to read from or write to. It determines
-the range of memory addresses or I/O ports that are accessible to the
-CPU.
+- **Data Bus:** The data bus transfers actual data between the CPU, memory,
+  and I/O devices. It operates bidirectionally, allowing data to flow in both
+  directions depending on the operation performed.
 
-**Data Bus**
-
-The data bus transfers actual data between the CPU, memory, and I/O
-devices. It operates bidirectionally, allowing data to flow in both
-directions depending on the operation performed.
-
-**Control Bus**
-
-The control bus carries control signals that coordinate and regulate the
-operation of the CPU, memory, and I/O devices. These signals include
-read/write, bus request/grant, interrupt, and clock signals.
+- **Control Bus:** The control bus carries control signals that coordinate
+  and regulate the operation of the CPU, memory, and I/O devices. These 
+  signals include read/write, bus request/grant, interrupt, and clock signals.
 
 ## Understanding Memory
 
@@ -238,47 +230,41 @@ for program execution, information processing, and user interaction.
 In computing, memory is broadly categorized into two main types:
 volatile and non-volatile.
 
-**Volatile Memory**
+- **Volatile Memory:** Volatile memory requires a continuous power supply to maintain its
+  stored data. Once power is removed or lost, the contents of volatile
+  memory are erased or lost. This characteristic makes volatile memory
+  ideal for temporary storage during a computer system's operation,
+  providing fast access to data and instructions. However, it is not
+  suitable for long-term data retention.
 
-Volatile memory requires a continuous power supply to maintain its
-stored data. Once power is removed or lost, the contents of volatile
-memory are erased or lost. This characteristic makes volatile memory
-ideal for temporary storage during a computer system's operation,
-providing fast access to data and instructions. However, it is not
-suitable for long-term data retention.
-
-**Non-volatile Memory**
-
-Non-volatile memory, in contrast, retains its stored information even
-when power is removed from the system. This type of memory is used for
-long-term storage of critical data and program code, allowing computers
-to preserve essential information such as system settings, firmware, and
-user data across power cycles.
+- **Non-volatile Memory:** Non-volatile memory, in contrast, retains its 
+  stored information even when power is removed from the system. This type of
+  memory is used for long-term storage of critical data and program code, 
+  allowing computers to preserve essential information such as system settings,
+  firmware, and user data across power cycles.
 
 In addition to the primary classifications, memory can be further
 categorized based on various characteristics:
 
-**Read-only (ROM) vs. Read/Writable (RWM)**
+- **Read-only (ROM) vs. Read/Writable (RWM):** ROM, or Read-Only Memory,
+  stores information permanently and is commonly
+  used for firmware or software that does not change. Examples of ROM
+  technologies include Programmable ROM (PROM), Erasable ROM (EPROM), and
+  Flash memory. On the other hand, RWM, or Read/Writeable Memory, allows
+  reading from and writing to memory. RWM memory is typically utilized for
+  program and data storage, providing flexibility for data modification
+  and updates.
 
-ROM, or Read-Only Memory, stores information permanently and is commonly
-used for firmware or software that does not change. Examples of ROM
-technologies include Programmable ROM (PROM), Erasable ROM (EPROM), and
-Flash memory. On the other hand, RWM, or Read/Writeable Memory, allows
-reading from and writing to memory. RWM memory is typically utilized for
-program and data storage, providing flexibility for data modification
-and updates.
+- **Sequential Access vs. Random Access:** Memory access can also be
+  classified by the way the data is accessed.
+  Sequential access involves reading or writing data in a linear order,
+  progressing sequentially from one memory location to the next. In
+  contrast, random access allows direct access to any memory location,
+  regardless of its physical location. Random access memory (RAM) is a
+  common example of memory that supports random access, enabling fast and
+  efficient data retrieval.
 
-**Sequential Access vs. Random Access**
-
-Memory access can also be classified by the way the data is accessed.
-Sequential access involves reading or writing data in a linear order,
-progressing sequentially from one memory location to the next. In
-contrast, random access allows direct access to any memory location,
-regardless of its physical location. Random access memory (RAM) is a
-common example of memory that supports random access, enabling fast and
-efficient data retrieval.
-
-**Random Access Memory (RAM)**
+### Random Access Memory (RAM)
 
 RAM, commonly known as Random Access Memory, is a fundamental component
 of computer systems, enabling random access to data rather than
@@ -309,7 +295,7 @@ instructions and data should be stored and accessed within a computer
 system, ultimately shaping the evolution of modern computing
 architectures.
 
-### **Von Neumann Architecture**
+### Von Neumann Architecture
 
 In the Von Neumann Architecture, data and instructions are stored in the
 same memory unit. This unified memory model enables the CPU to access
@@ -327,7 +313,7 @@ bottleneck.
   fig-align="center"
 }
 
-### **Harvard Architecture**
+### Harvard Architecture
 
 In contrast, Harvard Architecture utilizes separate pathways and storage
 units for instructions and data. This separation allows simultaneous
@@ -348,7 +334,7 @@ efficient instruction and data processing.
 
 ## CISC vs. RISC Architecture
 
-### Overview
+### CISC and RISC Overview
 
 The dynamic interplay between hardware capabilities and software
 requirements influenced the evolution of computer architecture. In the
@@ -373,44 +359,35 @@ instructions to accomplish complex tasks. These architectures typically
 include features such as variable-length instructions and a rich set of
 addressing modes.
 
-Advantages of CISC
+#### Advantages of CISC
 
-**[Rich Instruction Set]{.underline}**
+- **Simplicity:** CISC architecture provides a wide range of instructions, allowing
+  programmers to write more compact and expressive code.
 
-CISC architecture provides a wide range of instructions, allowing
-programmers to write more compact and expressive code.
+- **High-Level Abstractions:** Complex instructions can encapsulate multiple
+  low-level operations, simplifying programming tasks and reducing the need
+  for manual optimization.
 
-**[High-Level Abstractions]{.underline}**
+- **Flexibility:** CISC architecture is well-suited for general-purpose
+  computing and canefficiently handle a wide range of applications.
 
-Complex instructions can encapsulate multiple low-level operations,
-simplifying programming tasks and reducing the need for manual
-optimization.
 
-**[Flexibility]{.underline}**
+#### Disadvantages of CISC
 
-CISC architecture is well-suited for general-purpose computing and can
-efficiently handle a wide range of applications.
+- **Complexity:** The large and varied instruction set of CISC architecture 
+  can increase hardware complexity, making processor design, implementation, and
+  optimization more challenging.
 
-Disadvantages of CISC
+- **Lower Performance:** Despite the potential for more compact code, the 
+  complexity of CISC
+  instructions can result in slower execution times than simpler
+  instructions in RISC architectures.
 
-**[Complexity]{.underline}**
+- **Higher Power Consumption:** The additional hardware required to support
+  complex instructions can increase power consumption and heat generation 
+  in CISC processors.
 
-The large and varied instruction set of CISC architecture can increase
-hardware complexity, making processor design, implementation, and
-optimization more challenging.
-
-**[Lower Performance]{.underline}**
-
-Despite the potential for more compact code, the complexity of CISC
-instructions can result in slower execution times than simpler
-instructions in RISC architectures.
-
-**[Higher Power Consumption]{.underline}**
-
-The additional hardware required to support complex instructions can
-increase power consumption and heat generation in CISC processors.
-
-### RISC (Reduced Instruction Set Computer):
+### RISC (Reduced Instruction Set Computer)
 
 RISC, or Reduced Instruction Set Computer, is a processor architecture
 that emphasizes simplicity and efficiency by employing a smaller set of
@@ -420,35 +397,29 @@ single clock cycle. RISC processors typically feature instructions with
 fixed length and a simplified instruction set with fewer addressing
 modes.
 
-Advantages of RISC
+#### Advantages of RISC
 
-**[Simplicity]{.underline}**
+- **Simplicity:** The RISC architecture's reduced instruction set simplifies
+  processor design and implementation, resulting in more straightforward
+  hardware structures and easier optimization.
 
-The RISC architecture's reduced instruction set simplifies processor
-design and implementation, resulting in more straightforward hardware
-structures and easier optimization.
+- **Higher Performance:** By focusing on simple instructions executed quickly, 
+  RISC architecture can achieve higher performance and throughput than 
+  CISC architecture, especially for common computing tasks.
 
-**[Higher Performance]{.underline}**
+- **Lower Power Consumption:** RISC processors' streamlined design reduces
+  power consumption and heat generation, making them well-suited for mobile 
+  devices and embedded systems.
 
-By focusing on simple instructions executed quickly, RISC architecture
-can achieve higher performance and throughput than CISC architecture,
-especially for common computing tasks.
+#### Disadvantages of RISC
 
-**[Lower Power Consumption]{.underline}**
-
-RISC processors' streamlined design reduces power consumption and heat
-generation, making them well-suited for mobile devices and embedded
-systems.
-
-Disadvantages of RISC
-
-**[Code Density]{.underline}**
+**Code Density**
 
 RISC architecture’s simplified instruction set may require more
 instructions to accomplish complex tasks than CISC architecture,
 potentially leading to larger code sizes.
 
-**[Limited Flexibility]{.underline}**
+**Limited Flexibility**
 
 RISC architectures may lack certain high-level instructions and features
 found in CISC architectures, requiring programmers to perform more
@@ -501,9 +472,13 @@ type larger than one byte (such as 16-bit, 32-bit, or 64-bit values)
 requires an understanding of endianness to ensure data is stored and
 interpreted correctly.
 
-Endianness concerns how the individual bytes of multi-byte data value
-are stored in memory, not the order of the bits within each byte. The
-two most common types of endianness are big-endian and little-endian:
+It’s essential to note that endianness only affects how the bytes are
+arranged in memory. The bits within each byte remain unchanged and are
+always stored in the same order, regardless of the system's endianness.
+This makes endianness strictly a byte-level issue when working with
+multi-byte data types, not a bit-level one.
+
+The two most common types of endianness are big-endian and little-endian.
 
 **Big Endian**
 
@@ -537,11 +512,7 @@ below.
   fig-align="center"
 }
 
-It’s essential to note that endianness only affects how the bytes are
-arranged in memory. The bits within each byte remain unchanged and are
-always stored in the same order, regardless of the system's endianness.
-This makes endianness strictly a byte-level issue when working with
-multi-byte data types, not a bit-level one.
+
 
 **Practical Considerations**
 
