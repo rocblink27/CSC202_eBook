@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-46b0c06558afa0a9d0d8182c9c457d09.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f3f0c40ce2409499d4f07798bebdda59.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -403,7 +403,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#stack-usage" id="toc-stack-usage" class="nav-link" data-scroll-target="#stack-usage"><span class="header-section-number">12.3.4</span> Stack Usage</a></li>
   <li><a href="#function-prologues-and-epilogues" id="toc-function-prologues-and-epilogues" class="nav-link" data-scroll-target="#function-prologues-and-epilogues"><span class="header-section-number">12.3.5</span> Function Prologues and Epilogues</a></li>
   </ul></li>
-  <li><a href="#sample-assembly-program-overview" id="toc-sample-assembly-program-overview" class="nav-link" data-scroll-target="#sample-assembly-program-overview"><span class="header-section-number">12.4</span> Sample Assembly Program Overview</a></li>
+  <li><a href="#sample-assembly-program-overview" id="toc-sample-assembly-program-overview" class="nav-link" data-scroll-target="#sample-assembly-program-overview"><span class="header-section-number">12.4</span> Sample Assembly Program Overview</a>
+  <ul class="collapse">
+  <li><a href="#comments" id="toc-comments" class="nav-link" data-scroll-target="#comments"><span class="header-section-number">12.4.1</span> Comments</a></li>
+  <li><a href="#assembly-directives" id="toc-assembly-directives" class="nav-link" data-scroll-target="#assembly-directives"><span class="header-section-number">12.4.2</span> Assembly Directives</a></li>
+  <li><a href="#labels" id="toc-labels" class="nav-link" data-scroll-target="#labels"><span class="header-section-number">12.4.3</span> Labels</a></li>
+  <li><a href="#opcode-and-operands" id="toc-opcode-and-operands" class="nav-link" data-scroll-target="#opcode-and-operands"><span class="header-section-number">12.4.4</span> Opcode and Operands</a></li>
+  </ul></li>
   <li><a href="#arm-assembler-directives" id="toc-arm-assembler-directives" class="nav-link" data-scroll-target="#arm-assembler-directives"><span class="header-section-number">12.5</span> ARM Assembler Directives</a>
   <ul class="collapse">
   <li><a href="#org" id="toc-org" class="nav-link" data-scroll-target="#org"><span class="header-section-number">12.5.1</span> ORG</a></li>
@@ -614,7 +620,7 @@ Table&nbsp;12.1: 16-bit Thumb Instructions Categories
 </div>
 <p>The remaining bits in each instruction determine specific operations, operands, and other parameters. While this encoding scheme maximizes code density and memory efficiency, it also imposes certain limitations. For example, many instructions are restricted to operating on the lower registers (R0–R7). These “low registers” are used for basic operations, such as arithmetic, data transfer, and function argument passing. This limitation arises from the 16-bit instruction format, which uses only three bits to encode register addresses.</p>
 <p>Some Thumb-1 instructions, however, can access the higher registers (R8–R15). These exceptions typically occur in memory access, branching, or stack operations. Despite these limitations, the compactness of Thumb-1 instructions makes them efficient for many embedded applications.</p>
-<p>Refer to the ARMv6-M Architecture Reference Manual for details on the Thumb Instruction in section A6.7, Alphabetical list of ARMv6-M Thumb instructions.</p>
+<p>Refer to the <a href="01-introduction">ARMv6-M Architecture Reference Manual</a> for details on the Thumb Instruction in section A6.7, Alphabetical list of ARMv6-M Thumb instructions.</p>
 </section>
 </section>
 <section id="arm-architecture-procedure-call-standard-aapcs" class="level2" data-number="12.3">
@@ -727,20 +733,28 @@ Listing&nbsp;12.1: Assembly Code to Add Two Hex Values
 </div>
 <p>ARM assembly language is generally not case-sensitive regarding instructions and register names. This means that MOV, mov, and Mov are treated the same, and similarly for registers like R0 and r0.</p>
 <p>However, following conventions and using consistent casing remains good practice for readability and maintainability. While different assemblers may have varying tolerance levels for case sensitivity, the ARM architecture is designed to be case-insensitive for these elements.</p>
-<p><strong>Comments</strong></p>
+<section id="comments" class="level3" data-number="12.4.1">
+<h3 data-number="12.4.1" class="anchored" data-anchor-id="comments"><span class="header-section-number">12.4.1</span> Comments</h3>
 <p>Assembly code is more readable than machine code, but still hard to read. Therefore, adding comments in assembly language is crucial for making the code understandable. Comments help the reader understand what the program does, which is especially important in assembly language, which can be less intuitive than higher-level languages.</p>
 <p>In MSPM0+, the assembler follows the GNU syntax. Therefore, multiple characters identify a text that the assembler ignores. For example, the @, pound sign (#), and // can all be used for inline comments. The comment starts with the character and continues to the end of the line. The GNU also supports /* and */ markers to identify multiline comments.</p>
-<p><strong>Assembly Directives</strong></p>
+</section>
+<section id="assembly-directives" class="level3" data-number="12.4.2">
+<h3 data-number="12.4.2" class="anchored" data-anchor-id="assembly-directives"><span class="header-section-number">12.4.2</span> Assembly Directives</h3>
 <p>Assembler directives are instructions to the assembler, not translated into machine code. They guide the assembler in processing the source code and help define the program’s structure and organization.</p>
-<p>Assembly directives are important for controlling how your program is assembled. Therefore, we will discuss the directives later in their own section.</p>
-<p><strong>Labels</strong></p>
+<p>Assembly directives are important for controlling how your program is assembled. Therefore, we will discuss the directives later in their own section: see <a href="#arm-assembler-directives">ARM Assembler Directives</a>.</p>
+</section>
+<section id="labels" class="level3" data-number="12.4.3">
+<h3 data-number="12.4.3" class="anchored" data-anchor-id="labels"><span class="header-section-number">12.4.3</span> Labels</h3>
 <p>Labels identify addresses in the code, which can be used as targets for branches or refer to data locations.</p>
 <p>A label is a sequence of alphanumeric characters (including underscores) followed by a colon (:). Labels should start with a letter or an underscore and can be followed by letters, digits, or underscores. The colon is optional if the label is on its own line. However, it is best practice to always place the label in column 1 and to add a colon for consistency.</p>
 <p>Labels are case-sensitive and can be local or global when used with the global directive. Local labels are typically used within a single file, while global labels can be referenced from other files.</p>
 <p>In this program, <code>start</code> is a label that marks the program’s entry point, where execution begins.</p>
-<p><strong>Opcode and Operands</strong></p>
+</section>
+<section id="opcode-and-operands" class="level3" data-number="12.4.4">
+<h3 data-number="12.4.4" class="anchored" data-anchor-id="opcode-and-operands"><span class="header-section-number">12.4.4</span> Opcode and Operands</h3>
 <p>An opcode (operation code) specifies the operation to be performed, while operands are the data or addresses the instruction acts upon. The opcode and operands (if any) make up the instruction. For example, in the instruction <code>LDR R0, =0x1A24</code> above, the <code>LDR</code> is the opcode (load register), and <code>R0</code> and <code>=0x1A24</code> are the operands.</p>
 <p>The operands’ values can be specific in various notations, such as hexadecimal (prefixed with <code>0x</code>), binary (prefixed with <code>0b</code>), octal (prefixed with <code>0</code>), or decimal (no prefix).</p>
+</section>
 </section>
 <section id="arm-assembler-directives" class="level2" data-number="12.5">
 <h2 data-number="12.5" class="anchored" data-anchor-id="arm-assembler-directives"><span class="header-section-number">12.5</span> ARM Assembler Directives</h2>
@@ -773,34 +787,46 @@ Listing&nbsp;12.1: Assembly Code to Add Two Hex Values
 <section id="section" class="level3" data-number="12.5.5">
 <h3 data-number="12.5.5" class="anchored" data-anchor-id="section"><span class="header-section-number">12.5.5</span> SECTION</h3>
 <p>The SECTION directive designates a specific block of code or data. This helps organize the code into logical segments and enables the linker to adjust or relocate the section’s address. The section name follows the SECTION directive, and while the prefix is optional, it is typically used to indicate the section type. Some common section names include:</p>
-<p><strong>TEXT</strong></p>
+<section id="text" class="level4" data-number="12.5.5.1">
+<h4 data-number="12.5.5.1" class="anchored" data-anchor-id="text"><span class="header-section-number">12.5.5.1</span> TEXT</h4>
 <p>The TEXT section specifies that the following section contains executable instructions. This section is typically placed in the ROM. For example, the statement</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>.SECTION <span class="kw">.text</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Tells the assembler that everything that follows should be placed with the .text section.</p>
-<p><strong>DATA</strong></p>
+</section>
+<section id="data" class="level4" data-number="12.5.5.2">
+<h4 data-number="12.5.5.2" class="anchored" data-anchor-id="data"><span class="header-section-number">12.5.5.2</span> DATA</h4>
 <p>The DATA section specifies a section containing initialized data placed in RAM. This is where variables might be defined. For example, the statement</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>.SECTION <span class="kw">.data</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Tells the assembler that everything that follows should be placed with the .data section.</p>
-<p><strong>RODATA</strong></p>
+</section>
+<section id="rodata" class="level4" data-number="12.5.5.3">
+<h4 data-number="12.5.5.3" class="anchored" data-anchor-id="rodata"><span class="header-section-number">12.5.5.3</span> RODATA</h4>
 <p>The RODATA section specifies a section for read-only data, such as constants, placed in ROM. For example, the statement</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>.SECTION <span class="kw">.rodata</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Tells the assembler that everything that follows should be placed with the .rodata section.</p>
 </section>
+</section>
 <section id="byte-short-long" class="level3" data-number="12.5.6">
 <h3 data-number="12.5.6" class="anchored" data-anchor-id="byte-short-long"><span class="header-section-number">12.5.6</span> BYTE, SHORT, LONG</h3>
 <p>The BYTE, SHORT, and LONG directives reserve and initialize memory space. In the examples below, each directive also allows a label, which captures the address of the reserved space for later reference in the program.</p>
-<p><strong>BYTE</strong></p>
+<section id="byte" class="level4" data-number="12.5.6.1">
+<h4 data-number="12.5.6.1" class="anchored" data-anchor-id="byte"><span class="header-section-number">12.5.6.1</span> BYTE</h4>
 <p>The directive specifies that a single byte of memory should be reserved. For example, the statement</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mask:</span> .BYTE <span class="bn">0x78</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This tells the assembler to reserve a byte of memory and initialize it to 0x78. If multiple bytes were to be defined, additional values could be listed separated by commas.</p>
-<p><strong>SHORT</strong></p>
+</section>
+<section id="short" class="level4" data-number="12.5.6.2">
+<h4 data-number="12.5.6.2" class="anchored" data-anchor-id="short"><span class="header-section-number">12.5.6.2</span> SHORT</h4>
 <p>The directive specifies that space for a single 16-bit memory value should be reserved. For example, the statement</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mask:</span> .SHORT <span class="bn">0x5678</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This tells the assembler to reserve a space for a 16-bit value and initialize it to 0x5678. If multiple bytes were to be defined, additional values could be listed, separated by commas.</p>
-<p><strong>LONG</strong></p>
+</section>
+<section id="long" class="level4" data-number="12.5.6.3">
+<h4 data-number="12.5.6.3" class="anchored" data-anchor-id="long"><span class="header-section-number">12.5.6.3</span> LONG</h4>
 <p>The directive specifies that space for a single 32-bit memory should be reserved. For example, the statement</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mask:</span> .LONG <span class="bn">0x12345678</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This tells the assembler to reserve a space for a 32-bit value and initialize it to 0x12345678. If multiple bytes were to be defined, additional values could be listed separated by commas.</p>
+</section>
 </section>
 <section id="space" class="level3" data-number="12.5.7">
 <h3 data-number="12.5.7" class="anchored" data-anchor-id="space"><span class="header-section-number">12.5.7</span> SPACE</h3>
@@ -823,18 +849,14 @@ Listing&nbsp;12.1: Assembly Code to Add Two Hex Values
 <p>The effective address is the actual memory address where the data is stored. It is computed based on the instruction’s addressing mode. The effective address tells the processor where to find or store the data it needs to work with. Understanding and choosing the appropriate addressing mode is key to writing efficient and effective assembly code.</p>
 <p>Different addressing modes offer varying levels of complexity. While additional addressing modes enable more sophisticated and flexible instructions, they also increase hardware complexity. This complexity can affect the processor’s performance and design. The choice of addressing mode often involves a trade-off between the richness of instruction set capabilities and the simplicity of the hardware design.</p>
 <p>Before exploring the address modes, it’s important to understand how numerical values are represented in the ARM Cortex-M0+ assembly language. The assembly language uses various prefix notations to indicate the type or context of numerical values, particularly when dealing with immediate values or loading data into registers.</p>
-<p><strong>Hexadecimal (Base 16)</strong></p>
-<p>Prefix with 0x. For example, 0xFF represents the decimal value 255.</p>
-<p><strong>Binary (Base 2)</strong></p>
-<p>Prefix with 0b. For example, 0b1101 represents the decimal value 13.</p>
-<p><strong>Decimal (Base 10)</strong></p>
-<p>No prefix is typically required for decimal values. For example, 100 represents the decimal value of 100.</p>
-<p><strong>Octal (Base 8)</strong></p>
-<p>Prefix with 0 (zero). For example, 017 represents the octal value 15 in decimal.</p>
-<p><strong>Immediate Values (Using #)</strong></p>
-<p>The # prefix indicates an immediate value in an instruction. Immediate values are constants directly embedded in the instruction. For example, MOV R0, #5 moves the immediate value 5 into register R0. This is crucial for instructions that do not require loading data from memory but instead work with a constant value.</p>
-<p><strong>Load Value (Using =)</strong></p>
-<p>The = prefix is used in pseudo-instructions to load a value into a register. For example, LDR R0, =0x1000 loads the address 0x1000 into register R0. This is especially helpful when dealing with large constants or addresses that might not fit into the immediate field of instruction.</p>
+<ul>
+<li><p><strong>Hexadecimal (Base 16):</strong> Prefix with 0x. For example, 0xFF represents the decimal value 255.</p></li>
+<li><p><strong>Binary (Base 2):</strong> Prefix with 0b. For example, 0b1101 represents the decimal value 13.</p></li>
+<li><p><strong>Decimal (Base 10):</strong> No prefix is typically required for decimal values. For example, 100 represents the decimal value of 100.</p></li>
+<li><p><strong>Octal (Base 8):</strong> Prefix with 0 (zero). For example, 017 represents the octal value 15 in decimal.</p></li>
+<li><p><strong>Immediate Values (Using #):</strong> The # prefix indicates an immediate value in an instruction. Immediate values are constants directly embedded in the instruction. For example, MOV R0, #5 moves the immediate value 5 into register R0. This is crucial for instructions that do not require loading data from memory but instead work with a constant value.</p></li>
+<li><p><strong>Load Value (Using =):</strong> The = prefix is used in pseudo-instructions to load a value into a register. For example, LDR R0, =0x1000 loads the address 0x1000 into register R0. This is especially helpful when dealing with large constants or addresses that might not fit into the immediate field of instruction.</p></li>
+</ul>
 </section>
 <section id="immediate-address-mode" class="level3" data-number="12.6.2">
 <h3 data-number="12.6.2" class="anchored" data-anchor-id="immediate-address-mode"><span class="header-section-number">12.6.2</span> Immediate Address Mode</h3>
@@ -961,13 +983,20 @@ Listing&nbsp;12.2: Example of Assembly Code for Adder
 </section>
 <section id="explanation-of-the-assembly-code" class="level4" data-number="12.7.1.3">
 <h4 data-number="12.7.1.3" class="anchored" data-anchor-id="explanation-of-the-assembly-code"><span class="header-section-number">12.7.1.3</span> Explanation of the Assembly Code</h4>
-<p><strong>[1] Thumb Directive</strong></p>
+<section id="thumb-directive" class="level5" data-number="12.7.1.3.1">
+<h5 data-number="12.7.1.3.1" class="anchored" data-anchor-id="thumb-directive"><span class="header-section-number">12.7.1.3.1</span> [1] Thumb Directive</h5>
 <p>The <code>.thumb</code> directive instructs the assembler to generate Thumb instructions. The Cortex-M0+ processor executes Thumb instructions, which provide a compact instruction format that helps reduce program memory requirements.</p>
-<p><strong>[2] Global Directive</strong></p>
+</section>
+<section id="global-directive" class="level5" data-number="12.7.1.3.2">
+<h5 data-number="12.7.1.3.2" class="anchored" data-anchor-id="global-directive"><span class="header-section-number">12.7.1.3.2</span> [2] Global Directive</h5>
 <p>The <code>.global add_16bit_numbers</code> directive makes the function visible outside the current source file. This allows the function to be called from C programs or other assembly modules.</p>
-<p><strong>[3] Function Label</strong></p>
+</section>
+<section id="function-label" class="level5" data-number="12.7.1.3.3">
+<h5 data-number="12.7.1.3.3" class="anchored" data-anchor-id="function-label"><span class="header-section-number">12.7.1.3.3</span> [3] Function Label</h5>
 <p>The label <code>add_16bit_numbers:</code> marks the starting address of the function. When the function is called, execution begins at this location.</p>
-<p><strong>[4] Add the Parameters</strong></p>
+</section>
+<section id="add-the-parameters" class="level5" data-number="12.7.1.3.4">
+<h5 data-number="12.7.1.3.4" class="anchored" data-anchor-id="add-the-parameters"><span class="header-section-number">12.7.1.3.4</span> [4] Add the Parameters</h5>
 <p>To understand how the ADD instruction works, we must first understand how the function receives its input parameters.</p>
 <p>The ARM Architecture Procedure Call Standard (AAPCS) defines this register usage convention and also specifies that R0 is used to return the function result.</p>
 <p>Since the add_16bit_numbers(operand_A, operand_B) accepts two parameters, they are held in registers R0 and R1, respectively.</p>
@@ -981,8 +1010,11 @@ R1 = 0x5678</code></pre>
 <pre class="text"><code>R0 = 0x68AC</code></pre>
 <p>Because R0 is also the designated return value register, the result is already in the correct location when the function completes.</p>
 <p>The S suffix indicates that the instruction updates the processor’s condition flags (Negative, Zero, Carry, and Overflow) in the Program Status Register (PSR). These flags are used later by conditional branch instructions such as BEQ and BNE.</p>
-<p><strong>[5] Return to the Caller</strong></p>
+</section>
+<section id="return-to-the-caller" class="level5" data-number="12.7.1.3.5">
+<h5 data-number="12.7.1.3.5" class="anchored" data-anchor-id="return-to-the-caller"><span class="header-section-number">12.7.1.3.5</span> [5] Return to the Caller**</h5>
 <p>The BX LR instruction branches to the address in the link register (LR). This address is where the function should return after completing its execution, effectively ending the function call and returning control to the calling code with the result of the addition in r0.</p>
+</section>
 </section>
 </section>
 <section id="bit-set-function" class="level3" data-number="12.7.2">
@@ -1019,13 +1051,20 @@ Listing&nbsp;12.3: Example of Assembly Code for Setting Bits
 </section>
 <section id="code-walkthrough" class="level4" data-number="12.7.2.3">
 <h4 data-number="12.7.2.3" class="anchored" data-anchor-id="code-walkthrough"><span class="header-section-number">12.7.2.3</span> Code Walkthrough</h4>
-<p><strong>[1] Thumb Directive</strong></p>
+<section id="thumb-directive-1" class="level5" data-number="12.7.2.3.1">
+<h5 data-number="12.7.2.3.1" class="anchored" data-anchor-id="thumb-directive-1"><span class="header-section-number">12.7.2.3.1</span> [1] Thumb Directive</h5>
 <p>The <code>.thumb</code> directive instructs the assembler to generate Thumb instructions. The Cortex-M0+ processor executes Thumb instructions, which provide a compact instruction format that helps reduce program memory requirements.</p>
-<p><strong>[2] Global Directive</strong></p>
+</section>
+<section id="global-directive-1" class="level5" data-number="12.7.2.3.2">
+<h5 data-number="12.7.2.3.2" class="anchored" data-anchor-id="global-directive-1"><span class="header-section-number">12.7.2.3.2</span> [2] Global Directive</h5>
 <p>The <code>.global set_bits</code> directive makes the function visible outside the current source file. This allows the function to be called from C programs or other assembly modules.</p>
-<p><strong>[3] Function Label</strong></p>
+</section>
+<section id="function-label-1" class="level5" data-number="12.7.2.3.3">
+<h5 data-number="12.7.2.3.3" class="anchored" data-anchor-id="function-label-1"><span class="header-section-number">12.7.2.3.3</span> [3] Function Label</h5>
 <p>The label <code>set_bits:</code> marks the starting address of the function. When the function is called, execution begins at this location.</p>
-<p><strong>[4] Set Bits Using a Mask</strong></p>
+</section>
+<section id="set-bits-using-a-mask" class="level5" data-number="12.7.2.3.4">
+<h5 data-number="12.7.2.3.4" class="anchored" data-anchor-id="set-bits-using-a-mask"><span class="header-section-number">12.7.2.3.4</span> [4] Set Bits Using a Mask</h5>
 <p>To understand how the ORR instruction works, we must first understand how the function receives its input parameters.</p>
 <p>This function follows the ARM Architecture Procedure Call Standard (AAPCS), in which the first parameter is passed in R0 and the second in R1.</p>
 <p>If the function is called as:</p>
@@ -1051,8 +1090,11 @@ R1 = 00000010</code></pre>
 <p>Because R0 is defined by the AAPCS as the return-value register, the result is automatically available to the calling function.</p>
 <p>The <strong>S suffix</strong> indicates that the instruction updates the processor condition flags (Negative, Zero, Carry, and Overflow) in the Program Status Register (PSR).</p>
 <p>These flags are used by conditional branch instructions such as <strong>BEQ</strong> and <strong>BNE</strong>, which will be introduced in later examples.</p>
-<p><strong>[5] Return to the Caller</strong></p>
+</section>
+<section id="return-to-the-caller-1" class="level5" data-number="12.7.2.3.5">
+<h5 data-number="12.7.2.3.5" class="anchored" data-anchor-id="return-to-the-caller-1"><span class="header-section-number">12.7.2.3.5</span> [5] Return to the Caller</h5>
 <p>The BX LR instruction branches to the address in the link register (LR). This address is where the function should return after completing its execution, effectively ending the function call and returning control to the calling code with the result in r0.</p>
+</section>
 </section>
 </section>
 <section id="comparison-function" class="level3" data-number="12.7.3">
@@ -1096,35 +1138,60 @@ Listing&nbsp;12.4: Example of Assembly Code Using CMP
 </section>
 <section id="code-walkthrough-1" class="level4" data-number="12.7.3.3">
 <h4 data-number="12.7.3.3" class="anchored" data-anchor-id="code-walkthrough-1"><span class="header-section-number">12.7.3.3</span> Code Walkthrough</h4>
-<p>[1] Thumb Directive</p>
+<section id="thumb-directive-2" class="level5" data-number="12.7.3.3.1">
+<h5 data-number="12.7.3.3.1" class="anchored" data-anchor-id="thumb-directive-2"><span class="header-section-number">12.7.3.3.1</span> [1] Thumb Directive</h5>
 <p>The .thumb directive instructs the assembler to generate Thumb instructions. The Cortex-M0+ processor executes Thumb instructions, which use a compact instruction format that reduces memory usage.</p>
-<p>[2] Global Directive</p>
+</section>
+<section id="global-directive-2" class="level5" data-number="12.7.3.3.2">
+<h5 data-number="12.7.3.3.2" class="anchored" data-anchor-id="global-directive-2"><span class="header-section-number">12.7.3.3.2</span> [2] Global Directive</h5>
 <p>The .global preserve_register directive makes the function visible outside the current source file. This allows the function to be called from C programs or other assembly modules.</p>
-<p>[3] and [4] Symbolic Constants</p>
+</section>
+<section id="and-4-symbolic-constants" class="level5" data-number="12.7.3.3.3">
+<h5 data-number="12.7.3.3.3" class="anchored" data-anchor-id="and-4-symbolic-constants"><span class="header-section-number">12.7.3.3.3</span> [3] and [4] Symbolic Constants</h5>
 <p>The equ directives create symbolic constants named TRUE and FALSE. The assembler replaces every occurrence of TRUE with the value 1 and every occurrence of FALSE with the value 0 during assembly.</p>
 <p>Using symbolic constants improves code readability because the purpose of the values is immediately clear. For example, MOVS R0, #TRUE is easier to understand and clearly indicates that the function returns the Boolean TRUE value.</p>
-<p>[5] Function Label</p>
+</section>
+<section id="function-label-2" class="level5" data-number="12.7.3.3.4">
+<h5 data-number="12.7.3.3.4" class="anchored" data-anchor-id="function-label-2"><span class="header-section-number">12.7.3.3.4</span> [5] Function Label</h5>
 <p>The label compare: marks the starting address of the function. Execution begins at this location when the function is called.</p>
-<p>[6] Compare the Values</p>
+</section>
+<section id="compare-the-values" class="level5" data-number="12.7.3.3.5">
+<h5 data-number="12.7.3.3.5" class="anchored" data-anchor-id="compare-the-values"><span class="header-section-number">12.7.3.3.5</span> [6] Compare the Values</h5>
 <p>The CMP instruction compares the values stored in registers R0 and R1. Internally, the CMP instruction performs a subtraction (R0 - R1). The result of the subtraction is not stored anywhere. Instead, the instruction updates the condition flags in the Program Status Register (PSR).</p>
 <p>Recall that the PSR flags are: Negative (N), Zero (Z), Carry (C), and Overflow (V).</p>
-<p>[7] Conditional Branch</p>
+</section>
+<section id="conditional-branch" class="level5" data-number="12.7.3.3.6">
+<h5 data-number="12.7.3.3.6" class="anchored" data-anchor-id="conditional-branch"><span class="header-section-number">12.7.3.3.6</span> [7] Conditional Branch</h5>
 <p>The BLE instruction means Branch if Less Than or Equal. Rather than performing another comparison, BLE examines the condition flags that were set by the previous CMP instruction.</p>
 <p>For the comparison performed by the CMP instruction, BLE branches when R0 is less than or equal to R1. If either condition is true, execution jumps to the label not_greater.</p>
 <p>Notice that the branch decision is based entirely on the condition flags stored in the PSR. The CMP instruction sets the flags, and BLE tests those flags to determine whether the branch should be taken.</p>
 <p>For the special case where the two values are equal, the subtraction produces a result of zero and the Z (Zero) flag is set. BLE recognizes this condition and branches to not_greater.</p>
-<p>[8] Return TRUE</p>
+</section>
+<section id="return-true" class="level5" data-number="12.7.3.3.7">
+<h5 data-number="12.7.3.3.7" class="anchored" data-anchor-id="return-true"><span class="header-section-number">12.7.3.3.7</span> [8] Return TRUE</h5>
 <p>If the branch is not taken, then the value in R0 is greater than the value in R1. Therefore, the symbolic constant TRUE (1) is moved into register R0.</p>
 <p>The # symbol indicates that the operand is an immediate value and the actual constant value is encoded directly within the instruction.</p>
-<p>[9] Return to the Calling Function</p>
+</section>
+<section id="return-to-the-calling-function" class="level5" data-number="12.7.3.3.8">
+<h5 data-number="12.7.3.3.8" class="anchored" data-anchor-id="return-to-the-calling-function"><span class="header-section-number">12.7.3.3.8</span> [9] Return to the Calling Function</h5>
 <p>The Link Register (LR) contains the return address that was automatically stored when the function was called. Therefore, the instruction BX LR returns control to the calling function.</p>
-<p>[10] Branch Target</p>
+</section>
+<section id="branch-target" class="level5" data-number="12.7.3.3.9">
+<h5 data-number="12.7.3.3.9" class="anchored" data-anchor-id="branch-target"><span class="header-section-number">12.7.3.3.9</span> [10] Branch Target</h5>
 <p>The label not_greater: marks the location where execution continues when the BLE instruction takes the branch.</p>
-<p>[11] Return FALSE</p>
+</section>
+<section id="return-false" class="level5" data-number="12.7.3.3.10">
+<h5 data-number="12.7.3.3.10" class="anchored" data-anchor-id="return-false"><span class="header-section-number">12.7.3.3.10</span> [11] Return FALSE</h5>
 <p>If the branch is taken, then the value in R0 is less than or equal to the value in R1. Therefore, the symbolic constant FALSE (0) is moved into register R0.</p>
 <p>Again, the # symbol indicates that the operand is an immediate value, and the actual constant value is encoded directly within the instruction.</p>
-<p>[9] Return to the Calling Function</p>
+</section>
+<section id="return-to-the-calling-function-1" class="level5" data-number="12.7.3.3.11">
+<h5 data-number="12.7.3.3.11" class="anchored" data-anchor-id="return-to-the-calling-function-1"><span class="header-section-number">12.7.3.3.11</span> [12] Return to the Calling Function</h5>
 <p>The Link Register (LR) contains the return address that was automatically stored when the function was called. Therefore, the instruction BX LR returns control to the calling function.</p>
+</section>
+</section>
+<section id="summary" class="level4" data-number="12.7.3.4">
+<h4 data-number="12.7.3.4" class="anchored" data-anchor-id="summary"><span class="header-section-number">12.7.3.4</span> Summary</h4>
 <p>This example demonstrates how the CMP instruction sets condition flags in the PSR, how a conditional branch uses those flags to make a decision, and how symbolic constants improve code readability.</p>
 
 

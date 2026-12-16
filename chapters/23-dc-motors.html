@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-46b0c06558afa0a9d0d8182c9c457d09.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f3f0c40ce2409499d4f07798bebdda59.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -430,7 +430,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="h-bridge" class="level2" data-number="23.2">
 <h2 data-number="23.2" class="anchored" data-anchor-id="h-bridge"><span class="header-section-number">23.2</span> H-Bridge</h2>
 <p>An H-bridge is a specific electronic circuit configuration that allows a voltage to be applied across a load in either direction. This capability is particularly useful for controlling the direction of DC and stepper motors. The name “H-Bridge” derives from the typical graphical representation of the circuit, which resembles the letter “H.” as shown below.</p>
-<div id="fig-illustration-of-h-bridge-and-motor" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Illustration of an H-bridge circuit with four switches arranged around a DC motor in the shape of the letter H.">
+<div id="fig-illustration-of-h-bridge-and-motor" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Illustration of an H-bridge circuit with four switches arranged around a DC motor in the shape of the letter H." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-h-bridge-and-motor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image165.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:4in" alt="Illustration of an H-bridge circuit with four switches arranged around a DC motor in the shape of the letter H.">
@@ -442,7 +442,7 @@ Figure&nbsp;23.1: Illustration of H-Bridge and Motor
 </div>
 <p>An H-bridge typically consists of four switches (transistors or relays) arranged in a bridge configuration. The switches are labeled S1, S2, S3, and S4, and are paired diagonally. The load (motor) is connected between the two vertical legs of the “H,” as shown in the figure above.</p>
 <p>When the switches are closed in specific combinations, they control the current flow through the motor. For example, closing S1 and S4 while keeping S2 and S3 open allows current to flow from the positive supply through S1&nbsp;into one motor terminal, then out through S4 to ground. This configuration makes the motor spin forward.</p>
-<div id="fig-illustration-of-s1-s4-closed-motor-spin" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="H-bridge diagram with switches S1 and S4 closed so that current flows through the motor in the forward direction.">
+<div id="fig-illustration-of-s1-s4-closed-motor-spin" class="quarto-float quarto-figure quarto-figure-center anchored" alt="H-bridge diagram with switches S1 and S4 closed so that current flows through the motor in the forward direction." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-s1-s4-closed-motor-spin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image166.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:4in" alt="H-bridge diagram with switches S1 and S4 closed so that current flows through the motor in the forward direction.">
@@ -453,7 +453,7 @@ Figure&nbsp;23.2: Illustration of S1 &amp; S4 Closed (Motor spin in the forward 
 </figure>
 </div>
 <p>S2 and S3 can be closed to reverse the motor’s direction&nbsp;while S1 and S4 remain open. In this case, current flows from the positive supply through S2, into the other terminal of the motor, and out through S3 to the&nbsp;ground. This configuration reverses the polarity across the motor, causing it to spin in the opposite direction.</p>
-<div id="fig-illustration-of-s2-s3-closed-motor-spins" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="H-bridge diagram with switches S2 and S3 closed so that current flows through the motor in the reverse direction.">
+<div id="fig-illustration-of-s2-s3-closed-motor-spins" class="quarto-float quarto-figure quarto-figure-center anchored" alt="H-bridge diagram with switches S2 and S3 closed so that current flows through the motor in the reverse direction." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-s2-s3-closed-motor-spins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image167.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:4in" alt="H-bridge diagram with switches S2 and S3 closed so that current flows through the motor in the reverse direction.">
@@ -469,7 +469,7 @@ Figure&nbsp;23.3: Illustration of S2 &amp; S3 Closed (Motor spins in the reverse
 <h2 data-number="23.3" class="anchored" data-anchor-id="l293d-motor-driver-ic"><span class="header-section-number">23.3</span> L293D Motor Driver IC</h2>
 <p>The L293D is a popular motor driver chip that uses an H-Bridge configuration to control the direction and speed of DC motors. This chip features two H-bridges, enabling it to control two DC motors simultaneously.</p>
 <p>Each side of the IC supports a DC motor connection, as shown below.</p>
-<div id="fig-l293d-motor-driver-ic" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Pin diagram of the L293D motor driver IC package.">
+<div id="fig-l293d-motor-driver-ic" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Pin diagram of the L293D motor driver IC package." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-l293d-motor-driver-ic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image168.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.26in" alt="Pin diagram of the L293D motor driver IC package.">
@@ -490,7 +490,7 @@ Figure&nbsp;23.4: L293D Motor Driver IC
 <li><strong>VCC1 (V<sub>dd</sub>)</strong>: This pin provides the internal logic voltage supply and is usually connected to the same voltage as the microcontroller’s GPIO pins. For the MSPM0G3507, this would be 3.3 VDC.</li>
 </ul>
 <p>Using the L293D’s two H-bridges enables it to control the speed and direction of two motors simultaneously, as illustrated in the figure below.</p>
-<div id="fig-illustration-of-l293d-configuration" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of an L293D motor driver connected to two DC motors.">
+<div id="fig-illustration-of-l293d-configuration" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of an L293D motor driver connected to two DC motors." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-l293d-configuration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image169.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Diagram of an L293D motor driver connected to two DC motors.">
