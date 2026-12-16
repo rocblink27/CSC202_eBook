@@ -66,8 +66,9 @@ groundwork for subsequent generations of Cortex processors.
 
 ### Cortex-M: Empowering Embedded Systems
 
-The introduction of the ARM Cortex-M series in 2004 marked ARM's entry
-into the microcontroller market. Engineered with a focus on efficiency
+The Cortex-M3, introduced in 2004, was the first processor in the ARM
+Cortex family and ARM's first core aimed specifically at low-cost
+microcontroller applications. Engineered with a focus on efficiency
 and scalability, Cortex-M processors are optimized for embedded systems
 where power consumption, real-time responsiveness, and
 cost-effectiveness reign supreme. Widely adopted across diverse
@@ -93,7 +94,7 @@ mission-critical environments where failure is not an option.
 
 ### Cortex-M0+ Overview
 
-The introduction of the ARM Cortex-M0+ processor in 2011 addressed the
+The introduction of the ARM Cortex-M0+ processor in 2012 addressed the
 rising demand for ultra-low-power microcontroller applications, striking
 an optimal balance between energy efficiency and performance for
 embedded systems. Building on the success of its predecessor, the
@@ -117,14 +118,18 @@ architecture, and the input/output model. Essentially, the ISA serves as
 the interface between software and hardware.
 
 The ARM Cortex series processors are designed for efficiency,
-scalability, and performance. Within this series, the Cortex-M0+ core
-stands out for implementing two instruction sets that enhance its
-versatility and efficiency.
+scalability, and performance. Within this series, the Cortex-M0+ core stands
+out for implementing only the Thumb instruction set, a compact mix of 16-bit
+instructions and a few 32-bit instructions, rather than the full 32-bit
+ARM instruction set used by many other ARM processors. The sections
+below describe the ARM, Thumb, and Thumb-2 instruction sets and how
+they relate to the Cortex-M0+.
 
 ### 32-bit ARM Instruction Set
 
 The 32-bit ARM instruction set is the original instruction set used in
-ARM processors. Each instruction is 32-bit wide, enabling a wide range
+ARM processors, and it is still used by Cortex-A and Cortex-R
+processors. Each instruction is 32-bit wide, enabling a wide range
 of operations and greater programming flexibility.
 
 Key features include:
@@ -153,11 +158,12 @@ size. This smaller instruction size offers several benefits:
 
 ### Thumb-2 Technology ###
 
-The Cortex-M0+ core can execute both 32-bit ARM and 16-bit Thumb
-instructions. However, it primarily utilizes the Thumb instruction set,
-specifically leveraging Thumb-2 technology. Thumb-2 technology allows
-the interleaving of 16-bit and 32-bit instructions, combining the
-benefits of both:
+The Cortex-M0+ core execute only the 16-bit Thumb instructions. It has no ARM
+state and cannot execute 32-bit ARM instructions. Most of its
+instructions are 16-bit Thumb instructions, and it uses Thumb-2
+technology only to a limited degree, adding a small number of 32-bit
+instructions. Thumb-2 technology allows the interleaving of 16-bit and
+32-bit instructions, combining the benefits of both:
 
 -   Mix of Dense Code and High Performance: Thumb-2 enables a mix of
     high-density 16-bit and more powerful 32-bit instructions,
