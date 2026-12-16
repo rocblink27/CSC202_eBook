@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f3f0c40ce2409499d4f07798bebdda59.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-46b0c06558afa0a9d0d8182c9c457d09.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -494,7 +494,7 @@ window.Quarto = {
 <section id="timg-modules" class="level2" data-number="26.3">
 <h2 data-number="26.3" class="anchored" data-anchor-id="timg-modules"><span class="header-section-number">26.3</span> TIMG Modules</h2>
 <p>The TIMG modules in the MSPM0G3507 offer flexible timing capabilities. Below is a block diagram of a typical TIMG module to help visualize its architecture and components.</p>
-<div id="fig-timg-functional-block-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Functional block diagram of a TIMG timer module in the MSPM0G3507.">
+<div id="fig-timg-functional-block-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Functional block diagram of a TIMG timer module in the MSPM0G3507." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-timg-functional-block-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image178.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Functional block diagram of a TIMG timer module in the MSPM0G3507.">
@@ -528,7 +528,7 @@ Figure&nbsp;26.1: TIMG Functional Block Diagram
 <section id="tima-modules" class="level2" data-number="26.4">
 <h2 data-number="26.4" class="anchored" data-anchor-id="tima-modules"><span class="header-section-number">26.4</span> TIMA Modules</h2>
 <p>The TIMA modules in the MSPM0G3507 offer flexible timing capabilities similar to the TIMG modules but with a few additional features. Below is a block diagram of a typical TIMA module to help visualize its architecture and components.</p>
-<div id="fig-tima-functional-block-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Functional block diagram of a TIMA timer module in the MSPM0G3507, similar to TIMG with a few additional features.">
+<div id="fig-tima-functional-block-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Functional block diagram of a TIMA timer module in the MSPM0G3507, similar to TIMG with a few additional features." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-tima-functional-block-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image179.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Functional block diagram of a TIMA timer module in the MSPM0G3507, similar to TIMG with a few additional features.">
@@ -559,7 +559,7 @@ Figure&nbsp;26.2: TIMA Functional Block Diagram
 <h3 data-number="26.5.2" class="anchored" data-anchor-id="timer-module-reset"><span class="header-section-number">26.5.2</span> Timer Module Reset</h3>
 <p>Like all other modules with the MSPM0G3507, we must reset and activate the timer using the RSTCTL and PWREN registers. The MSPM0G3507 has several Timer Modules, each with its own RSTCTL and PWREN registers, so it is important that you access the correct module’s register.</p>
 <p>The first step is to reset and activate the Timer modules at the start of our project. The reset should only be done once. We refer to the RSTCTL register shown below.</p>
-<div id="fig-rstctl-register-within-the-timx-module" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of RSTCTL in a timer module: bits 31 to 24 hold the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT.">
+<div id="fig-rstctl-register-within-the-timx-module" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of RSTCTL in a timer module: bits 31 to 24 hold the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-rstctl-register-within-the-timx-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image72.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of RSTCTL in a timer module: bits 31 to 24 hold the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT.">
@@ -590,7 +590,7 @@ Listing&nbsp;26.1: Code Example to Reset the TIMx Module
 <section id="timer-module-enable" class="level3" data-number="26.5.3">
 <h3 data-number="26.5.3" class="anchored" data-anchor-id="timer-module-enable"><span class="header-section-number">26.5.3</span> Timer Module Enable</h3>
 <p>The next step is to activate the module using the PWREN register (shown below) in the specified Timer module.</p>
-<div id="fig-pwen-register-within-the-timx-module" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of PWREN in a timer module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit.">
+<div id="fig-pwen-register-within-the-timx-module" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of PWREN in a timer module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pwen-register-within-the-timx-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image74.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of PWREN in a timer module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit.">
@@ -711,7 +711,7 @@ Listing&nbsp;26.2: Code Example to Activate the TIMA0 Module
 <section id="interrupt-configuration" class="level3" data-number="26.8.3">
 <h3 data-number="26.8.3" class="anchored" data-anchor-id="interrupt-configuration"><span class="header-section-number">26.8.3</span> Interrupt Configuration</h3>
 <p>Like other modules in the device, the timer module in the MSPM0G3507 uses a standardized interrupt format register structure, as shown below.</p>
-<div id="fig-illustration-of-timer-interrupt-registers" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of the standard interrupt registers used by the timer module.">
+<div id="fig-illustration-of-timer-interrupt-registers" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of the standard interrupt registers used by the timer module." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-timer-interrupt-registers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image181.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:6.458in" alt="Diagram of the standard interrupt registers used by the timer module.">
@@ -941,7 +941,7 @@ Listing&nbsp;26.4: Code for the motor0_pwm_init Function from the CSC202 SDK
 \]</span></p>
 <p>By changing only the compare value, the duty cycle can be adjusted without affecting the PWM frequency.</p>
 <p>The figure below illustrates the timer configuration process. The counter continually increases from 0 to 3,999 and resets to 0. When the counter resets to 0, the output is set high. As the counter increments, the current count is compared to the value stored in the CC register. When the counter matches the value in the CC register, the output is set low.</p>
-<div id="fig-illustration-of-the-relation-between-output" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Waveform diagram showing a counter incrementing and the output going low when the count matches the value in the CC register.">
+<div id="fig-illustration-of-the-relation-between-output" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Waveform diagram showing a counter incrementing and the output going low when the count matches the value in the CC register." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-the-relation-between-output-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image183.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Waveform diagram showing a counter incrementing and the output going low when the count matches the value in the CC register.">

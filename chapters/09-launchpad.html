@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f3f0c40ce2409499d4f07798bebdda59.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-46b0c06558afa0a9d0d8182c9c457d09.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -439,15 +439,15 @@ Figure&nbsp;9.5: XDS110 USB Debug Probe/CortexM0P Error Message
 </div>
 <p>When the LaunchPad is bricked, the microcontroller’s main firmware fails to execute properly, rendering the device non-functional and unresponsive to commands or inputs. Fortunately, the MSPM0G3507 microcontroller includes a Bootstrap Loader (BSL) that facilitates recovery and reprogramming. The BSL is stored in a separate, dedicated section of non-volatile memory, ensuring it remains intact even if the main firmware is corrupted.</p>
 <p>To invoke the BSL and recover the LaunchPad, you can perform a physical reset using the following steps:</p>
-<p><strong>Press and Hold the BSL Invoke Button (S1)</strong></p>
+<p><strong>1) Press and Hold the BSL Invoke Button (S1)</strong></p>
 <ul>
 <li>This button is located near the LaunchPad’s LED. Holding it down signals the microcontroller to prepare for BSL mode.</li>
 </ul>
-<p><strong>Press and Release the Reset Button (S3)</strong></p>
+<p><strong>2) Press and Release the Reset Button (S3)</strong></p>
 <ul>
 <li>While holding the BSL Invoke button (S1), press and release the Reset button (S3) on the LaunchPad. This action resets the microcontroller, clearing any current operations and reinitializing its state. Normally, this would reboot the device and attempt to run the main firmware. However, when combined with the BSL Invoke button, it triggers the BSL mode.</li>
 </ul>
-<p><strong>Release the BSL Invoke Button (S1)</strong></p>
+<p><strong>3) Release the BSL Invoke Button (S1)</strong></p>
 <ul>
 <li>After releasing the Reset button (S3), hold the BSL Invoke button (S1) for another ~10 Seconds, then release it.</li>
 </ul>

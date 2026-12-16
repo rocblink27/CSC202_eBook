@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f3f0c40ce2409499d4f07798bebdda59.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-46b0c06558afa0a9d0d8182c9c457d09.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -346,13 +346,18 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview"><span class="header-section-number">11.1</span> Overview</a></li>
-  <li><a href="#abstraction" id="toc-abstraction" class="nav-link" data-scroll-target="#abstraction"><span class="header-section-number">11.2</span> Abstraction</a></li>
+  <li><a href="#abstraction" id="toc-abstraction" class="nav-link" data-scroll-target="#abstraction"><span class="header-section-number">11.2</span> Abstraction</a>
+  <ul class="collapse">
+  <li><a href="#overview-1" id="toc-overview-1" class="nav-link" data-scroll-target="#overview-1"><span class="header-section-number">11.2.1</span> Overview</a></li>
+  <li><a href="#procedural-abstraction" id="toc-procedural-abstraction" class="nav-link" data-scroll-target="#procedural-abstraction"><span class="header-section-number">11.2.2</span> Procedural Abstraction</a></li>
+  <li><a href="#data-abstraction" id="toc-data-abstraction" class="nav-link" data-scroll-target="#data-abstraction"><span class="header-section-number">11.2.3</span> Data Abstraction</a></li>
+  </ul></li>
   <li><a href="#modularity" id="toc-modularity" class="nav-link" data-scroll-target="#modularity"><span class="header-section-number">11.3</span> Modularity</a></li>
   <li><a href="#hierarchy" id="toc-hierarchy" class="nav-link" data-scroll-target="#hierarchy"><span class="header-section-number">11.4</span> Hierarchy</a></li>
   <li><a href="#software-development-life-cycle-sdlc" id="toc-software-development-life-cycle-sdlc" class="nav-link" data-scroll-target="#software-development-life-cycle-sdlc"><span class="header-section-number">11.5</span> Software Development Life Cycle (SDLC)</a></li>
   <li><a href="#version-control-systems" id="toc-version-control-systems" class="nav-link" data-scroll-target="#version-control-systems"><span class="header-section-number">11.6</span> Version Control Systems</a>
   <ul class="collapse">
-  <li><a href="#overview-1" id="toc-overview-1" class="nav-link" data-scroll-target="#overview-1"><span class="header-section-number">11.6.1</span> Overview</a></li>
+  <li><a href="#overview-2" id="toc-overview-2" class="nav-link" data-scroll-target="#overview-2"><span class="header-section-number">11.6.1</span> Overview</a></li>
   <li><a href="#git" id="toc-git" class="nav-link" data-scroll-target="#git"><span class="header-section-number">11.6.2</span> Git</a></li>
   <li><a href="#subversion-svn" id="toc-subversion-svn" class="nav-link" data-scroll-target="#subversion-svn"><span class="header-section-number">11.6.3</span> Subversion (SVN)</a></li>
   <li><a href="#perforce-helix-core" id="toc-perforce-helix-core" class="nav-link" data-scroll-target="#perforce-helix-core"><span class="header-section-number">11.6.4</span> Perforce (Helix Core)</a></li>
@@ -388,59 +393,60 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="abstraction" class="level2" data-number="11.2">
 <h2 data-number="11.2" class="anchored" data-anchor-id="abstraction"><span class="header-section-number">11.2</span> Abstraction</h2>
+<section id="overview-1" class="level3" data-number="11.2.1">
+<h3 data-number="11.2.1" class="anchored" data-anchor-id="overview-1"><span class="header-section-number">11.2.1</span> Overview</h3>
 <p>Abstraction is the process of simplifying complex systems by focusing on high-level operations rather than low-level details. It reduces complexity by breaking down large data structures into manageable components. There are two main types of abstraction: procedural and data abstraction.</p>
-<p><strong>Procedural Abstraction</strong></p>
+</section>
+<section id="procedural-abstraction" class="level3" data-number="11.2.2">
+<h3 data-number="11.2.2" class="anchored" data-anchor-id="procedural-abstraction"><span class="header-section-number">11.2.2</span> Procedural Abstraction</h3>
 <p>Procedural abstraction involves hiding the intricate details of a process behind a simplified interface. It encapsulates detailed steps or operations within higher-level functions or procedures, presenting a more manageable and comprehensible view of the outside world. This allows programmers to focus on a task’s functionality without being burdened by its internal workings.</p>
 <p>An example of procedural abstraction is creating a well-defined function or procedure that can be called (invoked) to perform specific operations.</p>
-<p><strong>Data Abstraction</strong></p>
+</section>
+<section id="data-abstraction" class="level3" data-number="11.2.3">
+<h3 data-number="11.2.3" class="anchored" data-anchor-id="data-abstraction"><span class="header-section-number">11.2.3</span> Data Abstraction</h3>
 <p>Data abstraction involves organizing and manipulating complex data structures by concealing unnecessary details and exposing only essential characteristics. It simplifies data interaction by providing a clear, well-defined interface, allowing programmers to focus on tasks without delving into the intricacies of data management.</p>
 <p>An example of procedural abstraction is using high-level file manipulation functions to read, write, and manipulate file content without dealing with file system internals.</p>
+</section>
 </section>
 <section id="modularity" class="level2" data-number="11.3">
 <h2 data-number="11.3" class="anchored" data-anchor-id="modularity"><span class="header-section-number">11.3</span> Modularity</h2>
 <p>Modularity is the design principle that divides a system into distinct, independent modules that can be developed, tested, and maintained separately. Each module functions as a black box with defined inputs and outputs, promoting reusability and ease of maintenance.</p>
 <p>A few key benefits of modularity are listed below.</p>
-<p><strong><u>Promotes Reusability</u></strong></p>
-<p>Modules can be reused across different projects or components, saving time and effort by eliminating the need to rebuild functionality from scratch.</p>
-<p><strong><u>Facilitate Parallel Development</u></strong></p>
-<p>Independent modules enable different teams to develop and work on separate modules simultaneously, thereby accelerating the overall development process.</p>
-<p><strong><u>Enhance Maintainability</u></strong></p>
-<p>Modules can be updated, fixed, or replaced independently without affecting the entire system, reducing the risk of introducing errors elsewhere.</p>
+<ul>
+<li><p><strong>[Promotes Reusability]: </strong>Modules can be reused across different projects or components, saving time and effort by eliminating the need to rebuild functionality from scratch.</p></li>
+<li><p><strong>[Facilitate Parallel Development]:</strong> Independent modules enable different teams to develop and work on separate modules simultaneously, thereby accelerating the overall development process.</p></li>
+<li><p><strong>[Enhance Maintainability]:</strong> Modules can be updated, fixed, or replaced independently without affecting the entire system, reducing the risk of introducing errors elsewhere.</p></li>
+</ul>
 </section>
 <section id="hierarchy" class="level2" data-number="11.4">
 <h2 data-number="11.4" class="anchored" data-anchor-id="hierarchy"><span class="header-section-number">11.4</span> Hierarchy</h2>
 <p>Hierarchy refers to the structured organization of modules and components in a system, arranged in a layered or tiered manner. It establishes relationships among different levels of abstraction and modularity, enabling efficient communication and coordination within the development team.</p>
 <p>Key points about hierarchy:</p>
-<p><strong><u>Clarified Relationships</u></strong></p>
-<p>Hierarchy defines clear relationships and dependencies among system components, making it easier to understand how they interact and depend on one another.</p>
-<p><strong><u>Supports Abstraction</u></strong></p>
-<p>A hierarchical structure, higher levels focus on broad, high-level operations, while lower levels manage more detailed, specific implementations. This promotes a clear division of concerns.</p>
-<p><strong><u>Improve Organization</u></strong></p>
-<p>A hierarchical organization helps structure the system architecture logically and systematically, ensuring that each component has its place in the overall system.</p>
+<ul>
+<li><p><strong>[Clarified Relationships]:</strong> Hierarchy defines clear relationships and dependencies among system components, making it easier to understand how they interact and depend on one another.</p></li>
+<li><p><strong>[Supports Abstraction]:</strong> A hierarchical structure, higher levels focus on broad, high-level operations, while lower levels manage more detailed, specific implementations. This promotes a clear division of concerns.</p></li>
+<li><p><strong>[Improve Organization]:</strong> A hierarchical organization helps structure the system architecture logically and systematically, ensuring that each component has its place in the overall system.</p></li>
+</ul>
 <p>Together with modularity, hierarchy simplifies system design, maintenance, and debugging. By separating concerns into different levels of abstraction, these principles facilitate the maintenance and extension of systems over time. Furthermore, they facilitate effective testing, as isolated modules and layers can be tested independently before integration into the larger system.</p>
 </section>
 <section id="software-development-life-cycle-sdlc" class="level2" data-number="11.5">
 <h2 data-number="11.5" class="anchored" data-anchor-id="software-development-life-cycle-sdlc"><span class="header-section-number">11.5</span> Software Development Life Cycle (SDLC)</h2>
 <p>The Software Development Life Cycle (SDLC) is a systematic process for planning, creating, testing, and deploying software applications. It provides a structured approach to software development, ensuring that the final product meets user requirements and is of high quality.</p>
 <p>The main stages of the SDLC are:</p>
-<p><strong><u>Requirement Analysis</u></strong></p>
-<p>Gathering and analyzing user requirements to define the scope and objectives of the software project.</p>
-<p><strong><u>Design</u></strong></p>
-<p>Developing the architecture and design of the software, creating design documents and prototypes.</p>
-<p><strong><u>Implementation (Coding)</u></strong></p>
-<p>Writing the actual code based on the design documents, following coding standards and best practices.</p>
-<p><strong><u>Testing</u></strong></p>
-<p>Conducting various tests to identify and fix defects, and validating the software to ensure it meets the specified requirements.</p>
-<p><strong><u>Deployment</u></strong></p>
-<p>Installing and configuring the software in the target environment, providing user training and support.</p>
-<p><strong><u>Maintenance</u></strong></p>
-<p>Providing ongoing support and updates, fixing bugs, addressing user feedback, and enhancing the software over time.</p>
+<ol type="1">
+<li><p><strong>[Requirement Analysis]:</strong> Gathering and analyzing user requirements to define the scope and objectives of the software project.</p></li>
+<li><p><strong>[Design]:</strong> Developing the architecture and design of the software, creating design documents and prototypes.</p></li>
+<li><p><strong>[Implementation (Coding)]:</strong> Writing the actual code based on the design documents, following coding standards and best practices.</p></li>
+<li><p><strong>[Testing]:</strong> Conducting various tests to identify and fix defects, and validating the software to ensure it meets the specified requirements.</p></li>
+<li><p><strong>[Deployment]:</strong> Installing and configuring the software in the target environment, providing user training and support.</p></li>
+<li><p><strong>[Maintenance]:</strong> Providing ongoing support and updates, fixing bugs, addressing user feedback, and enhancing the software over time.</p></li>
+</ol>
 <p>Testing is a key part of each phase. Early testing, especially in the development and integration stages, helps identify bugs early when they are easier and cheaper to fix. This proactive approach ensures the software is robust, reliable, and user-friendly.</p>
 </section>
 <section id="version-control-systems" class="level2" data-number="11.6">
 <h2 data-number="11.6" class="anchored" data-anchor-id="version-control-systems"><span class="header-section-number">11.6</span> Version Control Systems</h2>
-<section id="overview-1" class="level3" data-number="11.6.1">
-<h3 data-number="11.6.1" class="anchored" data-anchor-id="overview-1"><span class="header-section-number">11.6.1</span> Overview</h3>
+<section id="overview-2" class="level3" data-number="11.6.1">
+<h3 data-number="11.6.1" class="anchored" data-anchor-id="overview-2"><span class="header-section-number">11.6.1</span> Overview</h3>
 <p>Version Control Systems (VCS) are essential tools for managing changes to source code and facilitating collaboration among developers. These systems track file changes over time, enabling multiple developers to work on the same project simultaneously while maintaining a comprehensive history of all modifications. VCS tools are crucial for preventing conflicts, facilitating easier code integration, and facilitating collaboration across teams.</p>
 <p>In this course, Git will be the primary version control system used. Additionally, Git will be used in conjunction with GitHub, a cloud-based platform for hosting Git repositories, which will facilitate collaboration and version control.</p>
 <div class="callout callout-style-default callout-important callout-titled">
@@ -462,38 +468,35 @@ Important
 <h3 data-number="11.6.2" class="anchored" data-anchor-id="git"><span class="header-section-number">11.6.2</span> Git</h3>
 <p>Git is one of the most widely used version control systems today. Developed by Linus Torvalds, Git is a distributed version control system, meaning that each developer has a complete copy of the project’s history on their local machine. Git supports branching and merging, facilitating concurrent development and integrating new features.</p>
 <p>A few of Git’s key features are listed below.</p>
-<p><strong><u>Distributed Version Control</u></strong></p>
-<p>Each user has a complete copy of the project history, allowing for offline work and local version control.</p>
-<p><strong><u>Branching and Merging</u></strong></p>
-<p>Developers can work on different features or fixes in isolated branches and later merge those changes back into the main project.</p>
-<p><strong><u>History Tracking</u></strong></p>
-<p>Git maintains a detailed log of all changes, enabling developers to track progress, view previous versions, and revert changes as needed.</p>
+<ul>
+<li><p><strong>[Distributed Version Control]:</strong> Each user has a complete copy of the project history, allowing for offline work and local version control.</p></li>
+<li><p><strong>[Branching and Merging]:</strong> Developers can work on different features or fixes in isolated branchesand later merge those changes back into the main project.</p></li>
+<li><p><strong>[History Tracking]:</strong> Git maintains a detailed log of all changes, enabling developers to track progress, view previous versions, and revert changes as needed.</p></li>
+</ul>
 <p>As stated earlier, this course uses Git and GitHub because they are well-supported in Visual Studio Code, our integrated development environment (IDE).</p>
 </section>
 <section id="subversion-svn" class="level3" data-number="11.6.3">
 <h3 data-number="11.6.3" class="anchored" data-anchor-id="subversion-svn"><span class="header-section-number">11.6.3</span> Subversion (SVN)</h3>
 <p>Subversion, or SVN, is a centralized version control system, which means there is a single central repository where the complete history of changes is stored. Developers commit their changes directly to this central repository:</p>
 <p>A few of Git’s key features are listed below.</p>
-<p><strong><u>Centralized Repository</u></strong></p>
-<p>All changes are made in one location, which helps maintain a unified project history. Unlike Git, where changes must be synced between local copies and the centralized server, the centralized model ensures that the server always holds the latest version, simplifying collaboration and reducing the chance of conflicts. Additionally, a centralized approach also facilitates better access management and control over the codebase.</p>
-<p><strong><u>Versioned Directories</u></strong></p>
-<p>SVN tracks changes to both directories and files, ensuring the entire project structure stays consistent. This helps maintain an organized project layout, making it easier to manage changes across different parts of the codebase.</p>
-<p><strong><u>Access Control</u></strong></p>
-<p>SVN supports fine-grained access control, allowing you to manage permissions at a granular level. This helps ensure that only authorized personnel can modify specific parts of the code, preventing unauthorized changes, thereby maintaining the project’s integrity.</p>
+<ul>
+<li><p><strong>[Centralized Repository]:</strong> All changes are made in one location, which helps maintain a unified project history. Unlike Git, where changes must be synced between local copies and the centralized server, the centralized model ensures that the server always holds the latest version, simplifying collaboration and reducing the chance of conflicts. Additionally, a centralized approach also facilitates better access management and control over the codebase.</p></li>
+<li><p><strong>[Versioned Directories]:</strong> SVN tracks changes to both directories and files, ensuring the entire project structure stays consistent. This helps maintain an organized project layout, making it easier to manage changes across different parts of the codebase.</p></li>
+<li><p><strong>[Access Control]:</strong> SVN supports fine-grained access control, allowing you to manage permissions at a granular level. This helps ensure that only authorized personnel can modify specific parts of the code, preventing unauthorized changes, thereby maintaining the project’s integrity.</p></li>
+</ul>
 <p>SVN is typically used in environments where a centralized model is preferred, such as projects that require strong access control and where managing a central server is feasible.</p>
 </section>
 <section id="perforce-helix-core" class="level3" data-number="11.6.4">
 <h3 data-number="11.6.4" class="anchored" data-anchor-id="perforce-helix-core"><span class="header-section-number">11.6.4</span> Perforce (Helix Core)</h3>
 <p>Perforce, or Helix Core, is a centralized version control system designed for large-scale projects. It is commonly used across industries such as gaming, hardware development, and enterprise software.</p>
 <p>A few of Git’s key features are listed below.</p>
-<p><strong><u>Centralized Repository</u></strong></p>
-<p>Like SVN, Perforce stores all files and versions in a central repository.</p>
-<p><strong><u>Scalability</u></strong></p>
-<p>Handles large codebases and binary assets (like images, videos, and other non-text files) efficiently. This makes it ideal for projects where managing both code and large media files is crucial.</p>
-<p><strong><u>Branching and Merging</u></strong></p>
-<p>Perforce supports branching and merging, but the process is often more structured compared to Git due to its centralized nature and focus on large-scale projects. While Git’s branching is very flexible, Perforce’s merging strategies are designed for environments where many developers work with both code and large binary assets, such as high-resolution images or 3D model files.</p>
+<ul>
+<li><p><strong>[Centralized Repository]:</strong> Like SVN, Perforce stores all files and versions in a central repository.</p></li>
+<li><p><strong>[Scalability]:</strong> Handles large codebases and binary assets (like images, videos, and other non-text files) efficiently. This makes it ideal for projects where managing both code and large media files is crucial.</p></li>
+<li><p><strong>[Branching and Merging]:</strong> Perforce supports branching and merging, but the process is often more structured compared to Git due to its centralized nature and focus on large-scale projects. While Git’s branching is very flexible, Perforce’s merging strategies are designed for environments where many developers work with both code and large binary assets, such as high-resolution images or 3D model files.</p></li>
+</ul>
 <p>Perforce is commonly used for large-scale, complex projects where centralized control is essential, and managing both code and assets (e.g., graphics or large media files) is crucial. This makes it particularly well-suited for industries where both code and vast media assets need to be tracked and versioned efficiently.</p>
-<p>Refer to the appendix for instructions on setting up Git and using GitHub to create a remote repository for this course.</p>
+<p>Refer to the appendix for instructions on setting up <a href="../chapters/33-appendix-c-git-and-github.html">Git and GitHub</a> to create a remote repository for this course.</p>
 
 
 </section>

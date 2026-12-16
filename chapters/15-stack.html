@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f3f0c40ce2409499d4f07798bebdda59.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-46b0c06558afa0a9d0d8182c9c457d09.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -432,7 +432,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 data-number="15.2" class="anchored" data-anchor-id="basic-operation-and-structure"><span class="header-section-number">15.2</span> Basic Operation and Structure</h2>
 <p>The stack serves as a temporary storage area in RAM for holding data during program execution. On ARM Cortex-M processors, the stack handles 32-bit data, and its operations are managed by the stack pointer (SP), a special register within the processor. The ARM Cortex-M0+ supports managing two independent stacks with two pointers: the main stack (MSP) and the process stack (PSP). The current stack depends on the mode and, in Thread mode, the value of the CONTROL.SPSEL bit.</p>
 <p>The stack pointer always points to the top of the stack, the most recently added item, as shown below.</p>
-<div id="fig-understandingthestack-1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram illustrating stack growing down to lower addresses.">
+<div id="fig-understandingthestack-1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram illustrating stack growing down to lower addresses." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-understandingthestack-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image51.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:2.5in" alt="Diagram illustrating stack growing down to lower addresses.">
@@ -524,7 +524,7 @@ Figure&nbsp;15.1: Stack Growing Down to Lower Addresses
 <h3 data-number="15.6.3" class="anchored" data-anchor-id="parameter-passing-in-practice"><span class="header-section-number">15.6.3</span> Parameter Passing in Practice</h3>
 <p>When a function is called with four (4) or fewer parameters, the parameters are placed in registers R0 to R3. There is no need to use the stack for these parameters. The stack may be used for other purposes, such as storing local variables or saving the return address, but not for the parameters.</p>
 <p>When a function is called with more than four parameters, the first four are loaded into R0-R3. Parameters beyond the fourth are pushed onto the stack. Before pushing the parameters onto the stack, the stack pointer (SP) is decremented to allocate space for the additional parameters. The additional parameters are then stored at the addresses referenced from the updated stack pointer. For example, suppose we call a function with seven parameters: (a, b, c, d, e, f, g). The arguments are transferred to the function as shown below.</p>
-<div id="fig-understandingthestack-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram illustrating passing arguments to a function.">
+<div id="fig-understandingthestack-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram illustrating passing arguments to a function." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-understandingthestack-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image52.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7in" alt="Diagram illustrating passing arguments to a function.">
@@ -535,7 +535,7 @@ Figure&nbsp;15.2: Passing Arguments to a Function
 </figure>
 </div>
 <p>The parameters a, b, c, and d are placed in R0, R1, R2, and R3, respectively, and variables e, f, and g are pushed on the stack in the order they are listed. The figure below shows the stack before and after the function call.</p>
-<div id="fig-understandingthestack-3" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram illustrating stack before (left) and after (right) the   function.">
+<div id="fig-understandingthestack-3" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram illustrating stack before (left) and after (right) the   function." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-understandingthestack-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image53.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:6in" alt="Diagram illustrating stack before (left) and after (right) the   function.">
