@@ -561,7 +561,7 @@ window.Quarto = {
 <li><p>In hexadecimal notation, 60 is 0x3C. Therefore, the memory location (as a 32-bit value) for the SysTick_Handler ISR is 0x0000_003C.</p></li>
 </ul>
 <p>The Arm® Cortex® M0+ Nested Vectored Interrupt Controller (NVIC) efficiently manages multiple interrupt requests, supporting up to 32 external interrupts with nested priority levels for real-time applications. This allows for quick response times and low latency, enabling higher-priority interrupts to preempt lower-priority ones, which is crucial for managing complex systems. To support more than 32 interrupts, the MSPM0+ may utilize interrupt grouping modules, which allow interfacing of more than 32 module interrupts to the NVIC, as shown below.</p>
-<div id="fig-nvic-and-internet-grouping" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram showing how interrupt sources from peripheral modules are grouped and connected to the NVIC.">
+<div id="fig-nvic-and-internet-grouping" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram showing how interrupt sources from peripheral modules are grouped and connected to the NVIC." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-nvic-and-internet-grouping-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image118.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Diagram showing how interrupt sources from peripheral modules are grouped and connected to the NVIC.">
@@ -792,7 +792,7 @@ Listing&nbsp;20.1: Code Example for Typical ISR Structure
 </ul>
 <p>All these conditions must be true for an interrupt to occur. When an interrupt occurs, the processor must pause its current task, save its state, and jump to the ISR. This process is known as a context switch and is similar to calling a function. However, as we stated earlier, an interrupt is a function call, but it is called in response to an event.</p>
 <p>When an interrupt request (IRQ) occurs, the processor must pause its current task by completing the current instruction. It then pushes the current state onto the stack, which consists of the Status registers, Program Counter (PC), Link Register (LR), and General-purpose registers, as illustrated in the figure below.</p>
-<div id="fig-context-saved-on-stack" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of the status registers, program counter, link register and general-purpose registers that are pushed onto the stack when an interrupt occurs.">
+<div id="fig-context-saved-on-stack" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of the status registers, program counter, link register and general-purpose registers that are pushed onto the stack when an interrupt occurs." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-context-saved-on-stack-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image122.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Diagram of the status registers, program counter, link register and general-purpose registers that are pushed onto the stack when an interrupt occurs.">
@@ -834,7 +834,7 @@ Figure&nbsp;20.2: Context Saved on Stack
 <h2 data-number="20.9" class="anchored" data-anchor-id="interrupt-on-gpio"><span class="header-section-number">20.9</span> Interrupt on GPIO</h2>
 <p>Using GPIO inputs like pushbuttons and switches for interrupts can significantly improve the efficiency of your microcontroller programs. Instead of continuously polling the status of these inputs, which consumes processor time and power, interrupts allow the processor to react immediately to input changes. This section explains how to configure GPIO inputs for interrupts on the MSPM0G3507 microcontroller.</p>
 <p>The GPIOA and GPIO modules support interrupts on all pins. The configuration and control of these interrupts are managed through several registers. The figure below provides an overview of these registers:</p>
-<div id="fig-gpio-module-interrupt-registers" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of the GPIO module interrupt registers and how they work together to raise a CPU interrupt.">
+<div id="fig-gpio-module-interrupt-registers" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of the GPIO module interrupt registers and how they work together to raise a CPU interrupt." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-gpio-module-interrupt-registers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image123.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Diagram of the GPIO module interrupt registers and how they work together to raise a CPU interrupt.">
@@ -873,7 +873,7 @@ Figure&nbsp;20.3: GPIO Module Interrupt Registers
 <h2 data-number="20.10" class="anchored" data-anchor-id="gpio-sample-application-c-code"><span class="header-section-number">20.10</span> GPIO Sample Application (C code)</h2>
 <p>In this program example, we will configure the LP_MSPM0G3507 LaunchPad to generate an interrupt when either SW1 or SW2 is pressed. The program will display a message on the terminal indicating which button was pressed.</p>
 <p>Before we can start, we must identify the pin, port, and bit numbers for each switch in the schematic below.</p>
-<div id="fig-sw1-and-sw2-on-launchpad" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Schematic showing how switches SW1 and SW2 on the LaunchPad connect to microcontroller pins.">
+<div id="fig-sw1-and-sw2-on-launchpad" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Schematic showing how switches SW1 and SW2 on the LaunchPad connect to microcontroller pins." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-sw1-and-sw2-on-launchpad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image86.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:2.167in" alt="Schematic showing how switches SW1 and SW2 on the LaunchPad connect to microcontroller pins.">

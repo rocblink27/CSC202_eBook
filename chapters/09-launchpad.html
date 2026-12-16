@@ -378,7 +378,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Texas Instruments (TI) provides LaunchPad Development Kits featuring TI microcontrollers and open-source hardware. Since the hardware is open source, all the LaunchPad board information is freely available to anyone. The LaunchPad Development Kits are cost-effective development boards offering a seamless platform for microcontroller development. The integrated XDS110 USB debug probe is essential to the device’s functionality, as it enables hassle-free programming and debugging of the microcontroller. Additionally, it includes a serial port (UART) for data transfer to a PC.</p>
 <p>The LaunchPad board includes a 40-pin expansion header to support expansion boards (or BoosterPacks) that can be plugged into the LaunchPad. This lets you quickly add features like wireless connectivity, graphical displays, environmental sensing, and more. You can design your own BoosterPack plug-in module or choose from the many available from TI and third-party developers.</p>
 <p>This course will use the MSPM0G3507 LaunchPad Development Kit (part number LP-MSPM0G3507).</p>
-<div id="fig-launchpaddevelopmentkit-1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Image identifying the physical components and layout of the    LP-MSPM0G3507 launchpad development board.">
+<div id="fig-launchpaddevelopmentkit-1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Image identifying the physical components and layout of the    LP-MSPM0G3507 launchpad development board." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-launchpaddevelopmentkit-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image27.jpeg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.276in" alt="Image identifying the physical components and layout of the    LP-MSPM0G3507 launchpad development board.">
@@ -390,7 +390,7 @@ Figure&nbsp;9.1: LP-MSPM0G3507 LaunchPad Development Board
 </div>
 <p>This board features the MSPM0G3507 microcontroller and several onboard components, including two buttons, one RGB LED, a single red LED, a light sensor, and a temperature sensor. The LP-MSPM0G3507 LaunchPad features numerous jumpers that let you configure the system for various applications.</p>
 <p>Do not remove or change the jumpers unless specifically required for your application. When removing the jumper, place the shunt over a single pin, as shown below.</p>
-<div id="fig-launchpaddevelopmentkit-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Image identifying the physical components and layout of the    disconnected jumper over a single pin.">
+<div id="fig-launchpaddevelopmentkit-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Image identifying the physical components and layout of the    disconnected jumper over a single pin." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-launchpaddevelopmentkit-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image28.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.276in" alt="Image identifying the physical components and layout of the    disconnected jumper over a single pin.">
@@ -402,7 +402,7 @@ Figure&nbsp;9.2: Disconnected Jumper over a Single Pin
 </div>
 <p>Additionally, the LP-MSPM0G3507 has four 10-pin header connectors labeled J1 through J4. These connectors are located on the top and bottom of the board, allowing for stacking or connecting additional interface boards to the LaunchPad. These features provide a versatile environment for experimentation and project development.</p>
 <p>The figure provides an overview of the LP-MSPM0G3507 board.</p>
-<div id="fig-launchpaddevelopmentkit-3" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Image identifying the physical components and layout of the    location and layout of components on the lp-mspm0g3507 launchpad.">
+<div id="fig-launchpaddevelopmentkit-3" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Image identifying the physical components and layout of the    location and layout of components on the lp-mspm0g3507 launchpad." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-launchpaddevelopmentkit-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image29.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:6.276in" alt="Image identifying the physical components and layout of the    location and layout of components on the lp-mspm0g3507 launchpad.">
@@ -417,7 +417,7 @@ Figure&nbsp;9.3: Location and Layout of Components on the LP-MSPM0G3507 LaunchPa
 <section id="unbricking-the-launchpad" class="level2" data-number="9.2">
 <h2 data-number="9.2" class="anchored" data-anchor-id="unbricking-the-launchpad"><span class="header-section-number">9.2</span> Unbricking the LaunchPad</h2>
 <p>When developing and experimenting with the MSPM0G3507 LaunchPad, you may encounter situations where the board becomes “bricked,” meaning the microcontroller becomes unresponsive to standard programming and debugging operations. This issue can arise from incorrect firmware uploads, crashes, or configuration errors, and may be indicated by error messages in Code Composer Studio, as shown below.</p>
-<div id="fig-CS_DAP_0-error-message" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Screenshot of a Code Composer Studio error message from the XDS110    USB Debug Probe reporting a problem with CS_DAP_0.">
+<div id="fig-CS_DAP_0-error-message" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Screenshot of a Code Composer Studio error message from the XDS110    USB Debug Probe reporting a problem with CS_DAP_0." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-CS_DAP_0-error-message-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image30.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5.125in" alt="Screenshot of a Code Composer Studio error message from the XDS110    USB Debug Probe reporting a problem with CS_DAP_0.">
@@ -427,7 +427,7 @@ Figure&nbsp;9.4: XDS110 USB Debug Probe/CS_DAP_0 Error Message
 </figcaption>
 </figure>
 </div>
-<div id="fig-CortexM0P-error-message" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Screenshot of a Code Composer Studio error message from the XDS110    USB Debug Probe reporting a problem with the CortexM0P core.">
+<div id="fig-CortexM0P-error-message" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Screenshot of a Code Composer Studio error message from the XDS110    USB Debug Probe reporting a problem with the CortexM0P core." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-CortexM0P-error-message-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image31.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5.156in" alt="Screenshot of a Code Composer Studio error message from the XDS110    USB Debug Probe reporting a problem with the CortexM0P core.">
@@ -456,7 +456,7 @@ Figure&nbsp;9.5: XDS110 USB Debug Probe/CortexM0P Error Message
 <section id="boosterpack-connectors" class="level2" data-number="9.3">
 <h2 data-number="9.3" class="anchored" data-anchor-id="boosterpack-connectors"><span class="header-section-number">9.3</span> BoosterPack Connectors</h2>
 <p>The LP-MSPM0G3507 LaunchPad development kit includes two 2x10-pin header connectors known as BoosterPack Connectors, providing 80 pins. These connectors allow add-on modules to access signals such as GPIOs, SPI, I2C, and UART on the LaunchPad, thereby facilitating expanded functionality. Standardized pinouts and signal assignments streamline integration, enabling designers to easily incorporate additional modules. Detailed pin numbers and corresponding signals are shown in the figure below.</p>
-<div id="fig-launchpaddevelopmentkit-4" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Image identifying the physical components and layout of the boosterpack connectors.">
+<div id="fig-launchpaddevelopmentkit-4" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Image identifying the physical components and layout of the boosterpack connectors." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-launchpaddevelopmentkit-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image32.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Image identifying the physical components and layout of the boosterpack connectors.">

@@ -446,7 +446,7 @@ Figure&nbsp;19.1: LCD Module with I2C Daughter Board (left) and Integrated I2C (
 <p>Communicating with the Hitachi HD44780 LCD Controller/Driver over a 4-bit data bus is also possible.</p>
 <p>The signal RS (Register Select) selects either the LCD control register (RS = 0) or the LCD data register (RS = 1). The read/write signal R/W is set to 1 for a read operation and 0 for a write operation. Data or instruction codes are written on the falling edge of E, and E must be high for a read operation.</p>
 <p>The HD44780 has its own instruction set, shown in the table below. (For a complete datasheet, visit <a href="https://www.crystalfontz.com/controllers/Hitachi/HD44780/" class="uri">https://www.crystalfontz.com/controllers/Hitachi/HD44780/</a>.)</p>
-<div id="tbl-hd44780-instructions-set" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-alt="Table of the HD44780 instruction set listing each instruction with its RS, R/W and DB7 to DB0 pin settings and a short description of what it does." data-fig-align="center">
+<div id="tbl-hd44780-instructions-set" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" data-fig-alt="Table of the HD44780 instruction set listing each instruction with its RS, R/W and DB7 to DB0 pin settings and a short description of what it does.">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hd44780-instructions-set-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;19.1: HD44780 Instructions Set
