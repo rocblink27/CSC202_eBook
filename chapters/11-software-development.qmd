@@ -11,13 +11,14 @@ innovation.
 
 ## Abstraction
 
+### Overview 
 Abstraction is the process of simplifying complex systems by focusing on
 high-level operations rather than low-level details. It reduces
 complexity by breaking down large data structures into manageable
 components. There are two main types of abstraction: procedural and data
 abstraction.
 
-**Procedural Abstraction**
+### Procedural Abstraction
 
 Procedural abstraction involves hiding the intricate details of a
 process behind a simplified interface. It encapsulates detailed steps or
@@ -30,7 +31,7 @@ An example of procedural abstraction is creating a well-defined function
 or procedure that can be called (invoked) to perform specific
 operations.
 
-**Data Abstraction**
+### Data Abstraction
 
 Data abstraction involves organizing and manipulating complex data
 structures by concealing unnecessary details and exposing only essential
@@ -51,20 +52,15 @@ outputs, promoting reusability and ease of maintenance.
 
 A few key benefits of modularity are listed below.
 
-**[Promotes Reusability]{.underline}**
-
-Modules can be reused across different projects or components, saving
+- **[Promotes Reusability]: **Modules can be reused across different projects or components, saving
 time and effort by eliminating the need to rebuild functionality from
 scratch.
 
-**[Facilitate Parallel Development]{.underline}**
-
-Independent modules enable different teams to develop and work on
+- **[Facilitate Parallel Development]:** Independent modules enable different teams to develop and work on
 separate modules simultaneously, thereby accelerating the overall
 development process.
 
-**[Enhance Maintainability]{.underline}**
-
+- **[Enhance Maintainability]:** 
 Modules can be updated, fixed, or replaced independently without
 affecting the entire system, reducing the risk of introducing errors
 elsewhere.
@@ -79,21 +75,15 @@ development team.
 
 Key points about hierarchy:
 
-**[Clarified Relationships]{.underline}**
-
-Hierarchy defines clear relationships and dependencies among system
+- **[Clarified Relationships]:** Hierarchy defines clear relationships and dependencies among system
 components, making it easier to understand how they interact and depend
 on one another.
 
-**[Supports Abstraction]{.underline}**
-
-A hierarchical structure, higher levels focus on broad, high-level
+- **[Supports Abstraction]:** A hierarchical structure, higher levels focus on broad, high-level
 operations, while lower levels manage more detailed, specific
 implementations. This promotes a clear division of concerns.
 
-**[Improve Organization]{.underline}**
-
-A hierarchical organization helps structure the system architecture
+- **[Improve Organization]:** A hierarchical organization helps structure the system architecture
 logically and systematically, ensuring that each component has its place
 in the overall system.
 
@@ -113,35 +103,23 @@ the final product meets user requirements and is of high quality.
 
 The main stages of the SDLC are:
 
-**[Requirement Analysis]{.underline}**
+1. **[Requirement Analysis]:** Gathering and analyzing user requirements to
+define the scope and objectives of the software project.
 
-Gathering and analyzing user requirements to define the scope and
-objectives of the software project.
+2. **[Design]:** Developing the architecture and design of the software, creating
+design documents and prototypes.
 
-**[Design]{.underline}**
+3. **[Implementation (Coding)]:** Writing the actual code based on the design
+documents, following coding standards and best practices.
 
-Developing the architecture and design of the software, creating design
-documents and prototypes.
+4. **[Testing]:** Conducting various tests to identify and fix defects, and 
+validating the software to ensure it meets the specified requirements.
 
-**[Implementation (Coding)]{.underline}**
+5. **[Deployment]:** Installing and configuring the software in the target
+environment, providing user training and support.
 
-Writing the actual code based on the design documents, following coding
-standards and best practices.
-
-**[Testing]{.underline}**
-
-Conducting various tests to identify and fix defects, and validating the
-software to ensure it meets the specified requirements.
-
-**[Deployment]{.underline}**
-
-Installing and configuring the software in the target environment,
-providing user training and support.
-
-**[Maintenance]{.underline}**
-
-Providing ongoing support and updates, fixing bugs, addressing user
-feedback, and enhancing the software over time.
+6. **[Maintenance]:** Providing ongoing support and updates, fixing bugs, 
+addressing user feedback, and enhancing the software over time.
 
 Testing is a key part of each phase. Early testing, especially in the
 development and integration stages, helps identify bugs early when they
@@ -185,20 +163,16 @@ facilitating concurrent development and integrating new features.
 
 A few of Git's key features are listed below.
 
-**[Distributed Version Control]{.underline}**
+- **[Distributed Version Control]:** Each user has a complete copy of the
+project history, allowing for offline work and local version control.
 
-Each user has a complete copy of the project history, allowing for
-offline work and local version control.
+- **[Branching and Merging]:** Developers can work on different features or
+fixes in isolated branchesand later merge those changes back into the main
+project.
 
-**[Branching and Merging]{.underline}**
-
-Developers can work on different features or fixes in isolated branches
-and later merge those changes back into the main project.
-
-**[History Tracking]{.underline}**
-
-Git maintains a detailed log of all changes, enabling developers to
-track progress, view previous versions, and revert changes as needed.
+- **[History Tracking]:** Git maintains a detailed log of all changes, 
+enabling developers to track progress, view previous versions, and revert 
+changes as needed.
 
 As stated earlier, this course uses Git and GitHub because they are
 well-supported in Visual Studio Code, our integrated development
@@ -213,29 +187,23 @@ central repository:
 
 A few of Git's key features are listed below.
 
-**[Centralized Repository]{.underline}**
-
-All changes are made in one location, which helps maintain a unified
-project history. Unlike Git, where changes must be synced between local
-copies and the centralized server, the centralized model ensures that
-the server always holds the latest version, simplifying collaboration
-and reducing the chance of conflicts. Additionally, a centralized
+- **[Centralized Repository]:** All changes are made in one location, which 
+helps maintain a unified project history. Unlike Git, where changes must be 
+synced between local copies and the centralized server, the centralized model 
+ensures that the server always holds the latest version, simplifying 
+collaboration and reducing the chance of conflicts. Additionally, a centralized
 approach also facilitates better access management and control over the
 codebase.
 
-**[Versioned Directories]{.underline}**
+- **[Versioned Directories]:** SVN tracks changes to both directories and 
+files, ensuring the entire project structure stays consistent. This helps 
+maintain an organized project layout, making it easier to manage changes
+across different parts of the codebase.
 
-SVN tracks changes to both directories and files, ensuring the entire
-project structure stays consistent. This helps maintain an organized
-project layout, making it easier to manage changes across different
-parts of the codebase.
-
-**[Access Control]{.underline}**
-
-SVN supports fine-grained access control, allowing you to manage
-permissions at a granular level. This helps ensure that only authorized
-personnel can modify specific parts of the code, preventing unauthorized
-changes, thereby maintaining the project’s integrity.
+- **[Access Control]:** SVN supports fine-grained access control, allowing you 
+to manage permissions at a granular level. This helps ensure that only 
+authorized personnel can modify specific parts of the code, preventing 
+unauthorized changes, thereby maintaining the project’s integrity.
 
 SVN is typically used in environments where a centralized model is
 preferred, such as projects that require strong access control and where
@@ -249,23 +217,17 @@ such as gaming, hardware development, and enterprise software.
 
 A few of Git's key features are listed below.
 
-**[Centralized Repository]{.underline}**
+- **[Centralized Repository]:** Like SVN, Perforce stores all files and
+versions in a central repository.
 
-Like SVN, Perforce stores all files and versions in a central
-repository.
-
-**[Scalability]{.underline}**
-
-Handles large codebases and binary assets (like images, videos, and
-other non-text files) efficiently. This makes it ideal for projects
+- **[Scalability]:** Handles large codebases and binary assets (like images, 
+videos, and other non-text files) efficiently. This makes it ideal for projects
 where managing both code and large media files is crucial.
 
-**[Branching and Merging]{.underline}**
-
-Perforce supports branching and merging, but the process is often more
-structured compared to Git due to its centralized nature and focus on
-large-scale projects. While Git’s branching is very flexible, Perforce’s
-merging strategies are designed for environments where many developers
+- **[Branching and Merging]:** Perforce supports branching and merging, but the 
+process is often more structured compared to Git due to its centralized nature 
+and focus on large-scale projects. While Git’s branching is very flexible, 
+Perforce’s merging strategies are designed for environments where many developers
 work with both code and large binary assets, such as high-resolution
 images or 3D model files.
 
@@ -275,5 +237,6 @@ centralized control is essential, and managing both code and assets
 particularly well-suited for industries where both code and vast media
 assets need to be tracked and versioned efficiently.
 
-Refer to the appendix for instructions on setting up Git and using
-GitHub to create a remote repository for this course.
+Refer to the appendix for instructions on setting up 
+[Git and GitHub](33-appendix-c-git-and-github.qmd) to create a remote
+repository for this course.
