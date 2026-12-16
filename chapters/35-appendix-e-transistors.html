@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -39,14 +39,15 @@ ul.task-list li input[type="checkbox"] {
 <link href="../chapters/34-appendix-d-i2c.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ef8478a320741e61420e0ad8d2e45e96.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-63add990335c549aa2d6a53acec89594.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ba31d79d541d2e44cc5a6af1ca4ddb13.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -108,17 +109,17 @@ window.Quarto = {
 <link rel="stylesheet" href="../styles/cover.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/35-appendix-e-transistors.html"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Appendix E: Using Transistors</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/35-appendix-e-transistors.html"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Appendix E: Using Transistors</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -129,7 +130,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
       <a href="../index.html" class="sidebar-logo-link">
       <img src="../media/image1.png" alt="Monroe Community College, Information and Computer Technologies" class="sidebar-logo light-content py-0 d-lg-inline d-none">
@@ -368,7 +369,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -380,7 +381,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -406,7 +407,7 @@ window.Quarto = {
 <p>When connecting microcontrollers or microprocessors, such as the MSPM0G3507 or Raspberry Pi, to external peripherals, we quickly encounter a limitation: GPIO pins can supply only a small amount of current, which is insufficient for powering larger devices like motors, buzzers, or relays.</p>
 <p>This is where transistors are useful. You can think of a transistor as a switch controlled by a digital signal from the processor. When “on,” the transistor allows a much larger current to flow through it. The key point is that the processor only needs to send a small control signal to activate it. In essence, a transistor uses a small input signal to control a larger current, which is why transistors are often described as electronic switches or amplifiers.</p>
 <p>A transistor is a three-terminal semiconductor device. The terminals are commonly labeled as shown below</p>
-<div id="fig-transistor-and-schematic-symbols" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of a three-terminal transistor with its terminals labeled, alongside its schematic symbols.">
+<div id="fig-transistor-and-schematic-symbols" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of a three-terminal transistor with its terminals labeled, alongside its schematic symbols." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-transistor-and-schematic-symbols-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image233.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:6in" alt="Diagram of a three-terminal transistor with its terminals labeled, alongside its schematic symbols.">
@@ -422,7 +423,7 @@ Figure&nbsp;35.1: Transistor and Schematic Symbols
 <h2 data-number="35.2" class="anchored" data-anchor-id="low-side-switch-with-npn-transistor"><span class="header-section-number">35.2</span> Low-Side Switch with NPN Transistor</h2>
 <p>A common general-purpose NPN transistor is the S8050 and 2N3904. One of the most common ways to use a transistor with a processor is to act as a low-side switch. In this configuration, the transistor is placed between the load and ground.</p>
 <p>The switching configuration is shown in the figure below.</p>
-<div id="fig-low-switching-configuration" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Circuit diagram of a transistor used as a low-side switch, with a GPIO pin driving the base through a resistor.">
+<div id="fig-low-switching-configuration" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Circuit diagram of a transistor used as a low-side switch, with a GPIO pin driving the base through a resistor." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-low-switching-configuration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image234.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:4in" alt="Circuit diagram of a transistor used as a low-side switch, with a GPIO pin driving the base through a resistor.">
@@ -460,7 +461,7 @@ Figure&nbsp;35.2: Low-Switching Configuration
 <h2 data-number="35.3" class="anchored" data-anchor-id="high-side-switch-with-pnp-transistor"><span class="header-section-number">35.3</span> High-Side Switch with PNP Transistor</h2>
 <p>A PNP transistor works similarly to an NPN transistor but is often used in a high-side switch configuration. In this setup, the transistor is placed between the power supply and the load, rather than between the load and ground. This configuration is useful when the load needs to be grounded directly, or when you’re switching power to multiple devices that share a common ground.</p>
 <p>The switching configuration is shown in the figure below.</p>
-<div id="fig-high-switching-configuration" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Circuit diagram of a transistor used as a high-side switch, with a base resistor between the GPIO pin and the transistor.">
+<div id="fig-high-switching-configuration" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Circuit diagram of a transistor used as a high-side switch, with a base resistor between the GPIO pin and the transistor." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-high-switching-configuration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image235.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:4in" alt="Circuit diagram of a transistor used as a high-side switch, with a base resistor between the GPIO pin and the transistor.">
@@ -494,7 +495,7 @@ Figure&nbsp;35.3: High-Switching Configuration
 <p>A MOSFET (Metal-Oxide-Semiconductor Field-Effect Transistor) works similarly to a regular transistor but uses voltage at the gate instead of current at the base to turn on.</p>
 <p>For microcontroller-based switching, the most common configuration is an N-channel MOSFET used as a low-side switch. While P-channel MOSFETs are used for high-side switching, we’ll focus only on N-channel types here for simplicity.</p>
 <p>An N-channel is also a three-terminal semiconductor device. The terminals are commonly labeled as shown in the diagram below.</p>
-<div id="fig-n-channel-mosfet-and-schematic-symbols" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of an N-channel MOSFET with its gate, drain and source terminals labeled, alongside its schematic symbol.">
+<div id="fig-n-channel-mosfet-and-schematic-symbols" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of an N-channel MOSFET with its gate, drain and source terminals labeled, alongside its schematic symbol." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-n-channel-mosfet-and-schematic-symbols-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image236.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:4in" alt="Diagram of an N-channel MOSFET with its gate, drain and source terminals labeled, alongside its schematic symbol.">
@@ -622,7 +623,8 @@ Warning
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -631,8 +633,69 @@ Warning
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -646,6 +709,7 @@ Warning
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -808,44 +872,54 @@ Warning
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -944,7 +1018,10 @@ Warning
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../chapters/34-appendix-d-i2c.html" class="pagination-link" aria-label="Appendix D: Inter-Integrated Circuit (I2C)">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Appendix D: Inter-Integrated Circuit (I2C)</span></span>

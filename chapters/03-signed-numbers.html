@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -40,14 +40,15 @@ ul.task-list li input[type="checkbox"] {
 <link href="../chapters/02-number-systems.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ef8478a320741e61420e0ad8d2e45e96.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-63add990335c549aa2d6a53acec89594.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ba31d79d541d2e44cc5a6af1ca4ddb13.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -109,17 +110,17 @@ window.Quarto = {
 <link rel="stylesheet" href="../styles/cover.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/03-signed-numbers.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Unsigned and Signed Numbers</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/03-signed-numbers.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Unsigned and Signed Numbers</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -130,7 +131,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
       <a href="../index.html" class="sidebar-logo-link">
       <img src="../media/image1.png" alt="Monroe Community College, Information and Computer Technologies" class="sidebar-logo light-content py-0 d-lg-inline d-none">
@@ -369,7 +370,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -380,7 +381,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -405,7 +406,7 @@ window.Quarto = {
 <h2 data-number="3.1" class="anchored" data-anchor-id="range-of-unsigned-numbers"><span class="header-section-number">3.1</span> Range of Unsigned Numbers</h2>
 <p>An unsigned number is a numerical value representing a magnitude without indicating a direction. It is commonly used to represent non-negative quantities, such as count values, measurements, or other non-negative values.</p>
 <p>&nbsp;When we consider an unsigned number represented in decimals, for example, the number of digits or positions determines the range of values that can be expressed. If an infinite number of digits or positions are available, the number line extends to positive infinity, as shown below.</p>
-<div id="fig-unsigned-unbounded" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A number line extends from zero indefinitely in the positive   direction." data-fig-align="center">
+<div id="fig-unsigned-unbounded" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A number line extends from zero indefinitely in the positive   direction.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-unsigned-unbounded-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image5.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5.276in" alt="A number line extends from zero indefinitely in the positive   direction.">
@@ -418,7 +419,7 @@ Figure&nbsp;3.1: Illustration Unbound Unsigned Number
 <p>In practical terms, this means there is no upper limit to the magnitude of the number that can be represented. In the decimal system, numbers such as 1, 10, 100, 1000, and so on illustrate this concept. As we add more digits, the magnitude of the number increases without bounds.</p>
 <p>However, in many real-world scenarios, we often work with a finite number of positions or digits to represent numbers. This limitation imposes a finite range of values that can be expressed. For instance, in a digital system with a fixed number of bits to represent an unsigned number, the maximum value is determined by the number of bits available. When the maximum value is reached, any attempt to increase the number further results in overflow, which wraps around to zero.</p>
 <p>For example, in an 8-bit binary system, the unsigned numbers range from 0 to 2<sup>8</sup>− 1 = 255. Beyond 255, overflow occurs, and the count restarts from 0, as illustrated by the figure below. This finite range is inherent to the representation and limits the precision and magnitude of the values that can be handled.</p>
-<div id="fig-unsigned-bounded" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A finite unsigned number line wraps from its maximum value back to   zero." data-fig-align="center">
+<div id="fig-unsigned-bounded" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A finite unsigned number line wraps from its maximum value back to   zero.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-unsigned-bounded-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image6.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.276in" alt="A finite unsigned number line wraps from its maximum value back to   zero.">
@@ -434,7 +435,7 @@ Figure&nbsp;3.2: Illustration Bounded Unsigned Number
 <p>Signed numbers are crucial in numerical representation, especially in computer science and mathematics. A signed number is a numerical value that can be positive, negative, or zero. Unlike unsigned numbers, signed numbers explicitly denote the polarity of the value, indicating whether it lies on the positive or negative side of the number line.</p>
 <p>Using signed numbers can be beneficial for controlling direction, such as in applications involving movement or navigation systems. By assigning positive values to represent forward movement and negative values to represent backward movement, signed numbers provide a natural and intuitive way to encode directional information.</p>
 <p>When we consider a signed number represented in decimals, for example, the number of digits or positions determines the range of values that can be expressed. If an infinite number of digits or positions are available, the number line extends from negative infinity to positive infinity, as shown below.</p>
-<div id="fig-signed-unbounded" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A number line extends indefinitely in both the negative and positive   directions." data-fig-align="center">
+<div id="fig-signed-unbounded" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A number line extends indefinitely in both the negative and positive   directions.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-signed-unbounded-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image7.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:6.276in" alt="A number line extends indefinitely in both the negative and positive   directions.">
@@ -447,7 +448,7 @@ Figure&nbsp;3.3: Illustration Unbound Signed Number
 <p>Like unsigned numbers, this means there is no lower or upper limit to the magnitude of the number that can be represented. As we add more digits, the magnitude of the number increases without bounds.</p>
 <p>As stated, we often work with a finite number of positions or digits in many real-world scenarios to represent numbers. This limitation imposes a finite range of values that can be expressed. For instance, in a digital system with a fixed number of bits to represent an unsigned number, the maximum value is determined by the number of bits available. When the maximum value is reached, any attempt to increase the number further results in overflow, which wraps around to the negative value.</p>
 <p>For example, in an 8-bit binary system, the signed numbers range from -2<sup>7</sup> to 2<sup>7</sup>− 1 or -128 to 127. Beyond 127, overflow occurs as the count wraps into negative numbers, as illustrated in the figure below.</p>
-<div id="fig-signed-bounded" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A finite signed number line wraps from its maximum positive value to   its minimum negative value." data-fig-align="center">
+<div id="fig-signed-bounded" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A finite signed number line wraps from its maximum positive value to   its minimum negative value.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-signed-bounded-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image8.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.276in" alt="A finite signed number line wraps from its maximum positive value to   its minimum negative value.">
@@ -468,7 +469,7 @@ Figure&nbsp;3.4: Illustration Bounded Signed Number
 <p><span class="math display">\[\frac{1}{2}\  = \ 0\ r\ 1\]</span></p>
 <p>Therefore, from long division, we know that 13 is 0000_1101 in binary. Since the problem states that we are working with an 8-bit signed number, we must add leading 0s to show all 8 digits.</p>
 <p>Next, we complement the bits and add 1 to determine the two’s complement. The resulting number is the binary representation of the decimal number -13. The figure below illustrates the conversion process.</p>
-<div id="fig-signed-bounded-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="An illustration of the conversion of 13 to -13 using 2's complement." data-fig-align="center">
+<div id="fig-signed-bounded-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="An illustration of the conversion of 13 to -13 using 2's complement.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-signed-bounded-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image9.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5.276in" alt="An illustration of the conversion of 13 to -13 using 2's complement.">
@@ -561,7 +562,8 @@ Figure&nbsp;3.5: Illustration of conversion of 13 to -13 using 2’s complement
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -570,8 +572,69 @@ Figure&nbsp;3.5: Illustration of conversion of 13 to -13 using 2’s complement
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -585,6 +648,7 @@ Figure&nbsp;3.5: Illustration of conversion of 13 to -13 using 2’s complement
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -747,44 +811,54 @@ Figure&nbsp;3.5: Illustration of conversion of 13 to -13 using 2’s complement
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -883,7 +957,10 @@ Figure&nbsp;3.5: Illustration of conversion of 13 to -13 using 2’s complement
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../chapters/02-number-systems.html" class="pagination-link" aria-label="Introduction to Number Systems">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction to Number Systems</span></span>
