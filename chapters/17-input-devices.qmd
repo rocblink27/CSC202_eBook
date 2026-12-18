@@ -222,14 +222,14 @@ unpredictable behavior, and system malfunctions.
 To ensure reliable switch operation in embedded systems, engineers
 employ various debouncing techniques:
 
-**Hardware Debouncing**: This approach utilizes hardware components such
+- **Hardware Debouncing:** This approach utilizes hardware components such
 as capacitors, resistors, or debounce ICs to filter out bounce noise and
 deliver a clean signal to the microcontroller or embedded system. By
 conditioning the signal externally with hardware circuitry, the switch
 signal undergoes a clean transition before reaching the microcontroller.
 However, this method may incur additional costs.
 
-**Software Debouncing**: In software debouncing, engineers implement
+- **Software Debouncing:** In software debouncing, engineers implement
 debounce algorithms within the digital signal processing stage. The
 software distinguishes valid switch transitions from bounce-induced
 fluctuations by tracking the switch state over time and applying
@@ -398,7 +398,7 @@ signal spikes. Without filtering, these fluctuations can be interpreted
 as multiple state transitions, leading to incorrect readings or
 unintended actions in a microcontroller.
 
-**GPIO Glitch Filter on the MSPM0G3507**
+### GPIO Glitch Filter on the MSPM0G3507
 
 To address issues such as switch bounce and transient noise, the
 MSPM0G3507 microcontroller provides a GPIO glitch filter. This feature
@@ -426,34 +426,17 @@ In the second stage, the synchronized signal passes through a
 programmable glitch filter configured to reject glitches shorter than a
 specified duration. The filter level is independently configurable for
 each GPIO pin by setting the corresponding two bits in the FILTEREN31_16
-or FILTEREN15_0 registers. The filter level bit definitions are defined
-as shown below
+or FILTEREN15_0 registers. The filter level bit definitions are shown in
+@tbl-gpio-glitch-filter-levels.
 
-[00: No filtering]{.underline}
+| Bits | Filter          | Effect                                                                                                                                                                                   |
+|:----:|-----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `00` | No filtering    | The input signal is synchronized, but no filter is applied. Very short transitions or glitches may be detected. Any pulse one clock cycle or longer passes through correctly after synchronization. |
+| `01` | 1 ULPCLK cycle  | Any signal lasting fewer than 1 ULPCLK cycle is filtered out and does not propagate into the GPIO logic.                                                                                  |
+| `10` | 3 ULPCLK cycles | Any signal lasting fewer than 3 ULPCLK cycles is filtered out and does not propagate into the GPIO logic.                                                                                 |
+| `11` | 8 ULPCLK cycles | Any signal lasting fewer than 8 ULPCLK cycles is filtered out and does not propagate into the GPIO logic.                                                                                 |
 
-In this mode, the input signal is synchronized, but no filter is
-applied. This means that very short transitions or glitches may be
-detected. The important point is that the pulse width is not limited to
-1 clock cycle. Any pulse 1 clock cycle or longer will pass through
-correctly after synchronization
-
-[01: 1 ULPCLK cycle filter]{.underline}
-
-In this mode, the glitch filter ensures that any signal lasting fewer
-than 1 ULPCLK cycle is filtered out and does not propagate into the GPIO
-logic.
-
-[10: 3 ULPCLK cycle filter]{.underline}
-
-In this mode, the glitch filter ensures that any signal lasting fewer
-than 3 ULPCLK cycles is filtered out and does not propagate into the
-GPIO logic.
-
-[11: 8 ULPCLK cycle filter]{.underline}
-
-In this mode, the glitch filter ensures that any signal lasting fewer
-than 8 ULPCLK cycles is filtered out and does not propagate into the
-GPIO logic.
+: GPIO Glitch Filter Levels {#tbl-gpio-glitch-filter-levels}
 
 For example, suppose we have an input switch on GPIOA, Pin 22 (PA22).
 The code below enables the 3 ULPCLK cycle glitch filter.
@@ -462,7 +445,7 @@ The code below enables the 3 ULPCLK cycle glitch filter.
   GPIOA->FILTEREN31_16 |= GPIO_FILTEREN31_16_DIN22_EIGHT_CYCLE;
 ```
 
-**Practical Applications**
+### Practical Applications
 
 As discussed in Section 16.7, switch bounce is a common source of
 glitches. The GPIO glitch filter on the MSPM0G3507 can be thought of as
@@ -783,7 +766,7 @@ in row 2 and column 0 (key 7) is pressed.
 
 ## Exploring the CSC202 SDK
 
-### Overview
+### SDK Overview
 
 An SDK (Software Development Kit) has been provided to simplify working
 with the CSC202 Expansion Board and avoid manually managing each bit and
@@ -889,7 +872,7 @@ those peripherals.
 
 ## Sample Application (C code)
 
-### Overview
+### Application Overview
 
 In this example, we will use the four-position DIP switch on the CSC202
 Expansion Board as a digital input device. The objective is to

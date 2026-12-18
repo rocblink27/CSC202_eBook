@@ -21,7 +21,7 @@ structure, clarity, and reliability. They make system behavior explicit,
 easy to reason about, and easy to debug. Instead of scattered
 conditional logic, we have a clean model that says:
 
-**“If the system is in State A and Event X happens, move to State B.”**
+>“If the system is in State A and Event X happens, move to State B.”
 
 This structure also makes your code modular and scalable. Each state and
 transition can be designed and tested in isolation. Adding new modes or
@@ -184,7 +184,7 @@ When the system changes state, we stop doing the current action and
 start the new one. For instance, when we transition from LED_ON to
 LED_FLASHING, the LED stops being constantly on and starts blinking.
 
-### Pulling together?
+### Pulling It Together
 
 Now that we understand all states, events, transitions, and actions, we
 can combine them into a model or sequence of steps.
@@ -302,7 +302,7 @@ typically 0, 1, and 2, but you don’t need to remember the numbers
 anymore. You use the names, and your code becomes easier to read
 instantly.
 
-Once we’ve defined the ***enum***, we can create variables of that new
+Once we’ve defined the `enum`, we can create variables of that new
 type, just like you would with any other data type.
 
 ```c
@@ -342,27 +342,19 @@ use \# define as shown below.
 
 Well, the short answer is that you can use #define, and your code will
 work fine. However, using an enum offers several important advantages,
-as listed below.
+as listed below:
 
-**Grouping and clarity**
+- **Grouping and clarity:** All related constants live together in one tidy block.
 
-All related constants live together in one tidy block.
-
-**Type safety**
-
-You can create a distinct type (e.g., LED_state_t) to help the compiler
+- **Type safety:** You can create a distinct type (e.g., LED_state_t) to help the compiler
 catch mistakes.
 
-**Ease of debugging**
-
-When you print or inspect variables, the symbolic names are easier to
+- **Ease of debugging:** When you print or inspect variables, the symbolic names are easier to
 interpret than bare numbers.
 
-**Scalability**
+- **Scalability:** Adding new states is simple and less error-prone.
 
-Adding new states is simple and less error-prone.
-
-For example, if you later add a new mode, say ***LED_DIM***, it’s just
+For example, if you later add a new mode, say `LED_DIM`, it’s just
 one line in your enum, and all your code stays automatically consistent.
 
 ## Flashing LED Application (C code)

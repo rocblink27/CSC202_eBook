@@ -394,7 +394,7 @@ Cortex-M0+ core. These conditions ensure that the interrupt is
 appropriately configured and enabled and that the system is prepared to
 handle it. The following are the five key requirements:
  
-1\) Local modules must be configured and enabled:
+1. **Local modules must be configured and enabled:**
  
 -   The module device, such as a timer, UART, or GPIO, must be
     configured to generate an interrupt. This involves setting up the
@@ -403,13 +403,13 @@ handle it. The following are the five key requirements:
 -   Additionally, the specific interrupt for the module must be
     unmasked, meaning the interrupt enable bit for that module is set.
  
-2\) Nested Vectored Interrupt Controller (NVIC) must be enabled:
+2. **Nested Vectored Interrupt Controller (NVIC) must be enabled:**
  
 -   The NVIC, which manages all the interrupts in the ARM Cortex-M0+
     core, must be enabled. The NVIC allows the processor to prioritize
     and handle multiple interrupts efficiently.
  
-3\) The Global interrupt for the processor must be enabled:
+3. **The Global interrupt for the processor must be enabled:**
  
 -   The interrupt mask bit (PM) is bit 0 of the PRIMASK register,
     referred to as CTRL_PRI in the register view in CCS Theia. At reset,
@@ -496,7 +496,7 @@ saved registers from the stack, restoring the previous state. At this
 point, the processor resumes executing the instructions following the
 interrupted instruction.
  
-## Overview Threads 
+## Overview of Threads 
  
 This course uses the MSPM0G3507 microcontroller without a traditional
 operating system (OS) for thread management. This type of programming is
@@ -506,7 +506,7 @@ our applications and the hardware.
 Even though we are not using an OS, introducing the concept of threads
 can help us understand how interrupts function at a fundamental level.
  
-**What is a Thread?**
+### What is a Thread?
  
 A thread is a path of execution within a program. In an operating
 system, threads enable concurrent task execution—for example, reading
@@ -514,7 +514,7 @@ sensor data while simultaneously updating a display. Each thread runs
 independently but may need to coordinate with other threads to complete
 tasks efficiently.
  
-**Foreground and Background Execution**
+### Foreground and Background Execution
  
 Embedded systems often rely on a foreground-background model to manage
 tasks. The foreground task is the main program that runs continuously,
@@ -531,7 +531,7 @@ real-time responsiveness is critical. For example, a background task
 triggered by a button press interrupt can quickly stop a motor without
 waiting for the main program to reach that point in its execution.
  
-**Single-Threaded Systems**
+### Single-Threaded Systems
  
 There is only one thread in single-threaded systems, meaning the program
 follows a single, linear execution path. All tasks are performed one
@@ -551,7 +551,7 @@ interrupts, the microcontroller would need to repeatedly check sensors
 allow the system to respond to events only when necessary,
 improving efficiency and responsiveness.
  
-**Multi-Threaded Systems**
+### Multi-Threaded Systems
  
 In multi-threaded systems, multiple threads run concurrently, allowing
 different parts of the program parts to execute simultaneously. Each
@@ -619,43 +619,34 @@ registers:
  
 The following registers are used to control and manage GPIO interrupts:
  
-**IMASK Register (Interrupt Mask Register)**
- 
-This register contains a bit for each pin. Setting a bit un-mask the
+- **IMASK Register (Interrupt Mask Register):** This register contains a bit for each pin. Setting a bit un-mask the
 corresponding interrupt, allowing it to generate an interrupt request.
  
-**RIS Register (Raw Interrupt Status Register)**
- 
-This register shows the raw, unmasked interrupt status for each pin. It
+- **RIS Register (Raw Interrupt Status Register):** This register shows the raw, unmasked interrupt status for each pin. It
 reflects pending interrupts regardless of masking and is useful for
 implementing a polling scheme.
  
-**MIS Register (Masked Interrupt Status Register)**
+- **MIS Register (Masked Interrupt Status Register):** This register shows the 
+  status of interrupts that are both triggered and
+  unmasked. It is the logical AND of the IMASK and RIS registers.
  
-This register shows the status of interrupts that are both triggered and
-unmasked. It is the logical AND of the IMASK and RIS registers.
+- **ISET Register (Interrupt Set Register):** This register allows software 
+  to set interrupts manually, which is
+  useful for diagnostics. Writing a 1 to a bit in ISET simulates an event
+  on the corresponding pin.
  
-**ISET Register (Interrupt Set Register)**
- 
-This register allows software to set interrupts manually, which is
-useful for diagnostics. Writing a 1 to a bit in ISET simulates an event
-on the corresponding pin.
- 
-**ICLR Register (Interrupt Clear Register)**
- 
-This register allows the software to clear specific interrupt flags in
+- **ICLR Register (Interrupt Clear Register):** This register allows the 
+software to clear specific interrupt flags in
 the RIS register. Writing a 1 to a bit in ICLR clears the corresponding
 bit in the RIS register, acknowledging the interrupt.
  
-**POLARITY31_16 and POLARITY15_0 Registers**
- 
-These registers define the type of edge detection for each pin. Options
+- **POLARITY31_16 and POLARITY15_0 Registers:** These registers define the 
+type of edge detection for each pin. Options
 include no edge, rising edge, falling edge, or both edges. Each pin
 requires 2 bits to define the edge detection.
  
-**IIDX Register (Interrupt Index Register)**
- 
-Each pin is assigned a priority. When multiple interrupts are pending,
+- **IIDX Register (Interrupt Index Register):** Each pin is assigned
+a priority. When multiple interrupts are pending,
 this register can be read to return the highest priority interrupt.
 Reading this register automatically clears the corresponding interrupt
 flags in the RIS and MIS registers. A value of 0x00 indicates no pending
@@ -663,19 +654,19 @@ interrupts.
  
 To set up a GPIO pin for an interrupt:
  
-**1) Configure the Polarity:**
+1. **Configure the Polarity:**
  
 Use the POLARITY31_16 and POLARITY15_0 registers to set the desired edge
 detection for each pin. This determines whether the interrupt is
 triggered by a rising edge, falling edge, both edges, or no edge.
  
-**2) Enable the Interrupt:**
+2. **Enable the Interrupt:**
  
 Set the corresponding bit in the IMASK register to unmask the interrupt
 for the desired pin. This allows the interrupt to be generated when the
 specified edge is detected.
  
-**3) Enable the NVIC:**
+3. **Enable the NVIC:**
  
 The final step is to activate the interrupt source by setting its
 priority and enabling it in the Nested Vectored Interrupt Controller
@@ -683,7 +674,7 @@ priority and enabling it in the Nested Vectored Interrupt Controller
 GPIOA_INT_IRQn or GPIOB_INT_IRQn, depending on the GPIO module you are
 working with.
  
-**4) Writing the ISR:**
+4. **Writing the ISR:**
  
 The interrupts for GPIOA and GPIOB are routed through the grouping
 INT_GROUP1. Therefore, before processing the GPIO interrupt, you must
@@ -1051,7 +1042,7 @@ void SysTick_Handler(void)
 } /* SysTick_Handler */
 ```
  
-**SysTick Initialization**
+### SysTick Initialization
  
 The sys_tick_init function configures the SysTick timer. The SysTick
 timer is a module timer in the ARM Cortex-M0+ microcontroller that can
@@ -1091,7 +1082,7 @@ The support file from TI's SDK does not use all uppercase letters
 for the SysTick #define aliases, so you need to match the case exactly.
 :::
  
-**Interrupt Service Routine (ISR)**
+### Interrupt Service Routine (ISR)
  
 The SysTick_Handler function is the interrupt service routine (ISR) for
 the SysTick timer. An ISR is a special function that is executed in
@@ -1105,7 +1096,7 @@ g_current_tick_count. This variable tracks the number of SysTick
 interrupts that have occurred and is used to measure time intervals in
 the program.
  
-**Main Function**
+### Main Function
  
 The main function is where the program execution begins. It starts by
 function sets the system clock to 40 MHz, and the launchpad_gpio_init
@@ -1127,7 +1118,7 @@ The program's main loop continuously flashes the number '9' on the
 `half_sec_delay` to create another 0.5-second delay. This loop runs
 indefinitely, creating a blinking effect.
  
-**Delay Function**
+### Delay Function
  
 The half_sec_delay function creates a delay of approximately 0.5
 seconds. It does this using the global variable 'g_current_tick_count',
@@ -1138,7 +1129,7 @@ count and the starting tick count is at least 49. Since each tick
 represents 10.24 ms, 49 ticks correspond to approximately 0.5 seconds
 (49 x 10.24 ms = 0.502 seconds).
  
-Checkpoint Questions
+### Checkpoint Questions
  
 Q1: Why is 1 subtracted from the period before loading the SysTick LOAD
 register?
@@ -1168,33 +1159,3 @@ the software function, which is the SysTick interrupt service routine?
 Q3: What does this code do? 
 SCB-\>SHP\[1\]=(SCB-\>SHP\[1\]&(\~0xC0000000)) \| (1 \<\< 30);
  
-chapters/20-interrupts.qmd:1131
-The half_sec_delay function creates a delay of approximately 0.5
-seconds. It does this using the global variable 'g_current_tick_count',
-which the SysTick ISR increments. The function stores the current tick
-count in a local variable start_ticks and then enters a while loop. The
-loop continues to run until the difference between the current tick
-count and the starting tick count is at least 49. Since each tick
-represents 10.24 ms, 49 ticks correspond to approximately 0.5 seconds
-(49 x 10.24 ms = 0.502 seconds).
- 
-Checkpoint Questions
- 
-Q1: Why is 1 subtracted from the period before loading the SysTick LOAD
-register?
- 
-Q2: Where is the vector for SysTick? What should you call the name of
-the software function, which is the SysTick interrupt service routine? 
- 
-Q3: What does this code do? 
-SCB-\>SHP\[1\]=(SCB-\>SHP\[1\]&(\~0xC0000000)) \| (1 \<\< 30);
- 
-chapters/20-interrupts.qmd:1131
-The `half_sec_delay` function creates a delay of approximately 0.5
-seconds. It does this using the global variable `g_current_tick_count`,
-which the SysTick ISR increments. The function stores the current tick
-count in a local variable start_ticks and then enters a while loop. The
-loop continues to run until the difference between the current tick
-count and the starting tick count is at least 49. Since each tick
-represents 10.24 ms, 49 ticks correspond to approximately 0.5 seconds
-(49 x 10.24 ms = 0.502 seconds).

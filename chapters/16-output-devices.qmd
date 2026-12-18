@@ -306,7 +306,7 @@ need to examine the register details to properly configure the pins.
 
 ## CSC202 Expansion Board
 
-### **Overview**
+### Overview
 
 The CSC202 Expansion Board, which connects to the MSPM0G3507 LaunchPad
 from TI, features an 8-LED bar graph and a 4-digit seven-segment
@@ -314,6 +314,7 @@ display. This section provides an overview of how these components are
 connected to the microcontroller via shared GPIO pins, explaining the
 circuit design and control logic required to drive both components.
 
+### LED Bar Graph Connection
 ### **LED Bar Graph Connection**
 
 The CSC202 Expansion Board includes a 10-segment LED bar graph, but only
@@ -338,7 +339,7 @@ When the Enable signal is high, setting a GPIO pin (LD7 to LD0) to low
 will complete the circuit, causing the corresponding LED to light up.
 Conversely, setting the pin to high will turn off the LED.
 
-### **Seven-Segment Display Connection**
+### Seven-Segment Display Connection
 
 The CSC202 Expansion board also features a 4-digit common anode
 seven-segment display. The digits are labeled DIG0 to DIG3 (from left to
@@ -510,12 +511,12 @@ See the table in Appendix A, which defines which function is connected
 to the MSPM0G3507 pins.
 
 Software designates which digital peripherals, defined by the mode in
-the table above, are assigned to the **PF** field with the PINCMx
-Register. Simultaneously, the software must set the **PC** bits in the
+the table above, are assigned to the 'PF' field with the PINCMx
+Register. Simultaneously, the software must set the 'PC' bits in the
 corresponding PINCMx register to connect the peripheral to the targeted
 pin.
 
-## Introduction of the GPIO 
+## Introduction to the GPIO
 
 The GPIO peripheral is a crucial interface, enabling users to write data
 to device pins, read data from device pins, and detect wake-up events.
@@ -621,7 +622,7 @@ is summarized below.
 Now we're ready to begin coding to configure MSPM0. In CCS Theia, you
 can start with a new project folder or use the **Duplicate** and
 **Rename** menu options to create a project based on the
-**default_project**. If duplicating, ensure that a unique project name
+'default_project`. If duplicating, ensure that a unique project name
 is assigned. In your source code file, ensure you start with the
 following code.
 
@@ -744,8 +745,7 @@ buffer using the DOE31_0 register shown below.
 This register is used to enable the data outputs for DIO31 to DIO0.
 Writing a 1 to a bit enables the data outputs, while a 0 disables them.
 In this example, we want to enable the output driver for Port A, Bit 0.
-The SDK file **hw_gpio.h** provides the #define named
-GPIO_DOE31_0_DIO0_ENABLE.
+The SDK file `hw_gpio.h` provides the #define named GPIO_DOE31_0_DIO0_ENABLE.
 
 This needs to be done for each GPIO output. The code to enable the
 output for all the pins is shown below.
@@ -864,9 +864,9 @@ Below is a table of functions useful for working with output devices.
                               Board.
   ---------------------------------------------------------------------------
 
-: CSC202 Support Functions for LEDs asnd Seg7 Displays {#tbl-csc202-support-functions-for-leds-asnd-seg7}
+: CSC202 Support Functions for LEDs and Seg7 Displays {#tbl-csc202-support-functions-for-leds-and-seg7}
 
-### **Overview of Key Functions**
+### Overview of Key Functions
 
 This section provides a high-level overview of some of the SDK’s key
 functions. Refer to the source code for specific implementation details.

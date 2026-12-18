@@ -158,17 +158,17 @@ The LCD's parallel interface connects to the I/O side of the PCF8574.
 Since the PCF8574 has only 8 I/O bits, the LCD is configured to use a
 4-bit interface, as described below.
 
--   **P0 Pin**: This pin is connected to the LCD's Register Select (RS)
+-   **P0 Pin:** This pin is connected to the LCD's Register Select (RS)
     pin.
 
--   **P1 Pin**: This pin connects to the LCD's Read/Write (RW) pin.
+-   **P1 Pin:** This pin connects to the LCD's Read/Write (RW) pin.
 
--   **P2 Pin**: This pin is connected to the LCD Enable (EN) pin.
+-   **P2 Pin:** This pin is connected to the LCD Enable (EN) pin.
 
--   **P3 Pin**: This pin is connected to the LCD’s LED backlight
+-   **P3 Pin:** This pin is connected to the LCD’s LED backlight
     control.
 
--   **P4 to P7 Pins**: These pins are connected to the data lines D4 to
+-   **P4 to P7 Pins:** These pins are connected to the data lines D4 to
     D7 of the LCD module.
 
 A schematic diagram showing these connections is provided below.
@@ -206,7 +206,7 @@ mode, display settings, and entry mode, as shown below.
 While the procedure may appear intimidating, it comprises 6 sets
 required to configure the LCD. These steps are defined as follows.
 
-**1) Synchronization 8-bit Mode**
+### 1) Synchronization 8-bit Mode
 
 At power-up, the LCD is assumed to be in 8-bit mode. To synchronize with
 this state, the processor must send the command 0x30 (Function Set:
@@ -214,13 +214,13 @@ this state, the processor must send the command 0x30 (Function Set:
 the LCD is correctly interpreting subsequent instructions and prepares
 it for transitioning to 4-bit mode.
 
-**2) Switch to 4-bit Mode**
+### 2) Switch to 4-bit Mode
 
 The controller sends the 0x20 command (Function Set: 4-bit mode), again
 using only the upper nibble. This formally switches the LCD into 4-bit
 communication mode, reducing the required data lines from eight to four.
 
-**3) Configure Display Settings**
+### 3) Configure Display Settings
 
 Once the LCD is in 4-bit mode, the processor must send the Function Set
 command to define how the display will operate. This command configures
@@ -246,7 +246,7 @@ results in a Function Set command of 0x28, which is transmitted in two
 (1000). This configuration ensures that the LCD will display two lines
 of text with standard-sized characters.
 
-**4) Set Display Control**
+### 4) Set Display Control
 
 After configuring the display format, the next step is to set the
 display control features using the Display Control command. This command
@@ -266,7 +266,7 @@ Control command of 0x0C, which is sent in two 4-bit transfers: the upper
 nibble 0x0 (0000) and the lower nibble 0xC (1100). This setup provides a
 clean and static text display without any distracting cursor artifacts
 
-**5) Set Entry Mode**
+### 5) Set Entry Mode
 
 Next, the Entry Mode Set command defines how the LCD updates its
 internal address counter after each character is written. The full 8-bit
@@ -285,7 +285,7 @@ command of 0x06, which is sent as two 4-bit transfers: the upper nibble
 characters to be written left to right, one after another, without
 shifting the display contents.
 
-**6) Clear Display**
+### 6) Clear Display
 
 Finally, the LCD is cleared using the 0x01 command. This erases any
 existing characters and resets the cursor to the home position (top-left
@@ -305,15 +305,15 @@ instructions. Instead, each command or data byte must be translated into
 a corresponding I2C write transaction that sets or clears the
 appropriate bits on the PCF8574's 8-bit port.
 
--   **P0**: This pin is connected to the LCD's Register Select (RS) pin.
+-   **P0:** This pin is connected to the LCD's Register Select (RS) pin.
 
--   **P1**: This pin connects to the LCD's Read/Write (RW) pin.
+-   **P1:** This pin connects to the LCD's Read/Write (RW) pin.
 
--   **P2**: This pin is connected to the LCD Enable (EN) pin.
+-   **P2:** This pin is connected to the LCD Enable (EN) pin.
 
--   **P3**: This pin is connected to the LCD’s LED backlight control.
+-   **P3:** This pin is connected to the LCD’s LED backlight control.
 
--   **P4 to P7 Pins**: These pins are connected to the data lines D4 to
+-   **P4 to P7 Pins:** These pins are connected to the data lines D4 to
     D7 of the LCD module.
 
 This mapping determines how each byte sent over the I2C bus controls
