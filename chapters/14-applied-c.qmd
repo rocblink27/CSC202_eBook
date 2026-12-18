@@ -35,18 +35,18 @@ hardware registers and peripheral devices.
 
 C provides several bitwise operators that operate at the bit level.
 
-- **AND (&)**: Sets each bit to 1 if both are 1.
+-   **AND (&):** Sets each bit to 1 if both are 1.
 
-- **OR (\|)**: Sets each bit to 1 if one of the bits is 1.
+-   **OR (\|):** Sets each bit to 1 if one of the bits is 1.
 
-- **XOR (\^)**: Sets each bit to 1 if only one of the bits is 1.
+-   **XOR (\^):** Sets each bit to 1 if only one of the bits is 1.
 
-- **NOT (\~)**: Inverts all the bits.
+-   **NOT (\~):** Inverts all the bits.
 
-- **Left Shift (\<\<)**: Shifts bits to the left by a specified number of
+-   **Left Shift (\<\<):** Shifts bits to the left by a specified number of
     positions.
 
--   **Right Shift (\>\>)**: Shifts bits to the right by a specified number
+-   **Right Shift (\>\>):** Shifts bits to the right by a specified number
     of positions.
 
 Bitwise operators are commonly used with bitmasks, which are binary
@@ -370,10 +370,12 @@ This style is particularly useful in embedded software where masks often
 evolve as hardware designs change. Therefore, when bit testing, always
 make the intent explicit.
 
+::: {.callout-warning title="Operator Precedence"} 
 **Important Note on Precedence**
 
 When combining bitwise and comparison operators, parentheses must always
 be used.
+:::
 
 ```c
 if ((reg & MASK) != 0U)
@@ -671,7 +673,7 @@ string's first character. The pointer is dereferenced (\*string) to
 access the character it points to. After processing a character, the
 pointer is incremented (string++), moving it to the next character.
 
-**Key Differences:**
+The key differences between the two versions are:
 
 -   In the array version, we access each character via string\[index\]
     and increment the index.

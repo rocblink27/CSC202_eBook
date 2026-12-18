@@ -1,6 +1,6 @@
 # Understanding the Stack
 
-## Overview
+## Overview of Stack
 
 The stack is a crucial data structure in programming, particularly in
 microcontroller environments like those using the ARM Cortex-M0+ core.
@@ -78,12 +78,13 @@ to ensure proper stack management:
     decrement the stack pointer before storing data, and stack pops read
     the data before incrementing the stack pointer.
 
--   **Stack Alignment**: During processor reset, the stack pointer
+-   **Stack Alignment:** During processor reset, the stack pointer
     should be initialized to ensure it is aligned to a 4-byte boundary.
     This alignment is crucial to prevent misaligned memory access
     issues. Once properly aligned at initialization, the stack remains
     aligned throughout its usage as long as stack operations are
-    performed correctly.
+    performed correctly. The AAPCS adds a stricter rule at public
+    function interfaces, described in the AAPCS section below.
 
 Violations of these rules can lead to severe issues:
 
@@ -99,9 +100,9 @@ Violations of these rules can lead to severe issues:
     the stack pointer, leading to unpredictable program behavior or
     crashes.
 
-## Function Calls & Stack Operations
+## Function Calls and Stack Operations
 
-### Overview
+### Overview fo Calls and Stack
 
 When a program calls a function, it must pass data to that function and
 ensure that execution can safely return to the correct location
@@ -173,6 +174,12 @@ The stack is used for:
 
 The stack grows downward in memory and is managed using the stack
 pointer (SP).
+
+The AAPCS also requires the stack pointer to be 8-byte aligned at public
+function interfaces: SP must be a multiple of 8 when a function is
+called and when it returns. This is stricter than the 4-byte alignment
+required by the Cortex-M0+ hardware, so code that pushes an odd number of
+registers must restore 8-byte alignment before it calls another function.
 
 ### Parameter Passing in Practice
 
@@ -257,19 +264,15 @@ prologue typically includes saving the registers used within the
 function. Registers are classified into two categories based on who is
 responsible for saving them.
 
-**[Caller-Saved Registers]{.underline}**
+-   **Caller-Saved Registers:** Registers R0-R3 and R12 are caller-saved.
+    A function may overwrite them freely and does not need to save or
+    restore them. If the caller needs to preserve their values across a
+    function call, it must save them before making the call..
 
-Registers R0-R3 are caller-saved. If a function uses these registers, it
-must save and restore them to preserve their values across function
-calls. The caller is responsible for saving these registers before
-making a function call if it needs to preserve their values.
-
-**[Callee-Saved Registers]{.underline}**
-
-Registers R4-R11 (and R12, though not always used) are callee-saved. The
-callee (the function being called) must save and restore these registers
-if it uses them. The caller expects these registers to be preserved
-across function calls.
+-   **Callee-Saved Registers:** Registers R4-R11 are callee-saved. The
+    callee (the function being called) must save and restore these
+    registers if it uses them. The caller expects these registers to be
+    preserved across function calls.
 
 If a function defines local variables, those local variables are also
 stored on the stack. This means the stack pointer is adjusted to
@@ -351,36 +354,36 @@ this operation.
 .global preserve_register       // [2] Make function visible to other modules
 
 preserve_register:              // [3] Function entry point
-    PUSH {R4:R5, LR}            // [4] Save R4, R5, and LR on stack
+    PUSH {R4-R5, LR}            // [4] Save R4, R5, and LR on stack
     MOV  R4, R0                 // Copy input value into R4
     ADDS R5, R4, #1             // Simple operation: increment R4 and store in R5
     MOV  R0, R5                 // Move result back into return register
 
-    POP  {R4:R5, PC}            // [5] Restore R4 and R5 and return to caller
+    POP  {R4-R5, PC}            // [5] Restore R4 and R5 and return to caller
 ```
 
 #### Code Walkthrough
 
-\[1\] Thumb Directive
+##### \[1\] Thumb Directive
 
 The .thumb directive instructs the assembler to generate Thumb
 instructions. The Cortex-M0+ processor executes Thumb instructions,
 which use a compact instruction format that reduces memory usage.
 
-\[2\] Global Directive
+##### \[2\] Global Directive
 
 The .global preserve_register directive makes the function visible
 outside the current source file. This allows the function to be called
 from C programs or other assembly modules.
 
-\[3\] Function Label
+##### \[3\] Function Label
 
 The label preserve_register: marks the starting address of the function.
 Execution begins at this location when the function is called.
 
-\[4\] Save Registers Using PUSH
+##### \[4\] Save Registers Using PUSH
 
-The instruction: PUSH {R4:R5, LR} stores the current values of R4, R5,
+The instruction: PUSH {R4-R5, LR} stores the current values of R4, R5,
 and LR onto the stack.
 
 R4 and R5 are callee-saved registers, meaning their original values must
@@ -388,9 +391,11 @@ be restored before the function returns.
 
 The function then performs the following operations:
 
+```{.gnuassembler}
 MOV R4, R0
 
 ADDS R5, R4, #1
+```
 
 The value in R0 is copied into R4, incremented by 1, and stored in R5.
 This demonstrates the use of general-purpose registers (R4 and R5) for
@@ -399,7 +404,7 @@ computation.
 The result is then moved back into the return register R0 with the
 instruction MOV R0, R5
 
-\[5\] Restore Registers Using POP
+##### \[5\] Restore Registers Using POP
 
 The instruction POP {R4:R5, PC} restores the original values of R4 and
 R5 from the stack. Loading PC directly from the stack causes the
