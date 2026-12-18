@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-ba31d79d541d2e44cc5a6af1ca4ddb13.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d33b04a3ec97d9cbe7dd3f92ed9625d2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -403,7 +403,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 data-number="6.2" class="anchored" data-anchor-id="arm-cortex-series"><span class="header-section-number">6.2</span> ARM Cortex Series</h2>
 <p>The ARM Cortex architecture promotes efficiency, scalability, and performance optimization. A modular, extensible design supports diverse applications and performance requirements, empowering developers and engineers to create solutions tailored to specific use cases and industries.</p>
 <p>At the heart of this series lie three distinct variants: Cortex-A, Cortex-M, and Cortex-R, each catering to specific use cases and industries.</p>
-<div id="fig-arm-processors-roadmap" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Comparison of ARM Cortex-A, Cortex-R, and Cortex-M processor families by relative capability and performance.">
+<div id="fig-arm-processors-roadmap" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Comparison of ARM Cortex-A, Cortex-R, and Cortex-M processor families by relative capability and performance." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-arm-processors-roadmap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image17.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Comparison of ARM Cortex-A, Cortex-R, and Cortex-M processor families by relative capability and performance.">
@@ -480,7 +480,7 @@ Figure&nbsp;6.1: ARM processor families positioned by system capability and perf
 <p>It is worth mentioning here that Traps are another mechanism for handling exceptional conditions, such as division by zero or invalid memory access. They are synchronous and occur at specific points during program execution. Although traps are important for managing critical errors and exceptions in more complex systems, for this course, we will keep the focus on interrupts. This approach simplifies our study by concentrating on handling routine events that are more relevant to bare-metal programming with the MSPM0G3507.</p>
 <p>The ARM Cortex-M0+ processor features a simplified instruction set to improve efficiency and reduce power consumption. It supports the ARMv6-M architecture, which includes a subset of the ARMv7-M architecture instructions. Specifically, the Cortex-M0+ supports around 56 instructions. This architecture supports 16-bit Thumb instructions, optimized for reduced code size and increased efficiency in embedded systems. Therefore, understanding the programming model guides developers in writing efficient code optimally utilizing the microcontroller’s hardware capabilities.</p>
 <p>We will first look at the M0+ registers. As stated earlier, the Registers are high-speed storage inside the CPU. The registers&nbsp;for M0+ are depicted in the figure below.</p>
-<div id="fig-msp-m0-registers" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of the MSP M0+ registers R0 to R15 along with the PSR, PRIMASK and CONTROL registers.">
+<div id="fig-msp-m0-registers" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of the MSP M0+ registers R0 to R15 along with the PSR, PRIMASK and CONTROL registers." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-msp-m0-registers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image18.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5.312in" alt="Diagram of the MSP M0+ registers R0 to R15 along with the PSR, PRIMASK and CONTROL registers.">
@@ -505,7 +505,7 @@ Figure&nbsp;6.2: MSP M0+ Registers
 <section id="program-status-register-psr" class="level3" data-number="6.4.3">
 <h3 data-number="6.4.3" class="anchored" data-anchor-id="program-status-register-psr"><span class="header-section-number">6.4.3</span> Program Status Register (PSR)</h3>
 <p>The Program Status Register (PSR) combines three status registers: the Application PSR (APSR), the Interrupt PSR (IPSR), and the Execution PSR (EPSR). The APSR holds the condition flags that report the result of previous ALU operations, the IPSR holds the number of the exception currently being handled, and the EPSR holds the Thumb state bit. Together they play a crucial role in program execution.</p>
-<div id="fig-armcortexm0-3" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram showing the MSP M0+ program status register and its individual status fields.">
+<div id="fig-armcortexm0-3" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram showing the MSP M0+ program status register and its individual status fields." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-armcortexm0-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image19.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Diagram showing the MSP M0+ program status register and its individual status fields.">
