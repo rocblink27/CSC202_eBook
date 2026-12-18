@@ -458,7 +458,7 @@ window.Quarto = {
 <p>Buzzers are designed to operate in this audible range, typically producing tones between 2 kHz and 4 kHz, which are easily heard by most people, even in noisy environments. Because these tones are quite piercing, they make effective alert sounds. We often don’t need to play music or complex audio, just something loud and attention-grabbing.</p>
 <p>There are two main types of buzzers we will encounter in microcontroller applications: active buzzers and passive buzzers. While both are typically small, cylindrical components with two leads, their internal designs and behavior differ significantly.</p>
 <p>A quick way to distinguish them physically is to inspect the back of the component: active buzzers usually have an epoxy seal covering the back, while passive buzzers often leave the piezo element exposed, as seen below.</p>
-<div id="fig-illustration-of-active-buzzer-a-and-passive" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Photographs of an active buzzer with an epoxy seal on its back (A) and a passive buzzer with the piezo element exposed (B)." data-fig-align="center">
+<div id="fig-illustration-of-active-buzzer-a-and-passive" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Photographs of an active buzzer with an epoxy seal on its back (A) and a passive buzzer with the piezo element exposed (B).">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-active-buzzer-a-and-passive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image176.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:2.99in" alt="Photographs of an active buzzer with an epoxy seal on its back (A) and a passive buzzer with the piezo element exposed (B).">
@@ -532,7 +532,7 @@ Table&nbsp;25.1: Specifications for the TMB12A05 Active Buzzer
 <section id="using-a-transistor-for-low-side-switching" class="level3" data-number="25.2.3">
 <h3 data-number="25.2.3" class="anchored" data-anchor-id="using-a-transistor-for-low-side-switching"><span class="header-section-number">25.2.3</span> Using a Transistor for Low-Side Switching</h3>
 <p>To safely drive an active buzzer like the TMB12A05, we use low-side switching with a transistor. This means we connect the buzzer’s negative terminal to the collector or drain of a transistor (NPN BJT or N-channel MOSFET) and control the transistor from a GPIO pin, as shown below.</p>
-<div id="fig-illustration-of-low-side-switching-using" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Circuit diagram of low-side switching in which a buzzer connects to the collector or drain of a transistor that a GPIO pin turns on and off." data-fig-align="center">
+<div id="fig-illustration-of-low-side-switching-using" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Circuit diagram of low-side switching in which a buzzer connects to the collector or drain of a transistor that a GPIO pin turns on and off.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-low-side-switching-using-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image177.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5in" alt="Circuit diagram of low-side switching in which a buzzer connects to the collector or drain of a transistor that a GPIO pin turns on and off.">

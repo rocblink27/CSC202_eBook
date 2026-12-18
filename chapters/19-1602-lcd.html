@@ -435,7 +435,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="types-of-1602-lcd-modules" class="level2" data-number="19.2">
 <h2 data-number="19.2" class="anchored" data-anchor-id="types-of-1602-lcd-modules"><span class="header-section-number">19.2</span> Types of 1602 LCD Modules</h2>
 <p>Before delving into the specifics of interfacing, it’s important to understand that there are two primary types of 1602 LCD modules available on the market: those equipped with an I2C daughter board on the back of the module and those with integrated I2C functionality, as shown below.</p>
-<div id="fig-lcd-module-with-i2c-daughter-board-left" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Photographs of the backs of two 1602 LCD modules: one with a separate I2C daughter board attached (left) and one with the I2C circuitry built into the module (right)." data-fig-align="center">
+<div id="fig-lcd-module-with-i2c-daughter-board-left" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Photographs of the backs of two 1602 LCD modules: one with a separate I2C daughter board attached (left) and one with the I2C circuitry built into the module (right).">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-lcd-module-with-i2c-daughter-board-left-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image102.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Photographs of the backs of two 1602 LCD modules: one with a separate I2C daughter board attached (left) and one with the I2C circuitry built into the module (right).">
@@ -454,7 +454,7 @@ Figure&nbsp;19.1: LCD Module with I2C Daughter Board (left) and Integrated I2C (
 <p>Communicating with the Hitachi HD44780 LCD Controller/Driver over a 4-bit data bus is also possible.</p>
 <p>The signal RS (Register Select) selects either the LCD control register (RS = 0) or the LCD data register (RS = 1). The read/write signal R/W is set to 1 for a read operation and 0 for a write operation. Data or instruction codes are written on the falling edge of E, and E must be high for a read operation.</p>
 <p>The HD44780 has its own instruction set, shown in the table below. (For a complete datasheet, visit <a href="https://www.crystalfontz.com/controllers/Hitachi/HD44780/" class="uri">https://www.crystalfontz.com/controllers/Hitachi/HD44780/</a>.)</p>
-<div id="tbl-hd44780-instructions-set" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" data-fig-alt="Table of the HD44780 instruction set listing each instruction with its RS, R/W and DB7 to DB0 pin settings and a short description of what it does.">
+<div id="tbl-hd44780-instructions-set" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-alt="Table of the HD44780 instruction set listing each instruction with its RS, R/W and DB7 to DB0 pin settings and a short description of what it does." data-fig-align="center">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hd44780-instructions-set-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;19.1: HD44780 Instructions Set
@@ -467,7 +467,7 @@ Table&nbsp;19.1: HD44780 Instructions Set
 <p>The first eight are instruction codes written to the LCD control register with RS = 0 and R/W = 0, as shown in the table. The last entry in the table shows the format of the busy flag and address counter when reading from the LCD control register with RS = 0 and R/W = 1.</p>
 <p>The HD44780 contains a 128-byte data display memory (DDRAM) that holds the ASCII codes of the characters displayed on the LCD. The DDRAM address is set using the “Set DDRAM Address” instruction, with address 0 corresponding to the display’s home position. After setting the address, subsequent data writes store the ASCII code of the character to be displayed at the specified DDRAM address, and the address is incremented automatically for the next character.</p>
 <p>The figure below illustrates how the 1602 LCD screen overlays the DDRAM.</p>
-<div id="fig-illustration-of-how-1602-lcd-screen" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram showing how the 16-character by 2-line LCD screen overlays the larger DDRAM address space of the HD44780 controller." data-fig-align="center">
+<div id="fig-illustration-of-how-1602-lcd-screen" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram showing how the 16-character by 2-line LCD screen overlays the larger DDRAM address space of the HD44780 controller.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-how-1602-lcd-screen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image104.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.24in" alt="Diagram showing how the 16-character by 2-line LCD screen overlays the larger DDRAM address space of the HD44780 controller.">
@@ -487,7 +487,7 @@ Figure&nbsp;19.2: Illustration of How 1602 LCD Screen Overlays DDRAM
 <h2 data-number="19.4" class="anchored" data-anchor-id="pcf8574-8-bit-io-expander-for-i2c"><span class="header-section-number">19.4</span> PCF8574 8-bit IO Expander for I2C</h2>
 <p>Due to the microcontroller’s limited number of GPIO pins, we will use an I2C-controlled LCD module equipped with the PCF8574 I/O expander IC. This approach simplifies the LCD’s connection and control, making it more feasible to integrate with the microcontroller.</p>
 <p>The 1602 LCD module, featuring 16 columns and 2 rows, is popular&nbsp;for displaying alphanumeric characters. To efficiently interface this LCD with the processor with the fewest pins, we leverage the PCF8574 IC, a general-purpose I/O expander that the microcontroller communicates with over I2C. A high-level block diagram of PCF8574 is shown below.</p>
-<div id="fig-pcf8574-block-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Block diagram of the PCF8574 I/O expander showing its I2C interface on one side and its eight parallel I/O pins on the other." data-fig-align="center">
+<div id="fig-pcf8574-block-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Block diagram of the PCF8574 I/O expander showing its I2C interface on one side and its eight parallel I/O pins on the other.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pcf8574-block-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image105.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5in" alt="Block diagram of the PCF8574 I/O expander showing its I2C interface on one side and its eight parallel I/O pins on the other.">
@@ -506,7 +506,7 @@ Figure&nbsp;19.3: PCF8574 Block Diagram
 <li><p><strong>P4 to P7 Pins:</strong> These pins are connected to the data lines D4 to D7 of the LCD module.</p></li>
 </ul>
 <p>A schematic diagram showing these connections is provided below.</p>
-<div id="fig-pcf8574-connections-to-lcd-module" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Schematic showing how the PCF8574 pins connect to the control and data lines of the LCD module." data-fig-align="center">
+<div id="fig-pcf8574-connections-to-lcd-module" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Schematic showing how the PCF8574 pins connect to the control and data lines of the LCD module.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pcf8574-connections-to-lcd-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image106.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5.5in" alt="Schematic showing how the PCF8574 pins connect to the control and data lines of the LCD module.">
@@ -521,7 +521,7 @@ Figure&nbsp;19.4: PCF8574 Connections to LCD Module
 <h2 data-number="19.5" class="anchored" data-anchor-id="lcd-module-configuration"><span class="header-section-number">19.5</span> LCD Module Configuration</h2>
 <p>Configuring the 1602 LCD module involves a sequence of initialization commands to set the display’s operating mode and ensure proper functionality. This process is crucial for ensuring the LCD interacts correctly with the processor. This section discusses the steps in configuring the LCD and explains the provided code that performs this initialization.</p>
 <p>The 1602 LCD module can operate in either 8-bit or 4-bit mode, and the configuration steps are slightly different depending on the mode. In our case, we use 4-bit mode to conserve GPIO pins, allowing us to interface with the LCD using fewer data lines. The initialization sequence involves sending a series of commands to configure the LCD’s operating mode, display settings, and entry mode, as shown below.</p>
-<div id="fig-lcd1602-4-bit-configuration-procedure" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Flowchart of the six-step procedure for configuring the LCD1602 in 4-bit mode." data-fig-align="center">
+<div id="fig-lcd1602-4-bit-configuration-procedure" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Flowchart of the six-step procedure for configuring the LCD1602 in 4-bit mode.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-lcd1602-4-bit-configuration-procedure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image107.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.6in" alt="Flowchart of the six-step procedure for configuring the LCD1602 in 4-bit mode.">
@@ -602,7 +602,7 @@ Figure&nbsp;19.5: LCD1602 4-bit Configuration Procedure
 <p>2) Bit Shifting and Masking:</p>
 <p>Each nibble must be shifted into the upper half (bits 7–4) of the I2C byte. The control signals (EN, R/W, RS) must then be logically OR’ed into bits 3-0 of the byte. This ensures that each I2C write operation constructs the full 8-bit value the PCF8574 needs to assert the correct LCD control lines and transmit the nibble.</p>
 <p>To ensure proper communication with the LCD1602 module, we must closely follow the timing constraints outlined in its datasheet. The figures below are taken from the Tinsharp TC1602B-01 datasheet, commonly included with the Freenove RFID kit.</p>
-<div id="fig-lcd1602-write-mode-timing-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Timing diagram for a write to the LCD1602 showing the relationships among the RS, R/W, enable and data signals." data-fig-align="center">
+<div id="fig-lcd1602-write-mode-timing-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Timing diagram for a write to the LCD1602 showing the relationships among the RS, R/W, enable and data signals.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-lcd1602-write-mode-timing-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image108.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Timing diagram for a write to the LCD1602 showing the relationships among the RS, R/W, enable and data signals.">
@@ -612,7 +612,7 @@ Figure&nbsp;19.6: LCD1602 Write Mode Timing Diagram
 </figcaption>
 </figure>
 </div>
-<div id="fig-lcd1602-ac-timing-characteristics" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Table of AC timing characteristics for the LCD1602 listing the minimum and maximum times for write operations." data-fig-align="center">
+<div id="fig-lcd1602-ac-timing-characteristics" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Table of AC timing characteristics for the LCD1602 listing the minimum and maximum times for write operations.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-lcd1602-ac-timing-characteristics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image109.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Table of AC timing characteristics for the LCD1602 listing the minimum and maximum times for write operations.">
@@ -639,7 +639,7 @@ Figure&nbsp;19.7: LCD1602 AC Timing Characteristics
 <li><p>One transfer to set the EN bit low (to complete the write cycle).</p></li>
 </ul>
 <p>The I2C transfer of a single byte to the LCD is shown in the flowchart below.</p>
-<div id="fig-software-steps-to-write-a-byte-to-lcd-module" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Flowchart of the software steps that write one byte to the LCD module over I2C." data-fig-align="center">
+<div id="fig-software-steps-to-write-a-byte-to-lcd-module" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Flowchart of the software steps that write one byte to the LCD module over I2C.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-software-steps-to-write-a-byte-to-lcd-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image110.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Flowchart of the software steps that write one byte to the LCD module over I2C.">
@@ -665,7 +665,7 @@ Figure&nbsp;19.8: Software Steps to Write a Byte to LCD Module
 <li><p>One optional transfer to deassert RS/RW or prepare for the next operation</p></li>
 </ul>
 <p>The figure below shows the actual waveform generated by these I2C operations. The red arrows indicate individual I2C transactions. Although the flowchart describes five required transfers, the waveform shows six transactions. This sixth transfer may optionally be used to de-assert the RS and R/W lines or may represent the start of the next command sequence.</p>
-<div id="fig-illustration-of-waveform-created-via-i2c" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Illustration of the waveform produced when one byte is written to the LCD through six I2C transfers." data-fig-align="center">
+<div id="fig-illustration-of-waveform-created-via-i2c" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Illustration of the waveform produced when one byte is written to the LCD through six I2C transfers.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-waveform-created-via-i2c-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image111.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Illustration of the waveform produced when one byte is written to the LCD through six I2C transfers.">
@@ -681,7 +681,7 @@ Figure&nbsp;19.9: Illustration of Waveform Created via I2C Transfers
 <h2 data-number="19.7" class="anchored" data-anchor-id="sample-application-c-code"><span class="header-section-number">19.7</span> Sample Application (C code)</h2>
 <p>The SDK creates a C struct in the file <code>.\source\ti\devices\\msp\peripheral\hw_i2c.h</code> to overlay the I2C registers. In addition, the file creates #defines for all the bits.</p>
 <p>The MSPM0G3507 has two separate I2C modules: I2C0 and I2C1. The first step is to reset and activate the I2C module we wish to use. The reset should only be done once. We refer to the RSTCTL register within the I2C module.</p>
-<div id="fig-rstctl-register-within-the-i2c-module" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of RSTCTL in the I2C module: bits 31 to 24 hold   the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT." data-fig-align="center">
+<div id="fig-rstctl-register-within-the-i2c-module" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of RSTCTL in the I2C module: bits 31 to 24 hold   the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-rstctl-register-within-the-i2c-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image72.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of RSTCTL in the I2C module: bits 31 to 24 hold   the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT.">
@@ -696,7 +696,7 @@ Figure&nbsp;19.10: RSTCTL Register within the I2C Module
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>I2C_INST<span class="op">-&gt;</span>GPRCM<span class="op">.</span>RSTCTL <span class="op">=</span> <span class="op">(</span>I2C_RSTCTL_KEY_UNLOCK_W <span class="op">|</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>                          I2C_RSTCTL_RESETSTKYCLR_CLR <span class="op">|</span> I2C_RSTCTL_RESETASSERT_ASSERT<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The next step is activating both ports, which is done with the PWREN register (shown below) within the I2C module.</p>
-<div id="fig-pwen-register-within-the-i2c-module" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of PWREN in the I2C module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit." data-fig-align="center">
+<div id="fig-pwen-register-within-the-i2c-module" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of PWREN in the I2C module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pwen-register-within-the-i2c-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image74.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of PWREN in the I2C module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit.">
