@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f3f0c40ce2409499d4f07798bebdda59.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ba31d79d541d2e44cc5a6af1ca4ddb13.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -387,7 +387,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#what-triggers-a-change" id="toc-what-triggers-a-change" class="nav-link" data-scroll-target="#what-triggers-a-change"><span class="header-section-number">18.2.2</span> What Triggers a Change?</a></li>
   <li><a href="#what-is-a-transition" id="toc-what-is-a-transition" class="nav-link" data-scroll-target="#what-is-a-transition"><span class="header-section-number">18.2.3</span> What Is a Transition?</a></li>
   <li><a href="#what-about-actions" id="toc-what-about-actions" class="nav-link" data-scroll-target="#what-about-actions"><span class="header-section-number">18.2.4</span> What About Actions?</a></li>
-  <li><a href="#pulling-together" id="toc-pulling-together" class="nav-link" data-scroll-target="#pulling-together"><span class="header-section-number">18.2.5</span> Pulling together?</a></li>
+  <li><a href="#pulling-it-together" id="toc-pulling-it-together" class="nav-link" data-scroll-target="#pulling-it-together"><span class="header-section-number">18.2.5</span> Pulling It Together</a></li>
   </ul></li>
   <li><a href="#visualizing-with-state-diagrams" id="toc-visualizing-with-state-diagrams" class="nav-link" data-scroll-target="#visualizing-with-state-diagrams"><span class="header-section-number">18.3</span> Visualizing with State Diagrams</a>
   <ul class="collapse">
@@ -433,7 +433,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>You could write a long series of if-else statements, but as the logic grows, the code becomes tangled, hard to debug, and nearly impossible to expand cleanly. This is where state machines shine.</p>
 <p>A state machine is a programming model that defines a finite set of states and the rules for moving between them (called transitions). Each transition occurs in response to an event, such as a button press, timer expiration, or sensor signal.</p>
 <p>In embedded systems, where we often manage several modes of operation under tight timing and resource constraints, state machines bring structure, clarity, and reliability. They make system behavior explicit, easy to reason about, and easy to debug. Instead of scattered conditional logic, we have a clean model that says:</p>
-<p><strong>“If the system is in State A and Event X happens, move to State B.”</strong></p>
+<blockquote class="blockquote">
+<p>“If the system is in State A and Event X happens, move to State B.”</p>
+</blockquote>
 <p>This structure also makes your code modular and scalable. Each state and transition can be designed and tested in isolation. Adding new modes or refining behavior later is straightforward—you define new states and transitions without rewriting the rest of the logic.</p>
 <p>In this section, we’ll explore how to design and implement a state machine in C for a microcontroller-based system.</p>
 </section>
@@ -544,8 +546,8 @@ Table&nbsp;18.1: LED Transitions
 <p>Internal (state) actions are things you keep doing while you’re in a state. For example, while in LED_FLASHING, we must keep toggling the LED on and off every 25 ms.</p>
 <p>When the system changes state, we stop doing the current action and start the new one. For instance, when we transition from LED_ON to LED_FLASHING, the LED stops being constantly on and starts blinking.</p>
 </section>
-<section id="pulling-together" class="level3" data-number="18.2.5">
-<h3 data-number="18.2.5" class="anchored" data-anchor-id="pulling-together"><span class="header-section-number">18.2.5</span> Pulling together?</h3>
+<section id="pulling-it-together" class="level3" data-number="18.2.5">
+<h3 data-number="18.2.5" class="anchored" data-anchor-id="pulling-it-together"><span class="header-section-number">18.2.5</span> Pulling It Together</h3>
 <p>Now that we understand all states, events, transitions, and actions, we can combine them into a model or sequence of steps.</p>
 <ul>
 <li><p>The system starts in an initial state (say, LED_OFF).</p></li>
@@ -644,7 +646,7 @@ Table&nbsp;18.2: Comparison between Flowchart and State Diagram
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span> LED_state_t<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Since we used typedef with the enum, we’ve created a new data type called LED_state_t. It’s like telling the compiler to create a variable that can only hold one of these values: LED_OFF, LED_ON, or LED_FLASHING.</p>
 <p>Behind the scenes, the compiler still stores these as integers, typically 0, 1, and 2, but you don’t need to remember the numbers anymore. You use the names, and your code becomes easier to read instantly.</p>
-<p>Once we’ve defined the <strong><em>enum</em></strong>, we can create variables of that new type, just like you would with any other data type.</p>
+<p>Once we’ve defined the <code>enum</code>, we can create variables of that new type, just like you would with any other data type.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>LED_state_t current_state <span class="op">=</span> LED_OFF<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Now, current_state can hold one of our three meaningful values, and we can use it in comparisons or switch statements:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>current_state <span class="op">==</span> LED_FLASHING<span class="op">)</span></span>
@@ -663,16 +665,14 @@ Table&nbsp;18.2: Comparison between Flowchart and State Diagram
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#define LED_OFF       </span><span class="dv">0</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#define LED_ON        </span><span class="dv">1</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#define LED_FLASHING  </span><span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Well, the short answer is that you can use #define, and your code will work fine. However, using an enum offers several important advantages, as listed below.</p>
-<p><strong>Grouping and clarity</strong></p>
-<p>All related constants live together in one tidy block.</p>
-<p><strong>Type safety</strong></p>
-<p>You can create a distinct type (e.g., LED_state_t) to help the compiler catch mistakes.</p>
-<p><strong>Ease of debugging</strong></p>
-<p>When you print or inspect variables, the symbolic names are easier to interpret than bare numbers.</p>
-<p><strong>Scalability</strong></p>
-<p>Adding new states is simple and less error-prone.</p>
-<p>For example, if you later add a new mode, say <strong><em>LED_DIM</em></strong>, it’s just one line in your enum, and all your code stays automatically consistent.</p>
+<p>Well, the short answer is that you can use #define, and your code will work fine. However, using an enum offers several important advantages, as listed below:</p>
+<ul>
+<li><p><strong>Grouping and clarity:</strong> All related constants live together in one tidy block.</p></li>
+<li><p><strong>Type safety:</strong> You can create a distinct type (e.g., LED_state_t) to help the compiler catch mistakes.</p></li>
+<li><p><strong>Ease of debugging:</strong> When you print or inspect variables, the symbolic names are easier to interpret than bare numbers.</p></li>
+<li><p><strong>Scalability:</strong> Adding new states is simple and less error-prone.</p></li>
+</ul>
+<p>For example, if you later add a new mode, say <code>LED_DIM</code>, it’s just one line in your enum, and all your code stays automatically consistent.</p>
 </section>
 </section>
 <section id="flashing-led-application-c-code" class="level2" data-number="18.5">

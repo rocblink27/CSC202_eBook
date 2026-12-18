@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f3f0c40ce2409499d4f07798bebdda59.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ba31d79d541d2e44cc5a6af1ca4ddb13.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -501,7 +501,7 @@ window.Quarto = {
 <h3 data-number="21.2.4" class="anchored" data-anchor-id="simple-example-of-adc"><span class="header-section-number">21.2.4</span> Simple Example of ADC</h3>
 <p>Now that we understand the concepts of Sampling, Quantization, and Encoding, it can help to see these ideas come together in a concrete example. A simple, low-resolution ADC can make it easy to visualize how an analog voltage is converted into a digital code. By examining a small, manageable case, we can clearly see the relationships between input voltage, quantization levels, step size, and the resulting digital output.</p>
 <p>+Consider an ideal 3-bit ADC with an input voltage <span class="math inline">\(V_{IN}\)</span>, as shown in <a href="#fig-ideal-transfer-function-of-a-3-bit-adc" class="quarto-xref">Figure&nbsp;<span>21.1</span></a>.</p>
-<div id="fig-ideal-transfer-function-of-a-3-bit-adc" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Graph of the ideal transfer function of a 3-bit ADC with the analog input voltage on the horizontal axis and a stair-step 3-bit digital output on the vertical axis." data-fig-align="center">
+<div id="fig-ideal-transfer-function-of-a-3-bit-adc" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Graph of the ideal transfer function of a 3-bit ADC with the analog input voltage on the horizontal axis and a stair-step 3-bit digital output on the vertical axis.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ideal-transfer-function-of-a-3-bit-adc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image127.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.656in" alt="Graph of the ideal transfer function of a 3-bit ADC with the analog input voltage on the horizontal axis and a stair-step 3-bit digital output on the vertical axis.">
@@ -612,7 +612,7 @@ Table&nbsp;21.1: Mapping from Voltage to Digital Code
 <p>Now that we have the fundamentals, we can dive deeper into how an ADC performs this mapping. There are several methods to perform this mapping, each with strengths and weaknesses. The ARM Cortex-M0+ core uses the Successive Approximation Method for its ADC implementation. Therefore, we will focus on this method for the remainder of the discussion.</p>
 <p>The Successive Approximation Register (SAR) method is widely used to convert an analog signal to a digital signal. It balances speed and resolution, making it suitable for a wide range of applications. A SAR ADC operates by iteratively narrowing the possible input voltage range until it converges on a final digital value.</p>
 <p>The visual representation below shows the connections between the input voltage, SAR, DAC, and Comparator, helping you see how they interact step by step during the conversion.</p>
-<div id="fig-block-diagram-of-a-sar-adc" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Block diagram of a successive-approximation ADC showing how the input voltage, SAR register, DAC and comparator connect in a loop." data-fig-align="center">
+<div id="fig-block-diagram-of-a-sar-adc" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Block diagram of a successive-approximation ADC showing how the input voltage, SAR register, DAC and comparator connect in a loop.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-block-diagram-of-a-sar-adc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image128.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:4.5in" alt="Block diagram of a successive-approximation ADC showing how the input voltage, SAR register, DAC and comparator connect in a loop.">
@@ -663,7 +663,7 @@ Figure&nbsp;21.2: Block Diagram of a SAR ADC
 <p>Key features of the ADC include a 12-bit SAR (Successive Approximation Register) core, which allows it to capture analog data precisely. It also offers sample and conversion mode control, allowing developers to tailor the ADC’s behavior to suit specific application needs. Furthermore, the ADC provides up to 12 independent conversion-and-control buffers, facilitating efficient data processing without constant CPU oversight.</p>
 <p>One notable advantage of the ADC is its ability to perform up to 12 independent analog-to-digital conversions and store the results autonomously, freeing up the CPU for other tasks. This capability is particularly beneficial when continuous data acquisition is required without burdening the processor.</p>
 <p>The figure below shows the functional block diagram of the ADC module.</p>
-<div id="fig-supper-set-of-mspm0-io-pin" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Functional block diagram of the ADC module showing how its input channels feed the conversion logic and result registers." data-fig-align="center">
+<div id="fig-supper-set-of-mspm0-io-pin" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Functional block diagram of the ADC module showing how its input channels feed the conversion logic and result registers.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-supper-set-of-mspm0-io-pin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image129.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Functional block diagram of the ADC module showing how its input channels feed the conversion logic and result registers.">
@@ -812,7 +812,7 @@ Table&nbsp;21.3: CSC202 Support Functions for the ADC
 <section id="thermistor-sample-application-c-code" class="level2" data-number="21.7">
 <h2 data-number="21.7" class="anchored" data-anchor-id="thermistor-sample-application-c-code"><span class="header-section-number">21.7</span> Thermistor Sample Application (C code)</h2>
 <p>The Launch for the MSPM0G3507 contains a 10k linear thermistor (PTC), the TMP6131, as shown in the figure below. The PTC is in a low-side configuration with a 10kΩ, 10ppm, pull-up resistor. The default jumper position for the header is on pins 1 and 2, which connects this circuit directly to the ADC. In this mode, the output voltage is approximately 1.6 volts at room temperature.</p>
-<div id="fig-adc-connectors-for-thermometer-pins" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Schematic of the thermistor circuit and its header, with jumper J9 connecting the thermistor to PB24, which is channel 5 on ADC0." data-fig-align="center">
+<div id="fig-adc-connectors-for-thermometer-pins" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Schematic of the thermistor circuit and its header, with jumper J9 connecting the thermistor to PB24, which is channel 5 on ADC0.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-adc-connectors-for-thermometer-pins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image130.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5.615in" alt="Schematic of the thermistor circuit and its header, with jumper J9 connecting the thermistor to PB24, which is channel 5 on ADC0.">
@@ -824,7 +824,7 @@ Figure&nbsp;21.4: ADC Connectors for Thermometer Pins on the MSPM0G3507. Adapted
 </div>
 <p>By default, jumper J9 is installed over pins 1 and 2 to connect the thermistor sensor to PB24, which is channel 5 on ADC0.</p>
 <p>The first step is to reset and activate the ADC module at the start of our project. The reset should only be done once. The RSTCTL register within the ADC0 module controls the reset and activation of the ADC module, as shown below.</p>
-<div id="fig-adc-rstctl-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of RSTCTL in the ADC module: bits 31 to 24 hold the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT." data-fig-align="center">
+<div id="fig-adc-rstctl-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of RSTCTL in the ADC module: bits 31 to 24 hold the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-adc-rstctl-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image72.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of RSTCTL in the ADC module: bits 31 to 24 hold the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT.">
@@ -852,7 +852,7 @@ Important
 </div>
 </div>
 <p>The next step is activating both ports, which is done with the PWREN register (shown below) within the ADC module.</p>
-<div id="fig-adc-pwen-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of PWREN in the ADC module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit." data-fig-align="center">
+<div id="fig-adc-pwen-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of PWREN in the ADC module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-adc-pwen-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image74.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of PWREN in the ADC module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit.">
@@ -869,7 +869,7 @@ Figure&nbsp;21.6: ADC PWEN Register
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a> </span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>clock_delay<span class="op">(</span><span class="dv">24</span><span class="op">);</span> <span class="co">// time for ADC and VREF to power up</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>We are ready to start configuring the ADC clock configuration using the CLKCFG register, as shown below.</p>
-<div id="fig-adc-clkcfg-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of the CLKCFG register in the ADC module showing its clock configuration fields." data-fig-align="center">
+<div id="fig-adc-clkcfg-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of the CLKCFG register in the ADC module showing its clock configuration fields.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-adc-clkcfg-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image133.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of the CLKCFG register in the ADC module showing its clock configuration fields.">
@@ -963,7 +963,7 @@ Table&nbsp;21.4: ADC CLKCFG Field Descriptions. Adapted from the MSPM0 Technical
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                             ADC12_CLKCFG_CCONRUN_DISABLE <span class="op">|</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                             ADC12_CLKCFG_SAMPCLK_ULPCLK<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Next, we tell the ADC how fast the ADC clock is using the CLKFREQ register shown below.</p>
-<div id="fig-adc-clkfreq-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of the CLKFREQ register in the ADC module, which tells the ADC the frequency range of its clock." data-fig-align="center">
+<div id="fig-adc-clkfreq-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of the CLKFREQ register in the ADC module, which tells the ADC the frequency range of its clock.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-adc-clkfreq-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image136.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of the CLKFREQ register in the ADC module, which tells the ADC the frequency range of its clock.">
@@ -1023,7 +1023,7 @@ Table&nbsp;21.5: ADC CLKFREQ Field Descriptions. Adapted from the MSPM0 Technica
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Set sampling clock frequency range</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>ADC0<span class="op">-&gt;</span>ULLMEM<span class="op">.</span>CLKFREQ <span class="op">=</span> ADC12_CLKFREQ_FRANGE_RANGE40TO48<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Generally, the slower we clock the ADC, the less noise we will have. Conversely, the faster we clock the ADC, the faster we can sample, but there will be more noise in the sample. As shown below, we manage the trade-off between speed and accuracy by setting the sample clock divider (SCLKDIV) within Control Register 0.</p>
-<div id="fig-adc-ctl0-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of control register 0 (CTL0) in the ADC module, including the sample clock divider (SCLKDIV) field." data-fig-align="center">
+<div id="fig-adc-ctl0-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of control register 0 (CTL0) in the ADC module, including the sample clock divider (SCLKDIV) field.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-adc-ctl0-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image138.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of control register 0 (CTL0) in the ADC module, including the sample clock divider (SCLKDIV) field.">
@@ -1121,7 +1121,7 @@ Listing&nbsp;21.1: Code Example to Configure Control Register 0
 </figure>
 </div>
 <p>We use Control Register 1, shown below, we can determine how many samples to take and how the samples are processed.</p>
-<div id="fig-adc-ctl1-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of control register 1 (CTL1) in the ADC module, which sets how many samples are taken and how they are processed." data-fig-align="center">
+<div id="fig-adc-ctl1-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of control register 1 (CTL1) in the ADC module, which sets how many samples are taken and how they are processed.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-adc-ctl1-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image140.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of control register 1 (CTL1) in the ADC module, which sets how many samples are taken and how they are processed.">
@@ -1271,7 +1271,7 @@ Listing&nbsp;21.2: Code Example to Configure Control Register 1
 </figure>
 </div>
 <p>If the ADC takes multiple samples, we must tell it where to store them. We configured the Control Register 2, as shown below.</p>
-<div id="fig-adc-ctl2-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of control register 2 (CTL2) in the ADC module, which sets where multiple samples are stored." data-fig-align="center">
+<div id="fig-adc-ctl2-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of control register 2 (CTL2) in the ADC module, which sets where multiple samples are stored.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-adc-ctl2-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image142.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of control register 2 (CTL2) in the ADC module, which sets where multiple samples are stored.">
@@ -1400,7 +1400,7 @@ Listing&nbsp;21.3: Code Example to Configure Control Register 2
 </figure>
 </div>
 <p>We configured the Conversion Memory Control Register 0, as shown in the figure below.</p>
-<div id="fig-adc-memctl-y-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of the conversion memory control register MEMCTL[y] in the ADC module." data-fig-align="center">
+<div id="fig-adc-memctl-y-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of the conversion memory control register MEMCTL[y] in the ADC module.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-adc-memctl-y-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image144.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of the conversion memory control register MEMCTL[y] in the ADC module.">
@@ -1674,7 +1674,7 @@ Listing&nbsp;21.8: Code Example to Read and Display Temperature
 <section id="photodiode-sample-application-c-code" class="level2" data-number="21.8">
 <h2 data-number="21.8" class="anchored" data-anchor-id="photodiode-sample-application-c-code"><span class="header-section-number">21.8</span> Photodiode Sample Application (C code)</h2>
 <p>In addition, the LaunchPad includes a light-sensor circuit that uses a photodiode, as shown in the figure below.</p>
-<div id="fig-light-sensors-connections-on-the-mspm0g3507" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Schematic of the photodiode light-sensor circuit on the LaunchPad and its jumper connections to the MSPM0G3507." data-fig-align="center">
+<div id="fig-light-sensors-connections-on-the-mspm0g3507" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Schematic of the photodiode light-sensor circuit on the LaunchPad and its jumper connections to the MSPM0G3507.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-light-sensors-connections-on-the-mspm0g3507-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image150.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:4.5in" alt="Schematic of the photodiode light-sensor circuit on the LaunchPad and its jumper connections to the MSPM0G3507.">
@@ -1686,7 +1686,7 @@ Figure&nbsp;21.13: Light Sensors circuit on the LP-MSPM0G3507 LaunchPad. Adapted
 </div>
 <p>The jumper connections between this circuit and the MSPM0 microcontroller are populated by default, which means the photodiode is connected to the circuit. If needed, these jumpers can be removed to take the photodiode out of the circuit, allowing the MSPM0 connections to be used for other evaluation purposes.</p>
 <p>This light sensor circuit is designed to work with the internal Operational Amplifier (OPA) of the MSPM0 in a transimpedance configuration. In this configuration, the OPA converts the photocurrent generated by the photodiode into a corresponding voltage signal. The OPA output is then connected to an ADC channel for sampling the light intensity. This process is illustrated in the figure below.</p>
-<div id="fig-illustration-of-transimpedance-configuration" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of the transimpedance configuration in which an operational amplifier converts the photodiode current into a voltage." data-fig-align="center">
+<div id="fig-illustration-of-transimpedance-configuration" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of the transimpedance configuration in which an operational amplifier converts the photodiode current into a voltage.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-transimpedance-configuration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image151.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Diagram of the transimpedance configuration in which an operational amplifier converts the photodiode current into a voltage.">
@@ -1738,7 +1738,7 @@ Table&nbsp;21.10: Pin IO Assignments for Photodiode Sensor
 </figure>
 </div>
 <p>The first step is to reset and activate the OPA0 module at the start of our project. The reset should only be done once. The reset and activation of the OPA module is controlled by the RSTCTL register within the OPA0 module as shown below.</p>
-<div id="fig-opa-rstctl-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of RSTCTL in the OPA module: bits 31 to 24 hold the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT." data-fig-align="center">
+<div id="fig-opa-rstctl-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of RSTCTL in the OPA module: bits 31 to 24 hold the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-opa-rstctl-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image72.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of RSTCTL in the OPA module: bits 31 to 24 hold the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT.">
@@ -1774,7 +1774,7 @@ Important
 </div>
 </div>
 <p>The next step is to activate both ports, which is done using the PWREN register (shown below) within the ADC module.</p>
-<div id="fig-opa-pwen-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of PWREN in the OPA module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit." data-fig-align="center">
+<div id="fig-opa-pwen-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of PWREN in the OPA module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-opa-pwen-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image74.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of PWREN in the OPA module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit.">
@@ -1812,7 +1812,7 @@ Listing&nbsp;21.11: Code Example to Configure CNFBASE Register
 </figure>
 </div>
 <p>As shown below, we are ready to start the OPA configuration using the CFG register.</p>
-<div id="fig-opa-cfg-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of the CFG register in the OPA module showing its configuration fields." data-fig-align="center">
+<div id="fig-opa-cfg-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of the CFG register in the OPA module showing its configuration fields.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-opa-cfg-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image155.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:6.708in" alt="Register diagram of the CFG register in the OPA module showing its configuration fields.">
@@ -1897,7 +1897,7 @@ Table&nbsp;21.11: OPA CFG Field Descriptions
 </figure>
 </div>
 <p>This register is used to configure the OPA (Operational Amplifier). The configuration fields listed above are reflected in the OPA block diagram below.</p>
-<div id="fig-opa-block-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Block diagram of the OPA (operational amplifier) showing how the CFG fields select its inputs, gain and output." data-fig-align="center">
+<div id="fig-opa-block-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Block diagram of the OPA (operational amplifier) showing how the CFG fields select its inputs, gain and output.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-opa-block-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image156.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Block diagram of the OPA (operational amplifier) showing how the CFG fields select its inputs, gain and output.">
@@ -1922,7 +1922,7 @@ Listing&nbsp;21.12: Code Example to Code to Configure OPA Module
 </figure>
 </div>
 <p>At this point, the OPA is configured and ready to be enabled via the ENABLE field in the CTL register shown below.</p>
-<div id="fig-opa-ctl-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of the CTL register in the OPA module, including the ENABLE field." data-fig-align="center">
+<div id="fig-opa-ctl-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of the CTL register in the OPA module, including the ENABLE field.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-opa-ctl-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image158.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.167in" alt="Register diagram of the CTL register in the OPA module, including the ENABLE field.">

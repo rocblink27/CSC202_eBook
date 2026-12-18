@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f3f0c40ce2409499d4f07798bebdda59.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ba31d79d541d2e44cc5a6af1ca4ddb13.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -384,7 +384,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#types-of-1602-lcd-modules" id="toc-types-of-1602-lcd-modules" class="nav-link" data-scroll-target="#types-of-1602-lcd-modules"><span class="header-section-number">19.2</span> Types of 1602 LCD Modules</a></li>
   <li><a href="#hd44780-controllerdriver" id="toc-hd44780-controllerdriver" class="nav-link" data-scroll-target="#hd44780-controllerdriver"><span class="header-section-number">19.3</span> HD44780 Controller/Driver</a></li>
   <li><a href="#pcf8574-8-bit-io-expander-for-i2c" id="toc-pcf8574-8-bit-io-expander-for-i2c" class="nav-link" data-scroll-target="#pcf8574-8-bit-io-expander-for-i2c"><span class="header-section-number">19.4</span> PCF8574 8-bit IO Expander for I2C</a></li>
-  <li><a href="#lcd-module-configuration" id="toc-lcd-module-configuration" class="nav-link" data-scroll-target="#lcd-module-configuration"><span class="header-section-number">19.5</span> LCD Module Configuration</a></li>
+  <li><a href="#lcd-module-configuration" id="toc-lcd-module-configuration" class="nav-link" data-scroll-target="#lcd-module-configuration"><span class="header-section-number">19.5</span> LCD Module Configuration</a>
+  <ul class="collapse">
+  <li><a href="#synchronization-8-bit-mode" id="toc-synchronization-8-bit-mode" class="nav-link" data-scroll-target="#synchronization-8-bit-mode"><span class="header-section-number">19.5.1</span> 1) Synchronization 8-bit Mode</a></li>
+  <li><a href="#switch-to-4-bit-mode" id="toc-switch-to-4-bit-mode" class="nav-link" data-scroll-target="#switch-to-4-bit-mode"><span class="header-section-number">19.5.2</span> 2) Switch to 4-bit Mode</a></li>
+  <li><a href="#configure-display-settings" id="toc-configure-display-settings" class="nav-link" data-scroll-target="#configure-display-settings"><span class="header-section-number">19.5.3</span> 3) Configure Display Settings</a></li>
+  <li><a href="#set-display-control" id="toc-set-display-control" class="nav-link" data-scroll-target="#set-display-control"><span class="header-section-number">19.5.4</span> 4) Set Display Control</a></li>
+  <li><a href="#set-entry-mode" id="toc-set-entry-mode" class="nav-link" data-scroll-target="#set-entry-mode"><span class="header-section-number">19.5.5</span> 5) Set Entry Mode</a></li>
+  <li><a href="#clear-display" id="toc-clear-display" class="nav-link" data-scroll-target="#clear-display"><span class="header-section-number">19.5.6</span> 6) Clear Display</a></li>
+  </ul></li>
   <li><a href="#programming-considerations" id="toc-programming-considerations" class="nav-link" data-scroll-target="#programming-considerations"><span class="header-section-number">19.6</span> Programming Considerations</a></li>
   <li><a href="#sample-application-c-code" id="toc-sample-application-c-code" class="nav-link" data-scroll-target="#sample-application-c-code"><span class="header-section-number">19.7</span> Sample Application (C code)</a></li>
   <li><a href="#exploring-the-csc202-sdk" id="toc-exploring-the-csc202-sdk" class="nav-link" data-scroll-target="#exploring-the-csc202-sdk"><span class="header-section-number">19.8</span> Exploring the CSC202 SDK</a>
@@ -446,7 +454,7 @@ Figure&nbsp;19.1: LCD Module with I2C Daughter Board (left) and Integrated I2C (
 <p>Communicating with the Hitachi HD44780 LCD Controller/Driver over a 4-bit data bus is also possible.</p>
 <p>The signal RS (Register Select) selects either the LCD control register (RS = 0) or the LCD data register (RS = 1). The read/write signal R/W is set to 1 for a read operation and 0 for a write operation. Data or instruction codes are written on the falling edge of E, and E must be high for a read operation.</p>
 <p>The HD44780 has its own instruction set, shown in the table below. (For a complete datasheet, visit <a href="https://www.crystalfontz.com/controllers/Hitachi/HD44780/" class="uri">https://www.crystalfontz.com/controllers/Hitachi/HD44780/</a>.)</p>
-<div id="tbl-hd44780-instructions-set" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" data-fig-alt="Table of the HD44780 instruction set listing each instruction with its RS, R/W and DB7 to DB0 pin settings and a short description of what it does.">
+<div id="tbl-hd44780-instructions-set" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-alt="Table of the HD44780 instruction set listing each instruction with its RS, R/W and DB7 to DB0 pin settings and a short description of what it does." data-fig-align="center">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hd44780-instructions-set-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;19.1: HD44780 Instructions Set
@@ -491,11 +499,11 @@ Figure&nbsp;19.3: PCF8574 Block Diagram
 </div>
 <p>Two pins need to be configured for the I2C interface on the PROCESSOR. The LCD’s parallel interface connects to the I/O side of the PCF8574. Since the PCF8574 has only 8 I/O bits, the LCD is configured to use a 4-bit interface, as described below.</p>
 <ul>
-<li><p><strong>P0 Pin</strong>: This pin is connected to the LCD’s Register Select (RS) pin.</p></li>
-<li><p><strong>P1 Pin</strong>: This pin connects to the LCD’s Read/Write (RW) pin.</p></li>
-<li><p><strong>P2 Pin</strong>: This pin is connected to the LCD Enable (EN) pin.</p></li>
-<li><p><strong>P3 Pin</strong>: This pin is connected to the LCD’s LED backlight control.</p></li>
-<li><p><strong>P4 to P7 Pins</strong>: These pins are connected to the data lines D4 to D7 of the LCD module.</p></li>
+<li><p><strong>P0 Pin:</strong> This pin is connected to the LCD’s Register Select (RS) pin.</p></li>
+<li><p><strong>P1 Pin:</strong> This pin connects to the LCD’s Read/Write (RW) pin.</p></li>
+<li><p><strong>P2 Pin:</strong> This pin is connected to the LCD Enable (EN) pin.</p></li>
+<li><p><strong>P3 Pin:</strong> This pin is connected to the LCD’s LED backlight control.</p></li>
+<li><p><strong>P4 to P7 Pins:</strong> These pins are connected to the data lines D4 to D7 of the LCD module.</p></li>
 </ul>
 <p>A schematic diagram showing these connections is provided below.</p>
 <div id="fig-pcf8574-connections-to-lcd-module" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Schematic showing how the PCF8574 pins connect to the control and data lines of the LCD module.">
@@ -524,11 +532,16 @@ Figure&nbsp;19.5: LCD1602 4-bit Configuration Procedure
 </figure>
 </div>
 <p>While the procedure may appear intimidating, it comprises 6 sets required to configure the LCD. These steps are defined as follows.</p>
-<p><strong>1) Synchronization 8-bit Mode</strong></p>
+<section id="synchronization-8-bit-mode" class="level3" data-number="19.5.1">
+<h3 data-number="19.5.1" class="anchored" data-anchor-id="synchronization-8-bit-mode"><span class="header-section-number">19.5.1</span> 1) Synchronization 8-bit Mode</h3>
 <p>At power-up, the LCD is assumed to be in 8-bit mode. To synchronize with this state, the processor must send the command 0x30 (Function Set: 8-bit mode) three times using only the upper nibble. This step ensures the LCD is correctly interpreting subsequent instructions and prepares it for transitioning to 4-bit mode.</p>
-<p><strong>2) Switch to 4-bit Mode</strong></p>
+</section>
+<section id="switch-to-4-bit-mode" class="level3" data-number="19.5.2">
+<h3 data-number="19.5.2" class="anchored" data-anchor-id="switch-to-4-bit-mode"><span class="header-section-number">19.5.2</span> 2) Switch to 4-bit Mode</h3>
 <p>The controller sends the 0x20 command (Function Set: 4-bit mode), again using only the upper nibble. This formally switches the LCD into 4-bit communication mode, reducing the required data lines from eight to four.</p>
-<p><strong>3) Configure Display Settings</strong></p>
+</section>
+<section id="configure-display-settings" class="level3" data-number="19.5.3">
+<h3 data-number="19.5.3" class="anchored" data-anchor-id="configure-display-settings"><span class="header-section-number">19.5.3</span> 3) Configure Display Settings</h3>
 <p>Once the LCD is in 4-bit mode, the processor must send the Function Set command to define how the display will operate. This command configures key display settings, including the number of lines and the character font size. The full 8-bit Function Set command follows the format: 001 DL N F x, where:</p>
 <ul>
 <li><p>DL (bit 4) selects data length: 0 = 4-bit mode, 1 = 8-bit mode.</p></li>
@@ -537,7 +550,9 @@ Figure&nbsp;19.5: LCD1602 4-bit Configuration Procedure
 <li><p>X (bits 1 and 0) are don’t care and are typically set to 0.</p></li>
 </ul>
 <p>Since the LCD has already been set to 4-bit mode in the previous step, we only need to specify the N and F bits. In our case, we set N = 1 to enable two-line mode and F = 0 to use the standard 5x8 font. This results in a Function Set command of 0x28, which is transmitted in two 4-bit parts: the upper nibble 0x2 (0010) and the lower nibble 0x8 (1000). This configuration ensures that the LCD will display two lines of text with standard-sized characters.</p>
-<p><strong>4) Set Display Control</strong></p>
+</section>
+<section id="set-display-control" class="level3" data-number="19.5.4">
+<h3 data-number="19.5.4" class="anchored" data-anchor-id="set-display-control"><span class="header-section-number">19.5.4</span> 4) Set Display Control</h3>
 <p>After configuring the display format, the next step is to set the display control features using the Display Control command. This command determines whether the display is on, whether the cursor is visible, and whether the cursor blinks. The full 8-bit command follows the format: 00001DCB, where:</p>
 <ul>
 <li><p>D (bit 2) turns the display on (1) or off (0).</p></li>
@@ -545,26 +560,31 @@ Figure&nbsp;19.5: LCD1602 4-bit Configuration Procedure
 <li><p>B (bit 0) enables (1) or disables (0) blinking of the cursor.</p></li>
 </ul>
 <p>In our configuration, we set D = 1 to turn on the display, C = 0 to hide the cursor, and B = 0 to disable blinking. This results in a Display Control command of 0x0C, which is sent in two 4-bit transfers: the upper nibble 0x0 (0000) and the lower nibble 0xC (1100). This setup provides a clean and static text display without any distracting cursor artifacts</p>
-<p><strong>5) Set Entry Mode</strong></p>
+</section>
+<section id="set-entry-mode" class="level3" data-number="19.5.5">
+<h3 data-number="19.5.5" class="anchored" data-anchor-id="set-entry-mode"><span class="header-section-number">19.5.5</span> 5) Set Entry Mode</h3>
 <p>Next, the Entry Mode Set command defines how the LCD updates its internal address counter after each character is written. The full 8-bit command follows the format: 000001 I S, where:</p>
 <ul>
 <li><p>I (bit 1) controls the increment (1) or decrement (0) of the address counter (cursor position).</p></li>
 <li><p>S (bit 0) enables (1) or disables (0) display shifting after each character write.</p></li>
 </ul>
 <p>In our configuration, we set I = 1 to increment the cursor and S = 0 to disable automatic display shifting. This results in an Entry Mode command of 0x06, which is sent as two 4-bit transfers: the upper nibble 0x0 (0000) and the lower nibble 0x6 (0110). This configuration allows characters to be written left to right, one after another, without shifting the display contents.</p>
-<p><strong>6) Clear Display</strong></p>
+</section>
+<section id="clear-display" class="level3" data-number="19.5.6">
+<h3 data-number="19.5.6" class="anchored" data-anchor-id="clear-display"><span class="header-section-number">19.5.6</span> 6) Clear Display</h3>
 <p>Finally, the LCD is cleared using the 0x01 command. This erases any existing characters and resets the cursor to the home position (top-left corner), providing a blank slate for new content.</p>
+</section>
 </section>
 <section id="programming-considerations" class="level2" data-number="19.6">
 <h2 data-number="19.6" class="anchored" data-anchor-id="programming-considerations"><span class="header-section-number">19.6</span> Programming Considerations</h2>
 <p>While the previous steps describe the logical sequence for configuring the LCD controller, our specific hardware setup introduces an important detail: the LCD is not connected directly to the microcontroller’s GPIO pins. Instead, we use an I2C-based I/O expander (PCF8574) to reduce the number of required GPIO pins.</p>
 <p>This change means that we cannot directly manipulate the LCD’s control and data lines (such as EN, RS, or D4–D7) through individual GPIO instructions. Instead, each command or data byte must be translated into a corresponding I2C write transaction that sets or clears the appropriate bits on the PCF8574’s 8-bit port.</p>
 <ul>
-<li><p><strong>P0</strong>: This pin is connected to the LCD’s Register Select (RS) pin.</p></li>
-<li><p><strong>P1</strong>: This pin connects to the LCD’s Read/Write (RW) pin.</p></li>
-<li><p><strong>P2</strong>: This pin is connected to the LCD Enable (EN) pin.</p></li>
-<li><p><strong>P3</strong>: This pin is connected to the LCD’s LED backlight control.</p></li>
-<li><p><strong>P4 to P7 Pins</strong>: These pins are connected to the data lines D4 to D7 of the LCD module.</p></li>
+<li><p><strong>P0:</strong> This pin is connected to the LCD’s Register Select (RS) pin.</p></li>
+<li><p><strong>P1:</strong> This pin connects to the LCD’s Read/Write (RW) pin.</p></li>
+<li><p><strong>P2:</strong> This pin is connected to the LCD Enable (EN) pin.</p></li>
+<li><p><strong>P3:</strong> This pin is connected to the LCD’s LED backlight control.</p></li>
+<li><p><strong>P4 to P7 Pins:</strong> These pins are connected to the data lines D4 to D7 of the LCD module.</p></li>
 </ul>
 <p>This mapping determines how each byte sent over the I2C bus controls both data and command flow to the LCD.</p>
 <p>Each I2C transmission to the PCF8574 sends a full 8-bit value. The bit layout is structured as follows:</p>

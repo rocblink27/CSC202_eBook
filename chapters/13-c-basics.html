@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f3f0c40ce2409499d4f07798bebdda59.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ba31d79d541d2e44cc5a6af1ca4ddb13.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -405,12 +405,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#loop-structures" id="toc-loop-structures" class="nav-link" data-scroll-target="#loop-structures"><span class="header-section-number">13.7</span> Loop Structures</a>
   <ul class="collapse">
   <li><a href="#while-loops" id="toc-while-loops" class="nav-link" data-scroll-target="#while-loops"><span class="header-section-number">13.7.1</span> WHILE Loops</a></li>
-  <li><a href="#do-while-loops" id="toc-do-while-loops" class="nav-link" data-scroll-target="#do-while-loops"><span class="header-section-number">13.7.2</span> do-while Loops</a></li>
+  <li><a href="#do-while-loops" id="toc-do-while-loops" class="nav-link" data-scroll-target="#do-while-loops"><span class="header-section-number">13.7.2</span> DO-WHILE Loops</a></li>
   <li><a href="#for-loops" id="toc-for-loops" class="nav-link" data-scroll-target="#for-loops"><span class="header-section-number">13.7.3</span> FOR Loops</a></li>
   </ul></li>
-  <li><a href="#array" id="toc-array" class="nav-link" data-scroll-target="#array"><span class="header-section-number">13.8</span> Array</a>
+  <li><a href="#arrays" id="toc-arrays" class="nav-link" data-scroll-target="#arrays"><span class="header-section-number">13.8</span> Arrays</a>
   <ul class="collapse">
-  <li><a href="#overview-1" id="toc-overview-1" class="nav-link" data-scroll-target="#overview-1"><span class="header-section-number">13.8.1</span> Overview</a></li>
+  <li><a href="#overview-of-arrays" id="toc-overview-of-arrays" class="nav-link" data-scroll-target="#overview-of-arrays"><span class="header-section-number">13.8.1</span> Overview of Arrays</a></li>
   <li><a href="#declaring-an-array" id="toc-declaring-an-array" class="nav-link" data-scroll-target="#declaring-an-array"><span class="header-section-number">13.8.2</span> Declaring an Array</a></li>
   <li><a href="#accessing-array-elements" id="toc-accessing-array-elements" class="nav-link" data-scroll-target="#accessing-array-elements"><span class="header-section-number">13.8.3</span> Accessing Array Elements</a></li>
   <li><a href="#array-size-and-memory-considerations" id="toc-array-size-and-memory-considerations" class="nav-link" data-scroll-target="#array-size-and-memory-considerations"><span class="header-section-number">13.8.4</span> Array Size and Memory Considerations</a></li>
@@ -418,35 +418,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#pointers" id="toc-pointers" class="nav-link" data-scroll-target="#pointers"><span class="header-section-number">13.9</span> Pointers</a>
   <ul class="collapse">
-  <li><a href="#overview-2" id="toc-overview-2" class="nav-link" data-scroll-target="#overview-2"><span class="header-section-number">13.9.1</span> Overview</a></li>
-  <li><a href="#declaring-a-pointer" id="toc-declaring-a-pointer" class="nav-link" data-scroll-target="#declaring-a-pointer"><span class="header-section-number">13.9.2</span> Declaring** **a Pointer</a></li>
+  <li><a href="#overview-of-pointers" id="toc-overview-of-pointers" class="nav-link" data-scroll-target="#overview-of-pointers"><span class="header-section-number">13.9.1</span> Overview of Pointers</a></li>
+  <li><a href="#declaring-a-pointer" id="toc-declaring-a-pointer" class="nav-link" data-scroll-target="#declaring-a-pointer"><span class="header-section-number">13.9.2</span> Declaring a Pointer</a></li>
   <li><a href="#accessing-values-through-pointers" id="toc-accessing-values-through-pointers" class="nav-link" data-scroll-target="#accessing-values-through-pointers"><span class="header-section-number">13.9.3</span> Accessing Values through Pointers</a></li>
   <li><a href="#comparing-pointers-and-arrays" id="toc-comparing-pointers-and-arrays" class="nav-link" data-scroll-target="#comparing-pointers-and-arrays"><span class="header-section-number">13.9.4</span> Comparing Pointers and Arrays</a></li>
   </ul></li>
   <li><a href="#structures" id="toc-structures" class="nav-link" data-scroll-target="#structures"><span class="header-section-number">13.10</span> Structures</a>
   <ul class="collapse">
-  <li><a href="#overview-3" id="toc-overview-3" class="nav-link" data-scroll-target="#overview-3"><span class="header-section-number">13.10.1</span> Overview</a></li>
+  <li><a href="#overview-of-structures" id="toc-overview-of-structures" class="nav-link" data-scroll-target="#overview-of-structures"><span class="header-section-number">13.10.1</span> Overview of Structures</a></li>
   <li><a href="#defining-structures" id="toc-defining-structures" class="nav-link" data-scroll-target="#defining-structures"><span class="header-section-number">13.10.2</span> Defining Structures</a></li>
   <li><a href="#declaring-and-initializing-structure-variables" id="toc-declaring-and-initializing-structure-variables" class="nav-link" data-scroll-target="#declaring-and-initializing-structure-variables"><span class="header-section-number">13.10.3</span> Declaring and Initializing Structure Variables</a></li>
   <li><a href="#using-pointers-with-structures" id="toc-using-pointers-with-structures" class="nav-link" data-scroll-target="#using-pointers-with-structures"><span class="header-section-number">13.10.4</span> Using Pointers with Structures</a></li>
   </ul></li>
   <li><a href="#unions" id="toc-unions" class="nav-link" data-scroll-target="#unions"><span class="header-section-number">13.11</span> Unions</a>
   <ul class="collapse">
-  <li><a href="#overview-4" id="toc-overview-4" class="nav-link" data-scroll-target="#overview-4"><span class="header-section-number">13.11.1</span> Overview</a></li>
+  <li><a href="#overview-of-unions" id="toc-overview-of-unions" class="nav-link" data-scroll-target="#overview-of-unions"><span class="header-section-number">13.11.1</span> Overview of Unions</a></li>
   <li><a href="#defining-unions" id="toc-defining-unions" class="nav-link" data-scroll-target="#defining-unions"><span class="header-section-number">13.11.2</span> Defining Unions</a></li>
   <li><a href="#union-vs.-structures" id="toc-union-vs.-structures" class="nav-link" data-scroll-target="#union-vs.-structures"><span class="header-section-number">13.11.3</span> Union vs.&nbsp;Structures</a></li>
   <li><a href="#declaring-and-using-union-variables" id="toc-declaring-and-using-union-variables" class="nav-link" data-scroll-target="#declaring-and-using-union-variables"><span class="header-section-number">13.11.4</span> Declaring and Using Union Variables</a></li>
   <li><a href="#important-considerations" id="toc-important-considerations" class="nav-link" data-scroll-target="#important-considerations"><span class="header-section-number">13.11.5</span> Important Considerations</a></li>
   </ul></li>
-  <li><a href="#enums" id="toc-enums" class="nav-link" data-scroll-target="#enums"><span class="header-section-number">13.12</span> Enums</a></li>
+  <li><a href="#enums" id="toc-enums" class="nav-link" data-scroll-target="#enums"><span class="header-section-number">13.12</span> Enums</a>
+  <ul class="collapse">
+  <li><a href="#enum-overview" id="toc-enum-overview" class="nav-link" data-scroll-target="#enum-overview"><span class="header-section-number">13.12.1</span> Enum Overview</a></li>
+  <li><a href="#defining-an-enum" id="toc-defining-an-enum" class="nav-link" data-scroll-target="#defining-an-enum"><span class="header-section-number">13.12.2</span> Defining an Enum</a></li>
+  <li><a href="#combining-typedef-with-enum" id="toc-combining-typedef-with-enum" class="nav-link" data-scroll-target="#combining-typedef-with-enum"><span class="header-section-number">13.12.3</span> Combining typedef with enum</a></li>
+  </ul></li>
   <li><a href="#c-preprocessor" id="toc-c-preprocessor" class="nav-link" data-scroll-target="#c-preprocessor"><span class="header-section-number">13.13</span> C Preprocessor</a>
   <ul class="collapse">
-  <li><a href="#overview-5" id="toc-overview-5" class="nav-link" data-scroll-target="#overview-5"><span class="header-section-number">13.13.1</span> Overview</a></li>
+  <li><a href="#overview-of-preprocessor" id="toc-overview-of-preprocessor" class="nav-link" data-scroll-target="#overview-of-preprocessor"><span class="header-section-number">13.13.1</span> Overview of Preprocessor</a></li>
   <li><a href="#file-inclusion-include" id="toc-file-inclusion-include" class="nav-link" data-scroll-target="#file-inclusion-include"><span class="header-section-number">13.13.2</span> File Inclusion: #include</a></li>
   </ul></li>
   <li><a href="#sample-application-c-code" id="toc-sample-application-c-code" class="nav-link" data-scroll-target="#sample-application-c-code"><span class="header-section-number">13.14</span> Sample Application (C Code)</a>
   <ul class="collapse">
-  <li><a href="#overview-of-requirements-1" id="toc-overview-of-requirements-1" class="nav-link" data-scroll-target="#overview-of-requirements-1"><span class="header-section-number">13.14.1</span> Overview of Requirements</a></li>
+  <li><a href="#application-requirements" id="toc-application-requirements" class="nav-link" data-scroll-target="#application-requirements"><span class="header-section-number">13.14.1</span> Application Requirements</a></li>
   <li><a href="#program-listing-1" id="toc-program-listing-1" class="nav-link" data-scroll-target="#program-listing-1"><span class="header-section-number">13.14.2</span> Program Listing</a></li>
   <li><a href="#explanation-of-the-program" id="toc-explanation-of-the-program" class="nav-link" data-scroll-target="#explanation-of-the-program"><span class="header-section-number">13.14.3</span> Explanation of the Program</a></li>
   </ul></li>
@@ -477,7 +482,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="overview" class="level2" data-number="13.1">
 <h2 data-number="13.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">13.1</span> Overview</h2>
-<p>This section provides a brief introduction to the C programming language. C is a general-purpose programming language developed by Dennis Ritchie between 1969 and 1973 at AT&amp;T Bell Labs. At the time, programming languages were named A and B, so Ritchie decided to name his language C. Dennis Ritchie and Brian Kernighan wrote the first book on C, titled <u>The C Programming Language</u>. Ritchie was also one of the developers of the UNIX operating system.</p>
+<p>This section provides a brief introduction to the C programming language. C is a general-purpose programming language developed by Dennis Ritchie between 1969 and 1973 at AT&amp;T Bell Labs. At the time, programming languages were named A and B, so Ritchie decided to name his language C. Dennis Ritchie and Brian Kernighan wrote the first book on C, titled <em>The C Programming Language</em>. Ritchie was also one of the developers of the UNIX operating system.</p>
 <p>As C gained popularity, many derivative languages were introduced. One notable example is C++, developed by Bjarne Stroustrup between 1979 and 1983, also at Bell Labs. C++ was originally called “C with Classes.” In 1999, a professional standard version of C, known as C99, was defined. When you download the MSPM0 SDK from Texas Instruments, you will notice that TI’s example code for the MSPM0G3507 is written in C99. In this course, we will adhere to the C99 standard because it is widely used in industry.</p>
 <p>Please note that this discussion will not be a detailed tutorial on C programming. Instead, it assumes you already have programming experience in Python, Java, or similar languages. Therefore, this discussion will focus on the key highlights and provide a refresher on C programming. For more detailed information on C programming, the reader is referred to online tutorials, such as the C programming tutorial from <a href="https://www.tutorialspoint.com/cprogramming/index.htm">Tutorialspoint</a>.</p>
 </section>
@@ -902,10 +907,12 @@ Listing&nbsp;13.3: Code Example to Show the Output of a switch Statement
 </div>
 </figure>
 </div>
-<p><u>Output</u></p>
-<p>Two</p>
-<p>Three</p>
-<p>Default case</p>
+<p>When run, the program prints:</p>
+<pre class="text"><code>Two
+
+Three
+
+Default case</code></pre>
 <p>In the code above, the variable num is set to 2. The switch statement checks the value of num and compares it with the corresponding case labels. Since num is 2, it matches case 2, and “Two” is printed.</p>
 <p>Due to C’s fall-through behavior, after executing the printf(“Two\n”); statement, execution continues through the following case labels, even though they are not explicitly matched. Therefore, “Three” is printed as execution falls through to case 3. Finally, because no break statement is used to stop execution, the code reaches the default case, and its condition is also printed.</p>
 <p>To force the switch statement to behave more like an if-else if-else statement, a break statement is added to the program, as shown in the modified version below.</p>
@@ -915,32 +922,36 @@ Listing&nbsp;13.3: Code Example to Show the Output of a switch Statement
 Listing&nbsp;13.4: Code Example of a switch Statement with break Statements
 </figcaption>
 <div aria-describedby="lst-a-switch-statement-with-break-statements-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> num <span class="op">=</span> <span class="dv">2</span><span class="op">;</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">switch</span><span class="op">(</span>num<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> <span class="dv">1</span><span class="op">:</span></span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>      printf<span class="op">(</span><span class="st">"One</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>      <span class="cf">break</span><span class="op">;</span></span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> <span class="dv">2</span><span class="op">:</span></span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>      printf<span class="op">(</span><span class="st">"Two</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>      <span class="cf">break</span><span class="op">;</span></span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> <span class="dv">3</span><span class="op">:</span></span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>      printf<span class="op">(</span><span class="st">"Three</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
-<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>      <span class="cf">break</span><span class="op">;</span></span>
-<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">default</span><span class="op">:</span></span>
-<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>      printf<span class="op">(</span><span class="st">"Default case</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
-<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>      <span class="cf">break</span><span class="op">;</span></span>
-<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> num <span class="op">=</span> <span class="dv">2</span><span class="op">;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">switch</span><span class="op">(</span>num<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> <span class="dv">1</span><span class="op">:</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>      printf<span class="op">(</span><span class="st">"One</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>      <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> <span class="dv">2</span><span class="op">:</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>      printf<span class="op">(</span><span class="st">"Two</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>      <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> <span class="dv">3</span><span class="op">:</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>      printf<span class="op">(</span><span class="st">"Three</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>      <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">default</span><span class="op">:</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>      printf<span class="op">(</span><span class="st">"Default case</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>      <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>When run<span class="op">,</span> the program prints<span class="op">:</span>```</span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>```text</span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>Two</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
-<p><u>Output</u></p>
-<p>Two</p>
 <p>The break statement ensures that only the code in the matched case is executed, preventing the fall-through behavior. In this updated version, when num is 2, the program matches case 2, prints “Two”, and then exits the switch statement via the break statement. It no longer continues to the other cases or the default case.</p>
 <p>Before leaving the switch statement, a few additional comments are in order. In the example above, note that each case statement must end with a colon (:). It is good practice to include a break statement after the last case condition. This ensures that if additional break statements are added to the switch block later, the program will continue to behave as expected.</p>
 <p>Additionally, the values used in the case statements must be constant (typically integers). In embedded systems, such as microcontroller boards, the input could be a port (e.g., GPIOA or PORTA), and the values to compare could be hexadecimal numbers (e.g., 0x4B).</p>
@@ -954,13 +965,13 @@ Listing&nbsp;13.4: Code Example of a switch Statement with break Statements
 <li><p>Any nonzero value (positive or negative) is treated as TRUE.</p></li>
 </ul>
 <p>There is no need to compare a Boolean expression to TRUE or FALSE explicitly. Instead of:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>condition <span class="op">==</span> TRUE<span class="op">)</span>  <span class="co">// Unnecessary</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>condition <span class="op">==</span> TRUE<span class="op">)</span>  <span class="co">// Unnecessary</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>or</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>condition <span class="op">==</span> FALSE<span class="op">)</span>  <span class="co">// Unnecessary</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>condition <span class="op">==</span> FALSE<span class="op">)</span>  <span class="co">// Unnecessary</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Write:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>condition<span class="op">)</span>  <span class="co">// Evaluates as TRUE if nonzero</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>condition<span class="op">)</span>  <span class="co">// Evaluates as TRUE if nonzero</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>or</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(!</span>condition<span class="op">)</span>  <span class="co">// Evaluates as TRUE if zero (FALSE)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(!</span>condition<span class="op">)</span>  <span class="co">// Evaluates as TRUE if zero (FALSE)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This keeps your code readable and avoids potential mistakes where TRUE might be defined as something other than 1.</p>
 </section>
 </section>
@@ -970,10 +981,10 @@ Listing&nbsp;13.4: Code Example of a switch Statement with break Statements
 <h3 data-number="13.7.1" class="anchored" data-anchor-id="while-loops"><span class="header-section-number">13.7.1</span> WHILE Loops</h3>
 <p>The while loop is a fundamental control structure that allows code to execute repeatedly as long as a specified condition evaluates to TRUE. The condition is checked before each iteration, so the loop may run 0 times if the condition starts out FALSE. The evaluated condition may change due to external input or programmatic updates within the loop.</p>
 <p>The general format defines the syntax of the while statement, as shown below.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> <span class="op">(</span>expression<span class="op">)</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Code executes if the expression is TRUE</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* while */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> <span class="op">(</span>expression<span class="op">)</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Code executes if the expression is TRUE</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* while */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The flowchart for the while loop is shown below.</p>
 <div id="fig-clanguageprogrammingbasics-5" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Flowchart showing the sequence of steps for flowchart for   while statement.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -986,12 +997,12 @@ Figure&nbsp;13.5: Flowchart for while Statement
 </figure>
 </div>
 <p>Below is an example of a program using the while structure.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="dt">uint8_t</span> x <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> <span class="op">(</span>x <span class="op">&lt;</span> <span class="dv">100</span><span class="op">)</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> x <span class="op">+</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* while */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="dt">uint8_t</span> x <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> <span class="op">(</span>x <span class="op">&lt;</span> <span class="dv">100</span><span class="op">)</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> x <span class="op">+</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* while */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The loop variable, x, is initialized to 0 when defined. The condition (x &lt; 100) is checked before each iteration. As long as x is less than 100, the loop body executes. Inside the loop, x is incremented by 1 in each iteration. Once x reaches 100, the condition becomes FALSE, and the loop exits.</p>
 <p>This structure ensures that the code inside the loop executes exactly 100 times, incrementing x from 0 to 99. When x becomes 100, the loop terminates</p>
 <p>Key Points About the while-loop statement:</p>
@@ -1002,13 +1013,13 @@ Figure&nbsp;13.5: Flowchart for while Statement
 </ul>
 </section>
 <section id="do-while-loops" class="level3" data-number="13.7.2">
-<h3 data-number="13.7.2" class="anchored" data-anchor-id="do-while-loops"><span class="header-section-number">13.7.2</span> do-while Loops</h3>
+<h3 data-number="13.7.2" class="anchored" data-anchor-id="do-while-loops"><span class="header-section-number">13.7.2</span> DO-WHILE Loops</h3>
 <p>The do-while loop is a control structure that repeatedly executes a code block if a specified condition remains true. Unlike the while loop, which checks the condition before executing the loop body, the do-while loop ensures that the code runs at least once before evaluating the condition. This makes it particularly useful when an operation must be performed at least once before deciding whether to continue.</p>
 <p>The general format defines the syntax of the do-while statement, as shown below.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="cf">do</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Code executes if the expression is TRUE</span></span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">while</span> <span class="op">(</span>expression<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="cf">do</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Code executes if the expression is TRUE</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">while</span> <span class="op">(</span>expression<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The flowchart for the while loop is shown below.</p>
 <div id="fig-clanguageprogrammingbasics-6" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Flowchart showing the sequence of steps for flowchart for   do-while statement.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1027,14 +1038,14 @@ Figure&nbsp;13.6: Flowchart for do-while Statement
 Listing&nbsp;13.5: Code Example Using a do-while Loop
 </figcaption>
 <div aria-describedby="lst-a-do-while-loop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdint.h&gt;</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="dt">uint8_t</span> x <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="cf">do</span></span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> x <span class="op">+</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">while</span> <span class="op">(</span>x <span class="op">&lt;</span> <span class="dv">5</span><span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdint.h&gt;</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="dt">uint8_t</span> x <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="cf">do</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> x <span class="op">+</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">while</span> <span class="op">(</span>x <span class="op">&lt;</span> <span class="dv">5</span><span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
@@ -1044,10 +1055,10 @@ Listing&nbsp;13.5: Code Example Using a do-while Loop
 <h3 data-number="13.7.3" class="anchored" data-anchor-id="for-loops"><span class="header-section-number">13.7.3</span> FOR Loops</h3>
 <p>The for loop is a control structure that executes a block of code a specific number of times. It is particularly useful when the number of iterations is known beforehand. The for loop provides a compact way to define a loop by including initialization, condition checking, and iteration updates in a single line, making it easier to read and manage than while or do-while loops.</p>
 <p>The general format defines the syntax of the for-loop statement, as shown below.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span>expression<span class="op">;</span> condition<span class="op">;</span> update<span class="op">)</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Code executes if the condition is TRUE</span></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* for */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span>expression<span class="op">;</span> condition<span class="op">;</span> update<span class="op">)</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Code executes if the condition is TRUE</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* for */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The flowchart for the for-loop is shown below.</p>
 <div id="fig-clanguageprogrammingbasics-7" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Flowchart showing the sequence of steps for flowchart for the    for-loop statement.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1066,28 +1077,28 @@ Figure&nbsp;13.7: Flowchart for the for-loop Statement
 Listing&nbsp;13.6: Code Example Using a for Loop
 </figcaption>
 <div aria-describedby="lst-a-for-loop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdint.h&gt;</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int8_t</span>  snorkel<span class="op">;</span>       <span class="co">// declare 8-bit signed integer</span></span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int16_t</span> barnacle <span class="op">=</span> <span class="dv">2</span><span class="op">;</span>  <span class="co">// declare 16-bit signed integer</span></span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span>snorkel <span class="op">=</span> <span class="dv">4</span><span class="op">;</span> snorkel <span class="op">&lt;</span> <span class="dv">17</span><span class="op">;</span> snorkel<span class="op">++)</span></span>
-<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
-<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>        barnacle <span class="op">=</span> barnacle <span class="op">*</span> barnacle<span class="op">;</span></span>
-<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="co">/* for */</span></span>
-<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* main */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdint.h&gt;</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int8_t</span>  snorkel<span class="op">;</span>       <span class="co">// declare 8-bit signed integer</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int16_t</span> barnacle <span class="op">=</span> <span class="dv">2</span><span class="op">;</span>  <span class="co">// declare 16-bit signed integer</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span>snorkel <span class="op">=</span> <span class="dv">4</span><span class="op">;</span> snorkel <span class="op">&lt;</span> <span class="dv">17</span><span class="op">;</span> snorkel<span class="op">++)</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>        barnacle <span class="op">=</span> barnacle <span class="op">*</span> barnacle<span class="op">;</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="co">/* for */</span></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* main */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
 <p>The loop starts with the variable snorkel equaling four (4) and increments up to but does not include 17.</p>
 </section>
 </section>
-<section id="array" class="level2" data-number="13.8">
-<h2 data-number="13.8" class="anchored" data-anchor-id="array"><span class="header-section-number">13.8</span> Array</h2>
-<section id="overview-1" class="level3" data-number="13.8.1">
-<h3 data-number="13.8.1" class="anchored" data-anchor-id="overview-1"><span class="header-section-number">13.8.1</span> Overview</h3>
+<section id="arrays" class="level2" data-number="13.8">
+<h2 data-number="13.8" class="anchored" data-anchor-id="arrays"><span class="header-section-number">13.8</span> Arrays</h2>
+<section id="overview-of-arrays" class="level3" data-number="13.8.1">
+<h3 data-number="13.8.1" class="anchored" data-anchor-id="overview-of-arrays"><span class="header-section-number">13.8.1</span> Overview of Arrays</h3>
 <p>An array is a fundamental data structure in C that allows you to store multiple values of the same data type in a single, contiguous block of memory. Arrays are widely used in embedded systems where efficient memory usage and fast indexed access are required, such as storing sensor readings, communication buffers, and control data.</p>
 <p>Each element in an array is accessed using an index, starting from 0. This zero-based indexing means the first element is at index 0, the second element is at index 1, and so on.</p>
 <p>Because arrays are stored in contiguous memory, each element is located directly after the previous one. This makes arrays highly efficient for both reading and writing operations in embedded applications.</p>
@@ -1095,7 +1106,7 @@ Listing&nbsp;13.6: Code Example Using a for Loop
 <section id="declaring-an-array" class="level3" data-number="13.8.2">
 <h3 data-number="13.8.2" class="anchored" data-anchor-id="declaring-an-array"><span class="header-section-number">13.8.2</span> Declaring an Array</h3>
 <p>To declare an array in C, you need to specify the data type of its elements and the number of elements it will hold. The syntax for declaring an array is as follows:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>data_type array_name<span class="op">[</span>array_size<span class="op">];</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>data_type array_name<span class="op">[</span>array_size<span class="op">];</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>where</p>
 <ul>
 <li><p>data_type: The type of data the array will hold (e.g., int, float, char).</p></li>
@@ -1104,10 +1115,10 @@ Listing&nbsp;13.6: Code Example Using a for Loop
 </ul>
 <p>For example, to declare an array of 10 integers, you would write: int sensorReadings[10];</p>
 <p>You can initialize an array at the time of declaration by providing a list of values enclosed in curly braces {}. For example:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> sensor_readings<span class="op">[</span><span class="dv">10</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">0</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">4</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="dv">6</span><span class="op">,</span> <span class="dv">7</span><span class="op">,</span> <span class="dv">8</span><span class="op">,</span> <span class="dv">9</span><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> sensor_readings<span class="op">[</span><span class="dv">10</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">0</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">4</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="dv">6</span><span class="op">,</span> <span class="dv">7</span><span class="op">,</span> <span class="dv">8</span><span class="op">,</span> <span class="dv">9</span><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In C, you also have the option to declare an array without specifying its size explicitly. These are known as unconstrained arrays. The size of an unconstrained array is determined by the number of initializers provided. This can be particularly useful when the exact number of elements is known at initialization but may change during development or deployment.</p>
 <p>For example, you can declare and initialize an unconstrained array (i.e., an arrays with inferred size) as follows:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> sensor_readings<span class="op">[]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">0</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">4</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="dv">6</span><span class="op">,</span> <span class="dv">7</span><span class="op">,</span> <span class="dv">8</span><span class="op">,</span> <span class="dv">9</span><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> sensor_readings<span class="op">[]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">0</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">4</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="dv">6</span><span class="op">,</span> <span class="dv">7</span><span class="op">,</span> <span class="dv">8</span><span class="op">,</span> <span class="dv">9</span><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In this case, the compiler automatically determines the array size based on the number of elements in the initializer list. Here, sensor_readings will have a size of 10.</p>
 <p>Unconstrained arrays offer flexibility and can help reduce errors related to mismatched array sizes and initializer lists. They also make your code more adaptable to changes, as you can easily adjust the number of elements in the array without needing to modify the array declaration.</p>
 <p>However, it’s important to note that although unconstrained arrays simplify initialization, they cannot be resized dynamically once defined. The array size remains fixed based on the initializers provided at compile time. For dynamic array management, other data structures, such as linked lists or dynamic arrays (using pointers and memory allocation functions), are required.</p>
@@ -1115,8 +1126,8 @@ Listing&nbsp;13.6: Code Example Using a for Loop
 <section id="accessing-array-elements" class="level3" data-number="13.8.3">
 <h3 data-number="13.8.3" class="anchored" data-anchor-id="accessing-array-elements"><span class="header-section-number">13.8.3</span> Accessing Array Elements</h3>
 <p>You can access and modify individual elements of an array using the array name followed by the element’s index in square brackets []. For example:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> firstReading <span class="op">=</span> sensorReadings<span class="op">[</span><span class="dv">0</span><span class="op">];</span>  <span class="co">// Access the first element</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>sensorReadings<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">10</span><span class="op">;</span>                <span class="co">// Modify the second element</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> firstReading <span class="op">=</span> sensorReadings<span class="op">[</span><span class="dv">0</span><span class="op">];</span>  <span class="co">// Access the first element</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>sensorReadings<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">10</span><span class="op">;</span>                <span class="co">// Modify the second element</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="array-size-and-memory-considerations" class="level3" data-number="13.8.4">
 <h3 data-number="13.8.4" class="anchored" data-anchor-id="array-size-and-memory-considerations"><span class="header-section-number">13.8.4</span> Array Size and Memory Considerations</h3>
@@ -1145,79 +1156,93 @@ Listing&nbsp;13.6: Code Example Using a for Loop
 Listing&nbsp;13.7: Finding the Maximum Value in an Array
 </figcaption>
 <div aria-describedby="lst-finding-the-maximum-value-in-an-array-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="dt">uint8_t</span> sensor_readings<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">100</span><span class="op">,</span> <span class="dv">105</span><span class="op">,</span> <span class="dv">110</span><span class="op">,</span> <span class="dv">115</span><span class="op">,</span> <span class="dv">120</span><span class="op">};</span>   <span class="co">// [1]</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>sensor_readings<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="dv">200</span><span class="op">;</span>                                 <span class="co">// [2]</span></span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="dt">uint16_t</span> maximum_reading <span class="op">=</span> sensor_readings<span class="op">[</span><span class="dv">0</span><span class="op">];</span>            <span class="co">// [3]</span></span>
-<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">uint8_t</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">5</span><span class="op">;</span> i<span class="op">++)</span>                           <span class="co">// [4]</span></span>
-<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>sensor_readings<span class="op">[</span>i<span class="op">]</span> <span class="op">&gt;</span> maximum_reading<span class="op">)</span>             <span class="co">// [5]</span></span>
-<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
-<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>        maximum_reading <span class="op">=</span> sensor_readings<span class="op">[</span>i<span class="op">];</span>             <span class="co">// [6]</span></span>
-<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="co">/* if */</span></span>
-<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* for */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="dt">uint8_t</span> sensor_readings<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">100</span><span class="op">,</span> <span class="dv">105</span><span class="op">,</span> <span class="dv">110</span><span class="op">,</span> <span class="dv">115</span><span class="op">,</span> <span class="dv">120</span><span class="op">};</span>   <span class="co">// [1]</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>sensor_readings<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="dv">200</span><span class="op">;</span>                                 <span class="co">// [2]</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="dt">uint16_t</span> maximum_reading <span class="op">=</span> sensor_readings<span class="op">[</span><span class="dv">0</span><span class="op">];</span>            <span class="co">// [3]</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">uint8_t</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">5</span><span class="op">;</span> i<span class="op">++)</span>                           <span class="co">// [4]</span></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>sensor_readings<span class="op">[</span>i<span class="op">]</span> <span class="op">&gt;</span> maximum_reading<span class="op">)</span>             <span class="co">// [5]</span></span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>        maximum_reading <span class="op">=</span> sensor_readings<span class="op">[</span>i<span class="op">];</span>             <span class="co">// [6]</span></span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="co">/* if */</span></span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* for */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
 </section>
 <section id="explanation-of-the-c-code" class="level4" data-number="13.8.5.3">
 <h4 data-number="13.8.5.3" class="anchored" data-anchor-id="explanation-of-the-c-code"><span class="header-section-number">13.8.5.3</span> Explanation of the C Code</h4>
-<p><strong>[1] Array Declaration and Initialization</strong></p>
+<section id="array-declaration-and-initialization" class="level5" data-number="13.8.5.3.1">
+<h5 data-number="13.8.5.3.1" class="anchored" data-anchor-id="array-declaration-and-initialization"><span class="header-section-number">13.8.5.3.1</span> [1] Array Declaration and Initialization</h5>
 <p>This statement declares an array named sensor_readings consisting of five 16-bit unsigned integers.</p>
 <p>The array is initialized with the values 100, 105, 110, 115, and 120.</p>
 <p>Because arrays use zero-based indexing, the first element is stored at index 0, and the last element is stored at index 4.</p>
-<p><strong>[2] Modifying an Array Element</strong></p>
+</section>
+<section id="modifying-an-array-element" class="level5" data-number="13.8.5.3.2">
+<h5 data-number="13.8.5.3.2" class="anchored" data-anchor-id="modifying-an-array-element"><span class="header-section-number">13.8.5.3.2</span> [2] Modifying an Array Element</h5>
 <p>This statement replaces the value at index 2 with 200.</p>
 <p>Before this statement executes, the element at index 2 contains the value 110. After execution, the element contains the value 200. The contents of the array are therefore: 100, 105, 200, 115, and 120.</p>
 <p>This demonstrates how individual array elements can be modified using their index.</p>
-<p><strong>[3] Initialize the Maximum Value</strong></p>
+</section>
+<section id="initialize-the-maximum-value" class="level5" data-number="13.8.5.3.3">
+<h5 data-number="13.8.5.3.3" class="anchored" data-anchor-id="initialize-the-maximum-value"><span class="header-section-number">13.8.5.3.3</span> [3] Initialize the Maximum Value</h5>
 <p>This statement initializes the variable maximum_reading using the first element of the array.</p>
 <p>After execution, maximum_reading contains the value 100.</p>
 <p>Using the first array element as the initial maximum ensures that every remaining element can be compared against a valid starting value.</p>
-<p><strong>[4] Iterate Through the Array</strong></p>
+</section>
+<section id="iterate-through-the-array" class="level5" data-number="13.8.5.3.4">
+<h5 data-number="13.8.5.3.4" class="anchored" data-anchor-id="iterate-through-the-array"><span class="header-section-number">13.8.5.3.4</span> [4] Iterate Through the Array</h5>
 <p>The <code>for</code> loop examines each remaining element of the array.</p>
 <p>The loop variable <code>i</code> is declared as a <code>uint8_t</code> because only a small range of index values is required. The loop begins with <code>i</code> equal to 1 because index 0 was already used to initialize maximum_reading.</p>
 <p>During execution, the loop examines elements at indices 1, 2, 3, and 4.</p>
-<p><strong>[5] Compare the Current Element</strong></p>
+</section>
+<section id="compare-the-current-element" class="level5" data-number="13.8.5.3.5">
+<h5 data-number="13.8.5.3.5" class="anchored" data-anchor-id="compare-the-current-element"><span class="header-section-number">13.8.5.3.5</span> [5] Compare the Current Element</h5>
 <p>This conditional statement determines whether the current array element is larger than the current maximum value.</p>
 <p>For example, when the loop variable reaches index 2, the current array element contains 200, while maximum_reading contains 105. Since 200 is larger than 105, the condition evaluates to true.</p>
-<p><strong>[6] Update the Maximum Value</strong></p>
+</section>
+<section id="update-the-maximum-value" class="level5" data-number="13.8.5.3.6">
+<h5 data-number="13.8.5.3.6" class="anchored" data-anchor-id="update-the-maximum-value"><span class="header-section-number">13.8.5.3.6</span> [6] Update the Maximum Value</h5>
 <p>When a larger value is found, maximum_reading is updated to contain that value.</p>
 <p>As the loop progresses, the value stored in maximum_reading changes from 100 to 105 and then to 200. The remaining elements are smaller than 200, so no further updates occur.</p>
 <p>When the loop finishes, maximum_reading contains the largest value stored in the array.</p>
-<p><strong>13.8.4.4 Observing the Result</strong></p>
+</section>
+<section id="observing-the-result" class="level5" data-number="13.8.5.3.7">
+<h5 data-number="13.8.5.3.7" class="anchored" data-anchor-id="observing-the-result"><span class="header-section-number">13.8.5.3.7</span> Observing the Result</h5>
 <p>After execution completes, the variable maximum_reading contains the value 200.</p>
 <p>You can verify this result by examining the variable in the debugger’s Watch, Variables, or Expressions window.</p>
 </section>
 </section>
 </section>
+</section>
 <section id="pointers" class="level2" data-number="13.9">
 <h2 data-number="13.9" class="anchored" data-anchor-id="pointers"><span class="header-section-number">13.9</span> Pointers</h2>
-<section id="overview-2" class="level3" data-number="13.9.1">
-<h3 data-number="13.9.1" class="anchored" data-anchor-id="overview-2"><span class="header-section-number">13.9.1</span> Overview</h3>
+<section id="overview-of-pointers" class="level3" data-number="13.9.1">
+<h3 data-number="13.9.1" class="anchored" data-anchor-id="overview-of-pointers"><span class="header-section-number">13.9.1</span> Overview of Pointers</h3>
 <p>Pointers are among the most powerful and complex features of the C programming language. They provide a way to directly access and manipulate memory, which is especially useful in embedded systems where efficient memory management is crucial. Understanding pointers and their relationship to arrays can help clarify how memory is handled in C and make your programs more efficient and flexible.</p>
 <p>A pointer is a variable that stores the memory address of another variable. Instead of holding a direct value, such as an integer or a character, a pointer holds the address in memory where the value is stored. This allows you to access and manipulate the value indirectly through the pointer.</p>
 </section>
 <section id="declaring-a-pointer" class="level3" data-number="13.9.2">
-<h3 data-number="13.9.2" class="anchored" data-anchor-id="declaring-a-pointer"><span class="header-section-number">13.9.2</span> Declaring** **a Pointer</h3>
+<h3 data-number="13.9.2" class="anchored" data-anchor-id="declaring-a-pointer"><span class="header-section-number">13.9.2</span> Declaring a Pointer</h3>
 <p>To declare a pointer, you specify the data type it points to, followed by an asterisk (*):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> <span class="op">*</span>ptr<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> <span class="op">*</span>ptr<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In this example, ptr is a pointer to an integer. Initially, it does not point to any valid memory location.</p>
 <p>When you declare a pointer, we said it does not point to any valid memory location. This means we do not know the address value the pointer is pointing to. It has value, but we programmers do not know where it is. Therefore, it is critical to always initialize the point. To make it point to a specific variable, you use the address-of operator (&amp;):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> value <span class="op">=</span> <span class="dv">42</span><span class="op">;</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> ptr   <span class="op">=</span> <span class="op">&amp;</span>value<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> value <span class="op">=</span> <span class="dv">42</span><span class="op">;</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> ptr   <span class="op">=</span> <span class="op">&amp;</span>value<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Here, we declare and initialize ptr to hold the address (not the value) of the variable value.</p>
 </section>
 <section id="accessing-values-through-pointers" class="level3" data-number="13.9.3">
 <h3 data-number="13.9.3" class="anchored" data-anchor-id="accessing-values-through-pointers"><span class="header-section-number">13.9.3</span> Accessing Values through Pointers</h3>
 <p>You can access or modify the value stored at the memory location pointed to by a pointer using the dereference operator (*):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> data <span class="op">=</span> <span class="dv">42</span><span class="op">;</span></span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> <span class="op">*</span>ptr <span class="op">=</span> <span class="op">&amp;</span>data<span class="op">;</span></span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> def_data <span class="op">=</span> <span class="op">*</span>ptr<span class="op">;</span>        <span class="co">// Access value stored at the address in ptr</span></span>
-<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="op">*</span>ptr <span class="op">=</span> <span class="dv">50</span><span class="op">;</span>                  <span class="co">// Modify value stored at the address in ptr</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> data <span class="op">=</span> <span class="dv">42</span><span class="op">;</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> <span class="op">*</span>ptr <span class="op">=</span> <span class="op">&amp;</span>data<span class="op">;</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> def_data <span class="op">=</span> <span class="op">*</span>ptr<span class="op">;</span>        <span class="co">// Access value stored at the address in ptr</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="op">*</span>ptr <span class="op">=</span> <span class="dv">50</span><span class="op">;</span>                  <span class="co">// Modify value stored at the address in ptr</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In this example, we have a variable that holds the value 42. Then, we create a pointer ptr that points to the memory address of data using the address-of operator (&amp;).</p>
 <ul>
 <li><p>By dereferencing the pointer (*ptr), we access the value stored at the memory location pointed to by ptr and copy it into the variable def_data. So, def_data will be 42.</p></li>
@@ -1232,14 +1257,14 @@ Listing&nbsp;13.7: Finding the Maximum Value in an Array
 <h3 data-number="13.9.4" class="anchored" data-anchor-id="comparing-pointers-and-arrays"><span class="header-section-number">13.9.4</span> Comparing Pointers and Arrays</h3>
 <p>While pointers and arrays are different concepts, they are closely related in C. An array reserves memory for all its elements, while a pointer reserves memory only to hold an address. Here are some key points to understanding their relationship:</p>
 <p>When you declare an array, memory is allocated for all its elements.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> array<span class="op">[</span><span class="dv">5</span><span class="op">];</span>               <span class="co">// Reserves memory for 5 integers</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> array<span class="op">[</span><span class="dv">5</span><span class="op">];</span>               <span class="co">// Reserves memory for 5 integers</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>However, when you declare a pointer, memory is allocated only for the pointer itself, not for the elements it may point to.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> <span class="op">*</span>ptr<span class="op">;</span>                   <span class="co">// Reserves memory for the pointer, not for integers</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> <span class="op">*</span>ptr<span class="op">;</span>                   <span class="co">// Reserves memory for the pointer, not for integers</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>You access array elements using the array name and an index.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>array<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="dv">10</span><span class="op">;</span>              <span class="co">// Access the third element of the array</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>array<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="dv">10</span><span class="op">;</span>              <span class="co">// Access the third element of the array</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>As we stated earlier, a pointer is simply an address. If we create a pointer and initialize it in our array, we can access elements using pointers with pointer arithmetic:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>ptr <span class="op">=</span> array<span class="op">;</span>           <span class="co">// Point to the first element of the array</span></span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="op">*(</span>ptr <span class="op">+</span> <span class="dv">2</span><span class="op">)</span> <span class="op">=</span> <span class="dv">10</span><span class="op">;</span>            <span class="co">// Take address ptr and add 2 elements</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>ptr <span class="op">=</span> array<span class="op">;</span>           <span class="co">// Point to the first element of the array</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="op">*(</span>ptr <span class="op">+</span> <span class="dv">2</span><span class="op">)</span> <span class="op">=</span> <span class="dv">10</span><span class="op">;</span>            <span class="co">// Take address ptr and add 2 elements</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>When performing pointer arithmetic, we increment the pointer address by the number of bytes stored in each element. You can think of pointer arithmetic as address + (element_index + sizeof(element)).</p>
 <p>Arrays are useful to reserve storage when the number of elements is fixed and known at compile time. They provide a simple syntax for accessing elements. In that sense, once memory for the array is reserved, the array is a pointer with a restricted address range. Let’s see an example to illustrate the relationship between pointers and arrays:</p>
 <div id="lst-the-relationship-between-pointers-and-arrays" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
@@ -1248,17 +1273,17 @@ Listing&nbsp;13.7: Finding the Maximum Value in an Array
 Listing&nbsp;13.8: Code Example Showing the Relationship Between Pointers and Arrays
 </figcaption>
 <div aria-describedby="lst-the-relationship-between-pointers-and-arrays-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> array<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">0</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">4</span><span class="op">};</span>  <span class="co">// Declare and initialize an array</span></span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> <span class="op">*</span>ptr <span class="op">=</span> array<span class="op">;</span>                   <span class="co">// Initialize ptr to point to first element</span></span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="co">// Accessing array elements using array syntax</span></span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> value1 <span class="op">=</span> array<span class="op">[</span><span class="dv">2</span><span class="op">];</span>           <span class="co">// value1 will be 2</span></span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a><span class="co">// Accessing array elements using pointer arithmetic</span></span>
-<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> value2 <span class="op">=</span> <span class="op">*(</span>ptr <span class="op">+</span> <span class="dv">2</span><span class="op">);</span>         <span class="co">// value2 will also be 2</span></span>
-<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a><span class="co">// Modifying array elements using pointer</span></span>
-<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a><span class="op">*(</span>ptr <span class="op">+</span> <span class="dv">3</span><span class="op">)</span> <span class="op">=</span> <span class="dv">10</span><span class="op">;</span>                 <span class="co">// array[3] is now 10</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> array<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">0</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">4</span><span class="op">};</span>  <span class="co">// Declare and initialize an array</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> <span class="op">*</span>ptr <span class="op">=</span> array<span class="op">;</span>                   <span class="co">// Initialize ptr to point to first element</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="co">// Accessing array elements using array syntax</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> value1 <span class="op">=</span> array<span class="op">[</span><span class="dv">2</span><span class="op">];</span>           <span class="co">// value1 will be 2</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="co">// Accessing array elements using pointer arithmetic</span></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> value2 <span class="op">=</span> <span class="op">*(</span>ptr <span class="op">+</span> <span class="dv">2</span><span class="op">);</span>         <span class="co">// value2 will also be 2</span></span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a><span class="co">// Modifying array elements using pointer</span></span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a><span class="op">*(</span>ptr <span class="op">+</span> <span class="dv">3</span><span class="op">)</span> <span class="op">=</span> <span class="dv">10</span><span class="op">;</span>                 <span class="co">// array[3] is now 10</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
@@ -1267,99 +1292,101 @@ Listing&nbsp;13.8: Code Example Showing the Relationship Between Pointers and Ar
 </section>
 <section id="structures" class="level2" data-number="13.10">
 <h2 data-number="13.10" class="anchored" data-anchor-id="structures"><span class="header-section-number">13.10</span> Structures</h2>
-<section id="overview-3" class="level3" data-number="13.10.1">
-<h3 data-number="13.10.1" class="anchored" data-anchor-id="overview-3"><span class="header-section-number">13.10.1</span> Overview</h3>
+<section id="overview-of-structures" class="level3" data-number="13.10.1">
+<h3 data-number="13.10.1" class="anchored" data-anchor-id="overview-of-structures"><span class="header-section-number">13.10.1</span> Overview of Structures</h3>
 <p>A structure in C is a composite data type that allows you to combine different variables under a single name. This capability is particularly useful when you need to group related data of various types together, providing a convenient way to manage and organize complex data sets.</p>
 <p>A structure is like an array, but with a key difference: while an array can only hold multiple elements of the same data type, a structure can hold multiple elements of different data types. This makes structures highly versatile and useful for representing complex data in a more natural way.</p>
 </section>
 <section id="defining-structures" class="level3" data-number="13.10.2">
 <h3 data-number="13.10.2" class="anchored" data-anchor-id="defining-structures"><span class="header-section-number">13.10.2</span> Defining Structures</h3>
 <p>To define a structure, you use the struct keyword followed by the structure name and a block of code that declares the member variables. Each member variable can be of a different data type:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> coord</span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> x<span class="op">;</span></span>
-<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> y<span class="op">;</span></span>
-<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span>
-<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> person</span>
-<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span>  name<span class="op">[</span><span class="dv">50</span><span class="op">];</span></span>
-<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span>   age<span class="op">;</span></span>
-<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> height<span class="op">;</span></span>
-<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> coord</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> x<span class="op">;</span></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> y<span class="op">;</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> person</span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span>  name<span class="op">[</span><span class="dv">50</span><span class="op">];</span></span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span>   age<span class="op">;</span></span>
+<span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> height<span class="op">;</span></span>
+<span id="cb35-12"><a href="#cb35-12" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In these examples, struct coord has two integer members, x and y, while struct Person has a character array name, an integer age, and a float height.</p>
 <p>You can use the typedef keyword to create an alias for a structure type. This alias makes it easier to declare variables of the structure type and can make your code more readable. Note again that a _t suffix is added to the new type names, which stands for “type” and helps distinguish typedefs from regular variable names.</p>
 <p>The typedef keyword allows you to define a new name for an existing data type:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="kw">typedef</span> <span class="kw">struct</span> coord <span class="op">{</span></span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> x<span class="op">;</span></span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> y<span class="op">;</span></span>
-<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> coord_t<span class="op">;</span></span>
-<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a><span class="kw">typedef</span> <span class="kw">struct</span> person <span class="op">{</span></span>
-<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> name<span class="op">[</span><span class="dv">50</span><span class="op">];</span></span>
-<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> age<span class="op">;</span></span>
-<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> height<span class="op">;</span></span>
-<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> person_t<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="kw">typedef</span> <span class="kw">struct</span> coord <span class="op">{</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> x<span class="op">;</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> y<span class="op">;</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> coord_t<span class="op">;</span></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a><span class="kw">typedef</span> <span class="kw">struct</span> person <span class="op">{</span></span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> name<span class="op">[</span><span class="dv">50</span><span class="op">];</span></span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> age<span class="op">;</span></span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> height<span class="op">;</span></span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> person_t<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In this example, coord_t is an alias for struct coord and person_t is an alias for struct person.</p>
 </section>
 <section id="declaring-and-initializing-structure-variables" class="level3" data-number="13.10.3">
 <h3 data-number="13.10.3" class="anchored" data-anchor-id="declaring-and-initializing-structure-variables"><span class="header-section-number">13.10.3</span> Declaring and Initializing Structure Variables</h3>
 <p>Once you’ve defined a structure, you can declare variables of that structure type and access its members using the dot (.) operator. For example:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>coord_t c1<span class="op">;</span>  <span class="co">// Declare a variable of type coord_t</span></span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>c1<span class="op">.</span>x <span class="op">=</span> <span class="dv">10</span><span class="op">;</span></span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>c1<span class="op">.</span>y <span class="op">=</span> <span class="dv">20</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>coord_t c1<span class="op">;</span>  <span class="co">// Declare a variable of type coord_t</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>c1<span class="op">.</span>x <span class="op">=</span> <span class="dv">10</span><span class="op">;</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>c1<span class="op">.</span>y <span class="op">=</span> <span class="dv">20</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Here, c1 is a variable of type Coord_t, and person1 is a variable of type Person_t. You can access and modify the members of these variables using the dot (.) operator:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> cx <span class="op">=</span> c1<span class="op">.</span>x<span class="op">;</span>                <span class="co">// Access the x member of c1</span></span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> cy <span class="op">=</span> c1<span class="op">.</span>y<span class="op">;</span>                <span class="co">// Access the y member of c1</span></span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="dt">char</span> <span class="op">*</span>name <span class="op">=</span> person1<span class="op">.</span>name<span class="op">;</span>        <span class="co">// Access the name member of person1</span></span>
-<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> age <span class="op">=</span> person1<span class="op">.</span>age<span class="op">;</span>            <span class="co">// Access the age member of person1</span></span>
-<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> height <span class="op">=</span> person1<span class="op">.</span>height<span class="op">;</span>   <span class="co">// Access the height member of person1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> cx <span class="op">=</span> c1<span class="op">.</span>x<span class="op">;</span>                <span class="co">// Access the x member of c1</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> cy <span class="op">=</span> c1<span class="op">.</span>y<span class="op">;</span>                <span class="co">// Access the y member of c1</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="dt">char</span> <span class="op">*</span>name <span class="op">=</span> person1<span class="op">.</span>name<span class="op">;</span>        <span class="co">// Access the name member of person1</span></span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> age <span class="op">=</span> person1<span class="op">.</span>age<span class="op">;</span>            <span class="co">// Access the age member of person1</span></span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> height <span class="op">=</span> person1<span class="op">.</span>height<span class="op">;</span>   <span class="co">// Access the height member of person1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="using-pointers-with-structures" class="level3" data-number="13.10.4">
 <h3 data-number="13.10.4" class="anchored" data-anchor-id="using-pointers-with-structures"><span class="header-section-number">13.10.4</span> Using Pointers with Structures</h3>
 <p>Pointers to structures provide a powerful way to access and manipulate structure data. Using pointers, you can modify structure data, pass structures to functions efficiently, and perform dynamic memory allocation. This section will explain how to work with pointers to structures, including declaring and initializing them, accessing structure members, and performing common operations.</p>
-<p>Declaring and Initializing Structure Pointers</p>
+<section id="declaring-and-initializing-structure-pointers" class="level4" data-number="13.10.4.1">
+<h4 data-number="13.10.4.1" class="anchored" data-anchor-id="declaring-and-initializing-structure-pointers"><span class="header-section-number">13.10.4.1</span> Declaring and Initializing Structure Pointers</h4>
 <p>To work with pointers to structures, you first need to declare a pointer variable that points to a structure of the same type. You can then initialize this pointer to point to a structure variable or dynamically allocate memory for the structure.</p>
 <p>Here’s how you can declare and initialize a pointer to a structure:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>Coord_t c1<span class="op">;</span>         <span class="co">// Declare a structure variable of type Coord_t</span></span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>Coord_t <span class="op">*</span>p1 <span class="op">=</span> <span class="op">&amp;</span>c1<span class="op">;</span>  <span class="co">// Declare a pointer to a structure and initialize it to point to c1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>Coord_t c1<span class="op">;</span>         <span class="co">// Declare a structure variable of type Coord_t</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>Coord_t <span class="op">*</span>p1 <span class="op">=</span> <span class="op">&amp;</span>c1<span class="op">;</span>  <span class="co">// Declare a pointer to a structure and initialize it to point to c1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In this example, p1 is a pointer to a coord_t structure, and it is initialized to point to the c1 variable.</p>
 <p>To access or modify the members of a structure through a pointer, you use the arrow (-&gt;) operator:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>p1<span class="op">-&gt;</span>x <span class="op">=</span> <span class="dv">10</span><span class="op">;</span>          <span class="co">// Set the x member of the structure pointed to by p1</span></span>
-<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>p1<span class="op">-&gt;</span>y <span class="op">=</span> <span class="dv">20</span><span class="op">;</span>          <span class="co">// Set the y member of the structure pointed to by p1</span></span>
-<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> cx <span class="op">=</span> p1<span class="op">-&gt;</span>x<span class="op">;</span>      <span class="co">// Access the x member of the structure pointed to by p1</span></span>
-<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> cy <span class="op">=</span> p1<span class="op">-&gt;</span>y<span class="op">;</span>      <span class="co">// Access the y member of the structure pointed to by p1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>p1<span class="op">-&gt;</span>x <span class="op">=</span> <span class="dv">10</span><span class="op">;</span>          <span class="co">// Set the x member of the structure pointed to by p1</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>p1<span class="op">-&gt;</span>y <span class="op">=</span> <span class="dv">20</span><span class="op">;</span>          <span class="co">// Set the y member of the structure pointed to by p1</span></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> cx <span class="op">=</span> p1<span class="op">-&gt;</span>x<span class="op">;</span>      <span class="co">// Access the x member of the structure pointed to by p1</span></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> cy <span class="op">=</span> p1<span class="op">-&gt;</span>y<span class="op">;</span>      <span class="co">// Access the y member of the structure pointed to by p1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In this example, p1-&gt;x is used to access the x member of the structure pointed to by p1, and p1-&gt;y is used to access the y member.</p>
+</section>
 </section>
 </section>
 <section id="unions" class="level2" data-number="13.11">
 <h2 data-number="13.11" class="anchored" data-anchor-id="unions"><span class="header-section-number">13.11</span> Unions</h2>
-<section id="overview-4" class="level3" data-number="13.11.1">
-<h3 data-number="13.11.1" class="anchored" data-anchor-id="overview-4"><span class="header-section-number">13.11.1</span> Overview</h3>
+<section id="overview-of-unions" class="level3" data-number="13.11.1">
+<h3 data-number="13.11.1" class="anchored" data-anchor-id="overview-of-unions"><span class="header-section-number">13.11.1</span> Overview of Unions</h3>
 <p>A union in C is a special data type that, like a structure, allows you to store different types of data in a single variable. However, unlike structures, all members of a union share the same memory location. This means that a union can hold different types, but only one member can contain a valid value at any given time.</p>
 <p>Unions are particularly useful in embedded and low-level programming, such as microcontroller development, where memory is limited and efficient data representation is important. They are often used for interpreting the same memory region in different ways, such as accessing raw bytes of a data type or overlaying hardware register fields.</p>
 </section>
 <section id="defining-unions" class="level3" data-number="13.11.2">
 <h3 data-number="13.11.2" class="anchored" data-anchor-id="defining-unions"><span class="header-section-number">13.11.2</span> Defining Unions</h3>
 <p>To define a union, you use the union keyword followed by the union name and a block of code that declares its members. Each member can be of a different type, just like in a structure.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="kw">union</span> temperature_data <span class="op">{</span></span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> celsius<span class="op">;</span></span>
-<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> fahrenheit<span class="op">;</span></span>
-<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">uint32_t</span> raw_bits<span class="op">;</span></span>
-<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="kw">union</span> temperature_data <span class="op">{</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> celsius<span class="op">;</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> fahrenheit<span class="op">;</span></span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">uint32_t</span> raw_bits<span class="op">;</span></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In this example:</p>
 <ul>
 <li><p>Celsius and Fahrenheit store the temperature in two formats,</p></li>
 <li><p>raw_bits holds the binary representation, useful for debugging or transmission.</p></li>
 </ul>
 <p>You can also use typedef to create an alias.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="kw">typedef</span> <span class="kw">union</span> temperature_data <span class="op">{</span></span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> celsius<span class="op">;</span></span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> fahrenheit<span class="op">;</span></span>
-<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">uint32_t</span> raw_bits<span class="op">;</span></span>
-<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> temperature_data_t<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="kw">typedef</span> <span class="kw">union</span> temperature_data <span class="op">{</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> celsius<span class="op">;</span></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> fahrenheit<span class="op">;</span></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">uint32_t</span> raw_bits<span class="op">;</span></span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> temperature_data_t<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This makes it easier to declare union variables using temperature_data_t.</p>
 </section>
 <section id="union-vs.-structures" class="level3" data-number="13.11.3">
@@ -1369,10 +1396,10 @@ Listing&nbsp;13.8: Code Example Showing the Relationship Between Pointers and Ar
 <section id="declaring-and-using-union-variables" class="level3" data-number="13.11.4">
 <h3 data-number="13.11.4" class="anchored" data-anchor-id="declaring-and-using-union-variables"><span class="header-section-number">13.11.4</span> Declaring and Using Union Variables</h3>
 <p>Once the union is defined, you can declare variables and access the members using the dot (<code>.</code>) operator:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>temperature_data_t temp<span class="op">;</span></span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>temp<span class="op">.</span>celsius <span class="op">=</span> <span class="fl">25.0</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>temperature_data_t temp<span class="op">;</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>temp<span class="op">.</span>celsius <span class="op">=</span> <span class="fl">25.0</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Now temp.celsius holds a value. However, writing to another member, like temp.raw_bits, will overwrite the current data in temp.celsius, because both occupy the same memory.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>temp<span class="op">.</span>raw_bits <span class="op">=</span> <span class="bn">0x41C80000</span><span class="op">;</span>  <span class="co">// Overwrites the celsius value</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>temp<span class="op">.</span>raw_bits <span class="op">=</span> <span class="bn">0x41C80000</span><span class="op">;</span>  <span class="co">// Overwrites the celsius value</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>You can only trust the value in the most recently written member. Reading from any other member may give incorrect results.</p>
 <div id="tbl-comparison-of-structures-and-unions" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -1415,16 +1442,16 @@ Table&nbsp;13.4: Comparison of Structures and Unions
 </figure>
 </div>
 <p>Below is a code fragment that further illustrates the differences.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="kw">typedef</span> <span class="kw">struct</span> <span class="op">{</span></span>
-<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> celsius<span class="op">;</span></span>
-<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> fahrenheit<span class="op">;</span></span>
-<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> temperature_struct_t<span class="op">;</span></span>
-<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a><span class="kw">typedef</span> <span class="kw">union</span> <span class="op">{</span></span>
-<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> celsius<span class="op">;</span></span>
-<span id="cb44-9"><a href="#cb44-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> fahrenheit<span class="op">;</span></span>
-<span id="cb44-10"><a href="#cb44-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> temperature_union_t<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="kw">typedef</span> <span class="kw">struct</span> <span class="op">{</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> celsius<span class="op">;</span></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> fahrenheit<span class="op">;</span></span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> temperature_struct_t<span class="op">;</span></span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a><span class="kw">typedef</span> <span class="kw">union</span> <span class="op">{</span></span>
+<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> celsius<span class="op">;</span></span>
+<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> fahrenheit<span class="op">;</span></span>
+<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> temperature_union_t<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In the example above, temperature_struct_t will use 8 bytes (assuming 4 bytes for each float). In contrast, temperature_union_t will use only 4 bytes because both items share the same memory space.</p>
 </section>
 <section id="important-considerations" class="level3" data-number="13.11.5">
@@ -1437,23 +1464,28 @@ Table&nbsp;13.4: Comparison of Structures and Unions
 </section>
 <section id="enums" class="level2" data-number="13.12">
 <h2 data-number="13.12" class="anchored" data-anchor-id="enums"><span class="header-section-number">13.12</span> Enums</h2>
+<section id="enum-overview" class="level3" data-number="13.12.1">
+<h3 data-number="13.12.1" class="anchored" data-anchor-id="enum-overview"><span class="header-section-number">13.12.1</span> Enum Overview</h3>
 <p>In the C programming language, an enumeration, commonly called an “enum,” is a user-defined data type consisting of a set of named integer constants. Enums enhance code readability and maintainability by allowing programmers to define meaningful names for groups of related values. Instead of using arbitrary integers throughout the code, enums provide a way to represent these values with descriptive identifiers, making the code more intuitive and easier to understand.</p>
+</section>
+<section id="defining-an-enum" class="level3" data-number="13.12.2">
+<h3 data-number="13.12.2" class="anchored" data-anchor-id="defining-an-enum"><span class="header-section-number">13.12.2</span> Defining an Enum</h3>
 <p>The basic syntax for defining an enum in C involves using the enum keyword followed by the name of the enumeration and a list of its possible values enclosed in curly braces. For example, consider the following enum definition:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="kw">enum</span> Color</span>
-<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>    RED<span class="op">,</span></span>
-<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>    GREEN<span class="op">,</span></span>
-<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>    BLUE</span>
-<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="kw">enum</span> Color</span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>    RED<span class="op">,</span></span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>    GREEN<span class="op">,</span></span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>    BLUE</span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In this case, we have defined an enumeration named Color with three possible values: RED, GREEN, and BLUE. By default, the first value in an enum is assigned the integer value 0, the second value 1, and so on. Therefore, in the above example, RED corresponds to 0, GREEN to 1, and BLUE to 2.</p>
 <p>However, it is also possible to explicitly assign values to the enum members if needed, as shown below:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="kw">enum</span> ErrorCode</span>
-<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>    SUCCESS <span class="op">=</span> <span class="dv">0</span><span class="op">,</span></span>
-<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>    ERROR_NOT_FOUND <span class="op">=</span> <span class="dv">1</span><span class="op">,</span></span>
-<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>    ERROR_TIMEOUT <span class="op">=</span> <span class="dv">2</span><span class="op">,</span></span>
-<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>    ERROR_UNKNOWN <span class="op">=</span> <span class="op">-</span><span class="dv">1</span></span>
-<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="kw">enum</span> ErrorCode</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>    SUCCESS <span class="op">=</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>    ERROR_NOT_FOUND <span class="op">=</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>    ERROR_TIMEOUT <span class="op">=</span> <span class="dv">2</span><span class="op">,</span></span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>    ERROR_UNKNOWN <span class="op">=</span> <span class="op">-</span><span class="dv">1</span></span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>One of the primary advantages of using enums is that they make the code less error-prone. When using raw integer constants, there is a risk of using the wrong value, leading to difficult-to-trace bugs. Enums reduce this risk by ensuring that only defined names can be used, making it easier to manage and understand the valid options within a specific context. Furthermore, when you use enums in switch-case statements, the code becomes cleaner and more organized:</p>
 <div id="lst-an-enum-in-a-switch-statement" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
@@ -1461,52 +1493,56 @@ Table&nbsp;13.4: Comparison of Structures and Unions
 Listing&nbsp;13.9: Code Example Using an enum in a switch Statement
 </figcaption>
 <div aria-describedby="lst-an-enum-in-a-switch-statement-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="kw">enum</span> Color</span>
-<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>    RED<span class="op">,</span></span>
-<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>    GREEN<span class="op">,</span></span>
-<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>    BLUE</span>
-<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span>
-<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> set_light <span class="op">(</span><span class="kw">enum</span> Color color<span class="op">)</span></span>
-<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb47-10"><a href="#cb47-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">switch</span> <span class="op">(</span>color<span class="op">)</span></span>
-<span id="cb47-11"><a href="#cb47-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
-<span id="cb47-12"><a href="#cb47-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">case</span> RED<span class="op">:</span></span>
-<span id="cb47-13"><a href="#cb47-13" aria-hidden="true" tabindex="-1"></a>            <span class="co">// Set light to red</span></span>
-<span id="cb47-14"><a href="#cb47-14" aria-hidden="true" tabindex="-1"></a>            <span class="cf">break</span><span class="op">;</span></span>
-<span id="cb47-15"><a href="#cb47-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">case</span> GREEN<span class="op">:</span></span>
-<span id="cb47-16"><a href="#cb47-16" aria-hidden="true" tabindex="-1"></a>            <span class="co">// Set light to green</span></span>
-<span id="cb47-17"><a href="#cb47-17" aria-hidden="true" tabindex="-1"></a>            <span class="cf">break</span><span class="op">;</span></span>
-<span id="cb47-18"><a href="#cb47-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">case</span> BLUE<span class="op">:</span></span>
-<span id="cb47-19"><a href="#cb47-19" aria-hidden="true" tabindex="-1"></a>            <span class="co">// Set light to blue</span></span>
-<span id="cb47-20"><a href="#cb47-20" aria-hidden="true" tabindex="-1"></a>            <span class="cf">break</span><span class="op">;</span></span>
-<span id="cb47-21"><a href="#cb47-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">default</span><span class="op">:</span></span>
-<span id="cb47-22"><a href="#cb47-22" aria-hidden="true" tabindex="-1"></a>            <span class="co">// Handle invalid color</span></span>
-<span id="cb47-23"><a href="#cb47-23" aria-hidden="true" tabindex="-1"></a>            <span class="cf">break</span><span class="op">;</span></span>
-<span id="cb47-24"><a href="#cb47-24" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="co">/* switch */</span></span>
-<span id="cb47-25"><a href="#cb47-25" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* set_light */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</figure>
-</div>
-<p>In addition to the basic functionality provided by enums, C also allows using the typedef keyword to create a new type name for the enum. This can be particularly useful for enhancing code clarity and making type declarations more concise. By using typedef, you can simplify the syntax required to declare enum type variables.</p>
-<p>Here’s how you can combine typedef with the enum:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="kw">typedef</span> <span class="kw">enum</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="kw">enum</span> Color</span>
 <span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
 <span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>    RED<span class="op">,</span></span>
 <span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>    GREEN<span class="op">,</span></span>
 <span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>    BLUE</span>
-<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> color_t<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>In this example, we define an enumeration without a name and create a type alias called color_t. This allows you to declare variables of type color_t without prefixing them with the enum keyword. For instance, you can declare a variable like this:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>color_t myColor<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>instead of this.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="kw">enum</span> color myColor<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span>
+<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> set_light <span class="op">(</span><span class="kw">enum</span> Color color<span class="op">)</span></span>
+<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb48-10"><a href="#cb48-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">switch</span> <span class="op">(</span>color<span class="op">)</span></span>
+<span id="cb48-11"><a href="#cb48-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb48-12"><a href="#cb48-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">case</span> RED<span class="op">:</span></span>
+<span id="cb48-13"><a href="#cb48-13" aria-hidden="true" tabindex="-1"></a>            <span class="co">// Set light to red</span></span>
+<span id="cb48-14"><a href="#cb48-14" aria-hidden="true" tabindex="-1"></a>            <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb48-15"><a href="#cb48-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">case</span> GREEN<span class="op">:</span></span>
+<span id="cb48-16"><a href="#cb48-16" aria-hidden="true" tabindex="-1"></a>            <span class="co">// Set light to green</span></span>
+<span id="cb48-17"><a href="#cb48-17" aria-hidden="true" tabindex="-1"></a>            <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb48-18"><a href="#cb48-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">case</span> BLUE<span class="op">:</span></span>
+<span id="cb48-19"><a href="#cb48-19" aria-hidden="true" tabindex="-1"></a>            <span class="co">// Set light to blue</span></span>
+<span id="cb48-20"><a href="#cb48-20" aria-hidden="true" tabindex="-1"></a>            <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb48-21"><a href="#cb48-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">default</span><span class="op">:</span></span>
+<span id="cb48-22"><a href="#cb48-22" aria-hidden="true" tabindex="-1"></a>            <span class="co">// Handle invalid color</span></span>
+<span id="cb48-23"><a href="#cb48-23" aria-hidden="true" tabindex="-1"></a>            <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb48-24"><a href="#cb48-24" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="co">/* switch */</span></span>
+<span id="cb48-25"><a href="#cb48-25" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* set_light */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+</section>
+<section id="combining-typedef-with-enum" class="level3" data-number="13.12.3">
+<h3 data-number="13.12.3" class="anchored" data-anchor-id="combining-typedef-with-enum"><span class="header-section-number">13.12.3</span> Combining typedef with enum</h3>
+<p>In addition to the basic functionality provided by enums, C also allows using the typedef keyword to create a new type name for the enum. This can be particularly useful for enhancing code clarity and making type declarations more concise. By using typedef, you can simplify the syntax required to declare enum type variables.</p>
+<p>Here’s how you can combine typedef with the enum:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="kw">typedef</span> <span class="kw">enum</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>    RED<span class="op">,</span></span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>    GREEN<span class="op">,</span></span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>    BLUE</span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> Color_t<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In this example, we define an enumeration without a name and create a type alias called Color_t. This allows you to declare variables of type Color_t without prefixing them with the enum keyword. For instance, you can declare a variable like this:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>Color_t myColor<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Without the typedef, an enum declared with a name, such as enum Color, requires the enum keyword every time you declare a variable:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="kw">enum</span> color myColor<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Using typedef simplifies syntax and enhances code readability. It’s a common convention in C programming to append ‘_t’ to the names of typedefs to indicate that they represent a type. This helps distinguish type names from other identifiers in your code, improving clarity and maintainability.</p>
+</section>
 </section>
 <section id="c-preprocessor" class="level2" data-number="13.13">
 <h2 data-number="13.13" class="anchored" data-anchor-id="c-preprocessor"><span class="header-section-number">13.13</span> C Preprocessor</h2>
-<section id="overview-5" class="level3" data-number="13.13.1">
-<h3 data-number="13.13.1" class="anchored" data-anchor-id="overview-5"><span class="header-section-number">13.13.1</span> Overview</h3>
+<section id="overview-of-preprocessor" class="level3" data-number="13.13.1">
+<h3 data-number="13.13.1" class="anchored" data-anchor-id="overview-of-preprocessor"><span class="header-section-number">13.13.1</span> Overview of Preprocessor</h3>
 <p>Before the C compiler begins translating your code into machine instructions, the C Preprocessor steps in to perform a series of text-based transformations. It’s not part of the compiler itself, but it plays a crucial role in preparing your code for compilation.</p>
 <p>The preprocessor handles directives that begin with #—which allow you to:</p>
 <ul>
@@ -1526,8 +1562,8 @@ Listing&nbsp;13.9: Code Example Using an enum in a switch Statement
 </section>
 <section id="sample-application-c-code" class="level2" data-number="13.14">
 <h2 data-number="13.14" class="anchored" data-anchor-id="sample-application-c-code"><span class="header-section-number">13.14</span> Sample Application (C Code)</h2>
-<section id="overview-of-requirements-1" class="level3" data-number="13.14.1">
-<h3 data-number="13.14.1" class="anchored" data-anchor-id="overview-of-requirements-1"><span class="header-section-number">13.14.1</span> Overview of Requirements</h3>
+<section id="application-requirements" class="level3" data-number="13.14.1">
+<h3 data-number="13.14.1" class="anchored" data-anchor-id="application-requirements"><span class="header-section-number">13.14.1</span> Application Requirements</h3>
 <p>In this example, we will develop a simple embedded-style data processing function that performs the following tasks:</p>
 <ul>
 <li><p>Store multiple sensor readings in an array.</p></li>
@@ -1547,77 +1583,78 @@ Listing&nbsp;13.9: Code Example Using an enum in a switch Statement
 Listing&nbsp;13.10: Sensor Monitoring System Using Arrays, Loops, and Structures
 </figcaption>
 <div aria-describedby="lst-sensor-monitoring-system-using-arrays-loops-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdint.h&gt;</span></span>
-<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdbool.h&gt;</span></span>
-<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a><span class="kw">typedef</span> <span class="kw">struct</span></span>
-<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">uint16_t</span> maximum<span class="op">;</span></span>
-<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">uint16_t</span> average<span class="op">;</span></span>
-<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">bool</span> threshold_exceeded<span class="op">;</span></span>
-<span id="cb51-9"><a href="#cb51-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> sensor_statistics_t<span class="op">;</span>                                 <span class="co">// [1]</span></span>
-<span id="cb51-10"><a href="#cb51-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-11"><a href="#cb51-11" aria-hidden="true" tabindex="-1"></a>sensor_statistics_t analyze_sensor_data<span class="op">(</span></span>
-<span id="cb51-12"><a href="#cb51-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">const</span> <span class="dt">uint16_t</span> readings<span class="op">[],</span></span>
-<span id="cb51-13"><a href="#cb51-13" aria-hidden="true" tabindex="-1"></a>    <span class="dt">uint8_t</span> number_of_readings<span class="op">)</span></span>
-<span id="cb51-14"><a href="#cb51-14" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb51-15"><a href="#cb51-15" aria-hidden="true" tabindex="-1"></a>    sensor_statistics_t statistics<span class="op">;</span>                     <span class="co">// [2]</span></span>
-<span id="cb51-16"><a href="#cb51-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-17"><a href="#cb51-17" aria-hidden="true" tabindex="-1"></a>    <span class="dt">uint32_t</span> total <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                                 <span class="co">// [3]</span></span>
-<span id="cb51-18"><a href="#cb51-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-19"><a href="#cb51-19" aria-hidden="true" tabindex="-1"></a>    statistics<span class="op">.</span>maximum <span class="op">=</span> readings<span class="op">[</span><span class="dv">0</span><span class="op">];</span>                   <span class="co">// [4]</span></span>
-<span id="cb51-20"><a href="#cb51-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-21"><a href="#cb51-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">uint8_t</span> index <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb51-22"><a href="#cb51-22" aria-hidden="true" tabindex="-1"></a>         index <span class="op">&lt;</span> number_of_readings<span class="op">;</span></span>
-<span id="cb51-23"><a href="#cb51-23" aria-hidden="true" tabindex="-1"></a>         index<span class="op">++)</span></span>
-<span id="cb51-24"><a href="#cb51-24" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
-<span id="cb51-25"><a href="#cb51-25" aria-hidden="true" tabindex="-1"></a>        total <span class="op">+=</span> readings<span class="op">[</span>index<span class="op">];</span></span>
-<span id="cb51-26"><a href="#cb51-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-27"><a href="#cb51-27" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>readings<span class="op">[</span>index<span class="op">]</span> <span class="op">&gt;</span> statistics<span class="op">.</span>maximum<span class="op">)</span></span>
-<span id="cb51-28"><a href="#cb51-28" aria-hidden="true" tabindex="-1"></a>        <span class="op">{</span></span>
-<span id="cb51-29"><a href="#cb51-29" aria-hidden="true" tabindex="-1"></a>            statistics<span class="op">.</span>maximum <span class="op">=</span> readings<span class="op">[</span>index<span class="op">];</span></span>
-<span id="cb51-30"><a href="#cb51-30" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span> <span class="co">/* if */</span></span>
-<span id="cb51-31"><a href="#cb51-31" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="co">/* for */</span></span>
-<span id="cb51-32"><a href="#cb51-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-33"><a href="#cb51-33" aria-hidden="true" tabindex="-1"></a>    statistics<span class="op">.</span>average <span class="op">=</span></span>
-<span id="cb51-34"><a href="#cb51-34" aria-hidden="true" tabindex="-1"></a>        <span class="op">(</span><span class="dt">uint16_t</span><span class="op">)(</span>total <span class="op">/</span> number_of_readings<span class="op">);</span></span>
-<span id="cb51-35"><a href="#cb51-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-36"><a href="#cb51-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>statistics<span class="op">.</span>maximum <span class="op">&gt;</span> <span class="dv">500</span><span class="op">)</span></span>
-<span id="cb51-37"><a href="#cb51-37" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
-<span id="cb51-38"><a href="#cb51-38" aria-hidden="true" tabindex="-1"></a>        statistics<span class="op">.</span>threshold_exceeded <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
-<span id="cb51-39"><a href="#cb51-39" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="co">/* if */</span></span>
-<span id="cb51-40"><a href="#cb51-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span></span>
-<span id="cb51-41"><a href="#cb51-41" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
-<span id="cb51-42"><a href="#cb51-42" aria-hidden="true" tabindex="-1"></a>        statistics<span class="op">.</span>threshold_exceeded <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
-<span id="cb51-43"><a href="#cb51-43" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="co">/* else */</span></span>
-<span id="cb51-44"><a href="#cb51-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-45"><a href="#cb51-45" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> statistics<span class="op">;</span></span>
-<span id="cb51-46"><a href="#cb51-46" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* analyze_sensor_data */</span></span>
-<span id="cb51-47"><a href="#cb51-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-48"><a href="#cb51-48" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
-<span id="cb51-49"><a href="#cb51-49" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb51-50"><a href="#cb51-50" aria-hidden="true" tabindex="-1"></a>    <span class="dt">uint16_t</span> sensor_readings<span class="op">[</span><span class="dv">8</span><span class="op">]</span> <span class="op">=</span></span>
-<span id="cb51-51"><a href="#cb51-51" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
-<span id="cb51-52"><a href="#cb51-52" aria-hidden="true" tabindex="-1"></a>        <span class="dv">412</span><span class="op">,</span> <span class="dv">398</span><span class="op">,</span> <span class="dv">421</span><span class="op">,</span> <span class="dv">515</span><span class="op">,</span></span>
-<span id="cb51-53"><a href="#cb51-53" aria-hidden="true" tabindex="-1"></a>        <span class="dv">430</span><span class="op">,</span> <span class="dv">402</span><span class="op">,</span> <span class="dv">418</span><span class="op">,</span> <span class="dv">425</span></span>
-<span id="cb51-54"><a href="#cb51-54" aria-hidden="true" tabindex="-1"></a>    <span class="op">};</span>                                                  <span class="co">// [5]</span></span>
-<span id="cb51-55"><a href="#cb51-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-56"><a href="#cb51-56" aria-hidden="true" tabindex="-1"></a>    sensor_statistics_t results<span class="op">;</span>                        <span class="co">// [6]</span></span>
-<span id="cb51-57"><a href="#cb51-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-58"><a href="#cb51-58" aria-hidden="true" tabindex="-1"></a>    results <span class="op">=</span> analyze_sensor_data<span class="op">(</span>sensor_readings<span class="op">,</span> <span class="dv">8</span><span class="op">);</span>  <span class="co">// [7]</span></span>
-<span id="cb51-59"><a href="#cb51-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-60"><a href="#cb51-60" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(</span><span class="dv">1</span><span class="op">)</span></span>
-<span id="cb51-61"><a href="#cb51-61" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
-<span id="cb51-62"><a href="#cb51-62" aria-hidden="true" tabindex="-1"></a>        <span class="co">// Main loop (idle loop)</span></span>
-<span id="cb51-63"><a href="#cb51-63" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="co">/* while */</span></span>
-<span id="cb51-64"><a href="#cb51-64" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* main */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdint.h&gt;</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdbool.h&gt;</span></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a><span class="kw">typedef</span> <span class="kw">struct</span></span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">uint16_t</span> maximum<span class="op">;</span></span>
+<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">uint16_t</span> average<span class="op">;</span></span>
+<span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">bool</span> threshold_exceeded<span class="op">;</span></span>
+<span id="cb52-9"><a href="#cb52-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> sensor_statistics_t<span class="op">;</span>                                 <span class="co">// [1]</span></span>
+<span id="cb52-10"><a href="#cb52-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-11"><a href="#cb52-11" aria-hidden="true" tabindex="-1"></a>sensor_statistics_t analyze_sensor_data<span class="op">(</span></span>
+<span id="cb52-12"><a href="#cb52-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">const</span> <span class="dt">uint16_t</span> readings<span class="op">[],</span></span>
+<span id="cb52-13"><a href="#cb52-13" aria-hidden="true" tabindex="-1"></a>    <span class="dt">uint8_t</span> number_of_readings<span class="op">)</span></span>
+<span id="cb52-14"><a href="#cb52-14" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb52-15"><a href="#cb52-15" aria-hidden="true" tabindex="-1"></a>    sensor_statistics_t statistics<span class="op">;</span>                     <span class="co">// [2]</span></span>
+<span id="cb52-16"><a href="#cb52-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-17"><a href="#cb52-17" aria-hidden="true" tabindex="-1"></a>    <span class="dt">uint32_t</span> total <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                                 <span class="co">// [3]</span></span>
+<span id="cb52-18"><a href="#cb52-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-19"><a href="#cb52-19" aria-hidden="true" tabindex="-1"></a>    statistics<span class="op">.</span>maximum <span class="op">=</span> readings<span class="op">[</span><span class="dv">0</span><span class="op">];</span>                   <span class="co">// [4]</span></span>
+<span id="cb52-20"><a href="#cb52-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-21"><a href="#cb52-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">uint8_t</span> index <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb52-22"><a href="#cb52-22" aria-hidden="true" tabindex="-1"></a>         index <span class="op">&lt;</span> number_of_readings<span class="op">;</span></span>
+<span id="cb52-23"><a href="#cb52-23" aria-hidden="true" tabindex="-1"></a>         index<span class="op">++)</span></span>
+<span id="cb52-24"><a href="#cb52-24" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb52-25"><a href="#cb52-25" aria-hidden="true" tabindex="-1"></a>        total <span class="op">+=</span> readings<span class="op">[</span>index<span class="op">];</span></span>
+<span id="cb52-26"><a href="#cb52-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-27"><a href="#cb52-27" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>readings<span class="op">[</span>index<span class="op">]</span> <span class="op">&gt;</span> statistics<span class="op">.</span>maximum<span class="op">)</span></span>
+<span id="cb52-28"><a href="#cb52-28" aria-hidden="true" tabindex="-1"></a>        <span class="op">{</span></span>
+<span id="cb52-29"><a href="#cb52-29" aria-hidden="true" tabindex="-1"></a>            statistics<span class="op">.</span>maximum <span class="op">=</span> readings<span class="op">[</span>index<span class="op">];</span></span>
+<span id="cb52-30"><a href="#cb52-30" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span> <span class="co">/* if */</span></span>
+<span id="cb52-31"><a href="#cb52-31" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="co">/* for */</span></span>
+<span id="cb52-32"><a href="#cb52-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-33"><a href="#cb52-33" aria-hidden="true" tabindex="-1"></a>    statistics<span class="op">.</span>average <span class="op">=</span></span>
+<span id="cb52-34"><a href="#cb52-34" aria-hidden="true" tabindex="-1"></a>        <span class="op">(</span><span class="dt">uint16_t</span><span class="op">)(</span>total <span class="op">/</span> number_of_readings<span class="op">);</span></span>
+<span id="cb52-35"><a href="#cb52-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-36"><a href="#cb52-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>statistics<span class="op">.</span>maximum <span class="op">&gt;</span> <span class="dv">500</span><span class="op">)</span></span>
+<span id="cb52-37"><a href="#cb52-37" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb52-38"><a href="#cb52-38" aria-hidden="true" tabindex="-1"></a>        statistics<span class="op">.</span>threshold_exceeded <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb52-39"><a href="#cb52-39" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="co">/* if */</span></span>
+<span id="cb52-40"><a href="#cb52-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span></span>
+<span id="cb52-41"><a href="#cb52-41" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb52-42"><a href="#cb52-42" aria-hidden="true" tabindex="-1"></a>        statistics<span class="op">.</span>threshold_exceeded <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb52-43"><a href="#cb52-43" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="co">/* else */</span></span>
+<span id="cb52-44"><a href="#cb52-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-45"><a href="#cb52-45" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> statistics<span class="op">;</span></span>
+<span id="cb52-46"><a href="#cb52-46" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* analyze_sensor_data */</span></span>
+<span id="cb52-47"><a href="#cb52-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-48"><a href="#cb52-48" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
+<span id="cb52-49"><a href="#cb52-49" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb52-50"><a href="#cb52-50" aria-hidden="true" tabindex="-1"></a>    <span class="dt">uint16_t</span> sensor_readings<span class="op">[</span><span class="dv">8</span><span class="op">]</span> <span class="op">=</span></span>
+<span id="cb52-51"><a href="#cb52-51" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb52-52"><a href="#cb52-52" aria-hidden="true" tabindex="-1"></a>        <span class="dv">412</span><span class="op">,</span> <span class="dv">398</span><span class="op">,</span> <span class="dv">421</span><span class="op">,</span> <span class="dv">515</span><span class="op">,</span></span>
+<span id="cb52-53"><a href="#cb52-53" aria-hidden="true" tabindex="-1"></a>        <span class="dv">430</span><span class="op">,</span> <span class="dv">402</span><span class="op">,</span> <span class="dv">418</span><span class="op">,</span> <span class="dv">425</span></span>
+<span id="cb52-54"><a href="#cb52-54" aria-hidden="true" tabindex="-1"></a>    <span class="op">};</span>                                                  <span class="co">// [5]</span></span>
+<span id="cb52-55"><a href="#cb52-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-56"><a href="#cb52-56" aria-hidden="true" tabindex="-1"></a>    sensor_statistics_t results<span class="op">;</span>                        <span class="co">// [6]</span></span>
+<span id="cb52-57"><a href="#cb52-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-58"><a href="#cb52-58" aria-hidden="true" tabindex="-1"></a>    results <span class="op">=</span> analyze_sensor_data<span class="op">(</span>sensor_readings<span class="op">,</span> <span class="dv">8</span><span class="op">);</span>  <span class="co">// [7]</span></span>
+<span id="cb52-59"><a href="#cb52-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-60"><a href="#cb52-60" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(</span><span class="dv">1</span><span class="op">)</span></span>
+<span id="cb52-61"><a href="#cb52-61" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb52-62"><a href="#cb52-62" aria-hidden="true" tabindex="-1"></a>        <span class="co">// Main loop (idle loop)</span></span>
+<span id="cb52-63"><a href="#cb52-63" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="co">/* while */</span></span>
+<span id="cb52-64"><a href="#cb52-64" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* main */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
 </section>
 <section id="explanation-of-the-program" class="level3" data-number="13.14.3">
 <h3 data-number="13.14.3" class="anchored" data-anchor-id="explanation-of-the-program"><span class="header-section-number">13.14.3</span> Explanation of the Program</h3>
-<p><strong>[1] Data Structure Definition</strong></p>
+<section id="data-structure-definition" class="level5" data-number="13.14.3.0.1">
+<h5 data-number="13.14.3.0.1" class="anchored" data-anchor-id="data-structure-definition"><span class="header-section-number">13.14.3.0.1</span> [1] Data Structure Definition</h5>
 <p>This structure defines a container for storing processed sensor results. It groups together:</p>
 <ul>
 <li><p>the maximum value</p></li>
@@ -1625,52 +1662,79 @@ Listing&nbsp;13.10: Sensor Monitoring System Using Arrays, Loops, and Structures
 <li><p>a threshold flag</p></li>
 </ul>
 <p>Grouping related values into a structure allows the function to return multiple results as a single object.</p>
-<p><strong>[2] Function Prototype and Parameters</strong></p>
+</section>
+<section id="function-prototype-and-parameters" class="level5" data-number="13.14.3.0.2">
+<h5 data-number="13.14.3.0.2" class="anchored" data-anchor-id="function-prototype-and-parameters"><span class="header-section-number">13.14.3.0.2</span> [2] Function Prototype and Parameters</h5>
 <p>A local variable of type sensor_statistics_t is created to store computed results.</p>
 <p>This structure will be filled during processing and returned at the end of the function.</p>
-<p><strong>[3] Variable Initialization</strong></p>
+</section>
+<section id="variable-initialization" class="level5" data-number="13.14.3.0.3">
+<h5 data-number="13.14.3.0.3" class="anchored" data-anchor-id="variable-initialization"><span class="header-section-number">13.14.3.0.3</span> [3] Variable Initialization</h5>
 <p>A 32-bit accumulator variable is initialized to zero.</p>
 <p>This variable is used to compute the sum of all sensor values without risk of overflow during addition.</p>
-<p><strong>[4] Initialize Maximum Value</strong></p>
+</section>
+<section id="initialize-maximum-value" class="level5" data-number="13.14.3.0.4">
+<h5 data-number="13.14.3.0.4" class="anchored" data-anchor-id="initialize-maximum-value"><span class="header-section-number">13.14.3.0.4</span> [4] Initialize Maximum Value</h5>
 <p>The maximum value is initialized using the first element of the array.</p>
 <p>This provides a valid starting point for comparison during the loop.</p>
-<p><strong>[5] Sensor Data Array</strong></p>
+</section>
+<section id="sensor-data-array" class="level5" data-number="13.14.3.0.5">
+<h5 data-number="13.14.3.0.5" class="anchored" data-anchor-id="sensor-data-array"><span class="header-section-number">13.14.3.0.5</span> [5] Sensor Data Array</h5>
 <p>The array sensor_readings contains eight 16-bit unsigned sensor values.</p>
 <p>These values represent sampled data from a hypothetical sensor system.</p>
-<p><strong>[6] Result Variable</strong></p>
+</section>
+<section id="result-variable" class="level5" data-number="13.14.3.0.6">
+<h5 data-number="13.14.3.0.6" class="anchored" data-anchor-id="result-variable"><span class="header-section-number">13.14.3.0.6</span> [6] Result Variable</h5>
 <p>A structure variable named results is declared.</p>
 <p>This variable will store the output of the analysis function.</p>
-<p><strong>[7] Function Call</strong></p>
+</section>
+<section id="function-call" class="level5" data-number="13.14.3.0.7">
+<h5 data-number="13.14.3.0.7" class="anchored" data-anchor-id="function-call"><span class="header-section-number">13.14.3.0.7</span> [7] Function Call</h5>
 <p>The function analyze_sensor_data() is called with:</p>
 <ul>
 <li><p>the sensor array</p></li>
 <li><p>the number of elements in the array</p></li>
 </ul>
 <p>The returned structure is stored in results.</p>
-<p><strong>[8] Iterating Through the Array</strong></p>
+</section>
+<section id="iterating-through-the-array" class="level5" data-number="13.14.3.0.8">
+<h5 data-number="13.14.3.0.8" class="anchored" data-anchor-id="iterating-through-the-array"><span class="header-section-number">13.14.3.0.8</span> [8] Iterating Through the Array</h5>
 <p>The for loop processes each element in the array.</p>
 <p>The loop variable index is declared as ‘uint8_t’ because the dataset is small and index range is limited.</p>
 <p>The loop executes until all sensor values have been processed.</p>
-<p><strong>[9] Accumulating Sensor Values</strong></p>
+</section>
+<section id="accumulating-sensor-values" class="level5" data-number="13.14.3.0.9">
+<h5 data-number="13.14.3.0.9" class="anchored" data-anchor-id="accumulating-sensor-values"><span class="header-section-number">13.14.3.0.9</span> [9] Accumulating Sensor Values</h5>
 <p>Each sensor reading is added to the running total.</p>
 <p>This produces a cumulative sum used later to compute the average.</p>
-<p><strong>[10] Maximum Value Check</strong></p>
+</section>
+<section id="maximum-value-check" class="level5" data-number="13.14.3.0.10">
+<h5 data-number="13.14.3.0.10" class="anchored" data-anchor-id="maximum-value-check"><span class="header-section-number">13.14.3.0.10</span> [10] Maximum Value Check</h5>
 <p>Each element is compared against the current maximum value.</p>
 <p>If a larger value is found, it replaces the stored maximum.</p>
-<p><strong>[11] Average Calculation</strong></p>
+</section>
+<section id="average-calculation" class="level5" data-number="13.14.3.0.11">
+<h5 data-number="13.14.3.0.11" class="anchored" data-anchor-id="average-calculation"><span class="header-section-number">13.14.3.0.11</span> [11] Average Calculation</h5>
 <p>The total sum is divided by the number of readings.</p>
 <p>The result is cast to a 16-bit value since sensor data is stored in that format.</p>
-<p><strong>[12] Threshold Check</strong></p>
+</section>
+<section id="threshold-check" class="level5" data-number="13.14.3.0.12">
+<h5 data-number="13.14.3.0.12" class="anchored" data-anchor-id="threshold-check"><span class="header-section-number">13.14.3.0.12</span> [12] Threshold Check</h5>
 <p>The maximum value is compared against a fixed threshold of 500.</p>
 <p>If the condition is true, a flag is set to indicate that the threshold has been exceeded.</p>
-<p><strong>[13] Returning Results</strong></p>
+</section>
+<section id="returning-results" class="level5" data-number="13.14.3.0.13">
+<h5 data-number="13.14.3.0.13" class="anchored" data-anchor-id="returning-results"><span class="header-section-number">13.14.3.0.13</span> [13] Returning Results</h5>
 <p>The completed structure is returned to the calling function.</p>
 <p>This allows multiple computed values to be passed back without using global variables.</p>
-<p><strong>[14] Program Execution (Main)</strong></p>
+</section>
+<section id="program-execution-main" class="level5" data-number="13.14.3.0.14">
+<h5 data-number="13.14.3.0.14" class="anchored" data-anchor-id="program-execution-main"><span class="header-section-number">13.14.3.0.14</span> [14] Program Execution (Main)</h5>
 <p>The <code>main</code> function initializes the sensor dataset and calls the processing function.</p>
 <p>After execution, the program enters an infinite loop, which is typical for embedded systems.</p>
 
 
+</section>
 </section>
 </section>
 

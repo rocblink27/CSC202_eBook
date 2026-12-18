@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f3f0c40ce2409499d4f07798bebdda59.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ba31d79d541d2e44cc5a6af1ca4ddb13.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -446,7 +446,7 @@ Table&nbsp;34.1: Maximum Transmission Rates for Different I2C Modes
 <li><p>SDA (Serial Data Line): This line transmits data between devices. It carries data to or from target devices, allowing configuration settings, commands, or data transfer.</p></li>
 </ul>
 <p>The figure below illustrates the physical layer of I²C, showing how multiple devices, including controllers and peripherals, are connected through the SDA and SCL lines.</p>
-<div id="fig-illustrates-a-typical-i2c-implementation" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of a typical I2C bus with controllers and peripherals connected through shared SDA and SCL lines.">
+<div id="fig-illustrates-a-typical-i2c-implementation" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of a typical I2C bus with controllers and peripherals connected through shared SDA and SCL lines." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustrates-a-typical-i2c-implementation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image229.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Diagram of a typical I2C bus with controllers and peripherals connected through shared SDA and SCL lines.">
@@ -462,7 +462,7 @@ Figure&nbsp;34.1: Illustrates a typical I2C Implementation
 <section id="i2c-protocol" class="level2" data-number="34.4">
 <h2 data-number="34.4" class="anchored" data-anchor-id="i2c-protocol"><span class="header-section-number">34.4</span> I2C Protocol</h2>
 <p>I2C communication begins with a START condition from the controller device. To initiate this, the controller pulls the SDA line low before pulling the SCL line low, claiming the bus for communication. Once communication is complete, the controller releases SCL and SDA, signaling a STOP condition. This sequence allows other controllers to use the bus or for the same controller to communicate with another device.</p>
-<div id="fig-i2c-start-and-stop-sequence" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Timing diagram of the I2C START and STOP conditions on the SDA and SCL lines.">
+<div id="fig-i2c-start-and-stop-sequence" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Timing diagram of the I2C START and STOP conditions on the SDA and SCL lines." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-i2c-start-and-stop-sequence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image230.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.812in" alt="Timing diagram of the I2C START and STOP conditions on the SDA and SCL lines.">
@@ -473,7 +473,7 @@ Figure&nbsp;34.2: I2C START and STOP sequence
 </figure>
 </div>
 <p>I2C communication involves sending a sequence of logical ones and zeros. The SDA line carries the data bits, while the SCL line provides the clock timing. A logical one is represented when SDA is released, allowing the pull-up resistor to pull the line to a high level. A logical zero is indicated when SDA pulls the line low. For valid data transmission, SDA should remain stable between SCL’s rising and falling edges. This ensures that data read from the SDA line is accurate when SCL is high.</p>
-<div id="fig-logic-representations" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Timing diagram showing how logic 1 and logic 0 are represented on the SDA line while the SCL line is high.">
+<div id="fig-logic-representations" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Timing diagram showing how logic 1 and logic 0 are represented on the SDA line while the SCL line is high." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-logic-representations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image231.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:4.167in" alt="Timing diagram showing how logic 1 and logic 0 are represented on the SDA line while the SCL line is high.">
@@ -484,7 +484,7 @@ Figure&nbsp;34.3: Logic Representations
 </figure>
 </div>
 <p>The I2C protocol organizes communication into frames. The controller device sends an address frame after initiating a START condition. This address frame is followed by one or more data frames, each consisting of a single byte of information. Each frame includes an acknowledgment (ACK) bit to indicate whether the target device or the controller device has successfully received the data. The figure below shows the transmission of the address frame followed by the data frame.</p>
-<div id="fig-illustration-of-address-and-data-frames" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of an I2C transmission showing the address frame followed by the data frame, each followed by an acknowledge bit.">
+<div id="fig-illustration-of-address-and-data-frames" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of an I2C transmission showing the address frame followed by the data frame, each followed by an acknowledge bit." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-address-and-data-frames-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image232.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Diagram of an I2C transmission showing the address frame followed by the data frame, each followed by an acknowledge bit.">

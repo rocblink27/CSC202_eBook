@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f3f0c40ce2409499d4f07798bebdda59.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ba31d79d541d2e44cc5a6af1ca4ddb13.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -530,7 +530,7 @@ Table&nbsp;22.1: Relationship Between Duty Cycle and Average Power Output
 <h3 data-number="22.3.2" class="anchored" data-anchor-id="pin-sourcing-current"><span class="header-section-number">22.3.2</span> Pin Sourcing Current</h3>
 <p>When a processor’s pin is configured to source current, it means the pin provides the current required to drive the load (e.g., an LED or a motor).</p>
 <p>Assuming an LED, the anode is connected to a microcontroller pin, and the cathode is connected to ground through a current-limiting resistor, as shown in the figure below.</p>
-<div id="fig-processor-pin-sourcing-current-to-led" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Schematic of a microcontroller pin sourcing current to an LED through a current-limiting resistor connected to ground." data-fig-align="center">
+<div id="fig-processor-pin-sourcing-current-to-led" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Schematic of a microcontroller pin sourcing current to an LED through a current-limiting resistor connected to ground.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-processor-pin-sourcing-current-to-led-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image160.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.615in" alt="Schematic of a microcontroller pin sourcing current to an LED through a current-limiting resistor connected to ground.">
@@ -543,7 +543,7 @@ Figure&nbsp;22.1: Processor Pin Sourcing Current to LED.
 <p>When the pin or port is set to a logic high (1), current flows from the microcontroller pin through the LED and resistor to ground, causing the LED to light up.</p>
 <p>When the pin outputs a logic low (0), the current path is cut off, and the LED turns off.</p>
 <p>In this configuration, a 100% duty cycle PWM signal means the pin is always high, so the LED is fully on. Conversely, a PWM signal with a 0% duty cycle keeps the pin low, keeping the LED off. The LED’s average brightness is directly proportional to the PWM duty cycle, as illustrated below.</p>
-<div id="fig-relationship-between-pwm-and-led-brightness" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram relating PWM duty cycle to LED brightness when the pin sources current: a higher duty cycle makes the LED brighter." data-fig-align="center">
+<div id="fig-relationship-between-pwm-and-led-brightness" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram relating PWM duty cycle to LED brightness when the pin sources current: a higher duty cycle makes the LED brighter.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-relationship-between-pwm-and-led-brightness-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image161.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5.354in" alt="Diagram relating PWM duty cycle to LED brightness when the pin sources current: a higher duty cycle makes the LED brighter.">
@@ -558,7 +558,7 @@ Figure&nbsp;22.2: Relationship Between PWM and LED Brightness when Sourcing Curr
 <h3 data-number="22.3.3" class="anchored" data-anchor-id="pin-sinking-current"><span class="header-section-number">22.3.3</span> Pin Sinking Current</h3>
 <p>When a processor’s pin is configured to sink current, it acts as a path for current to flow into the microcontroller rather than out of it.</p>
 <p>Using an LED again as an example, the LED’s cathode is connected to the microcontroller pin, and the anode is connected to a positive voltage source through a current-limiting resistor, as shown in the figure below.</p>
-<div id="fig-processor-pin-sinking-current-to-led" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Schematic of a microcontroller pin sinking current from an LED whose anode connects to a positive supply through a current-limiting resistor." data-fig-align="center">
+<div id="fig-processor-pin-sinking-current-to-led" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Schematic of a microcontroller pin sinking current from an LED whose anode connects to a positive supply through a current-limiting resistor.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-processor-pin-sinking-current-to-led-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image162.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.198in" alt="Schematic of a microcontroller pin sinking current from an LED whose anode connects to a positive supply through a current-limiting resistor.">
@@ -569,7 +569,7 @@ Figure&nbsp;22.3: Processor Pin-Sinking Current to LED.
 </figure>
 </div>
 <p>In this setup, the LED is turned on when the pin outputs a logic low (0). A 100% duty cycle PWM signal means the pin is always high, so the LED is fully off. Conversely, a PWM signal with a 0% duty cycle means the pin is always low, resulting in the LED being fully on. Again, the average brightness of the LED is directly proportional to the duty cycle of the PWM, as illustrated below.</p>
-<div id="fig-relationship-between-pwm-and-led-brightness-ch22" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram relating PWM duty cycle to LED brightness when the pin sinks current: a higher duty cycle holds the pin low longer and makes the LED brighter." data-fig-align="center">
+<div id="fig-relationship-between-pwm-and-led-brightness-ch22" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram relating PWM duty cycle to LED brightness when the pin sinks current: a higher duty cycle holds the pin low longer and makes the LED brighter.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-relationship-between-pwm-and-led-brightness-ch22-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image163.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.042in" alt="Diagram relating PWM duty cycle to LED brightness when the pin sinks current: a higher duty cycle holds the pin low longer and makes the LED brighter.">
@@ -602,7 +602,7 @@ Figure&nbsp;22.4: Relationship Between PWM and LED Brightness when Sourcing Curr
 <section id="counting-to-pwm" class="level3" data-number="22.4.2">
 <h3 data-number="22.4.2" class="anchored" data-anchor-id="counting-to-pwm"><span class="header-section-number">22.4.2</span> Counting to PWM</h3>
 <p>Once the counter is running, we can use its count value to generate the PWM signal. Let’s imagine the output starts low (0). As the counter value increases, let’s assume we define a threshold or comparison value that determines when the output switches to high (1) as shown in the waveform below.</p>
-<div id="fig-relationship-between-counter-and-pwm-signal" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Waveform diagram of a timer counter rising from zero and a PWM output that switches from low to high when the count reaches a threshold value." data-fig-align="center">
+<div id="fig-relationship-between-counter-and-pwm-signal" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Waveform diagram of a timer counter rising from zero and a PWM output that switches from low to high when the count reaches a threshold value.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-relationship-between-counter-and-pwm-signal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image164.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Waveform diagram of a timer counter rising from zero and a PWM output that switches from low to high when the count reaches a threshold value.">

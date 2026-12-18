@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f3f0c40ce2409499d4f07798bebdda59.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ba31d79d541d2e44cc5a6af1ca4ddb13.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -422,11 +422,24 @@ window.Quarto = {
   <li><a href="#introduction-to-exception-vector-table" id="toc-introduction-to-exception-vector-table" class="nav-link" data-scroll-target="#introduction-to-exception-vector-table"><span class="header-section-number">20.5</span> Introduction to Exception Vector Table</a></li>
   <li><a href="#interrupt-service-routine-isr" id="toc-interrupt-service-routine-isr" class="nav-link" data-scroll-target="#interrupt-service-routine-isr"><span class="header-section-number">20.6</span> Interrupt Service Routine (ISR)</a></li>
   <li><a href="#understanding-the-interrupt-context-switch" id="toc-understanding-the-interrupt-context-switch" class="nav-link" data-scroll-target="#understanding-the-interrupt-context-switch"><span class="header-section-number">20.7</span> Understanding the Interrupt Context Switch</a></li>
-  <li><a href="#overview-threads" id="toc-overview-threads" class="nav-link" data-scroll-target="#overview-threads"><span class="header-section-number">20.8</span> Overview Threads</a></li>
+  <li><a href="#overview-of-threads" id="toc-overview-of-threads" class="nav-link" data-scroll-target="#overview-of-threads"><span class="header-section-number">20.8</span> Overview of Threads</a>
+  <ul class="collapse">
+  <li><a href="#what-is-a-thread" id="toc-what-is-a-thread" class="nav-link" data-scroll-target="#what-is-a-thread"><span class="header-section-number">20.8.1</span> What is a Thread?</a></li>
+  <li><a href="#foreground-and-background-execution" id="toc-foreground-and-background-execution" class="nav-link" data-scroll-target="#foreground-and-background-execution"><span class="header-section-number">20.8.2</span> Foreground and Background Execution</a></li>
+  <li><a href="#single-threaded-systems" id="toc-single-threaded-systems" class="nav-link" data-scroll-target="#single-threaded-systems"><span class="header-section-number">20.8.3</span> Single-Threaded Systems</a></li>
+  <li><a href="#multi-threaded-systems" id="toc-multi-threaded-systems" class="nav-link" data-scroll-target="#multi-threaded-systems"><span class="header-section-number">20.8.4</span> Multi-Threaded Systems</a></li>
+  </ul></li>
   <li><a href="#interrupt-on-gpio" id="toc-interrupt-on-gpio" class="nav-link" data-scroll-target="#interrupt-on-gpio"><span class="header-section-number">20.9</span> Interrupt on GPIO</a></li>
   <li><a href="#gpio-sample-application-c-code" id="toc-gpio-sample-application-c-code" class="nav-link" data-scroll-target="#gpio-sample-application-c-code"><span class="header-section-number">20.10</span> GPIO Sample Application (C code)</a></li>
   <li><a href="#systick" id="toc-systick" class="nav-link" data-scroll-target="#systick"><span class="header-section-number">20.11</span> SysTick</a></li>
-  <li><a href="#sample-application-c-code" id="toc-sample-application-c-code" class="nav-link" data-scroll-target="#sample-application-c-code"><span class="header-section-number">20.12</span> Sample Application (C code)</a></li>
+  <li><a href="#sample-application-c-code" id="toc-sample-application-c-code" class="nav-link" data-scroll-target="#sample-application-c-code"><span class="header-section-number">20.12</span> Sample Application (C code)</a>
+  <ul class="collapse">
+  <li><a href="#systick-initialization" id="toc-systick-initialization" class="nav-link" data-scroll-target="#systick-initialization"><span class="header-section-number">20.12.1</span> SysTick Initialization</a></li>
+  <li><a href="#interrupt-service-routine-isr-1" id="toc-interrupt-service-routine-isr-1" class="nav-link" data-scroll-target="#interrupt-service-routine-isr-1"><span class="header-section-number">20.12.2</span> Interrupt Service Routine (ISR)</a></li>
+  <li><a href="#main-function" id="toc-main-function" class="nav-link" data-scroll-target="#main-function"><span class="header-section-number">20.12.3</span> Main Function</a></li>
+  <li><a href="#delay-function" id="toc-delay-function" class="nav-link" data-scroll-target="#delay-function"><span class="header-section-number">20.12.4</span> Delay Function</a></li>
+  <li><a href="#checkpoint-questions" id="toc-checkpoint-questions" class="nav-link" data-scroll-target="#checkpoint-questions"><span class="header-section-number">20.12.5</span> Checkpoint Questions</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -561,7 +574,7 @@ window.Quarto = {
 <li><p>In hexadecimal notation, 60 is 0x3C. Therefore, the memory location (as a 32-bit value) for the SysTick_Handler ISR is 0x0000_003C.</p></li>
 </ul>
 <p>The Arm® Cortex® M0+ Nested Vectored Interrupt Controller (NVIC) efficiently manages multiple interrupt requests, supporting up to 32 external interrupts with nested priority levels for real-time applications. This allows for quick response times and low latency, enabling higher-priority interrupts to preempt lower-priority ones, which is crucial for managing complex systems. To support more than 32 interrupts, the MSPM0+ may utilize interrupt grouping modules, which allow interfacing of more than 32 module interrupts to the NVIC, as shown below.</p>
-<div id="fig-nvic-and-internet-grouping" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram showing how interrupt sources from peripheral modules are grouped and connected to the NVIC.">
+<div id="fig-nvic-and-internet-grouping" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram showing how interrupt sources from peripheral modules are grouped and connected to the NVIC." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-nvic-and-internet-grouping-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image118.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Diagram showing how interrupt sources from peripheral modules are grouped and connected to the NVIC.">
@@ -759,16 +772,22 @@ Listing&nbsp;20.1: Code Example for Typical ISR Structure
 <section id="understanding-the-interrupt-context-switch" class="level2" data-number="20.7">
 <h2 data-number="20.7" class="anchored" data-anchor-id="understanding-the-interrupt-context-switch"><span class="header-section-number">20.7</span> Understanding the Interrupt Context Switch</h2>
 <p>Several conditions must be met for an interrupt to occur in the ARM Cortex-M0+ core. These conditions ensure that the interrupt is appropriately configured and enabled and that the system is prepared to handle it. The following are the five key requirements:</p>
-<p>1) Local modules must be configured and enabled:</p>
+<ol type="1">
+<li><strong>Local modules must be configured and enabled:</strong></li>
+</ol>
 <ul>
 <li><p>The module device, such as a timer, UART, or GPIO, must be configured to generate an interrupt. This involves setting up the module control registers to enable interrupt functionality.</p></li>
 <li><p>Additionally, the specific interrupt for the module must be unmasked, meaning the interrupt enable bit for that module is set.</p></li>
 </ul>
-<p>2) Nested Vectored Interrupt Controller (NVIC) must be enabled:</p>
+<ol start="2" type="1">
+<li><strong>Nested Vectored Interrupt Controller (NVIC) must be enabled:</strong></li>
+</ol>
 <ul>
 <li>The NVIC, which manages all the interrupts in the ARM Cortex-M0+ core, must be enabled. The NVIC allows the processor to prioritize and handle multiple interrupts efficiently.</li>
 </ul>
-<p>3) The Global interrupt for the processor must be enabled:</p>
+<ol start="3" type="1">
+<li><strong>The Global interrupt for the processor must be enabled:</strong></li>
+</ol>
 <ul>
 <li><p>The interrupt mask bit (PM) is bit 0 of the PRIMASK register, referred to as CTRL_PRI in the register view in CCS Theia. At reset, this bit is set to 1, meaning hardware interrupts are masked (ignored), and the MSPM0+ does not respond to interrupts. This global disable is done to ensure that no interrupts occur until the processor is properly configured. This bit can be cleared once the processor configuration is complete to allow interrupts.</p></li>
 <li><p>Writing to the PRIMASK register requires privileged access, and the CPS (Change Processor State) instruction can be used to change the PM bit value in the PRIMASK register. Therefore, you must ensure that this bit is cleared to 0 using the CPSIE I assembly instruction. You can embed the assembly instructions in your C code to enable interrupts, and a code snippet demonstrating this is shown below.</p></li>
@@ -792,7 +811,7 @@ Listing&nbsp;20.1: Code Example for Typical ISR Structure
 </ul>
 <p>All these conditions must be true for an interrupt to occur. When an interrupt occurs, the processor must pause its current task, save its state, and jump to the ISR. This process is known as a context switch and is similar to calling a function. However, as we stated earlier, an interrupt is a function call, but it is called in response to an event.</p>
 <p>When an interrupt request (IRQ) occurs, the processor must pause its current task by completing the current instruction. It then pushes the current state onto the stack, which consists of the Status registers, Program Counter (PC), Link Register (LR), and General-purpose registers, as illustrated in the figure below.</p>
-<div id="fig-context-saved-on-stack" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of the status registers, program counter, link register and general-purpose registers that are pushed onto the stack when an interrupt occurs.">
+<div id="fig-context-saved-on-stack" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of the status registers, program counter, link register and general-purpose registers that are pushed onto the stack when an interrupt occurs." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-context-saved-on-stack-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image122.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Diagram of the status registers, program counter, link register and general-purpose registers that are pushed onto the stack when an interrupt occurs.">
@@ -805,21 +824,28 @@ Figure&nbsp;20.2: Context Saved on Stack
 <p>Once the context is saved to the stack, the PC is updated based on the interrupt vector address. Then, the IPSR is updated with the interrupt number. Finally, the LR is set to a specific value, indicating that an interrupt service routine (ISR) is executing. In our case, the LR is updated to 0xFFFFFFF9, indicating that a return to Thread mode (normal execution) using the Main Stack Pointer (MSP) is required.</p>
 <p>The ISR handles the interrupt event. Making ISRs short and efficient is essential to minimize latency and ensure the system’s responsiveness. At the end of the ISR, the interrupt flag in the module’s status register is cleared to acknowledge the interrupt. Upon completion, the ISR executes a special return instruction (BX LR or POP {PC}), signaling the processor to restore the saved context. The Cortex-M0+ core pops the saved registers from the stack, restoring the previous state. At this point, the processor resumes executing the instructions following the interrupted instruction.</p>
 </section>
-<section id="overview-threads" class="level2" data-number="20.8">
-<h2 data-number="20.8" class="anchored" data-anchor-id="overview-threads"><span class="header-section-number">20.8</span> Overview Threads</h2>
+<section id="overview-of-threads" class="level2" data-number="20.8">
+<h2 data-number="20.8" class="anchored" data-anchor-id="overview-of-threads"><span class="header-section-number">20.8</span> Overview of Threads</h2>
 <p>This course uses the MSPM0G3507 microcontroller without a traditional operating system (OS) for thread management. This type of programming is often called bare-metal programming because there is no OS layer between our applications and the hardware.</p>
 <p>Even though we are not using an OS, introducing the concept of threads can help us understand how interrupts function at a fundamental level.</p>
-<p><strong>What is a Thread?</strong></p>
+<section id="what-is-a-thread" class="level3" data-number="20.8.1">
+<h3 data-number="20.8.1" class="anchored" data-anchor-id="what-is-a-thread"><span class="header-section-number">20.8.1</span> What is a Thread?</h3>
 <p>A thread is a path of execution within a program. In an operating system, threads enable concurrent task execution—for example, reading sensor data while simultaneously updating a display. Each thread runs independently but may need to coordinate with other threads to complete tasks efficiently.</p>
-<p><strong>Foreground and Background Execution</strong></p>
+</section>
+<section id="foreground-and-background-execution" class="level3" data-number="20.8.2">
+<h3 data-number="20.8.2" class="anchored" data-anchor-id="foreground-and-background-execution"><span class="header-section-number">20.8.2</span> Foreground and Background Execution</h3>
 <p>Embedded systems often rely on a foreground-background model to manage tasks. The foreground task is the main program that runs continuously, handling routine operations. An interrupt often trigger background tasks, such as handling external events.</p>
 <p>When an interrupt occurs, it preempts the foreground task to handle a specific event—much like a thread can interrupt the execution of another thread in a multi-threaded system. After completing the interrupt task, the control seamlessly returns to the main program.</p>
 <p>This structure is particularly useful in embedded systems, where real-time responsiveness is critical. For example, a background task triggered by a button press interrupt can quickly stop a motor without waiting for the main program to reach that point in its execution.</p>
-<p><strong>Single-Threaded Systems</strong></p>
+</section>
+<section id="single-threaded-systems" class="level3" data-number="20.8.3">
+<h3 data-number="20.8.3" class="anchored" data-anchor-id="single-threaded-systems"><span class="header-section-number">20.8.3</span> Single-Threaded Systems</h3>
 <p>There is only one thread in single-threaded systems, meaning the program follows a single, linear execution path. All tasks are performed one after the other in sequence, making the program’s behavior predictable and easy to manage.</p>
 <p>In this course, we operate the MSPM0G3507 microcontroller as a single-threaded system without an operating system. This means the main program runs straightforwardly, with each instruction executed one at a time. Interrupts are used to handle asynchronous events, such as button presses or sensor inputs.</p>
 <p>While this approach simplifies control flow, it limits the system’s ability to manage multiple tasks simultaneously. For example, without interrupts, the microcontroller would need to repeatedly check sensors (polling) to detect changes, which can waste processing time. Interrupts allow the system to respond to events only when necessary, improving efficiency and responsiveness.</p>
-<p><strong>Multi-Threaded Systems</strong></p>
+</section>
+<section id="multi-threaded-systems" class="level3" data-number="20.8.4">
+<h3 data-number="20.8.4" class="anchored" data-anchor-id="multi-threaded-systems"><span class="header-section-number">20.8.4</span> Multi-Threaded Systems</h3>
 <p>In multi-threaded systems, multiple threads run concurrently, allowing different parts of the program parts to execute simultaneously. Each thread operates independently but often needs to communicate or synchronize with other threads to ensure tasks are completed correctly.</p>
 <p>This thread management improves efficiency and responsiveness, especially in complex systems that handle simultaneous operations, such as processing sensor input, updating a display, and logging data.</p>
 <p>This section is included for completeness, as we operate the MSPM0G3507 in a single-threaded manner in our course. However, understanding multi-threading is important for recognizing the potential benefits and complexities that arise in more advanced systems.</p>
@@ -830,11 +856,12 @@ Figure&nbsp;20.2: Context Saved on Stack
 <p>Using threads and interrupts to divide tasks into smaller, independent units can significantly enhance a system’s efficiency and responsiveness. It’s important to distinguish between the two: true threads are managed by software, typically within an operating system, while interrupts are managed by hardware, allowing immediate response to external events.</p>
 <p>While interrupts provide rapid reaction capabilities, they introduce complexity that requires careful management. In embedded systems, managing interrupt priorities is crucial to prevent conflicts. As thread priorities are essential in multi-threaded programming, interrupt priorities determine which tasks get addressed first.</p>
 </section>
+</section>
 <section id="interrupt-on-gpio" class="level2" data-number="20.9">
 <h2 data-number="20.9" class="anchored" data-anchor-id="interrupt-on-gpio"><span class="header-section-number">20.9</span> Interrupt on GPIO</h2>
 <p>Using GPIO inputs like pushbuttons and switches for interrupts can significantly improve the efficiency of your microcontroller programs. Instead of continuously polling the status of these inputs, which consumes processor time and power, interrupts allow the processor to react immediately to input changes. This section explains how to configure GPIO inputs for interrupts on the MSPM0G3507 microcontroller.</p>
 <p>The GPIOA and GPIO modules support interrupts on all pins. The configuration and control of these interrupts are managed through several registers. The figure below provides an overview of these registers:</p>
-<div id="fig-gpio-module-interrupt-registers" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of the GPIO module interrupt registers and how they work together to raise a CPU interrupt.">
+<div id="fig-gpio-module-interrupt-registers" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of the GPIO module interrupt registers and how they work together to raise a CPU interrupt." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-gpio-module-interrupt-registers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image123.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Diagram of the GPIO module interrupt registers and how they work together to raise a CPU interrupt.">
@@ -845,35 +872,38 @@ Figure&nbsp;20.3: GPIO Module Interrupt Registers
 </figure>
 </div>
 <p>The following registers are used to control and manage GPIO interrupts:</p>
-<p><strong>IMASK Register (Interrupt Mask Register)</strong></p>
-<p>This register contains a bit for each pin. Setting a bit un-mask the corresponding interrupt, allowing it to generate an interrupt request.</p>
-<p><strong>RIS Register (Raw Interrupt Status Register)</strong></p>
-<p>This register shows the raw, unmasked interrupt status for each pin. It reflects pending interrupts regardless of masking and is useful for implementing a polling scheme.</p>
-<p><strong>MIS Register (Masked Interrupt Status Register)</strong></p>
-<p>This register shows the status of interrupts that are both triggered and unmasked. It is the logical AND of the IMASK and RIS registers.</p>
-<p><strong>ISET Register (Interrupt Set Register)</strong></p>
-<p>This register allows software to set interrupts manually, which is useful for diagnostics. Writing a 1 to a bit in ISET simulates an event on the corresponding pin.</p>
-<p><strong>ICLR Register (Interrupt Clear Register)</strong></p>
-<p>This register allows the software to clear specific interrupt flags in the RIS register. Writing a 1 to a bit in ICLR clears the corresponding bit in the RIS register, acknowledging the interrupt.</p>
-<p><strong>POLARITY31_16 and POLARITY15_0 Registers</strong></p>
-<p>These registers define the type of edge detection for each pin. Options include no edge, rising edge, falling edge, or both edges. Each pin requires 2 bits to define the edge detection.</p>
-<p><strong>IIDX Register (Interrupt Index Register)</strong></p>
-<p>Each pin is assigned a priority. When multiple interrupts are pending, this register can be read to return the highest priority interrupt. Reading this register automatically clears the corresponding interrupt flags in the RIS and MIS registers. A value of 0x00 indicates no pending interrupts.</p>
+<ul>
+<li><p><strong>IMASK Register (Interrupt Mask Register):</strong> This register contains a bit for each pin. Setting a bit un-mask the corresponding interrupt, allowing it to generate an interrupt request.</p></li>
+<li><p><strong>RIS Register (Raw Interrupt Status Register):</strong> This register shows the raw, unmasked interrupt status for each pin. It reflects pending interrupts regardless of masking and is useful for implementing a polling scheme.</p></li>
+<li><p><strong>MIS Register (Masked Interrupt Status Register):</strong> This register shows the status of interrupts that are both triggered and unmasked. It is the logical AND of the IMASK and RIS registers.</p></li>
+<li><p><strong>ISET Register (Interrupt Set Register):</strong> This register allows software to set interrupts manually, which is useful for diagnostics. Writing a 1 to a bit in ISET simulates an event on the corresponding pin.</p></li>
+<li><p><strong>ICLR Register (Interrupt Clear Register):</strong> This register allows the software to clear specific interrupt flags in the RIS register. Writing a 1 to a bit in ICLR clears the corresponding bit in the RIS register, acknowledging the interrupt.</p></li>
+<li><p><strong>POLARITY31_16 and POLARITY15_0 Registers:</strong> These registers define the type of edge detection for each pin. Options include no edge, rising edge, falling edge, or both edges. Each pin requires 2 bits to define the edge detection.</p></li>
+<li><p><strong>IIDX Register (Interrupt Index Register):</strong> Each pin is assigned a priority. When multiple interrupts are pending, this register can be read to return the highest priority interrupt. Reading this register automatically clears the corresponding interrupt flags in the RIS and MIS registers. A value of 0x00 indicates no pending interrupts.</p></li>
+</ul>
 <p>To set up a GPIO pin for an interrupt:</p>
-<p><strong>1) Configure the Polarity:</strong></p>
+<ol type="1">
+<li><strong>Configure the Polarity:</strong></li>
+</ol>
 <p>Use the POLARITY31_16 and POLARITY15_0 registers to set the desired edge detection for each pin. This determines whether the interrupt is triggered by a rising edge, falling edge, both edges, or no edge.</p>
-<p><strong>2) Enable the Interrupt:</strong></p>
+<ol start="2" type="1">
+<li><strong>Enable the Interrupt:</strong></li>
+</ol>
 <p>Set the corresponding bit in the IMASK register to unmask the interrupt for the desired pin. This allows the interrupt to be generated when the specified edge is detected.</p>
-<p><strong>3) Enable the NVIC:</strong></p>
+<ol start="3" type="1">
+<li><strong>Enable the NVIC:</strong></li>
+</ol>
 <p>The final step is to activate the interrupt source by setting its priority and enabling it in the Nested Vectored Interrupt Controller (NVIC) using the NVIC_EnableIRQ(xxx) function, where xxx is either GPIOA_INT_IRQn or GPIOB_INT_IRQn, depending on the GPIO module you are working with.</p>
-<p><strong>4) Writing the ISR:</strong></p>
+<ol start="4" type="1">
+<li><strong>Writing the ISR:</strong></li>
+</ol>
 <p>The interrupts for GPIOA and GPIOB are routed through the grouping INT_GROUP1. Therefore, before processing the GPIO interrupt, you must read the grouping CPU Sub System (CPUSS) status to ensure the GPIO has a pending interrupt.</p>
 </section>
 <section id="gpio-sample-application-c-code" class="level2" data-number="20.10">
 <h2 data-number="20.10" class="anchored" data-anchor-id="gpio-sample-application-c-code"><span class="header-section-number">20.10</span> GPIO Sample Application (C code)</h2>
 <p>In this program example, we will configure the LP_MSPM0G3507 LaunchPad to generate an interrupt when either SW1 or SW2 is pressed. The program will display a message on the terminal indicating which button was pressed.</p>
 <p>Before we can start, we must identify the pin, port, and bit numbers for each switch in the schematic below.</p>
-<div id="fig-sw1-and-sw2-on-launchpad" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Schematic showing how switches SW1 and SW2 on the LaunchPad connect to microcontroller pins.">
+<div id="fig-sw1-and-sw2-on-launchpad" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Schematic showing how switches SW1 and SW2 on the LaunchPad connect to microcontroller pins." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-sw1-and-sw2-on-launchpad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image86.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:2.167in" alt="Schematic showing how switches SW1 and SW2 on the LaunchPad connect to microcontroller pins.">
@@ -1315,7 +1345,8 @@ Listing&nbsp;20.5: Code Example to Flash ‘9’ on DIG1 Using the SysTick Modul
 </div>
 </figure>
 </div>
-<p><strong>SysTick Initialization</strong></p>
+<section id="systick-initialization" class="level3" data-number="20.12.1">
+<h3 data-number="20.12.1" class="anchored" data-anchor-id="systick-initialization"><span class="header-section-number">20.12.1</span> SysTick Initialization</h3>
 <p>The sys_tick_init function configures the SysTick timer. The SysTick timer is a module timer in the ARM Cortex-M0+ microcontroller that can generate periodic interrupts. This function takes a single parameter, period, which specifies the number of clock cycles between interrupts.</p>
 <p>The code for the sys_tick_init function is in the clock CSC202 support file. First, the line code ensures the SysTick timer is disabled by setting the CTRL register to 0. This stops the timer and prevents it from interfering with the configuration process.</p>
 <p>Next, the function sets the priority of the SysTick interrupt by modifying the SHP register of the System Control Block (SCB). The priority bits are cleared, and a new priority level is set. This ensures that the SysTick interrupt has the correct priority when triggered.</p>
@@ -1338,16 +1369,24 @@ Warning
 <p>The support file from TI’s SDK does not use all uppercase letters for the SysTick #define aliases, so you need to match the case exactly.</p>
 </div>
 </div>
-<p><strong>Interrupt Service Routine (ISR)</strong></p>
+</section>
+<section id="interrupt-service-routine-isr-1" class="level3" data-number="20.12.2">
+<h3 data-number="20.12.2" class="anchored" data-anchor-id="interrupt-service-routine-isr-1"><span class="header-section-number">20.12.2</span> Interrupt Service Routine (ISR)</h3>
 <p>The SysTick_Handler function is the interrupt service routine (ISR) for the SysTick timer. An ISR is a special function that is executed in response to an interrupt. The name SysTick_Handler is predefined in the startup file (startup_mspm0g3507_ticlang.c) and must be used for the SysTick timer’s ISR.</p>
 <p>Each time the SysTick timer reaches 0, the SysTick_Handler function is executed. In this ISR, we simply increment the global variable g_current_tick_count. This variable tracks the number of SysTick interrupts that have occurred and is used to measure time intervals in the program.</p>
-<p><strong>Main Function</strong></p>
+</section>
+<section id="main-function" class="level3" data-number="20.12.3">
+<h3 data-number="20.12.3" class="anchored" data-anchor-id="main-function"><span class="header-section-number">20.12.3</span> Main Function</h3>
 <p>The main function is where the program execution begins. It starts by function sets the system clock to 40 MHz, and the launchpad_gpio_init function initializes the hardware specific to the launchpad. The <code>seg7_init</code> function initializes the 7-segment display on the launchpad. function sets the system clock to 40 MHz, and the <code>launchpad_gpio_init</code> function initializes the hardware specific to the launchpad. The <code>seg7_init</code> function initializes the 7-segment display on the launchpad.</p>
 <p>Next, the SysTick timer is configured for a 10.24 ms timeout by calling the <code>sys_tick_init</code> function with a period value of 409600. This sets up the timer’s periodic interrupt.</p>
 <p>The program’s main loop continuously flashes the number ‘9’ on the 7-segment display (DIG1) every 0.5 seconds. This is done by calling the <code>seg7_hex</code> function to display the digit ‘9’, then calling the <code>half_sec_delay</code> function to delay for 0.5 seconds. After the delay, the <code>seg7_off</code> function turns off the display, followed by another call to <code>half_sec_delay</code> to create another 0.5-second delay. This loop runs indefinitely, creating a blinking effect.</p>
-<p><strong>Delay Function</strong></p>
+</section>
+<section id="delay-function" class="level3" data-number="20.12.4">
+<h3 data-number="20.12.4" class="anchored" data-anchor-id="delay-function"><span class="header-section-number">20.12.4</span> Delay Function</h3>
 <p>The half_sec_delay function creates a delay of approximately 0.5 seconds. It does this using the global variable ‘g_current_tick_count’, which the SysTick ISR increments. The function stores the current tick count in a local variable start_ticks and then enters a while loop. The loop continues to run until the difference between the current tick count and the starting tick count is at least 49. Since each tick represents 10.24 ms, 49 ticks correspond to approximately 0.5 seconds (49 x 10.24 ms = 0.502 seconds).</p>
-<p>Checkpoint Questions</p>
+</section>
+<section id="checkpoint-questions" class="level3" data-number="20.12.5">
+<h3 data-number="20.12.5" class="anchored" data-anchor-id="checkpoint-questions"><span class="header-section-number">20.12.5</span> Checkpoint Questions</h3>
 <p>Q1: Why is 1 subtracted from the period before loading the SysTick LOAD register?</p>
 <p>Q2: Where is the vector for SysTick? What should you call the name of the software function, which is the SysTick interrupt service routine?</p>
 <p>Q3: What does this code do? SCB-&gt;SHP[1]=(SCB-&gt;SHP[1]&amp;(~0xC0000000)) | (1 &lt;&lt; 30); The half_sec_delay function creates a delay of approximately 0.5 seconds. It does this using the global variable ‘g_current_tick_count’, which the SysTick ISR increments. The function stores the current tick count in a local variable start_ticks and then enters a while loop. The loop continues to run until the difference between the current tick count and the starting tick count is at least 49. Since each tick represents 10.24 ms, 49 ticks correspond to approximately 0.5 seconds (49 x 10.24 ms = 0.502 seconds).</p>
@@ -1355,14 +1394,9 @@ Warning
 <p>Q1: Why is 1 subtracted from the period before loading the SysTick LOAD register?</p>
 <p>Q2: Where is the vector for SysTick? What should you call the name of the software function, which is the SysTick interrupt service routine?</p>
 <p>Q3: What does this code do? SCB-&gt;SHP[1]=(SCB-&gt;SHP[1]&amp;(~0xC0000000)) | (1 &lt;&lt; 30);</p>
-<p>chapters/20-interrupts.qmd:1131 The half_sec_delay function creates a delay of approximately 0.5 seconds. It does this using the global variable ‘g_current_tick_count’, which the SysTick ISR increments. The function stores the current tick count in a local variable start_ticks and then enters a while loop. The loop continues to run until the difference between the current tick count and the starting tick count is at least 49. Since each tick represents 10.24 ms, 49 ticks correspond to approximately 0.5 seconds (49 x 10.24 ms = 0.502 seconds).</p>
-<p>Checkpoint Questions</p>
-<p>Q1: Why is 1 subtracted from the period before loading the SysTick LOAD register?</p>
-<p>Q2: Where is the vector for SysTick? What should you call the name of the software function, which is the SysTick interrupt service routine?</p>
-<p>Q3: What does this code do? SCB-&gt;SHP[1]=(SCB-&gt;SHP[1]&amp;(~0xC0000000)) | (1 &lt;&lt; 30);</p>
-<p>chapters/20-interrupts.qmd:1131 The <code>half_sec_delay</code> function creates a delay of approximately 0.5 seconds. It does this using the global variable <code>g_current_tick_count</code>, which the SysTick ISR increments. The function stores the current tick count in a local variable start_ticks and then enters a while loop. The loop continues to run until the difference between the current tick count and the starting tick count is at least 49. Since each tick represents 10.24 ms, 49 ticks correspond to approximately 0.5 seconds (49 x 10.24 ms = 0.502 seconds).</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

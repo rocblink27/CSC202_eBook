@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f3f0c40ce2409499d4f07798bebdda59.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ba31d79d541d2e44cc5a6af1ca4ddb13.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -380,20 +380,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview"><span class="header-section-number">15.1</span> Overview</a></li>
+  <li><a href="#overview-of-stack" id="toc-overview-of-stack" class="nav-link active" data-scroll-target="#overview-of-stack"><span class="header-section-number">15.1</span> Overview of Stack</a></li>
   <li><a href="#basic-operation-and-structure" id="toc-basic-operation-and-structure" class="nav-link" data-scroll-target="#basic-operation-and-structure"><span class="header-section-number">15.2</span> Basic Operation and Structure</a></li>
   <li><a href="#stack-growth-and-addressing" id="toc-stack-growth-and-addressing" class="nav-link" data-scroll-target="#stack-growth-and-addressing"><span class="header-section-number">15.3</span> Stack Growth and Addressing</a></li>
   <li><a href="#assembly-language-instructions" id="toc-assembly-language-instructions" class="nav-link" data-scroll-target="#assembly-language-instructions"><span class="header-section-number">15.4</span> Assembly Language Instructions</a></li>
   <li><a href="#stack-management-rules" id="toc-stack-management-rules" class="nav-link" data-scroll-target="#stack-management-rules"><span class="header-section-number">15.5</span> Stack Management Rules</a></li>
-  <li><a href="#function-calls-stack-operations" id="toc-function-calls-stack-operations" class="nav-link" data-scroll-target="#function-calls-stack-operations"><span class="header-section-number">15.6</span> Function Calls &amp; Stack Operations</a>
+  <li><a href="#function-calls-and-stack-operations" id="toc-function-calls-and-stack-operations" class="nav-link" data-scroll-target="#function-calls-and-stack-operations"><span class="header-section-number">15.6</span> Function Calls and Stack Operations</a>
   <ul class="collapse">
-  <li><a href="#overview-1" id="toc-overview-1" class="nav-link" data-scroll-target="#overview-1"><span class="header-section-number">15.6.1</span> Overview</a></li>
+  <li><a href="#overview-fo-calls-and-stack" id="toc-overview-fo-calls-and-stack" class="nav-link" data-scroll-target="#overview-fo-calls-and-stack"><span class="header-section-number">15.6.1</span> Overview fo Calls and Stack</a></li>
   <li><a href="#arm-architecture-procedure-call-standard-aapcs" id="toc-arm-architecture-procedure-call-standard-aapcs" class="nav-link" data-scroll-target="#arm-architecture-procedure-call-standard-aapcs"><span class="header-section-number">15.6.2</span> ARM Architecture Procedure Call Standard (AAPCS)</a></li>
   <li><a href="#parameter-passing-in-practice" id="toc-parameter-passing-in-practice" class="nav-link" data-scroll-target="#parameter-passing-in-practice"><span class="header-section-number">15.6.3</span> Parameter Passing in Practice</a></li>
   </ul></li>
   <li><a href="#function-prologue-and-epilogue" id="toc-function-prologue-and-epilogue" class="nav-link" data-scroll-target="#function-prologue-and-epilogue"><span class="header-section-number">15.7</span> Function Prologue and Epilogue</a>
   <ul class="collapse">
-  <li><a href="#overview-2" id="toc-overview-2" class="nav-link" data-scroll-target="#overview-2"><span class="header-section-number">15.7.1</span> Overview</a></li>
+  <li><a href="#overview" id="toc-overview" class="nav-link" data-scroll-target="#overview"><span class="header-section-number">15.7.1</span> Overview</a></li>
   <li><a href="#function-prologue" id="toc-function-prologue" class="nav-link" data-scroll-target="#function-prologue"><span class="header-section-number">15.7.2</span> Function Prologue</a></li>
   <li><a href="#function-epilogue" id="toc-function-epilogue" class="nav-link" data-scroll-target="#function-epilogue"><span class="header-section-number">15.7.3</span> Function Epilogue</a></li>
   <li><a href="#register-preservation-example" id="toc-register-preservation-example" class="nav-link" data-scroll-target="#register-preservation-example"><span class="header-section-number">15.7.4</span> Register Preservation Example</a></li>
@@ -424,15 +424,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="overview" class="level2" data-number="15.1">
-<h2 data-number="15.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">15.1</span> Overview</h2>
+<section id="overview-of-stack" class="level2" data-number="15.1">
+<h2 data-number="15.1" class="anchored" data-anchor-id="overview-of-stack"><span class="header-section-number">15.1</span> Overview of Stack</h2>
 <p>The stack is a crucial data structure in programming, particularly in microcontroller environments like those using the ARM Cortex-M0+ core. It operates on a Last-In, First-Out (LIFO) principle, making it ideal for managing temporary data, function calls, and local variables.</p>
 </section>
 <section id="basic-operation-and-structure" class="level2" data-number="15.2">
 <h2 data-number="15.2" class="anchored" data-anchor-id="basic-operation-and-structure"><span class="header-section-number">15.2</span> Basic Operation and Structure</h2>
 <p>The stack serves as a temporary storage area in RAM for holding data during program execution. On ARM Cortex-M processors, the stack handles 32-bit data, and its operations are managed by the stack pointer (SP), a special register within the processor. The ARM Cortex-M0+ supports managing two independent stacks with two pointers: the main stack (MSP) and the process stack (PSP). The current stack depends on the mode and, in Thread mode, the value of the CONTROL.SPSEL bit.</p>
 <p>The stack pointer always points to the top of the stack, the most recently added item, as shown below.</p>
-<div id="fig-understandingthestack-1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram illustrating stack growing down to lower addresses." data-fig-align="center">
+<div id="fig-understandingthestack-1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram illustrating stack growing down to lower addresses.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-understandingthestack-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image51.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:2.5in" alt="Diagram illustrating stack growing down to lower addresses.">
@@ -463,7 +463,7 @@ Figure&nbsp;15.1: Stack Growing Down to Lower Addresses
 <li><p><strong>Balanced Stack Operations:</strong> Each PUSH operation should have a corresponding POP operation. Imbalances can lead to crashes due to incorrect data retrieval.</p></li>
 <li><p><strong>Correct Stack Allocation:</strong> Stack access should only occur within the allocated stack space. Reading from or writing to unallocated or free memory areas can cause undefined behavior.</p></li>
 <li><p><strong>Proper Stack Pointer Management:</strong> Stack pushes should first decrement the stack pointer before storing data, and stack pops read the data before incrementing the stack pointer.</p></li>
-<li><p><strong>Stack Alignment</strong>: During processor reset, the stack pointer should be initialized to ensure it is aligned to a 4-byte boundary. This alignment is crucial to prevent misaligned memory access issues. Once properly aligned at initialization, the stack remains aligned throughout its usage as long as stack operations are performed correctly.</p></li>
+<li><p><strong>Stack Alignment:</strong> During processor reset, the stack pointer should be initialized to ensure it is aligned to a 4-byte boundary. This alignment is crucial to prevent misaligned memory access issues. Once properly aligned at initialization, the stack remains aligned throughout its usage as long as stack operations are performed correctly. The AAPCS adds a stricter rule at public function interfaces, described in the AAPCS section below.</p></li>
 </ul>
 <p>Violations of these rules can lead to severe issues:</p>
 <ul>
@@ -472,10 +472,10 @@ Figure&nbsp;15.1: Stack Growing Down to Lower Addresses
 <li><p><strong>Stack Pointer Corruption:</strong> Incorrect stack operations can corrupt the stack pointer, leading to unpredictable program behavior or crashes.</p></li>
 </ul>
 </section>
-<section id="function-calls-stack-operations" class="level2" data-number="15.6">
-<h2 data-number="15.6" class="anchored" data-anchor-id="function-calls-stack-operations"><span class="header-section-number">15.6</span> Function Calls &amp; Stack Operations</h2>
-<section id="overview-1" class="level3" data-number="15.6.1">
-<h3 data-number="15.6.1" class="anchored" data-anchor-id="overview-1"><span class="header-section-number">15.6.1</span> Overview</h3>
+<section id="function-calls-and-stack-operations" class="level2" data-number="15.6">
+<h2 data-number="15.6" class="anchored" data-anchor-id="function-calls-and-stack-operations"><span class="header-section-number">15.6</span> Function Calls and Stack Operations</h2>
+<section id="overview-fo-calls-and-stack" class="level3" data-number="15.6.1">
+<h3 data-number="15.6.1" class="anchored" data-anchor-id="overview-fo-calls-and-stack"><span class="header-section-number">15.6.1</span> Overview fo Calls and Stack</h3>
 <p>When a program calls a function, it must pass data to that function and ensure that execution can safely return to the correct location afterward.</p>
 <p>On the ARM Cortex-M0+ microcontroller, this is managed using a defined set of rules known as the ARM Architecture Procedure Call Standard (AAPCS). Specifically, the rules define</p>
 <ul>
@@ -518,13 +518,14 @@ Figure&nbsp;15.1: Stack Growing Down to Lower Addresses
 <li><p>Preserving registers when required</p></li>
 </ul>
 <p>The stack grows downward in memory and is managed using the stack pointer (SP).</p>
+<p>The AAPCS also requires the stack pointer to be 8-byte aligned at public function interfaces: SP must be a multiple of 8 when a function is called and when it returns. This is stricter than the 4-byte alignment required by the Cortex-M0+ hardware, so code that pushes an odd number of registers must restore 8-byte alignment before it calls another function.</p>
 </section>
 </section>
 <section id="parameter-passing-in-practice" class="level3" data-number="15.6.3">
 <h3 data-number="15.6.3" class="anchored" data-anchor-id="parameter-passing-in-practice"><span class="header-section-number">15.6.3</span> Parameter Passing in Practice</h3>
 <p>When a function is called with four (4) or fewer parameters, the parameters are placed in registers R0 to R3. There is no need to use the stack for these parameters. The stack may be used for other purposes, such as storing local variables or saving the return address, but not for the parameters.</p>
 <p>When a function is called with more than four parameters, the first four are loaded into R0-R3. Parameters beyond the fourth are pushed onto the stack. Before pushing the parameters onto the stack, the stack pointer (SP) is decremented to allocate space for the additional parameters. The additional parameters are then stored at the addresses referenced from the updated stack pointer. For example, suppose we call a function with seven parameters: (a, b, c, d, e, f, g). The arguments are transferred to the function as shown below.</p>
-<div id="fig-understandingthestack-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram illustrating passing arguments to a function." data-fig-align="center">
+<div id="fig-understandingthestack-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram illustrating passing arguments to a function.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-understandingthestack-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image52.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7in" alt="Diagram illustrating passing arguments to a function.">
@@ -535,7 +536,7 @@ Figure&nbsp;15.2: Passing Arguments to a Function
 </figure>
 </div>
 <p>The parameters a, b, c, and d are placed in R0, R1, R2, and R3, respectively, and variables e, f, and g are pushed on the stack in the order they are listed. The figure below shows the stack before and after the function call.</p>
-<div id="fig-understandingthestack-3" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram illustrating stack before (left) and after (right) the   function." data-fig-align="center">
+<div id="fig-understandingthestack-3" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram illustrating stack before (left) and after (right) the   function.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-understandingthestack-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image53.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:6in" alt="Diagram illustrating stack before (left) and after (right) the   function.">
@@ -554,17 +555,17 @@ Figure&nbsp;15.3: Stack Before (left) and After (right) the Function
 </section>
 <section id="function-prologue-and-epilogue" class="level2" data-number="15.7">
 <h2 data-number="15.7" class="anchored" data-anchor-id="function-prologue-and-epilogue"><span class="header-section-number">15.7</span> Function Prologue and Epilogue</h2>
-<section id="overview-2" class="level3" data-number="15.7.1">
-<h3 data-number="15.7.1" class="anchored" data-anchor-id="overview-2"><span class="header-section-number">15.7.1</span> Overview</h3>
+<section id="overview" class="level3" data-number="15.7.1">
+<h3 data-number="15.7.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">15.7.1</span> Overview</h3>
 <p>In assembly language and other lower-level programming, particularly in systems with stack-based function management, such as ARM Cortex-M0+, the terms prologue and epilogue refer to the sequences of instructions executed at the beginning and end of a function, respectively. They are crucial for setting up and cleaning up the stack frame for the function, ensuring that the function executes correctly, and maintaining the calling environment.</p>
 </section>
 <section id="function-prologue" class="level3" data-number="15.7.2">
 <h3 data-number="15.7.2" class="anchored" data-anchor-id="function-prologue"><span class="header-section-number">15.7.2</span> Function Prologue</h3>
 <p>The operations performed in the prologue and epilogue are directly related to the register usage rules defined by the AAPCS discussed in the previous section. At the start of the function, the stack pointer might be adjusted further if local variables are needed. The function prologue typically includes saving the registers used within the function. Registers are classified into two categories based on who is responsible for saving them.</p>
-<p><strong><u>Caller-Saved Registers</u></strong></p>
-<p>Registers R0-R3 are caller-saved. If a function uses these registers, it must save and restore them to preserve their values across function calls. The caller is responsible for saving these registers before making a function call if it needs to preserve their values.</p>
-<p><strong><u>Callee-Saved Registers</u></strong></p>
-<p>Registers R4-R11 (and R12, though not always used) are callee-saved. The callee (the function being called) must save and restore these registers if it uses them. The caller expects these registers to be preserved across function calls.</p>
+<ul>
+<li><p><strong>Caller-Saved Registers:</strong> Registers R0-R3 and R12 are caller-saved. A function may overwrite them freely and does not need to save or restore them. If the caller needs to preserve their values across a function call, it must save them before making the call..</p></li>
+<li><p><strong>Callee-Saved Registers:</strong> Registers R4-R11 are callee-saved. The callee (the function being called) must save and restore these registers if it uses them. The caller expects these registers to be preserved across function calls.</p></li>
+</ul>
 <p>If a function defines local variables, those local variables are also stored on the stack. This means the stack pointer is adjusted to allocate space for local variables and additional temporary data the function will use. This is done by decrementing the stack pointer (SP) to allocate space.</p>
 </section>
 <section id="function-epilogue" class="level3" data-number="15.7.3">
@@ -634,35 +635,46 @@ Listing&nbsp;15.2: Example of Assembly Code Using PUSH and POP
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">.global</span> preserve_register       <span class="op">//</span> <span class="op">[</span><span class="dv">2</span><span class="op">]</span> Make function visible to other modules</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">preserve_register:</span>              <span class="op">//</span> <span class="op">[</span><span class="dv">3</span><span class="op">]</span> Function entry point</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    PUSH <span class="op">{</span><span class="fu">R4:</span>R5<span class="op">,</span> LR<span class="op">}</span>            <span class="op">//</span> <span class="op">[</span><span class="dv">4</span><span class="op">]</span> Save R4<span class="op">,</span> R5<span class="op">,</span> <span class="kw">and</span> LR on stack</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    PUSH <span class="op">{</span>R4<span class="op">-</span>R5<span class="op">,</span> LR<span class="op">}</span>            <span class="op">//</span> <span class="op">[</span><span class="dv">4</span><span class="op">]</span> Save R4<span class="op">,</span> R5<span class="op">,</span> <span class="kw">and</span> LR on stack</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    MOV  R4<span class="op">,</span> R0                 <span class="op">//</span> Copy input value <span class="kw">into</span> R4</span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    ADDS R5<span class="op">,</span> R4<span class="op">,</span> <span class="co">#1             // Simple operation: increment R4 and store in R5</span></span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    MOV  R0<span class="op">,</span> R5                 <span class="op">//</span> Move result back <span class="kw">into</span> return register</span>
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    POP  <span class="op">{</span><span class="fu">R4:</span>R5<span class="op">,</span> PC<span class="op">}</span>            <span class="op">//</span> <span class="op">[</span><span class="dv">5</span><span class="op">]</span> Restore R4 <span class="kw">and</span> R5 <span class="kw">and</span> return to caller</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    POP  <span class="op">{</span>R4<span class="op">-</span>R5<span class="op">,</span> PC<span class="op">}</span>            <span class="op">//</span> <span class="op">[</span><span class="dv">5</span><span class="op">]</span> Restore R4 <span class="kw">and</span> R5 <span class="kw">and</span> return to caller</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
 </section>
 <section id="code-walkthrough" class="level4" data-number="15.7.4.3">
 <h4 data-number="15.7.4.3" class="anchored" data-anchor-id="code-walkthrough"><span class="header-section-number">15.7.4.3</span> Code Walkthrough</h4>
-<p>[1] Thumb Directive</p>
+<section id="thumb-directive" class="level5" data-number="15.7.4.3.1">
+<h5 data-number="15.7.4.3.1" class="anchored" data-anchor-id="thumb-directive"><span class="header-section-number">15.7.4.3.1</span> [1] Thumb Directive</h5>
 <p>The .thumb directive instructs the assembler to generate Thumb instructions. The Cortex-M0+ processor executes Thumb instructions, which use a compact instruction format that reduces memory usage.</p>
-<p>[2] Global Directive</p>
+</section>
+<section id="global-directive" class="level5" data-number="15.7.4.3.2">
+<h5 data-number="15.7.4.3.2" class="anchored" data-anchor-id="global-directive"><span class="header-section-number">15.7.4.3.2</span> [2] Global Directive</h5>
 <p>The .global preserve_register directive makes the function visible outside the current source file. This allows the function to be called from C programs or other assembly modules.</p>
-<p>[3] Function Label</p>
+</section>
+<section id="function-label" class="level5" data-number="15.7.4.3.3">
+<h5 data-number="15.7.4.3.3" class="anchored" data-anchor-id="function-label"><span class="header-section-number">15.7.4.3.3</span> [3] Function Label</h5>
 <p>The label preserve_register: marks the starting address of the function. Execution begins at this location when the function is called.</p>
-<p>[4] Save Registers Using PUSH</p>
-<p>The instruction: PUSH {R4:R5, LR} stores the current values of R4, R5, and LR onto the stack.</p>
+</section>
+<section id="save-registers-using-push" class="level5" data-number="15.7.4.3.4">
+<h5 data-number="15.7.4.3.4" class="anchored" data-anchor-id="save-registers-using-push"><span class="header-section-number">15.7.4.3.4</span> [4] Save Registers Using PUSH</h5>
+<p>The instruction: PUSH {R4-R5, LR} stores the current values of R4, R5, and LR onto the stack.</p>
 <p>R4 and R5 are callee-saved registers, meaning their original values must be restored before the function returns.</p>
 <p>The function then performs the following operations:</p>
-<p>MOV R4, R0</p>
-<p>ADDS R5, R4, #1</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode gnuassembler code-with-copy"><code class="sourceCode gnuassembler"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>MOV R4<span class="op">,</span> R0</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>ADDS R5<span class="op">,</span> R4<span class="op">,</span> <span class="co">#1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The value in R0 is copied into R4, incremented by 1, and stored in R5. This demonstrates the use of general-purpose registers (R4 and R5) for computation.</p>
 <p>The result is then moved back into the return register R0 with the instruction MOV R0, R5</p>
-<p>[5] Restore Registers Using POP</p>
+</section>
+<section id="restore-registers-using-pop" class="level5" data-number="15.7.4.3.5">
+<h5 data-number="15.7.4.3.5" class="anchored" data-anchor-id="restore-registers-using-pop"><span class="header-section-number">15.7.4.3.5</span> [5] Restore Registers Using POP</h5>
 <p>The instruction POP {R4:R5, PC} restores the original values of R4 and R5 from the stack. Loading PC directly from the stack causes the function to return to the calling program. This is equivalent to using BX LR but combines register restoration and return into a single instruction.</p>
 <p>This example demonstrates how the stack is used to preserve register values in ARM Cortex-M0+ assembly. The PUSH instruction saves registers before modification, and the POP instruction restores them before returning. This ensures that the function does not unintentionally alter the state of the calling program.</p>
+</section>
 </section>
 </section>
 </section>

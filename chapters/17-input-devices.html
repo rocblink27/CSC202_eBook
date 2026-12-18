@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f3f0c40ce2409499d4f07798bebdda59.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ba31d79d541d2e44cc5a6af1ca4ddb13.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -389,16 +389,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#switches-bouncing-and-debouncing" id="toc-switches-bouncing-and-debouncing" class="nav-link" data-scroll-target="#switches-bouncing-and-debouncing"><span class="header-section-number">17.7</span> Switches Bouncing and Debouncing</a></li>
   <li><a href="#introduction-to-the-iomux---input-path" id="toc-introduction-to-the-iomux---input-path" class="nav-link" data-scroll-target="#introduction-to-the-iomux---input-path"><span class="header-section-number">17.8</span> Introduction to the IOMUX - Input Path</a></li>
   <li><a href="#combining-the-input-and-output-paths" id="toc-combining-the-input-and-output-paths" class="nav-link" data-scroll-target="#combining-the-input-and-output-paths"><span class="header-section-number">17.9</span> Combining the Input and Output Paths</a></li>
-  <li><a href="#gpio-glitch-filter" id="toc-gpio-glitch-filter" class="nav-link" data-scroll-target="#gpio-glitch-filter"><span class="header-section-number">17.10</span> GPIO Glitch Filter</a></li>
+  <li><a href="#gpio-glitch-filter" id="toc-gpio-glitch-filter" class="nav-link" data-scroll-target="#gpio-glitch-filter"><span class="header-section-number">17.10</span> GPIO Glitch Filter</a>
+  <ul class="collapse">
+  <li><a href="#gpio-glitch-filter-on-the-mspm0g3507" id="toc-gpio-glitch-filter-on-the-mspm0g3507" class="nav-link" data-scroll-target="#gpio-glitch-filter-on-the-mspm0g3507"><span class="header-section-number">17.10.1</span> GPIO Glitch Filter on the MSPM0G3507</a></li>
+  <li><a href="#practical-applications" id="toc-practical-applications" class="nav-link" data-scroll-target="#practical-applications"><span class="header-section-number">17.10.2</span> Practical Applications</a></li>
+  </ul></li>
   <li><a href="#exploring-the-ti-launchpad-board" id="toc-exploring-the-ti-launchpad-board" class="nav-link" data-scroll-target="#exploring-the-ti-launchpad-board"><span class="header-section-number">17.11</span> Exploring the TI LaunchPad Board</a></li>
   <li><a href="#exploring-the-csc202-sdk" id="toc-exploring-the-csc202-sdk" class="nav-link" data-scroll-target="#exploring-the-csc202-sdk"><span class="header-section-number">17.12</span> Exploring the CSC202 SDK</a>
   <ul class="collapse">
-  <li><a href="#overview-1" id="toc-overview-1" class="nav-link" data-scroll-target="#overview-1"><span class="header-section-number">17.12.1</span> Overview</a></li>
+  <li><a href="#sdk-overview" id="toc-sdk-overview" class="nav-link" data-scroll-target="#sdk-overview"><span class="header-section-number">17.12.1</span> SDK Overview</a></li>
   <li><a href="#overview-of-key-functions" id="toc-overview-of-key-functions" class="nav-link" data-scroll-target="#overview-of-key-functions"><span class="header-section-number">17.12.2</span> Overview of Key Functions</a></li>
   </ul></li>
   <li><a href="#sample-application-c-code" id="toc-sample-application-c-code" class="nav-link" data-scroll-target="#sample-application-c-code"><span class="header-section-number">17.13</span> Sample Application (C code)</a>
   <ul class="collapse">
-  <li><a href="#overview-2" id="toc-overview-2" class="nav-link" data-scroll-target="#overview-2"><span class="header-section-number">17.13.1</span> Overview</a></li>
+  <li><a href="#application-overview" id="toc-application-overview" class="nav-link" data-scroll-target="#application-overview"><span class="header-section-number">17.13.1</span> Application Overview</a></li>
   <li><a href="#design" id="toc-design" class="nav-link" data-scroll-target="#design"><span class="header-section-number">17.13.2</span> Design</a></li>
   <li><a href="#design-explanation" id="toc-design-explanation" class="nav-link" data-scroll-target="#design-explanation"><span class="header-section-number">17.13.3</span> Design Explanation</a></li>
   </ul></li>
@@ -527,8 +531,10 @@ Figure&nbsp;17.5: Signal Transition due to Switch Bounce
 </div>
 <p>This bouncing phenomenon typically lasts only milliseconds and poses significant challenges for embedded systems design and programming. During bounce, the electrical signal oscillates rapidly between logic high (1) and logic low (0) states, leading to multiple actions, unpredictable behavior, and system malfunctions.</p>
 <p>To ensure reliable switch operation in embedded systems, engineers employ various debouncing techniques:</p>
-<p><strong>Hardware Debouncing</strong>: This approach utilizes hardware components such as capacitors, resistors, or debounce ICs to filter out bounce noise and deliver a clean signal to the microcontroller or embedded system. By conditioning the signal externally with hardware circuitry, the switch signal undergoes a clean transition before reaching the microcontroller. However, this method may incur additional costs.</p>
-<p><strong>Software Debouncing</strong>: In software debouncing, engineers implement debounce algorithms within the digital signal processing stage. The software distinguishes valid switch transitions from bounce-induced fluctuations by tracking the switch state over time and applying filtering or delay-based techniques. While the bouncing signal remains present, the software tolerates switch bounce, ensuring that the program behavior remains unaffected. The simplest software debouncing method involves introducing a time delay to “step away” from the switch bounce, effectively filtering out bounce noise.</p>
+<ul>
+<li><p><strong>Hardware Debouncing:</strong> This approach utilizes hardware components such as capacitors, resistors, or debounce ICs to filter out bounce noise and deliver a clean signal to the microcontroller or embedded system. By conditioning the signal externally with hardware circuitry, the switch signal undergoes a clean transition before reaching the microcontroller. However, this method may incur additional costs.</p></li>
+<li><p><strong>Software Debouncing:</strong> In software debouncing, engineers implement debounce algorithms within the digital signal processing stage. The software distinguishes valid switch transitions from bounce-induced fluctuations by tracking the switch state over time and applying filtering or delay-based techniques. While the bouncing signal remains present, the software tolerates switch bounce, ensuring that the program behavior remains unaffected. The simplest software debouncing method involves introducing a time delay to “step away” from the switch bounce, effectively filtering out bounce noise.</p></li>
+</ul>
 <p>Here is a simple example of pseudocode that illustrates how to implement software debouncing when reading a pushbutton:</p>
 <div id="lst-software-debouncing-of-a-pushbutton" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
@@ -673,7 +679,8 @@ Important
 <li><p>Power supply noise or ground bounce.</p></li>
 </ul>
 <p>For example, when a mechanical switch is pressed or released, the contacts may momentarily make and break contact, resulting in brief signal spikes. Without filtering, these fluctuations can be interpreted as multiple state transitions, leading to incorrect readings or unintended actions in a microcontroller.</p>
-<p><strong>GPIO Glitch Filter on the MSPM0G3507</strong></p>
+<section id="gpio-glitch-filter-on-the-mspm0g3507" class="level3" data-number="17.10.1">
+<h3 data-number="17.10.1" class="anchored" data-anchor-id="gpio-glitch-filter-on-the-mspm0g3507"><span class="header-section-number">17.10.1</span> GPIO Glitch Filter on the MSPM0G3507</h3>
 <p>To address issues such as switch bounce and transient noise, the MSPM0G3507 microcontroller provides a GPIO glitch filter. This feature helps to suppress brief glitches, ensuring that only stable input changes are registered by the system. The glitch filter works by synchronizing the GPIO signal to a stable clock source and filtering out fluctuations shorter than a configured threshold.</p>
 <p>The GPIO glitch filter on the MSPM0G3507 is shown below.</p>
 <div id="fig-interfacingwithinputdevices-6" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram illustrating gpio input glitch filtering and synchronization." data-fig-align="center">
@@ -687,21 +694,61 @@ Figure&nbsp;17.8: GPIO Input Glitch Filtering and Synchronization
 </figure>
 </div>
 <p>The filter comprises two main stages. The first stage synchronizes the signal to the Ultra-Low Power Clock (ULPCLK), which operates in the Power Domain 0 clock domain. This synchronization reduces the chance of capturing random noise and ensures the input changes are aligned with a stable clock.</p>
-<p>In the second stage, the synchronized signal passes through a programmable glitch filter configured to reject glitches shorter than a specified duration. The filter level is independently configurable for each GPIO pin by setting the corresponding two bits in the FILTEREN31_16 or FILTEREN15_0 registers. The filter level bit definitions are defined as shown below</p>
-<p><u>00: No filtering</u></p>
-<p>In this mode, the input signal is synchronized, but no filter is applied. This means that very short transitions or glitches may be detected. The important point is that the pulse width is not limited to 1 clock cycle. Any pulse 1 clock cycle or longer will pass through correctly after synchronization</p>
-<p><u>01: 1 ULPCLK cycle filter</u></p>
-<p>In this mode, the glitch filter ensures that any signal lasting fewer than 1 ULPCLK cycle is filtered out and does not propagate into the GPIO logic.</p>
-<p><u>10: 3 ULPCLK cycle filter</u></p>
-<p>In this mode, the glitch filter ensures that any signal lasting fewer than 3 ULPCLK cycles is filtered out and does not propagate into the GPIO logic.</p>
-<p><u>11: 8 ULPCLK cycle filter</u></p>
-<p>In this mode, the glitch filter ensures that any signal lasting fewer than 8 ULPCLK cycles is filtered out and does not propagate into the GPIO logic.</p>
+<p>In the second stage, the synchronized signal passes through a programmable glitch filter configured to reject glitches shorter than a specified duration. The filter level is independently configurable for each GPIO pin by setting the corresponding two bits in the FILTEREN31_16 or FILTEREN15_0 registers. The filter level bit definitions are shown in <a href="#tbl-gpio-glitch-filter-levels" class="quarto-xref">Table&nbsp;<span>17.2</span></a>.</p>
+<div id="tbl-gpio-glitch-filter-levels" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gpio-glitch-filter-levels-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;17.2: GPIO Glitch Filter Levels
+</figcaption>
+<div aria-describedby="tbl-gpio-glitch-filter-levels-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 2%">
+<col style="width: 8%">
+<col style="width: 88%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Bits</th>
+<th>Filter</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><code>00</code></td>
+<td>No filtering</td>
+<td>The input signal is synchronized, but no filter is applied. Very short transitions or glitches may be detected. Any pulse one clock cycle or longer passes through correctly after synchronization.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><code>01</code></td>
+<td>1 ULPCLK cycle</td>
+<td>Any signal lasting fewer than 1 ULPCLK cycle is filtered out and does not propagate into the GPIO logic.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><code>10</code></td>
+<td>3 ULPCLK cycles</td>
+<td>Any signal lasting fewer than 3 ULPCLK cycles is filtered out and does not propagate into the GPIO logic.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><code>11</code></td>
+<td>8 ULPCLK cycles</td>
+<td>Any signal lasting fewer than 8 ULPCLK cycles is filtered out and does not propagate into the GPIO logic.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
 <p>For example, suppose we have an input switch on GPIOA, Pin 22 (PA22). The code below enables the 3 ULPCLK cycle glitch filter.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>  GPIOA<span class="op">-&gt;</span>FILTEREN31_16 <span class="op">|=</span> GPIO_FILTEREN31_16_DIN22_EIGHT_CYCLE<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Practical Applications</strong></p>
+</section>
+<section id="practical-applications" class="level3" data-number="17.10.2">
+<h3 data-number="17.10.2" class="anchored" data-anchor-id="practical-applications"><span class="header-section-number">17.10.2</span> Practical Applications</h3>
 <p>As discussed in Section 16.7, switch bounce is a common source of glitches. The GPIO glitch filter on the MSPM0G3507 can be thought of as a form of hardware debouncing, as it mitigates the effects of switch bounce directly at the hardware level. This approach not only offloads the task from software but also provides a more reliable solution for stabilizing noisy inputs, especially in high-noise environments. By configuring the glitch filter to a higher level, such as 3 or 8 ULPCLK cycles, the system can ignore transient fluctuations caused by bounce, allowing only stable transitions once the switch has settled.</p>
 <p>In addition to addressing switch bounce, the glitch filter suppresses noise from sources like electromagnetic interference (EMI) and power fluctuations, preventing erroneous readings on GPIO pins. Since different switches exhibit varying bounce characteristics, the MSPM0G3507’s adjustable filter levels allow customization based on each input’s specific needs. For switches with brief bounce durations, the 1-cycle filter may suffice, while switches with longer bounce periods may benefit from the 3- or 8-cycle settings.</p>
 <p>While the glitch filter enhances stability by reducing noise and bounce issues, it’s essential to consider each signal’s timing requirements. Using a high filter setting could result in missed signals, particularly for inputs that require rapid response. Thus, careful configuration of the glitch filter can improve system reliability, but it should be applied judiciously to ensure fast, essential signals are not filtered out.</p>
+</section>
 </section>
 <section id="exploring-the-ti-launchpad-board" class="level2" data-number="17.11">
 <h2 data-number="17.11" class="anchored" data-anchor-id="exploring-the-ti-launchpad-board"><span class="header-section-number">17.11</span> Exploring the TI LaunchPad Board</h2>
@@ -722,7 +769,7 @@ Figure&nbsp;17.9: SW1 and SW2 circuit on the LP-MSPM0G3507 LaunchPad. Adapted fr
 <div id="tbl-pin-io-assignments-for-sw1-and-sw2" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pin-io-assignments-for-sw1-and-sw2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;17.2: Pin I/O Assignments for SW1 and SW2
+Table&nbsp;17.3: Pin I/O Assignments for SW1 and SW2
 </figcaption>
 <div aria-describedby="tbl-pin-io-assignments-for-sw1-and-sw2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -949,14 +996,14 @@ Figure&nbsp;17.13: Key 8 Pressed
 </section>
 <section id="exploring-the-csc202-sdk" class="level2" data-number="17.12">
 <h2 data-number="17.12" class="anchored" data-anchor-id="exploring-the-csc202-sdk"><span class="header-section-number">17.12</span> Exploring the CSC202 SDK</h2>
-<section id="overview-1" class="level3" data-number="17.12.1">
-<h3 data-number="17.12.1" class="anchored" data-anchor-id="overview-1"><span class="header-section-number">17.12.1</span> Overview</h3>
+<section id="sdk-overview" class="level3" data-number="17.12.1">
+<h3 data-number="17.12.1" class="anchored" data-anchor-id="sdk-overview"><span class="header-section-number">17.12.1</span> SDK Overview</h3>
 <p>An SDK (Software Development Kit) has been provided to simplify working with the CSC202 Expansion Board and avoid manually managing each bit and register that controls the inputs. The SDK contains a set of routines that abstract the underlying hardware details between the MSPM0G3507 microcontroller and the CSC202 Expansion Board. These functions are available in the default project directory, making it easier to interact with various peripherals without having to deal directly with low-level hardware registers.</p>
 <p>Below is a table of functions useful for working with input devices.</p>
 <div id="tbl-csc202-support-functions-for-switches" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-csc202-support-functions-for-switches-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;17.3: CSC202 Support Functions for Switches and Keypad
+Table&nbsp;17.4: CSC202 Support Functions for Switches and Keypad
 </figcaption>
 <div aria-describedby="tbl-csc202-support-functions-for-switches-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -1044,8 +1091,8 @@ Table&nbsp;17.3: CSC202 Support Functions for Switches and Keypad
 </section>
 <section id="sample-application-c-code" class="level2" data-number="17.13">
 <h2 data-number="17.13" class="anchored" data-anchor-id="sample-application-c-code"><span class="header-section-number">17.13</span> Sample Application (C code)</h2>
-<section id="overview-2" class="level3" data-number="17.13.1">
-<h3 data-number="17.13.1" class="anchored" data-anchor-id="overview-2"><span class="header-section-number">17.13.1</span> Overview</h3>
+<section id="application-overview" class="level3" data-number="17.13.1">
+<h3 data-number="17.13.1" class="anchored" data-anchor-id="application-overview"><span class="header-section-number">17.13.1</span> Application Overview</h3>
 <p>In this example, we will use the four-position DIP switch on the CSC202 Expansion Board as a digital input device. The objective is to demonstrate how a microcontroller can read the state of GPIO input pins and then use that information to control an output device.</p>
 <p>The application continuously reads the four DIP switch positions and displays a value on the four-digit seven-segment display. Each switch is associated with the following value and a seven-segment display.</p>
 <ul>
