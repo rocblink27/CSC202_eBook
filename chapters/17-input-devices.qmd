@@ -94,7 +94,7 @@ states.
 ![Example of DIP Switch with 8 Switches](../media/image80.png){
   #fig-interfacingwithinputdevices-1
   fig-alt="Image identifying the physical components and layout of the example of dip switch with 8 switches."
-  width="3.5in"
+  width="2.5in"
   fig-align="center"
 }
 
@@ -209,7 +209,7 @@ transition, causing intermittent electrical connections, as shown below.
 ![Signal Transition due to Switch Bounce](../media/image84.png){
   #fig-interfacingwithinputdevices-5
   fig-alt="Timing diagram illustrating the signal behavior for the signal transition due to switch bounce."
-  width="4.0in"
+  width="7.0in"
   fig-align="center"
 }
 
@@ -493,7 +493,7 @@ bit number for each switch in the schematic shown below.
 ![SW1 and SW2 circuit on the LP-MSPM0G3507 LaunchPad. Adapted from the LaunchPad User's Guide, SLAU873C, p. 18 ([References](01-introduction.qmd#references)).](../media/image86.png){
   #fig-interfacingwithinputdevices-7
   fig-alt="Image identifying the physical components and layout of the SW1 and SW2 on launchpad."
-  width="3.6in"
+  width="5.0in"
   fig-align="center"
 }
 
@@ -711,7 +711,7 @@ pressed, rows 1 and columns are connected as shown below.
 ![4x4 Key 5 Pressed – Columns 1 and Row 1 Connected](../media/image92.png){
   #fig-interfacingwithinputdevices-9
   fig-alt="Diagram illustrating 4x4 key 5 pressed – columns 1 and row 1 connected."
-  width="6.0in"
+  width="5.0in"
   fig-align="center"
 }
 

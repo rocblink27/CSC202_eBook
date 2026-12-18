@@ -179,7 +179,7 @@ Manufacturers offer multi-digit seven-segment displays, as shown below.
 ![Four Digit Seven-Segment Display](../media/image61.png){
   #fig-interfacingwithoutputdevices-8
   fig-alt="Image identifying the physical components and layout of the four digit seven-segment display."
-  width="3.5in"
+  width="2.5in"
   fig-align="center"
 }
 
@@ -273,14 +273,14 @@ microcontroller to control the LEDs effectively.
 ![LED1 circuit on the LP-MSPM0G3507 LaunchPad. Adapted from the LaunchPad User's Guide, SLAU873C, p. 18 ([References](01-introduction.qmd#references)).](../media/image64.png){
   #fig-interfacingwithoutputdevices-10
   fig-alt="Schematic: pin PA0 connects through jumper J4 and the 470 ohm resistor R4 to pin 2 of LED1. LED1 pin 1 connects to V3P3."
-  width="7.276in"
+  width="6.0in"
   fig-align="center"
 }
 
 ![RGB LED (LED2) circuit on the LP-MSPM0G3507 LaunchPad. Adapted from the LaunchPad User's Guide, SLAU873C, p. 18 ([References](01-introduction.qmd#references)).](../media/image65.png){
   #fig-interfacingwithoutputdevices-11
   fig-alt="Schematic of the RGB LED. Pin PB22 connects through jumper J5 and a 220 ohm resistor R5 to pin 4, the blue LED. Pin PB26 connects through jumper J6 and a 330 ohm resistor R6 to pin 5, the red LED. Pin PB27 connects through jumper J7 and a 330 ohm resistor R7 to pin 6, the green LED. LED2 pins 1, 2 and 3 are connected together to ground."
-  width="7.276in"
+  width="6.0in"
   fig-align="center"
 }
 
@@ -315,7 +315,6 @@ connected to the microcontroller via shared GPIO pins, explaining the
 circuit design and control logic required to drive both components.
 
 ### LED Bar Graph Connection
-### **LED Bar Graph Connection**
 
 The CSC202 Expansion Board includes a 10-segment LED bar graph, but only
 the rightmost 8 LEDs, labeled LED 7 to LED 0 (from right to left), are
@@ -331,7 +330,7 @@ header, as shown below.
 ![Illustration of LED Bar Graph Connections](../media/image66.png){
   #fig-interfacingwithoutputdevices-12
   fig-alt="Schematic showing the wiring, signals, and connections for illustration of led bar graph connections."
-  width="7.276in"
+  width="6.0in"
   fig-align="center"
 }
 

@@ -494,6 +494,7 @@ int main()
 ```
 
 When run, the program prints:
+
 ```text
 Two
 
@@ -539,11 +540,11 @@ int main()
   }
   return 0;
 }
+```
 
-When run, the program prints:```
+When run, the program prints:
 
 ```text
-
 Two
 ```
 
@@ -693,7 +694,7 @@ The flowchart for the while loop is shown below.
   #fig-clanguageprogrammingbasics-6
   fig-alt="Flowchart showing the sequence of steps for flowchart for
   do-while statement."
-  width="3.0in"
+  width="2.0in"
   fig-align="center"
 }
 
@@ -1292,7 +1293,7 @@ typedef union temperature_data {
 This makes it easier to declare union variables using
 temperature_data_t.
 
-### Union vs. Structures
+### Unions vs. Structures
 
 While unions and structures share similar syntax, they behave very
 differently in memory:
