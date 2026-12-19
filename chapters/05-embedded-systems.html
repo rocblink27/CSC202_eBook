@@ -345,7 +345,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#what-are-embedded-systems" id="toc-what-are-embedded-systems" class="nav-link active" data-scroll-target="#what-are-embedded-systems"><span class="header-section-number">5.1</span> What are Embedded Systems?</a></li>
+  <li><a href="#what-are-embedded-systems" id="toc-what-are-embedded-systems" class="nav-link active" data-scroll-target="#what-are-embedded-systems"><span class="header-section-number">5.1</span> What are Embedded Systems?</a>
+  <ul class="collapse">
+  <li><a href="#seamless-hardware-and-software-integration" id="toc-seamless-hardware-and-software-integration" class="nav-link" data-scroll-target="#seamless-hardware-and-software-integration"><span class="header-section-number">5.1.1</span> Seamless Hardware and Software Integration</a></li>
+  <li><a href="#real-time-responsiveness" id="toc-real-time-responsiveness" class="nav-link" data-scroll-target="#real-time-responsiveness"><span class="header-section-number">5.1.2</span> Real-Time Responsiveness</a></li>
+  <li><a href="#design-constraints" id="toc-design-constraints" class="nav-link" data-scroll-target="#design-constraints"><span class="header-section-number">5.1.3</span> Design Constraints</a></li>
+  </ul></li>
   <li><a href="#why-is-programming-embedded-systems-unique" id="toc-why-is-programming-embedded-systems-unique" class="nav-link" data-scroll-target="#why-is-programming-embedded-systems-unique"><span class="header-section-number">5.2</span> Why is Programming Embedded Systems Unique?</a></li>
   </ul>
 </nav>
@@ -374,23 +379,29 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="what-are-embedded-systems" class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="what-are-embedded-systems"><span class="header-section-number">5.1</span> What are Embedded Systems?</h2>
-<p>Embedded systems are computing systems that extend beyond general-purpose computers and encompass a wide range of applications. Defining embedded systems is complex because of their evolving nature, shaped by ongoing technological advancements. These systems prioritize functionality over versatility, operating as standalone products and efficiently executing a limited set of functions.</p>
+<p>Embedded systems are computing systems that extend beyond general-purpose computers and encompass a wide range of applications. Defining embedded systems is complex because of their evolving nature, shaped by ongoing technological advancements. These systems prioritize functionality over versatility, typically performing dedicated functions as standalone devices or as components within larger systems.</p>
 <p>However, embedded systems typically include the following key features:</p>
-<p><strong>Seamless Hardware and Software Integration</strong></p>
-<p>Embedded systems seamlessly integrate hardware and software components to collaborate efficiently for specific tasks. Unlike traditional computing systems, where hardware and software operate somewhat independently, embedded systems require a tight coupling between the two. This integration allows for optimized performance, streamlined communication, and effective resource utilization. By leveraging this symbiotic relationship, embedded systems can achieve enhanced functionality and reliability in executing their designated tasks.</p>
-<p><strong>Real-Time Responsiveness</strong></p>
-<p>Real-time responsiveness is important for embedded systems, ensuring immediate, deterministic execution of functions within specific time constraints. In many embedded applications, such as automotive control systems or medical devices, timely and accurate responses are critical. Real-time operating systems (RTOS) are often used to manage tasks and prioritize operations by urgency. Whether processing sensor data, controlling actuators, or responding to external stimuli, embedded systems must meet stringent timing requirements to ensure smooth operation and prevent failures.</p>
-<p><strong>Design Constraints</strong></p>
+<section id="seamless-hardware-and-software-integration" class="level3" data-number="5.1.1">
+<h3 data-number="5.1.1" class="anchored" data-anchor-id="seamless-hardware-and-software-integration"><span class="header-section-number">5.1.1</span> Seamless Hardware and Software Integration</h3>
+<p>Embedded systems seamlessly integrate hardware and software components to work together efficiently for specific tasks. Unlike general-purpose computing systems, which are designed to support a wide range of applications, embedded systems are designed around specific hardware and software requirements. This integration allows for optimized performance, streamlined communication, and effective resource utilization. By leveraging this relationship, embedded systems can achieve enhanced functionality and reliability in executing their designated tasks.</p>
+</section>
+<section id="real-time-responsiveness" class="level3" data-number="5.1.2">
+<h3 data-number="5.1.2" class="anchored" data-anchor-id="real-time-responsiveness"><span class="header-section-number">5.1.2</span> Real-Time Responsiveness</h3>
+<p>Real-time responsiveness is important in many embedded systems. These systems must respond to events and complete tasks within defined timing constraints. The importance of meeting these deadlines depends on the application; some systems require strict timing guarantees, while others have less demanding timing requirements. A real-time operating system (RTOS) may be used to manage tasks and coordinate operations according to their timing requirements. Whether processing sensor data, controlling actuators, or responding to external stimuli, embedded systems must meet the timing requirements of their applications to operate reliably.</p>
+</section>
+<section id="design-constraints" class="level3" data-number="5.1.3">
+<h3 data-number="5.1.3" class="anchored" data-anchor-id="design-constraints"><span class="header-section-number">5.1.3</span> Design Constraints</h3>
 <p>Embedded systems operate under various design constraints, shaping their physical characteristics and functionality to suit specific applications. These constraints encompass size, form factor, power consumption, and cost limitations. Size and form-factor constraints dictate the physical dimensions and packaging of embedded devices, influencing portability and integration into larger systems.</p>
 <p>Power-consumption constraints focus on optimizing energy efficiency to extend battery life or minimize heat dissipation in embedded applications with limited power supplies.</p>
 <p>Cost constraints drive the selection of components and manufacturing processes to ensure affordability without compromising performance or reliability.</p>
 <p>Examples of embedded systems are ubiquitous, ranging from everyday devices like fitness trackers to sophisticated systems such as HVAC controllers and automotive subsystems.</p>
 <p>In the broader technological landscape, embedded systems are pivotal in driving innovations such as the Internet of Things (IoT), facilitating interconnected devices and smart ecosystems. They are crucial in industrial automation, optimizing processes, and enhancing efficiency. Additionally, embedded systems significantly contribute to advancements in consumer electronics, powering devices that have become integral to modern life.</p>
 </section>
+</section>
 <section id="why-is-programming-embedded-systems-unique" class="level2" data-number="5.2">
 <h2 data-number="5.2" class="anchored" data-anchor-id="why-is-programming-embedded-systems-unique"><span class="header-section-number">5.2</span> Why is Programming Embedded Systems Unique?</h2>
 <p>Programming embedded systems is distinct from traditional software development. While conventional applications often abstract hardware complexities, embedded programming requires a deep understanding of the underlying hardware.</p>
-<p>Embedded systems act as a bridge between hardware and software. As a programmer, you write code to interact directly with hardware components like microcontrollers, sensors, and actuators. This demands knowledge of memory management, input/output operations, and timing constraints.</p>
+<p>Embedded programming involves developing software that interacts directly with hardware components such as microcontrollers, sensors, and actuators. This demands knowledge of memory management, input/output operations, and timing constraints.</p>
 <p>Embedded systems are crucial across industries such as automotive, healthcare, consumer electronics, and industrial automation. Mastering embedded programming opens opportunities to create innovative solutions that improve lives.</p>
 <p>At their core, embedded systems integrate computer science and electrical engineering, where software and hardware merge into cohesive solutions. This fusion is what makes embedded programming both challenging and exciting.</p>
 
