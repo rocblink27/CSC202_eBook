@@ -23,7 +23,7 @@ applications.
 
 ![Illustration of Microprocessor](../media/image10.png){
   #fig-microprocessor
-  fig-alt="A microprocessor diagram identifies the CPU as the central 
+  fig-alt="A microprocessor diagram identifies the CPU as the central
   processing component."
   width="4.276in"
   fig-align="center"
@@ -47,8 +47,8 @@ systems, and industrial machinery.
   fig-align="center"
 }
 
-The table below summarizes some differences between a microprocessor and
-a microcontroller.
+The differences between a microprocessor and a microcontroller are
+summarized in @tbl-differences-between-microprocessor.
 
   -----------------------------------------------------------------------
   Microprocessor                   Microcontroller
@@ -59,19 +59,20 @@ a microcontroller.
   Designed for more                Designed for more embedded
   general-purpose applications     applications
 
-  Designed for very high           Designed for lower computational
-  computational capacity           capacity
+  Often designed for high          Often designed for lower
+  computational capacity            computational demands
 
   Designed to perform numerous     Designed to perform a few tasks
-  tasks                            
+  tasks
 
-  Requires external components to  Full system implemented with a single
-  implement a full system          IC alone
+  May require external components  Integrates the CPU, memory, and
+  to implement a full system        peripherals; additional components
+                                   may still be required
 
   Higher cost of IC and system     Lower cost of IC and system
 
   Designed with very high clock    Designed with lower clock rates
-  rates                            
+  rates
 
   High power requirements / High   Low power requirements / Low heat
   heat generation                  generation
@@ -101,7 +102,9 @@ floating-point operations. These numbers, including decimal points, are
 used in applications that require high precision, such as scientific
 computing, graphics, and engineering simulations. The FPU performs
 arithmetic operations such as addition, subtraction, multiplication, and
-division on floating-point numbers.
+division on floating-point numbers. Not all processors include an FPU.
+For example, the Arm Cortex-M0+ used in the MSPM0G3507 does not include
+a hardware FPU; floating-point operations are handled through software.
 
 ### Graphics Processing Unit (GPU)
 
@@ -123,7 +126,7 @@ Within the CPU, there are three main components:
   fig-align="center"
 }
 
-### Arithmetic Logic Unit (ALU):
+### Arithmetic Logic Unit (ALU)
 
 The ALU is a critical CPU component for performing arithmetic and
 logical operations on data. It's essentially the "number cruncher" of
@@ -135,7 +138,7 @@ ALU can perform logical operations, such as AND, OR, XOR, and NOT. These
 operations manipulate binary data at the bit level and are essential for
 bitwise operations, Boolean algebra, and conditional branching.
 
-### Control Unit (CU):
+### Control Unit (CU)
 
 The CU manages and coordinates instruction execution during program
 execution. It ensures that instructions are fetched from memory,
@@ -163,19 +166,19 @@ operating system kernel. We will investigate special-purpose registers
 in more detail later, but some common types of special-purpose registers
 include:
 
-Program Counter (PC): Also known as the instruction pointer, the program
-counter holds the memory address of the next instruction to be fetched
-and executed by the CPU.
+-   **Program Counter (`PC`):** Also known as the instruction pointer,
+    the program counter holds the memory address of the next instruction
+    to be fetched and executed by the CPU.
 
-Stack Pointer (SP): The stack pointer keeps track of the top address of
-the stack in memory. It manages function calls, parameter passing, and
-local variable storage.
+-   **Stack Pointer (`SP`):** The stack pointer keeps track of the top
+    address of the stack in memory. It manages function calls, parameter
+    passing, and local variable storage.
 
-Status Register (Flag Register): The status register stores various
-status flags that indicate the outcome of arithmetic or logical
-operations performed by the CPU. Depending on the CPU architecture,
-flags might include the zero flag (Z), carry flag (C), overflow flag
-(V), and others.
+-   **Status Register (Flag Register):** The status register stores
+    various status flags that indicate the outcome of arithmetic or
+    logical operations performed by the CPU. Depending on the CPU
+    architecture, flags might include the zero flag (Z), carry flag (C),
+    overflow flag (V), and others.
 
 #### General-Purpose Registers
 
@@ -189,8 +192,7 @@ vary based on the CPU architecture.
 
 The number and size of general-purpose registers vary depending on the
 CPU architecture.
-
-## Introduction to Busses
+## Introduction to Buses
 
 In the CPU, the Arithmetic Logic Unit (ALU), Control Unit (CU), and
 registers are interconnected through a communication pathway known as a
@@ -218,7 +220,7 @@ three primary functions:
   directions depending on the operation performed.
 
 - **Control Bus:** The control bus carries control signals that coordinate
-  and regulate the operation of the CPU, memory, and I/O devices. These 
+  and regulate the operation of the CPU, memory, and I/O devices. These
   signals include read/write, bus request/grant, interrupt, and clock signals.
 
 ## Understanding Memory
@@ -228,7 +230,7 @@ storage and retrieval of essential data and instructions that are vital
 for program execution, information processing, and user interaction.
 
 In computing, memory is broadly categorized into two main types:
-volatile and non-volatile.
+volatile and non-volatile:
 
 - **Volatile Memory:** Volatile memory requires a continuous power supply to maintain its
   stored data. Once power is removed or lost, the contents of volatile
@@ -237,19 +239,20 @@ volatile and non-volatile.
   providing fast access to data and instructions. However, it is not
   suitable for long-term data retention.
 
-- **Non-volatile Memory:** Non-volatile memory, in contrast, retains its 
+- **Non-volatile Memory:** Non-volatile memory, in contrast, retains its
   stored information even when power is removed from the system. This type of
-  memory is used for long-term storage of critical data and program code, 
+  memory is used for long-term storage of critical data and program code,
   allowing computers to preserve essential information such as system settings,
   firmware, and user data across power cycles.
 
 In addition to the primary classifications, memory can be further
 categorized based on various characteristics:
 
-- **Read-only (ROM) vs. Read/Writable (RWM):** ROM, or Read-Only Memory,
-  stores information permanently and is commonly
-  used for firmware or software that does not change. Examples of ROM
-  technologies include Programmable ROM (PROM), Erasable ROM (EPROM), and
+- **Read-only (ROM) vs. Read/Writable (RWM):** ROM traditionally refers
+  to memory that is read-only during normal operation and is commonly
+  used to store firmware. Some ROM technologies, such as PROM and EPROM,
+  have different programming and erasing capabilities. 
+  
   Flash memory. On the other hand, RWM, or Read/Writeable Memory, allows
   reading from and writing to memory. RWM memory is typically utilized for
   program and data storage, providing flexibility for data modification
@@ -369,33 +372,34 @@ addressing modes.
   for manual optimization.
 
 - **Flexibility:** CISC architecture is well-suited for general-purpose
-  computing and canefficiently handle a wide range of applications.
+  computing and can efficiently handle a wide range of applications.
 
 
 #### Disadvantages of CISC
 
-- **Complexity:** The large and varied instruction set of CISC architecture 
+- **Complexity:** The large and varied instruction set of CISC architecture
   can increase hardware complexity, making processor design, implementation, and
   optimization more challenging.
 
-- **Lower Performance:** Despite the potential for more compact code, the 
+- **Lower Performance:** Despite the potential for more compact code, the
   complexity of CISC
   instructions can result in slower execution times than simpler
   instructions in RISC architectures.
 
 - **Higher Power Consumption:** The additional hardware required to support
-  complex instructions can increase power consumption and heat generation 
+  complex instructions can increase power consumption and heat generation
   in CISC processors.
 
 ### RISC (Reduced Instruction Set Computer)
 
 RISC, or Reduced Instruction Set Computer, is a processor architecture
 that emphasizes simplicity and efficiency by employing a smaller set of
-simple and uniform instructions. In RISC architecture, instructions are
-designed to perform specific tasks efficiently, often executing in a
-single clock cycle. RISC processors typically feature instructions with
-fixed length and a simplified instruction set with fewer addressing
-modes.
+simple and relatively uniform instructions. In RISC architecture,
+instructions are designed to perform specific tasks efficiently. Some
+implementations are designed to execute many simple instructions in a
+single clock cycle, although actual execution time depends on the
+processor implementation. RISC processors often use simpler addressing
+modes; instruction lengths vary among architectures.
 
 #### Advantages of RISC
 
@@ -403,48 +407,47 @@ modes.
   processor design and implementation, resulting in more straightforward
   hardware structures and easier optimization.
 
-- **Higher Performance:** By focusing on simple instructions executed quickly, 
-  RISC architecture can achieve higher performance and throughput than 
-  CISC architecture, especially for common computing tasks.
+- **Performance:** By focusing on simple instructions, some RISC
+  implementations can achieve high performance and throughput. Actual
+  performance depends on the processor design, implementation, and
+  workload.
 
-- **Lower Power Consumption:** RISC processors' streamlined design reduces
-  power consumption and heat generation, making them well-suited for mobile 
-  devices and embedded systems.
+- **Power Efficiency:** Some RISC implementations use streamlined designs
+  that can reduce power consumption, making them well-suited to certain
+  mobile devices and embedded systems. Actual power use depends on the
+  processor implementation and workload.
 
 #### Disadvantages of RISC
 
-**Code Density**
+Two potential disadvantages of RISC architectures are:
 
-RISC architecture’s simplified instruction set may require more
-instructions to accomplish complex tasks than CISC architecture,
-potentially leading to larger code sizes.
+-   **Code Density:** A RISC architecture's instruction set may require
+    more instructions to accomplish some complex tasks than a CISC
+    architecture, potentially leading to larger code sizes.
 
-**Limited Flexibility**
+-   **Instruction-Level Work:** Some RISC architectures provide fewer
+    complex instructions, which can require compilers or programmers to
+    combine simpler instructions to perform certain operations.
 
-RISC architectures may lack certain high-level instructions and features
-found in CISC architectures, requiring programmers to perform more
-manual optimization and handle lower-level details.
-
-The table below concisely compares CISC (Complex Instruction Set
-Computing) and RISC (Reduced Instruction Set Computing) processor
-architectures, highlighting their key differences.
+The key differences between CISC (Complex Instruction Set Computing)
+and RISC (Reduced Instruction Set Computing) processor architectures
+are summarized in @tbl-comparison-of-cisc-and-risc-processor.
 
   -----------------------------------------------------------------------
   Feature       CISC                             RISC
   ------------- -------------------------------- ------------------------
-  Instruction   Variable                         Fixed
-  length                                         
-
-  Execution     Multiple per instruction         Usually one per
-  cycles                                         instruction
+  Execution     May require multiple cycles      Many simple instructions
+  cycles        per instruction                  can execute in one cycle;
+                                                  actual timing varies
 
   Hardware      Higher                           Lower
-  complexity                                     
+  complexity
 
-  Typical use   PCs, desktops                    Embedded system, mobile
+  Typical use   General-purpose computers        Embedded and mobile systems,
+                                                  among others
 
-  Example       Intel x86 family                 ARM Cortex series
-  processors                                     
+  Example       Intel x86 family                 Arm Cortex series
+  processors
   -----------------------------------------------------------------------
 
 : Comparison of CISC and RISC Processor Architectures {#tbl-comparison-of-cisc-and-risc-processor}
@@ -480,10 +483,10 @@ multi-byte data types, not a bit-level one.
 
 The two most common types of endianness are big-endian and little-endian.
 
-**Big Endian**
+### Big-Endian Format
 
 The most significant byte (MSB) is stored at the lowest memory address
-when a processor follows Big Endianness. In other words, the most
+when a processor uses big-endian byte ordering. In other words, the most
 significant digit of the number, or "big end," comes first. For example,
 consider storing the 32-bit hexadecimal number 0x12345678 in big-endian
 format. The bytes are stored in memory, as shown below.
@@ -496,11 +499,11 @@ format. The bytes are stored in memory, as shown below.
   fig-align="center"
 }
 
-**Little Endian**
+### Little-Endian Format
 
 In contrast, the little-endian format stores the least significant byte
-(LSB) at the lowest memory address, meaning the least significant or
-"little end" comes first. Using the same 32-bit hexadecimal number
+(LSB) at the lowest memory address, meaning the least significant byte
+comes first. Using the same 32-bit hexadecimal number
 0x12345678, it would be stored in the little-endian format as shown
 below.
 
@@ -513,8 +516,7 @@ below.
 }
 
 
-
-**Practical Considerations**
+### Endianness Practical Considerations
 
 Endianness becomes particularly relevant when dealing with low-level
 operations, such as reading from or writing to peripheral registers,
@@ -542,7 +544,7 @@ When working with signed integers, the value's most significant bit
 positive. If the sign bit is 1, the number is negative. This follows the
 convention of two's complement representation, which is widely used in
 modern computing systems, including the MSPM0G3507 microcontroller based
-on the ARM M0+ core.
+on the Arm Cortex-M0+ core.
 
 Sign extension comes into play when converting a smaller signed value
 (such as an 8-bit integer) to a larger data type (such as a 16-bit or
@@ -571,24 +573,21 @@ Without proper sign extension, simply padding the upper bits with 0s
 could incorrectly convert a negative number into a large positive
 number, resulting in logic errors in programs.
 
-**Practical Considerations**
+### Sign Extension Practical Considerations
 
 Sign extension becomes particularly important in the following
-situations.
+situations:
 
-Casting between data types
+-   **Casting Between Data Types:** When a smaller signed integer is
+    cast to a larger data type, sign extension ensures the original
+    value is correctly maintained.
 
--   When a smaller signed integer is cast to a larger data type, sign
-    extension ensures the original value is correctly maintained.
+-   **Interfacing with Peripherals:** Many peripherals may return data
+    in smaller formats (such as 8-bit or 16-bit values), which must be
+    expanded to 32-bit registers. Sign extension ensures that the
+    processor accurately interprets the data, especially negative
+    values.
 
-Interfacing with peripherals
-
--   Many peripherals may return data in smaller formats (such as 8-bit
-    or 16-bit values), which must be expanded to 32-bit registers. Sign
-    extension ensures that the processor accurately interprets the data,
-    especially negative values.
-
-Bitwise operations
-
--   Sign extension also plays a role in bitwise operations, particularly
-    when dealing with sign bits during shifts or logical operations.
+-   **Bitwise Operations:** Sign extension also plays a role in bitwise
+    operations, particularly when dealing with sign bits during shifts
+    or logical operations.
