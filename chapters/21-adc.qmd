@@ -1,6 +1,6 @@
 # Analog-to-Digital Converter (ADC)
  
-## Overview
+## Overview of ADC
  
 Our world is inherently analog, filled with continuous signals that vary
 smoothly over time. Examples of these signals include the varying
@@ -29,20 +29,14 @@ ADCs are essential in many applications because they enable digital
 systems to interact with the physical world. Some common examples
 include:
  
-**[Sensors and Measurement]{.underline}**
- 
-ADCs are used to convert sensor outputs (e.g., temperature, pressure,
+- **Sensors and Measurement:** ADCs are used to convert sensor outputs (e.g., temperature, pressure,
 light) into digital data for processing and analysis.
  
-**[Audio and Video Processing]{.underline}**
- 
-ADCs convert audio signals (e.g., from a microphone) and video signals
+- **Audio and Video Processing:** ADCs convert audio signals (e.g., from a microphone) and video signals
 (e.g., from a camera) into digital formats for recording, editing, and
 playback.
  
-**[Communication Systems]{.underline}**
- 
-ADCs digitize analog signals for transmission over digital communication
+- **Communication Systems:** ADCs digitize analog signals for transmission over digital communication
 networks.
  
 ## ADC Fundamentals
@@ -252,7 +246,7 @@ an ADC works; you also need to know how its resolution, sampling rate,
 and other characteristics influence data storage, processing, and
 interpretation.
  
-**[Resolution and Step Size]{.underline}**
+#### Resolution and Step Size
  
 The resolution of an ADC determines how finely the input voltage range
 is divided into discrete digital values. Higher resolution means smaller
@@ -278,7 +272,7 @@ storage without providing meaningful benefits. The same is true if you
 use a wider data type than necessary. Choosing the right resolution
 helps your program remain efficient and manageable.
  
-**[Sampling Rate]{.underline}**
+#### Sampling Rate
  
 The sampling rate is the frequency at which the ADC samples. In
 programming terms, this affects how often you must read and process
@@ -295,7 +289,7 @@ the signal changes:
 -   A rapidly changing input, like a motor speed or vibration sensor,
     may require hundreds or thousands of samples per second.
  
-**[Accuracy and Real-World Considerations]{.underline}**
+#### Accuracy and Real-World Considerations
  
 No ADC is perfect. Electrical noise, slight nonlinearities, and
 quantization errors cause the digital output to approximate the analog
@@ -303,7 +297,7 @@ input. While this usually doesn’t prevent microcontroller programs from
 functioning correctly, it’s important to be aware of these factors when
 precise measurements are critical.
  
-**[Practical Programming Tips]{.underline}**
+#### Practical Programming Tips
  
 Choose the ADC resolution wisely. You do not want to exceed your
 application's needs excessively. Higher resolution creates more data to
@@ -520,7 +514,7 @@ all registers and bits specifically tailored for MSPM0350x devices.
  
 ## Exploring the CSC202 SDK
  
-### Overview
+### Overview of the SDK
  
 An SDK (Software Development Kit) has been provided to simplify working
 with the CSC202 Expansion Board and avoid manually managing each bit and

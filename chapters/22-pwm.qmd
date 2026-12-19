@@ -1,6 +1,6 @@
 # Pulse-Width Modulation (PWM)
 
-## Overview
+## Overview of PWM
 
 Microcontrollers are digital devices that work with signals that are
 either high (1) or low (0). This on-off behavior is perfect for logic
@@ -138,7 +138,7 @@ table below summarizes this relationship:
 
 ## PWM Application
 
-### Overview
+### PWM Application Overview
 
 Now that we understand the basic concepts of frequency and duty cycle,
 we can examine how Pulse-Width Modulation (PWM) is used in real

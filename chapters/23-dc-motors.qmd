@@ -95,22 +95,22 @@ Each side of the IC supports a DC motor connection, as shown below.
 
 The key input pins are defined below.
 
-- **Input 1, Input 2; Input 3, Input 4**: These pins control the H-bridge switches and determine the direction of
+- **Input 1, Input 2; Input 3, Input 4:** These pins control the H-bridge switches and determine the direction of
 motor spin. They are driven by GPIO pins from a microcontroller to set
 the motor's direction. Inputs 1 and 2 control the motor connected to outputs 1 and 2. Inputs 3 and 4 control the motor connected to outputs 3 and 4.
 
-- **Enable 1, 2; Enable 3, 4**: These pins connect to a PWM signal from the microcontroller, enabling
+- **Enable 1, 2; Enable 3, 4:** These pins connect to a PWM signal from the microcontroller, enabling
 speed control of the motors. Enable1, 2 control the motor connected to outputs 1 and 2. Enable3, 4 to control the motor connected to outputs 3 and 4.
 
-- **VCC2 (V~Motor~)**: This power supply pin powers the motor. It can be connected to an
-external voltage source, typically 4.5 V to 36 V, and has a maximum output
-current of 600 mA per channel.
+- **VCC2 (V~Motor~):** This power supply pin powers the motor. It can be connected to an
+  external voltage source, typically 4.5 V to 36 V, and has a maximum output
+  current of 600 mA per channel.
 
-The voltage applied to this pin directly affects the motor's speed and
-torque, making it essential for effective motor control in various
-applications.
+  The voltage applied to this pin directly affects the motor's speed and
+  torque, making it essential for effective motor control in various
+  applications.
 
-- **VCC1 (V~dd~)**: This pin provides the internal logic voltage supply and is usually
+- **VCC1 (V~dd~):** This pin provides the internal logic voltage supply and is usually
 connected to the same voltage as the microcontroller's GPIO pins. For
 the MSPM0G3507, this would be 3.3 VDC.
 

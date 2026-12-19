@@ -206,7 +206,7 @@ mode, display settings, and entry mode, as shown below.
 While the procedure may appear intimidating, it comprises 6 sets
 required to configure the LCD. These steps are defined as follows.
 
-### 1) Synchronization 8-bit Mode
+### 1) Step 1: Synchronization 8-bit Mode
 
 At power-up, the LCD is assumed to be in 8-bit mode. To synchronize with
 this state, the processor must send the command 0x30 (Function Set:
@@ -214,13 +214,13 @@ this state, the processor must send the command 0x30 (Function Set:
 the LCD is correctly interpreting subsequent instructions and prepares
 it for transitioning to 4-bit mode.
 
-### 2) Switch to 4-bit Mode
+### 2) Step 2: Switch to 4-bit Mode
 
 The controller sends the 0x20 command (Function Set: 4-bit mode), again
 using only the upper nibble. This formally switches the LCD into 4-bit
 communication mode, reducing the required data lines from eight to four.
 
-### 3) Configure Display Settings
+### 3) Step 3: Configure Display Settings
 
 Once the LCD is in 4-bit mode, the processor must send the Function Set
 command to define how the display will operate. This command configures
@@ -246,7 +246,7 @@ results in a Function Set command of 0x28, which is transmitted in two
 (1000). This configuration ensures that the LCD will display two lines
 of text with standard-sized characters.
 
-### 4) Set Display Control
+### 4) Step 4: Set Display Control
 
 After configuring the display format, the next step is to set the
 display control features using the Display Control command. This command
@@ -266,7 +266,7 @@ Control command of 0x0C, which is sent in two 4-bit transfers: the upper
 nibble 0x0 (0000) and the lower nibble 0xC (1100). This setup provides a
 clean and static text display without any distracting cursor artifacts
 
-### 5) Set Entry Mode
+### 5) Step 5: Set Entry Mode
 
 Next, the Entry Mode Set command defines how the LCD updates its
 internal address counter after each character is written. The full 8-bit
@@ -285,13 +285,13 @@ command of 0x06, which is sent as two 4-bit transfers: the upper nibble
 characters to be written left to right, one after another, without
 shifting the display contents.
 
-### 6) Clear Display
+### 6) Step 6: Clear Display
 
 Finally, the LCD is cleared using the 0x01 command. This erases any
 existing characters and resets the cursor to the home position (top-left
 corner), providing a blank slate for new content.
 
-## Programming Considerations 
+## Programming Considerations
 
 While the previous steps describe the logical sequence for configuring
 the LCD controller, our specific hardware setup introduces an important
@@ -300,10 +300,10 @@ pins. Instead, we use an I2C-based I/O expander (PCF8574) to reduce the
 number of required GPIO pins.
 
 This change means that we cannot directly manipulate the LCD’s control
-and data lines (such as EN, RS, or D4–D7) through individual GPIO
+and data lines (such as `EN`, `RS`, or `D4`–`D7`) through individual GPIO
 instructions. Instead, each command or data byte must be translated into
 a corresponding I2C write transaction that sets or clears the
-appropriate bits on the PCF8574's 8-bit port.
+appropriate bits on the PCF8574's 8-bit port. Recall the pin mapping described below.
 
 -   **P0:** This pin is connected to the LCD's Register Select (RS) pin.
 
@@ -332,22 +332,22 @@ It is important to note that D7–D4 (Bits 7-4) are used to transfer the
 From a software perspective, this interface introduces two key
 requirements:
 
-1\) Two Transfers per Byte:
+1. **Two Transfers per Byte:**
 
 Since the LCD is operating in 4-bit mode, each 8-bit command or
 character must be split into two 4-bit nibbles. The high nibble is sent
 first, followed by the low nibble. For each nibble:
 
--   Set D7–D4 to the nibble’s bits.
+-   Set `D7`–`D4` to the nibble’s bits.
 
--   Assert or deassert control signals (RS, RW, EN) as needed.
+-   Assert or deassert control signals (`RS`, `RW`, `EN`) as needed.
 
--   Toggle the EN bit high and then low to latch the data into the LCD.
+-   Toggle the `EN` bit high and then low to latch the data into the LCD.
 
-2\) Bit Shifting and Masking:
+2. **Bit Shifting and Masking:**
 
 Each nibble must be shifted into the upper half (bits 7–4) of the I2C
-byte. The control signals (EN, R/W, RS) must then be logically OR’ed
+byte. The control signals (`EN`, `R/W`, `RS`) must then be logically OR’ed
 into bits 3-0 of the byte. This ensures that each I2C write operation
 constructs the full 8-bit value the PCF8574 needs to assert the correct
 LCD control lines and transmit the nibble.
@@ -626,7 +626,7 @@ devices.
 This section provides a high-level overview of some of the SDK’s key
 functions. Refer to the source code for specific implementation details.
 
-#### *I2C Bus Initialization*
+#### I2C Bus Initialization
 
 When powering up the LaunchPad, the first task is configuring the
 microcontroller's clock. The I2C initialization function assumes that
@@ -646,7 +646,7 @@ properly configured and prepared for use. This function should be
 invoked after the I2C bus has been initialized but before any general
 LCD *functions* are executed.
 
-#### *Writing a byte to LCD*
+#### Writing a byte to LCD
 
 The lcd_write_byte function accepts an 8-bit byte as input and displays
 its decimal value on the LCD. Since a byte can hold a value between 0
@@ -659,7 +659,7 @@ example, the value 3 would be displayed as `"` `3"` with two leading
 spaces, while the value 255 would be displayed as `"255"` using all
 3-character spaces.
 
-#### *Writing a double byte to LCD*
+#### Writing a double byte to LCD
 
 The lcd_write_doublebyte function accepts two bytes as input and
 displays its decimal value on the LCD. Since a byte can hold a value

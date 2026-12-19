@@ -1,6 +1,6 @@
 # Interfacing with Output Devices
 
-## Overview
+## Overview of Output Devices
 
 In embedded systems, output devices provide a means for the processor to
 communicate with the external world. These devices allow the system to
@@ -306,7 +306,7 @@ need to examine the register details to properly configure the pins.
 
 ## CSC202 Expansion Board
 
-### Overview
+### Overview of CSC202 Expansion Board
 
 The CSC202 Expansion Board, which connects to the MSPM0G3507 LaunchPad
 from TI, features an 8-LED bar graph and a 4-digit seven-segment
@@ -510,9 +510,9 @@ See the table in Appendix A, which defines which function is connected
 to the MSPM0G3507 pins.
 
 Software designates which digital peripherals, defined by the mode in
-the table above, are assigned to the 'PF' field with the PINCMx
-Register. Simultaneously, the software must set the 'PC' bits in the
-corresponding PINCMx register to connect the peripheral to the targeted
+the table above, are assigned to the `PF` field with the PINCMx
+Register. Simultaneously, the software must set the `PC` bits in the
+corresponding `PINCMx` register to connect the peripheral to the targeted
 pin.
 
 ## Introduction to the GPIO
@@ -621,7 +621,7 @@ is summarized below.
 Now we're ready to begin coding to configure MSPM0. In CCS Theia, you
 can start with a new project folder or use the **Duplicate** and
 **Rename** menu options to create a project based on the
-'default_project`. If duplicating, ensure that a unique project name
+`default_project`. If duplicating, ensure that a unique project name
 is assigned. In your source code file, ensure you start with the
 following code.
 
@@ -796,7 +796,7 @@ Things to think about:
 
 ## Exploring the CSC202 SDK
 
-### Overview
+### Overview of SDK
 
 An SDK (Software Development Kit) has been provided to simplify working
 with the CSC202 Expansion Board and avoid manually managing each bit and

@@ -1,6 +1,6 @@
 # Introduction to State Machines
 
-## Overview
+## Overview of State Machines
 
 Imagine you’re designing a traffic light controller for a busy
 intersection. The lights must cycle through red, green, and yellow,
@@ -21,7 +21,7 @@ structure, clarity, and reliability. They make system behavior explicit,
 easy to reason about, and easy to debug. Instead of scattered
 conditional logic, we have a clean model that says:
 
->“If the system is in State A and Event X happens, move to State B.”
+> “If the system is in State A and Event X happens, move to State B.”
 
 This structure also makes your code modular and scalable. Each state and
 transition can be designed and tested in isolation. Adding new modes or
@@ -249,7 +249,7 @@ TBD
 
 ## Enum Refresher
 
-### Overview
+### Overview of Enums
 
 Before we dive deeper into coding our state machine, let’s take a moment
 to revisit a handy C feature: the enum, short for enumeration.
@@ -366,9 +366,9 @@ the LED controller we’ve been building toward throughout the chapter.
 The program runs on the **MSP LaunchPad** board and controls a single
 LED (LD0). Two pushbuttons are used:
 
-**PB2** cycles the LED through its modes: **OFF → ON → FLASHING → OFF** (and repeat)
+- **PB2:** cycles the LED through its modes: **OFF → ON → FLASHING → OFF** (and repeat)
 
-**PB1** stops the program and exits.
+- **PB1:** stops the program and exits.
 
 The first step in creating the program is to define the state machine's
 states. In this simple traffic light simulation, the states are named
@@ -385,7 +385,7 @@ typedef enum
 } traffic_light_state_t;
 ```
 
-The run_LED_fsm() function is the core of our state machine. It
+The `run_LED_fsm()` function is the core of our state machine. It
 continuously monitors inputs, decides when to change states, and
 performs the actions associated with the current state.
 

@@ -223,21 +223,21 @@ To ensure reliable switch operation in embedded systems, engineers
 employ various debouncing techniques:
 
 - **Hardware Debouncing:** This approach utilizes hardware components such
-as capacitors, resistors, or debounce ICs to filter out bounce noise and
-deliver a clean signal to the microcontroller or embedded system. By
-conditioning the signal externally with hardware circuitry, the switch
-signal undergoes a clean transition before reaching the microcontroller.
-However, this method may incur additional costs.
+  as capacitors, resistors, or debounce ICs to filter out bounce noise and
+  deliver a clean signal to the microcontroller or embedded system. By
+  conditioning the signal externally with hardware circuitry, the switch
+  signal undergoes a clean transition before reaching the microcontroller.
+  However, this method may incur additional costs.
 
 - **Software Debouncing:** In software debouncing, engineers implement
-debounce algorithms within the digital signal processing stage. The
-software distinguishes valid switch transitions from bounce-induced
-fluctuations by tracking the switch state over time and applying
-filtering or delay-based techniques. While the bouncing signal remains
-present, the software tolerates switch bounce, ensuring that the program
-behavior remains unaffected. The simplest software debouncing method
-involves introducing a time delay to “step away” from the switch bounce,
-effectively filtering out bounce noise.
+  debounce algorithms within the digital signal processing stage. The
+  software distinguishes valid switch transitions from bounce-induced
+  fluctuations by tracking the switch state over time and applying
+  filtering or delay-based techniques. While the bouncing signal remains
+  present, the software tolerates switch bounce, ensuring that the program
+  behavior remains unaffected. The simplest software debouncing method
+  involves introducing a time delay to “step away” from the switch bounce,
+  effectively filtering out bounce noise.
 
 Here is a simple example of pseudocode that illustrates how to implement
 software debouncing when reading a pushbutton:
@@ -439,7 +439,7 @@ or FILTEREN15_0 registers. The filter level bit definitions are shown in
 : GPIO Glitch Filter Levels {#tbl-gpio-glitch-filter-levels}
 
 For example, suppose we have an input switch on GPIOA, Pin 22 (PA22).
-The code below enables the 3 ULPCLK cycle glitch filter.
+The code below enables the 8 ULPCLK cycle glitch filter.
 
 ```c
   GPIOA->FILTEREN31_16 |= GPIO_FILTEREN31_16_DIN22_EIGHT_CYCLE;
@@ -447,7 +447,7 @@ The code below enables the 3 ULPCLK cycle glitch filter.
 
 ### Practical Applications
 
-As discussed in Section 16.7, switch bounce is a common source of
+As discussed in [Switches Bouncing and Debouncing](#switches-bouncing-and-debouncing), switch bounce is a common source of
 glitches. The GPIO glitch filter on the MSPM0G3507 can be thought of as
 a form of hardware debouncing, as it mitigates the effects of switch
 bounce directly at the hardware level. This approach not only offloads
@@ -630,7 +630,7 @@ for the switch to return to its unpressed state before detecting a new
 press. Without this check, the program might falsely register multiple
 presses if the button has not been released.
 
-Interfacing a 4x4 Matrix Keypad
+### Interfacing a 4x4 Matrix Keypad
 
 In many microcontroller-based projects, especially those involving user
 interfaces, efficient input methods are crucial. One common input device

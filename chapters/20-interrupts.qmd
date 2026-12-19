@@ -46,7 +46,7 @@ instruction following the one executed when the interrupt occurs. This
 is the address the program will return to after executing the Interrupt
 Service Routine (ISR).
  
-## Interrupt Service Routine 
+## Interrupt Service Routine
  
 An Interrupt Service Routine (ISR) is a special function in embedded
 systems that automatically executes in response to interrupts. Unlike
@@ -396,36 +396,36 @@ handle it. The following are the five key requirements:
  
 1. **Local modules must be configured and enabled:**
  
--   The module device, such as a timer, UART, or GPIO, must be
-    configured to generate an interrupt. This involves setting up the
-    module control registers to enable interrupt functionality.
+    -   The module device, such as a timer, UART, or GPIO, must be
+        configured to generate an interrupt. This involves setting up the
+        module control registers to enable interrupt functionality.
  
--   Additionally, the specific interrupt for the module must be
-    unmasked, meaning the interrupt enable bit for that module is set.
+   -   Additionally, the specific interrupt for the module must be
+       unmasked, meaning the interrupt enable bit for that module is set.
  
 2. **Nested Vectored Interrupt Controller (NVIC) must be enabled:**
  
--   The NVIC, which manages all the interrupts in the ARM Cortex-M0+
-    core, must be enabled. The NVIC allows the processor to prioritize
-    and handle multiple interrupts efficiently.
+   -   The NVIC, which manages all the interrupts in the ARM Cortex-M0+
+       core, must be enabled. The NVIC allows the processor to prioritize
+       and handle multiple interrupts efficiently.
  
 3. **The Global interrupt for the processor must be enabled:**
  
--   The interrupt mask bit (PM) is bit 0 of the PRIMASK register,
-    referred to as CTRL_PRI in the register view in CCS Theia. At reset,
-    this bit is set to 1, meaning hardware interrupts are masked
-    (ignored), and the MSPM0+ does not respond to interrupts. This
-    global disable is done to ensure that no interrupts occur until the
-    processor is properly configured. This bit can be cleared once the
-    processor configuration is complete to allow interrupts.
- 
--   Writing to the PRIMASK register requires privileged access, and the
-    CPS (Change Processor State) instruction can be used to change the
-    PM bit value in the PRIMASK register. Therefore, you must ensure
-    that this bit is cleared to 0 using the CPSIE I assembly
-    instruction. You can embed the assembly instructions in your C code
-    to enable interrupts, and a code snippet demonstrating this is shown
-    below.
+   -   The interrupt mask bit (PM) is bit 0 of the PRIMASK register,
+       referred to as CTRL_PRI in the register view in CCS Theia. At reset,
+       this bit is set to 1, meaning hardware interrupts are masked
+       (ignored), and the MSPM0+ does not respond to interrupts. This
+       global disable is done to ensure that no interrupts occur until the
+       processor is properly configured. This bit can be cleared once the
+       processor configuration is complete to allow interrupts.
+    
+   -   Writing to the PRIMASK register requires privileged access, and the
+       CPS (Change Processor State) instruction can be used to change the
+       PM bit value in the PRIMASK register. Therefore, you must ensure
+       that this bit is cleared to 0 using the CPSIE I assembly
+       instruction. You can embed the assembly instructions in your C code
+       to enable interrupts, and a code snippet demonstrating this is shown
+       below.
  
 ```{.c }
 // Interrupt Enabled (sets PRIMASK.PM to 0)
@@ -440,25 +440,24 @@ asm("CPSIE I");
 asm("CPSID I");
 ```
  
-4\) Interrupt priority must be set and higher than the current level of
-execution:
+4. **Interrupt priority must be set and higher than the current level of execution:**
  
--   Each interrupt has an associated priority level. For the interrupt
-    to be handled, its priority must be higher (i.e., numerically lower)
-    than the current priority level of the processor.
+    -   Each interrupt has an associated priority level. For the interrupt
+        to be handled, its priority must be higher (i.e., numerically lower)
+        than the current priority level of the processor.
+     
+    -   The NVIC configures different interrupts' priority levels, ensuring
+        that higher-priority interrupts are processed first.
  
--   The NVIC configures different interrupts' priority levels, ensuring
-    that higher-priority interrupts are processed first.
+5. **The Module must have an event:**
  
-5\) The Module must have an event:
- 
--   The module device must detect an event that triggers the interrupt.
-    For example, a timer reaching its count limit, a UART receiving a
-    byte, or a GPIO pin changing state.
- 
--   This event sets the interrupt pending flag in the module, signaling
-    to the processor and the NVIC that the interrupt needs to be
-    serviced.
+    -   The module device must detect an event that triggers the interrupt.
+        For example, a timer reaching its count limit, a UART receiving a
+        byte, or a GPIO pin changing state.
+     
+    -   This event sets the interrupt pending flag in the module, signaling
+        to the processor and the NVIC that the interrupt needs to be
+        serviced.
  
 All these conditions must be true for an interrupt to occur. When an
 interrupt occurs, the processor must pause its current task, save its
@@ -496,7 +495,7 @@ saved registers from the stack, restoring the previous state. At this
 point, the processor resumes executing the instructions following the
 interrupted instruction.
  
-## Overview of Threads 
+## Overview of Threads
  
 This course uses the MSPM0G3507 microcontroller without a traditional
 operating system (OS) for thread management. This type of programming is
@@ -567,7 +566,7 @@ in a single-threaded manner in our course. However, understanding
 multi-threading is important for recognizing the potential benefits and
 complexities that arise in more advanced systems.
  
-**Interrupts as Thread-Like Events**
+#### Interrupts as Thread-Like Events
  
 In embedded systems like the MSPM0G3507, interrupts act similarly to
 independent threads by creating new execution paths when triggered by
@@ -581,7 +580,7 @@ resumes the interrupted program as if nothing happened. This behavior
 mimics context switching in multi-threaded systems, where the processor
 switches between different execution paths to handle tasks efficiently.
  
-**Threads and Resource Management**
+#### Threads and Resource Management
  
 Using threads and interrupts to divide tasks into smaller, independent
 units can significantly enhance a system's efficiency and
@@ -596,7 +595,7 @@ managing interrupt priorities is crucial to prevent conflicts. As thread
 priorities are essential in multi-threaded programming, interrupt
 priorities determine which tasks get addressed first.
  
-## Interrupt on GPIO
+## Interrupts on GPIO
  
 Using GPIO inputs like pushbuttons and switches for interrupts can
 significantly improve the efficiency of your microcontroller programs.
@@ -605,7 +604,7 @@ consumes processor time and power, interrupts allow the processor to
 react immediately to input changes. This section explains how to
 configure GPIO inputs for interrupts on the MSPM0G3507 microcontroller.
  
-The GPIOA and GPIO modules support interrupts on all pins. The
+The GPIOA and GPIOB modules support interrupts on all pins. The
 configuration and control of these interrupts are managed through
 several registers. The figure below provides an overview of these
 registers:
