@@ -418,7 +418,14 @@ window.Quarto = {
   <li><a href="#simple-example-of-adc" id="toc-simple-example-of-adc" class="nav-link" data-scroll-target="#simple-example-of-adc"><span class="header-section-number">21.2.4</span> Simple Example of ADC</a></li>
   <li><a href="#using-adcs-in-microcontroller-applications" id="toc-using-adcs-in-microcontroller-applications" class="nav-link" data-scroll-target="#using-adcs-in-microcontroller-applications"><span class="header-section-number">21.2.5</span> Using ADCs in Microcontroller Applications</a></li>
   </ul></li>
-  <li><a href="#successive-approximation-method" id="toc-successive-approximation-method" class="nav-link" data-scroll-target="#successive-approximation-method"><span class="header-section-number">21.3</span> Successive Approximation Method</a></li>
+  <li><a href="#successive-approximation-method" id="toc-successive-approximation-method" class="nav-link" data-scroll-target="#successive-approximation-method"><span class="header-section-number">21.3</span> Successive Approximation Method</a>
+  <ul class="collapse">
+  <li><a href="#step-1-sampling" id="toc-step-1-sampling" class="nav-link" data-scroll-target="#step-1-sampling"><span class="header-section-number">21.3.1</span> Step 1: Sampling</a></li>
+  <li><a href="#step-2-guessing" id="toc-step-2-guessing" class="nav-link" data-scroll-target="#step-2-guessing"><span class="header-section-number">21.3.2</span> Step 2: Guessing</a></li>
+  <li><a href="#step-3-dac-conversion" id="toc-step-3-dac-conversion" class="nav-link" data-scroll-target="#step-3-dac-conversion"><span class="header-section-number">21.3.3</span> Step 3: DAC Conversion</a></li>
+  <li><a href="#step-4-comparison-and-feedback" id="toc-step-4-comparison-and-feedback" class="nav-link" data-scroll-target="#step-4-comparison-and-feedback"><span class="header-section-number">21.3.4</span> Step 4: Comparison and Feedback</a></li>
+  <li><a href="#step-5-iterative-process" id="toc-step-5-iterative-process" class="nav-link" data-scroll-target="#step-5-iterative-process"><span class="header-section-number">21.3.5</span> Step 5: Iterative Process</a></li>
+  </ul></li>
   <li><a href="#section-checkpoint-questions" id="toc-section-checkpoint-questions" class="nav-link" data-scroll-target="#section-checkpoint-questions"><span class="header-section-number">21.4</span> Section Checkpoint Questions</a></li>
   <li><a href="#mspm0g3507-adc" id="toc-mspm0g3507-adc" class="nav-link" data-scroll-target="#mspm0g3507-adc"><span class="header-section-number">21.5</span> MSPM0G3507 ADC</a></li>
   <li><a href="#exploring-the-csc202-sdk" id="toc-exploring-the-csc202-sdk" class="nav-link" data-scroll-target="#exploring-the-csc202-sdk"><span class="header-section-number">21.6</span> Exploring the CSC202 SDK</a>
@@ -426,8 +433,29 @@ window.Quarto = {
   <li><a href="#overview-of-the-sdk" id="toc-overview-of-the-sdk" class="nav-link" data-scroll-target="#overview-of-the-sdk"><span class="header-section-number">21.6.1</span> Overview of the SDK</a></li>
   <li><a href="#overview-of-key-functions" id="toc-overview-of-key-functions" class="nav-link" data-scroll-target="#overview-of-key-functions"><span class="header-section-number">21.6.2</span> Overview of Key Functions</a></li>
   </ul></li>
-  <li><a href="#thermistor-sample-application-c-code" id="toc-thermistor-sample-application-c-code" class="nav-link" data-scroll-target="#thermistor-sample-application-c-code"><span class="header-section-number">21.7</span> Thermistor Sample Application (C code)</a></li>
-  <li><a href="#photodiode-sample-application-c-code" id="toc-photodiode-sample-application-c-code" class="nav-link" data-scroll-target="#photodiode-sample-application-c-code"><span class="header-section-number">21.8</span> Photodiode Sample Application (C code)</a></li>
+  <li><a href="#thermistor-sample-application-c-code" id="toc-thermistor-sample-application-c-code" class="nav-link" data-scroll-target="#thermistor-sample-application-c-code"><span class="header-section-number">21.7</span> Thermistor Sample Application (C code)</a>
+  <ul class="collapse">
+  <li><a href="#thermistor-hardware" id="toc-thermistor-hardware" class="nav-link" data-scroll-target="#thermistor-hardware"><span class="header-section-number">21.7.1</span> Thermistor Hardware</a></li>
+  <li><a href="#resetting-the-adc-module" id="toc-resetting-the-adc-module" class="nav-link" data-scroll-target="#resetting-the-adc-module"><span class="header-section-number">21.7.2</span> Resetting the ADC Module</a></li>
+  <li><a href="#powering-the-adc-module" id="toc-powering-the-adc-module" class="nav-link" data-scroll-target="#powering-the-adc-module"><span class="header-section-number">21.7.3</span> Powering the ADC Module</a></li>
+  <li><a href="#configuring-the-adc-clock" id="toc-configuring-the-adc-clock" class="nav-link" data-scroll-target="#configuring-the-adc-clock"><span class="header-section-number">21.7.4</span> Configuring the ADC Clock</a></li>
+  <li><a href="#configuring-control-register-0-ctl0" id="toc-configuring-control-register-0-ctl0" class="nav-link" data-scroll-target="#configuring-control-register-0-ctl0"><span class="header-section-number">21.7.5</span> Configuring Control Register 0 (CTL0)</a></li>
+  <li><a href="#configuring-control-register-1-ctl1" id="toc-configuring-control-register-1-ctl1" class="nav-link" data-scroll-target="#configuring-control-register-1-ctl1"><span class="header-section-number">21.7.6</span> Configuring Control Register 1 (CTL1)</a></li>
+  <li><a href="#configuring-control-register-2-ctl2" id="toc-configuring-control-register-2-ctl2" class="nav-link" data-scroll-target="#configuring-control-register-2-ctl2"><span class="header-section-number">21.7.7</span> Configuring Control Register 2 (CTL2)</a></li>
+  <li><a href="#configuring-conversion-memory-memctl" id="toc-configuring-conversion-memory-memctl" class="nav-link" data-scroll-target="#configuring-conversion-memory-memctl"><span class="header-section-number">21.7.8</span> Configuring Conversion Memory (MEMCTL)</a></li>
+  <li><a href="#configuring-the-sample-time-scomp0" id="toc-configuring-the-sample-time-scomp0" class="nav-link" data-scroll-target="#configuring-the-sample-time-scomp0"><span class="header-section-number">21.7.9</span> Configuring the Sample Time (SCOMP0)</a></li>
+  <li><a href="#reading-a-sample" id="toc-reading-a-sample" class="nav-link" data-scroll-target="#reading-a-sample"><span class="header-section-number">21.7.10</span> Reading a Sample</a></li>
+  <li><a href="#calculating-temperature" id="toc-calculating-temperature" class="nav-link" data-scroll-target="#calculating-temperature"><span class="header-section-number">21.7.11</span> Calculating Temperature</a></li>
+  <li><a href="#main-program" id="toc-main-program" class="nav-link" data-scroll-target="#main-program"><span class="header-section-number">21.7.12</span> Main Program</a></li>
+  </ul></li>
+  <li><a href="#photodiode-sample-application-c-code" id="toc-photodiode-sample-application-c-code" class="nav-link" data-scroll-target="#photodiode-sample-application-c-code"><span class="header-section-number">21.8</span> Photodiode Sample Application (C code)</a>
+  <ul class="collapse">
+  <li><a href="#photodiode-hardware" id="toc-photodiode-hardware" class="nav-link" data-scroll-target="#photodiode-hardware"><span class="header-section-number">21.8.1</span> Photodiode Hardware</a></li>
+  <li><a href="#resetting-and-powering-the-opa" id="toc-resetting-and-powering-the-opa" class="nav-link" data-scroll-target="#resetting-and-powering-the-opa"><span class="header-section-number">21.8.2</span> Resetting and Powering the OPA</a></li>
+  <li><a href="#configuring-the-opa-base-register-cfgbase" id="toc-configuring-the-opa-base-register-cfgbase" class="nav-link" data-scroll-target="#configuring-the-opa-base-register-cfgbase"><span class="header-section-number">21.8.3</span> Configuring the OPA Base Register (CFGBASE)</a></li>
+  <li><a href="#configuring-the-opa-cfg" id="toc-configuring-the-opa-cfg" class="nav-link" data-scroll-target="#configuring-the-opa-cfg"><span class="header-section-number">21.8.4</span> Configuring the OPA (CFG)</a></li>
+  <li><a href="#enabling-the-opa" id="toc-enabling-the-opa" class="nav-link" data-scroll-target="#enabling-the-opa"><span class="header-section-number">21.8.5</span> Enabling the OPA</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -500,7 +528,7 @@ window.Quarto = {
 <h3 data-number="21.2.4" class="anchored" data-anchor-id="simple-example-of-adc"><span class="header-section-number">21.2.4</span> Simple Example of ADC</h3>
 <p>Now that we understand the concepts of Sampling, Quantization, and Encoding, it can help to see these ideas come together in a concrete example. A simple, low-resolution ADC can make it easy to visualize how an analog voltage is converted into a digital code. By examining a small, manageable case, we can clearly see the relationships between input voltage, quantization levels, step size, and the resulting digital output.</p>
 <p>+Consider an ideal 3-bit ADC with an input voltage <span class="math inline">\(V_{IN}\)</span>, as shown in <a href="#fig-ideal-transfer-function-of-a-3-bit-adc" class="quarto-xref">Figure&nbsp;<span>21.1</span></a>.</p>
-<div id="fig-ideal-transfer-function-of-a-3-bit-adc" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Graph of the ideal transfer function of a 3-bit ADC with the analog input voltage on the horizontal axis and a stair-step 3-bit digital output on the vertical axis." data-fig-align="center">
+<div id="fig-ideal-transfer-function-of-a-3-bit-adc" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Graph of the ideal transfer function of a 3-bit ADC with the analog input voltage on the horizontal axis and a stair-step 3-bit digital output on the vertical axis.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ideal-transfer-function-of-a-3-bit-adc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image127.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3.656in" alt="Graph of the ideal transfer function of a 3-bit ADC with the analog input voltage on the horizontal axis and a stair-step 3-bit digital output on the vertical axis.">
@@ -619,7 +647,7 @@ Table&nbsp;21.1: Mapping from Voltage to Digital Code
 <p>Now that we have the fundamentals, we can dive deeper into how an ADC performs this mapping. There are several methods to perform this mapping, each with strengths and weaknesses. The ARM Cortex-M0+ core uses the Successive Approximation Method for its ADC implementation. Therefore, we will focus on this method for the remainder of the discussion.</p>
 <p>The Successive Approximation Register (SAR) method is widely used to convert an analog signal to a digital signal. It balances speed and resolution, making it suitable for a wide range of applications. A SAR ADC operates by iteratively narrowing the possible input voltage range until it converges on a final digital value.</p>
 <p>The visual representation below shows the connections between the input voltage, SAR, DAC, and Comparator, helping you see how they interact step by step during the conversion.</p>
-<div id="fig-block-diagram-of-a-sar-adc" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Block diagram of a successive-approximation ADC showing how the input voltage, SAR register, DAC and comparator connect in a loop." data-fig-align="center">
+<div id="fig-block-diagram-of-a-sar-adc" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Block diagram of a successive-approximation ADC showing how the input voltage, SAR register, DAC and comparator connect in a loop.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-block-diagram-of-a-sar-adc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image128.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:4.5in" alt="Block diagram of a successive-approximation ADC showing how the input voltage, SAR register, DAC and comparator connect in a loop.">
@@ -629,48 +657,58 @@ Figure&nbsp;21.2: Block Diagram of a SAR ADC
 </figcaption>
 </figure>
 </div>
-<p>The SAR ADC performs the conversion process through the following steps:</p>
-<p><strong>Sampling</strong></p>
+<p>The SAR ADC performs the conversion process through the following steps.</p>
+<section id="step-1-sampling" class="level3" data-number="21.3.1">
+<h3 data-number="21.3.1" class="anchored" data-anchor-id="step-1-sampling"><span class="header-section-number">21.3.1</span> Step 1: Sampling</h3>
 <p>The input voltage <span class="math inline">\(V_{IN}\)</span> is sampled and held (using the Sample-and-Hold block, labeled S/H) to provide a stable reference for comparison.</p>
-<p><strong>Guessing</strong></p>
-<p>The ADC initializes by setting the digital output to its mid-scale value. For an N-bit ADC, this initial value is 2(N−1). This mid-point acts as the starting guess for the input voltage.</p>
-<p><strong>DAC Conversion</strong></p>
+</section>
+<section id="step-2-guessing" class="level3" data-number="21.3.2">
+<h3 data-number="21.3.2" class="anchored" data-anchor-id="step-2-guessing"><span class="header-section-number">21.3.2</span> Step 2: Guessing</h3>
+<p>The ADC initializes by setting the digital output to its mid-scale value. For an N-bit ADC, this initial value is <span class="math inline">\(2^{N-1}\)</span>. This mid-point acts as the starting guess for the input voltage.</p>
+</section>
+<section id="step-3-dac-conversion" class="level3" data-number="21.3.3">
+<h3 data-number="21.3.3" class="anchored" data-anchor-id="step-3-dac-conversion"><span class="header-section-number">21.3.3</span> Step 3: DAC Conversion</h3>
 <p>The SAR sends each digital guess to the DAC, which converts the guess back into an analog voltage.</p>
 <p>The DAC’s precision is critical; higher precision enables finer adjustments, allowing the digital value to more closely approximate the input voltage. If the DAC has insufficient precision, the comparison may lead to larger errors, affecting the ADC’s accuracy. Therefore, the manufacturers carefully design the DAC with sufficient precision to ensure that the overall ADC performs optimally.</p>
-<p><strong>Comparison &amp; Feedback</strong></p>
+</section>
+<section id="step-4-comparison-and-feedback" class="level3" data-number="21.3.4">
+<h3 data-number="21.3.4" class="anchored" data-anchor-id="step-4-comparison-and-feedback"><span class="header-section-number">21.3.4</span> Step 4: Comparison and Feedback</h3>
 <p>The DAC’s output is compared with <span class="math inline">\(V_{IN}\)</span> using the Comparator. The comparator checks if the DAC’s output is higher or lower than <span class="math inline">\(V_{IN}\)</span>, determining whether the current guess overshoots or undershoots the actual input voltage</p>
 <p>The Comparator output is used as feedback to the SAR, indicating whether the guess is too high or too low. Based on this feedback, the SAR adjusts the next bit in the digital value.</p>
 <ul>
-<li><p>If the DAC output is lower than <span class="math inline">\(V_{IN}\)</span>, the current guess is too small, so the guess was good.</p></li>
+<li><p>If the DAC output is lower than <span class="math inline">\(V_{IN}\)</span>, the current guess is too small, so the bit stays set.</p></li>
 <li><p>If the DAC output is higher than <span class="math inline">\(V_{IN}\)</span>, the guess is too large, so the guess was wrong, and the bit is cleared.</p></li>
 </ul>
-<p><strong>Iterative Process</strong></p>
+</section>
+<section id="step-5-iterative-process" class="level3" data-number="21.3.5">
+<h3 data-number="21.3.5" class="anchored" data-anchor-id="step-5-iterative-process"><span class="header-section-number">21.3.5</span> Step 5: Iterative Process</h3>
 <p>After the comparison and feedback, the comparison and approximation process continues with the next lower bit until bit D0 is reached. With each step, the ADC refines its digital output to more closely approximate the input voltage.</p>
 <p>After N iterations, where N is the ADC’s resolution in bits, the ADC produces a digital output that best represents the input voltage within the resolution limits.</p>
+</section>
 </section>
 <section id="section-checkpoint-questions" class="level2" data-number="21.4">
 <h2 data-number="21.4" class="anchored" data-anchor-id="section-checkpoint-questions"><span class="header-section-number">21.4</span> Section Checkpoint Questions</h2>
 <p>Q1: If we attach a battery to a pin of the ADC converter, perform a 10-bit conversion, and it returns 303. What was the voltage from the battery?</p>
 <p>Solution: Assuming the range is 5 V, we divide the range by 1024 levels to get 0.00488 V per count. Now multiply this by the returned ADC count of 303 to give 1.48 V.</p>
 <p>Q2: Assume we have a 14-bit ADC with a range of 3.3 V. If we measure a 2.5-volt source, what count will the ADC return?</p>
-<p>Solution: gives 16384. Therefore (2.5 V/3.3 V) * 16384 gives us 12412</p>
+<p>Solution: <span class="math inline">\(2^{14}\)</span> gives 16384. Therefore (2.5 V/3.3 V) * 16384 gives us 12412</p>
 <p>Q3: How many bits of resolution must an ADC have with a voltage range of 3 V to return a precision of 0.0001 V?</p>
-<p>Solution: The voltage resolution must be equal to or smaller than 0.0001 V. Dividing 3 V by 0.0001 V gives 30000. The ADC must, therefore, have more than 30,000 distinct steps. The smallest power of 2 greater than 30,000 is 215 = 32,768. Hence, an ADC with at least 15 bits is needed to achieve the required precision.</p>
+<p>Solution: The voltage resolution must be equal to or smaller than 0.0001 V. Dividing 3 V by 0.0001 V gives 30000. The ADC must, therefore, have more than 30,000 distinct steps. The smallest power of 2 greater than 30,000 is <span class="math inline">\(2^{15}\)</span> = 32,768. Hence, an ADC with at least 15 bits is needed to achieve the required precision.</p>
 </section>
 <section id="mspm0g3507-adc" class="level2" data-number="21.5">
 <h2 data-number="21.5" class="anchored" data-anchor-id="mspm0g3507-adc"><span class="header-section-number">21.5</span> MSPM0G3507 ADC</h2>
 <p>The MSPM0G3507 microcontroller features two converters: ADC0 and ADC1. Each ADC accurately measures analog signals and converts them into digital representations with minimal CPU involvement. The ADC supports rapid 12-, 10-, and 8-bit analog-to-digital conversions, catering to various application precision requirements. The resolution mode is configured using the RES bits in the CTL2 register.</p>
 <p>When the ADC is configured for different resolution modes, the conversion phase requires varying clock cycles:</p>
 <ul>
-<li><p><strong>12-bit mode</strong>: 14 conversion clock cycles</p></li>
-<li><p><strong>10-bit mode</strong>: 12 conversion clock cycles</p></li>
-<li><p><strong>8-bit mode</strong>: 9 conversion clock cycles</p></li>
+<li><p><strong>12-bit mode:</strong> 14 conversion clock cycles</p></li>
+<li><p><strong>10-bit mode:</strong> 12 conversion clock cycles</p></li>
+<li><p><strong>8-bit mode:</strong> 9 conversion clock cycles</p></li>
 </ul>
 <p>The extra clock cycles beyond the standard N cycles (where N is the bit resolution) are necessary for aligning and stabilizing the output. Specifically, both 12-bit and 10-bit modes require 2 extra clock cycles to ensure proper alignment of the digital output and allow the ADC to process and stabilize the output value, ensuring accuracy. The 8-bit mode requires 1 extra clock cycle, primarily for alignment purposes.</p>
 <p>Key features of the ADC include a 12-bit SAR (Successive Approximation Register) core, which allows it to capture analog data precisely. It also offers sample and conversion mode control, allowing developers to tailor the ADC’s behavior to suit specific application needs. Furthermore, the ADC provides up to 12 independent conversion-and-control buffers, facilitating efficient data processing without constant CPU oversight.</p>
 <p>One notable advantage of the ADC is its ability to perform up to 12 independent analog-to-digital conversions and store the results autonomously, freeing up the CPU for other tasks. This capability is particularly beneficial when continuous data acquisition is required without burdening the processor.</p>
 <p>The figure below shows the functional block diagram of the ADC module.</p>
-<div id="fig-supper-set-of-mspm0-io-pin" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Functional block diagram of the ADC module showing how its input channels feed the conversion logic and result registers." data-fig-align="center">
+<div id="fig-supper-set-of-mspm0-io-pin" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Functional block diagram of the ADC module showing how its input channels feed the conversion logic and result registers.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-supper-set-of-mspm0-io-pin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image129.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Functional block diagram of the ADC module showing how its input channels feed the conversion logic and result registers.">
@@ -818,8 +856,10 @@ Table&nbsp;21.3: CSC202 Support Functions for the ADC
 </section>
 <section id="thermistor-sample-application-c-code" class="level2" data-number="21.7">
 <h2 data-number="21.7" class="anchored" data-anchor-id="thermistor-sample-application-c-code"><span class="header-section-number">21.7</span> Thermistor Sample Application (C code)</h2>
+<section id="thermistor-hardware" class="level3" data-number="21.7.1">
+<h3 data-number="21.7.1" class="anchored" data-anchor-id="thermistor-hardware"><span class="header-section-number">21.7.1</span> Thermistor Hardware</h3>
 <p>The Launch for the MSPM0G3507 contains a 10k linear thermistor (PTC), the TMP6131, as shown in the figure below. The PTC is in a low-side configuration with a 10kΩ, 10ppm, pull-up resistor. The default jumper position for the header is on pins 1 and 2, which connects this circuit directly to the ADC. In this mode, the output voltage is approximately 1.6 volts at room temperature.</p>
-<div id="fig-adc-connectors-for-thermometer-pins" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Schematic of the thermistor circuit and its header, with jumper J9 connecting the thermistor to PB24, which is channel 5 on ADC0." data-fig-align="center">
+<div id="fig-adc-connectors-for-thermometer-pins" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Schematic of the thermistor circuit and its header, with jumper J9 connecting the thermistor to PB24, which is channel 5 on ADC0.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-adc-connectors-for-thermometer-pins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image130.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5.615in" alt="Schematic of the thermistor circuit and its header, with jumper J9 connecting the thermistor to PB24, which is channel 5 on ADC0.">
@@ -830,8 +870,11 @@ Figure&nbsp;21.4: ADC Connectors for Thermometer Pins on the MSPM0G3507. Adapted
 </figure>
 </div>
 <p>By default, jumper J9 is installed over pins 1 and 2 to connect the thermistor sensor to PB24, which is channel 5 on ADC0.</p>
+</section>
+<section id="resetting-the-adc-module" class="level3" data-number="21.7.2">
+<h3 data-number="21.7.2" class="anchored" data-anchor-id="resetting-the-adc-module"><span class="header-section-number">21.7.2</span> Resetting the ADC Module</h3>
 <p>The first step is to reset and activate the ADC module at the start of our project. The reset should only be done once. The RSTCTL register within the ADC0 module controls the reset and activation of the ADC module, as shown below.</p>
-<div id="fig-adc-rstctl-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of RSTCTL in the ADC module: bits 31 to 24 hold the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT." data-fig-align="center">
+<div id="fig-adc-rstctl-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of RSTCTL in the ADC module: bits 31 to 24 hold the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-adc-rstctl-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image72.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of RSTCTL in the ADC module: bits 31 to 24 hold the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT.">
@@ -841,7 +884,7 @@ Figure&nbsp;21.5: ADC RSTCTL Register
 </figcaption>
 </figure>
 </div>
-<p>For the reset operation, bits 31-24 of the RSTCLR are the unlock key and must be 0xB1. The RESETSTKYCLR bit (bit 1) clears the RESETSTKY bit in the STAT register, which lets us know if the ADC module has been reset. Setting bit 0 will perform the reset operation. The code to reset and activate ADC0 is shown below.</p>
+<p>For the reset operation, bits 31-24 of the RSTCTL are the unlock key and must be 0xB1. The RESETSTKYCLR bit (bit 1) clears the RESETSTKY bit in the STAT register, which lets us know if the ADC module has been reset. Setting bit 0 will perform the reset operation. The code to reset and activate ADC0 is shown below.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>ADC0<span class="op">-&gt;</span>ULLMEM<span class="op">.</span>GPRCM<span class="op">.</span>RSTCTL <span class="op">=</span> <span class="op">(</span>ADC12_RSTCTL_KEY_UNLOCK_W <span class="op">|</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>                              ADC12_RSTCTL_RESETSTKYCLR_CLR <span class="op">|</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>                              ADC12_RSTCTL_RESETASSERT_ASSERT<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -858,14 +901,17 @@ Important
 <p>If we also use ADC1, we must do the same reset and activation on ADC1. For the remainder of the discussion, we will focus on ADC0. However, if we are also using ADC1, we could have to perform the same operations on ADC1.</p>
 </div>
 </div>
+</section>
+<section id="powering-the-adc-module" class="level3" data-number="21.7.3">
+<h3 data-number="21.7.3" class="anchored" data-anchor-id="powering-the-adc-module"><span class="header-section-number">21.7.3</span> Powering the ADC Module</h3>
 <p>The next step is activating both ports, which is done with the PWREN register (shown below) within the ADC module.</p>
-<div id="fig-adc-pwen-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of PWREN in the ADC module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit." data-fig-align="center">
+<div id="fig-adc-pwen-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of PWREN in the ADC module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-adc-pwen-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image74.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of PWREN in the ADC module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-adc-pwen-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;21.6: ADC PWEN Register
+Figure&nbsp;21.6: ADC PWREN Register
 </figcaption>
 </figure>
 </div>
@@ -873,10 +919,13 @@ Figure&nbsp;21.6: ADC PWEN Register
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Enable power ADC and VREF</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>ADC0<span class="op">-&gt;</span>ULLMEM<span class="op">.</span>GPRCM<span class="op">.</span>PWREN <span class="op">=</span> <span class="op">(</span>ADC12_PWREN_KEY_UNLOCK_W <span class="op">|</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>                            ADC12_PWREN_ENABLE_ENABLE<span class="op">);</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>clock_delay<span class="op">(</span><span class="dv">24</span><span class="op">);</span> <span class="co">// time for ADC and VREF to power up</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="configuring-the-adc-clock" class="level3" data-number="21.7.4">
+<h3 data-number="21.7.4" class="anchored" data-anchor-id="configuring-the-adc-clock"><span class="header-section-number">21.7.4</span> Configuring the ADC Clock</h3>
 <p>We are ready to start configuring the ADC clock configuration using the CLKCFG register, as shown below.</p>
-<div id="fig-adc-clkcfg-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of the CLKCFG register in the ADC module showing its clock configuration fields." data-fig-align="center">
+<div id="fig-adc-clkcfg-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of the CLKCFG register in the ADC module showing its clock configuration fields.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-adc-clkcfg-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image133.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of the CLKCFG register in the ADC module showing its clock configuration fields.">
@@ -961,7 +1010,7 @@ Table&nbsp;21.4: ADC CLKCFG Field Descriptions. Adapted from the MSPM0 Technical
 <p>Before configuring the ADC clock, we must assume that the clock has been initialized. This is done by calling the function ‘clock_init_40mhz()’ as soon as main starts. This function configures the bus clock to be 40 MHz.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  clock_init_40mhz<span class="op">();</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In the ADC CLKCFG register, we want to set SAMCLK to 00 to select the ULPCLK, the fastest available clock. We set CCONRUN to 0 so the ADC clock stops after each conversion, saving power. CCONSTOP is set to 0, so the ADC does not run continuously; instead, we explicitly start it when we want a new sample.</p>
 <p>This code is shown below using the #defines created in the SDK.</p>
@@ -970,7 +1019,7 @@ Table&nbsp;21.4: ADC CLKCFG Field Descriptions. Adapted from the MSPM0 Technical
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                             ADC12_CLKCFG_CCONRUN_DISABLE <span class="op">|</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                             ADC12_CLKCFG_SAMPCLK_ULPCLK<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Next, we tell the ADC how fast the ADC clock is using the CLKFREQ register shown below.</p>
-<div id="fig-adc-clkfreq-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of the CLKFREQ register in the ADC module, which tells the ADC the frequency range of its clock." data-fig-align="center">
+<div id="fig-adc-clkfreq-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of the CLKFREQ register in the ADC module, which tells the ADC the frequency range of its clock.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-adc-clkfreq-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image136.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of the CLKFREQ register in the ADC module, which tells the ADC the frequency range of its clock.">
@@ -1029,8 +1078,11 @@ Table&nbsp;21.5: ADC CLKFREQ Field Descriptions. Adapted from the MSPM0 Technica
 <p>For this example, the FRANGE field is set to match the frequency of the SAMCLK selection. We set FRANGE to 7 because the bus clock (ULPCLK) exceeds 32 MHz. The code for this is shown below.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Set sampling clock frequency range</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>ADC0<span class="op">-&gt;</span>ULLMEM<span class="op">.</span>CLKFREQ <span class="op">=</span> ADC12_CLKFREQ_FRANGE_RANGE40TO48<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="configuring-control-register-0-ctl0" class="level3" data-number="21.7.5">
+<h3 data-number="21.7.5" class="anchored" data-anchor-id="configuring-control-register-0-ctl0"><span class="header-section-number">21.7.5</span> Configuring Control Register 0 (CTL0)</h3>
 <p>Generally, the slower we clock the ADC, the less noise we will have. Conversely, the faster we clock the ADC, the faster we can sample, but there will be more noise in the sample. As shown below, we manage the trade-off between speed and accuracy by setting the sample clock divider (SCLKDIV) within Control Register 0.</p>
-<div id="fig-adc-ctl0-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of control register 0 (CTL0) in the ADC module, including the sample clock divider (SCLKDIV) field." data-fig-align="center">
+<div id="fig-adc-ctl0-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of control register 0 (CTL0) in the ADC module, including the sample clock divider (SCLKDIV) field.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-adc-ctl0-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image138.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of control register 0 (CTL0) in the ADC module, including the sample clock divider (SCLKDIV) field.">
@@ -1127,8 +1179,11 @@ Listing&nbsp;21.1: Code Example to Configure Control Register 0
 </div>
 </figure>
 </div>
-<p>We use Control Register 1, shown below, we can determine how many samples to take and how the samples are processed.</p>
-<div id="fig-adc-ctl1-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of control register 1 (CTL1) in the ADC module, which sets how many samples are taken and how they are processed." data-fig-align="center">
+</section>
+<section id="configuring-control-register-1-ctl1" class="level3" data-number="21.7.6">
+<h3 data-number="21.7.6" class="anchored" data-anchor-id="configuring-control-register-1-ctl1"><span class="header-section-number">21.7.6</span> Configuring Control Register 1 (CTL1)</h3>
+<p>We use Control Register 1, shown below, to determine how many samples to take and how the samples are processed.</p>
+<div id="fig-adc-ctl1-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of control register 1 (CTL1) in the ADC module, which sets how many samples are taken and how they are processed.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-adc-ctl1-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image140.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of control register 1 (CTL1) in the ADC module, which sets how many samples are taken and how they are processed.">
@@ -1277,8 +1332,11 @@ Listing&nbsp;21.2: Code Example to Configure Control Register 1
 </div>
 </figure>
 </div>
+</section>
+<section id="configuring-control-register-2-ctl2" class="level3" data-number="21.7.7">
+<h3 data-number="21.7.7" class="anchored" data-anchor-id="configuring-control-register-2-ctl2"><span class="header-section-number">21.7.7</span> Configuring Control Register 2 (CTL2)</h3>
 <p>If the ADC takes multiple samples, we must tell it where to store them. We configured the Control Register 2, as shown below.</p>
-<div id="fig-adc-ctl2-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of control register 2 (CTL2) in the ADC module, which sets where multiple samples are stored." data-fig-align="center">
+<div id="fig-adc-ctl2-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of control register 2 (CTL2) in the ADC module, which sets where multiple samples are stored.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-adc-ctl2-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image142.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of control register 2 (CTL2) in the ADC module, which sets where multiple samples are stored.">
@@ -1406,8 +1464,11 @@ Listing&nbsp;21.3: Code Example to Configure Control Register 2
 </div>
 </figure>
 </div>
+</section>
+<section id="configuring-conversion-memory-memctl" class="level3" data-number="21.7.8">
+<h3 data-number="21.7.8" class="anchored" data-anchor-id="configuring-conversion-memory-memctl"><span class="header-section-number">21.7.8</span> Configuring Conversion Memory (MEMCTL)</h3>
 <p>We configured the Conversion Memory Control Register 0, as shown in the figure below.</p>
-<div id="fig-adc-memctl-y-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of the conversion memory control register MEMCTL[y] in the ADC module." data-fig-align="center">
+<div id="fig-adc-memctl-y-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of the conversion memory control register MEMCTL[y] in the ADC module.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-adc-memctl-y-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image144.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of the conversion memory control register MEMCTL[y] in the ADC module.">
@@ -1554,6 +1615,9 @@ Listing&nbsp;21.4: Code Example to Configure MEMCTL[0] Register
 </div>
 </figure>
 </div>
+</section>
+<section id="configuring-the-sample-time-scomp0" class="level3" data-number="21.7.9">
+<h3 data-number="21.7.9" class="anchored" data-anchor-id="configuring-the-sample-time-scomp0"><span class="header-section-number">21.7.9</span> Configuring the Sample Time (SCOMP0)</h3>
 <p>The last step is configuring the Sample Time Compare 0 (SCOMP0) register, which defines the duration of the sampling period by the VAL field. The value in the VAL field configures the sampling period by defining the number of sample time clocks. We set the VAL field to 0 for this example, so the sampling rate is 8 clocks. Note that the longer sampling times result in less noise at the expense of slower conversion time.</p>
 <div id="lst-configure-scomp0-register" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
@@ -1566,6 +1630,9 @@ Listing&nbsp;21.5: Code Example to Configure SCOMP0 Register
 </div>
 </figure>
 </div>
+</section>
+<section id="reading-a-sample" class="level3" data-number="21.7.10">
+<h3 data-number="21.7.10" class="anchored" data-anchor-id="reading-a-sample"><span class="header-section-number">21.7.10</span> Reading a Sample</h3>
 <p>At this point, the ADC is initialized. We can now create a function that triggers the ADC to take a single measurement, wait for the conversion, and return the ADC value. When the conversion is complete, the sample is stored in the MEMRES[0] register. The function below can be used.</p>
 <div id="lst-take-an-adc-sample" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
@@ -1577,20 +1644,23 @@ Listing&nbsp;21.6: Code Example to Take an ADC Sample
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  ADC0<span class="op">-&gt;</span>ULLMEM<span class="op">.</span>CTL0 <span class="op">|=</span> ADC12_CTL0_ENC_ON<span class="op">;</span></span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  ADC0<span class="op">-&gt;</span>ULLMEM<span class="op">.</span>CTL1 <span class="op">|=</span> ADC12_CTL1_SC_START<span class="op">;</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  clock_delay<span class="op">(</span><span class="dv">2</span><span class="op">);</span> <span class="co">// </span><span class="al">TODO</span><span class="co">: required for 80Mhz clock to work TBR </span><span class="al">TODO</span><span class="co">:</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">volatile</span> <span class="dt">uint32_t</span> <span class="op">*</span>status_reg <span class="op">=</span> <span class="op">(</span><span class="dt">volatile</span> <span class="dt">uint32_t</span> <span class="op">*)&amp;(</span>ADC0<span class="op">-&gt;</span>ULLMEM<span class="op">.</span>STATUS<span class="op">);</span></span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>  <span class="co">// wait here until the conversion completes</span></span>
 <span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">while</span><span class="op">((*</span>status_reg <span class="op">&amp;</span> ADC12_STATUS_BUSY_MASK<span class="op">)</span> <span class="op">==</span> ADC12_STATUS_BUSY_ACTIVE<span class="op">);</span></span>
-<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> ADC0<span class="op">-&gt;</span>ULLMEM<span class="op">.</span>MEMRES<span class="op">[</span><span class="dv">0</span><span class="op">];</span></span>
-<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* ADC0_in */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
+</section>
+<section id="calculating-temperature" class="level3" data-number="21.7.11">
+<h3 data-number="21.7.11" class="anchored" data-anchor-id="calculating-temperature"><span class="header-section-number">21.7.11</span> Calculating Temperature</h3>
 <p>The temperature in Celsius can be calculated from the ADC value obtained from Texas Instrument’s TMP61 using a 4th-order polynomial regression. For additional details on the TMP61 device, refer to the datasheet for the SBO921 on TI’s website. In addition, TI provides a Thermistor Design Tool to calculate the polynomials based on the design.</p>
 <p>The following coefficients and code can be used for the TMP61 on the MSPM0G3507 LaunchPad.</p>
 <div id="lst-calculate-the-temperature-for-tmp61" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
@@ -1606,30 +1676,33 @@ Listing&nbsp;21.7: Code Example to Calculate the Temperature for TMP61
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="pp">#define THRM_A2    </span><span class="op">-</span><span class="fl">1.988841E+02</span></span>
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="pp">#define THRM_A3     </span><span class="fl">4.869521E+01</span></span>
 <span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="pp">#define THRM_A4    </span><span class="op">-</span><span class="fl">1.158754E+00</span></span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="pp">#define ADC_BITS   </span><span class="dv">4096</span><span class="pp">     </span><span class="co">// ADC (2^# of ADC Bit Value)</span></span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  <span class="co">// set the VBIAS voltage</span></span>
 <span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> VBias                               <span class="op">=</span> <span class="fl">3.30</span><span class="op">;</span></span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>  <span class="co">// set up the variable for the measured voltage</span></span>
 <span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> VTEMP     <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
 <span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> THRM_TEMP <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>  <span class="co">// setup the variable for the calculated temperature</span></span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>  <span class="co">// calculate volts per bit then multiply that times the ADV value</span></span>
 <span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>  VTEMP <span class="op">=</span> <span class="op">(</span>VBias <span class="op">/</span> ADC_BITS<span class="op">)</span> <span class="op">*</span> raw_ADC<span class="op">;</span></span>
-<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>  <span class="co">// 4th order regression to get temperature</span></span>
 <span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>  THRM_TEMP <span class="op">=</span> <span class="op">(</span>THRM_A4 <span class="op">*</span> powf<span class="op">(</span>VTEMP<span class="op">,</span> <span class="dv">4</span><span class="op">))</span> <span class="op">+</span> <span class="op">(</span>THRM_A3 <span class="op">*</span> powf<span class="op">(</span>VTEMP<span class="op">,</span> <span class="dv">3</span><span class="op">))</span> <span class="op">+</span></span>
 <span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>              <span class="op">(</span>THRM_A2 <span class="op">*</span> powf<span class="op">(</span>VTEMP<span class="op">,</span> <span class="dv">2</span><span class="op">))</span> <span class="op">+</span> <span class="op">(</span>THRM_A1 <span class="op">*</span> VTEMP<span class="op">)</span> <span class="op">+</span></span>
 <span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>              THRM_A0<span class="op">;</span></span>
-<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="op">(</span>THRM_TEMP<span class="op">);</span></span>
-<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* thermistor_calc_temperature */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
+</section>
+<section id="main-program" class="level3" data-number="21.7.12">
+<h3 data-number="21.7.12" class="anchored" data-anchor-id="main-program"><span class="header-section-number">21.7.12</span> Main Program</h3>
 <p>Now that we have the code to configure the ADC, we can create a loop that repeatedly calls ADC0_in() to take a temperature sample and print it, as shown below.</p>
 <div id="lst-read-and-display-temperature" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
@@ -1640,37 +1713,37 @@ Listing&nbsp;21.8: Code Example to Read and Display Temperature
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdint.h&gt;</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;ti/devices/msp/msp.h&gt;</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co">//-----------------------------------------------------------------------------</span></span>
 <span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co">// Loads MSP launchpad board support macros and definitions</span></span>
 <span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co">//-----------------------------------------------------------------------------</span></span>
 <span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">"Clock.h"</span></span>
 <span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">"adc.h"</span></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
 <span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
 <span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">uint32_t</span> adc_result <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
 <span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">uint16_t</span> celcius_reading <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>  clock_init_40mhz<span class="op">();</span></span>
-<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>  ADC0_init<span class="op">(</span><span class="dv">5</span><span class="op">,</span> ADC12_MEMCTL_VRSEL_INTREF<span class="op">);</span></span>
-<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>  <span class="cf">while</span> <span class="op">(</span><span class="dv">1</span><span class="op">)</span></span>
 <span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>  <span class="op">{</span></span>
 <span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>    adc_result <span class="op">=</span> ADC0_in<span class="op">();</span></span>
 <span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>    printf<span class="op">(</span><span class="st">"ADC Result = 0x</span><span class="sc">%X\n</span><span class="st">"</span><span class="op">,</span> adc_result<span class="op">);</span></span>
-<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>    celcius_reading <span class="op">=</span> <span class="op">(</span><span class="dt">uint16_t</span><span class="op">)</span> thermistor_calc_temperature<span class="op">(</span>adc_result<span class="op">);</span></span>
-<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>    printf<span class="op">(</span><span class="st">"Temp = </span><span class="sc">%d</span><span class="st"> deg C or </span><span class="sc">%d</span><span class="st"> deg F</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> celcius_reading<span class="op">,</span></span>
 <span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>           <span class="op">(</span>celcius_reading<span class="op">*</span><span class="dv">9</span><span class="op">/</span><span class="dv">5</span><span class="op">+</span><span class="dv">32</span><span class="op">));</span></span>
-<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>    msec_delay<span class="op">(</span><span class="dv">2000</span><span class="op">);</span></span>
 <span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span> <span class="co">/* while */</span></span>
-<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="op">(</span><span class="dv">0</span><span class="op">);</span></span>
-<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="co">/* main */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
@@ -1678,10 +1751,13 @@ Listing&nbsp;21.8: Code Example to Read and Display Temperature
 <p>The function thermistor_calc_temperature() returns a 32-bit value, but the variable celcius_reading is a 16-bit value. Therefore, we need to cast the result to a 16-bit integer to avoid the compiler reporting a warning. Additionally, we included a delay in the loop to take a temperature reading every 2 seconds.</p>
 <p>For simplicity and demonstration purposes, we included the <code>stdio.h</code> library to allow us to use the printf function to print the information on the CIO console.</p>
 </section>
+</section>
 <section id="photodiode-sample-application-c-code" class="level2" data-number="21.8">
 <h2 data-number="21.8" class="anchored" data-anchor-id="photodiode-sample-application-c-code"><span class="header-section-number">21.8</span> Photodiode Sample Application (C code)</h2>
+<section id="photodiode-hardware" class="level3" data-number="21.8.1">
+<h3 data-number="21.8.1" class="anchored" data-anchor-id="photodiode-hardware"><span class="header-section-number">21.8.1</span> Photodiode Hardware</h3>
 <p>In addition, the LaunchPad includes a light-sensor circuit that uses a photodiode, as shown in the figure below.</p>
-<div id="fig-light-sensors-connections-on-the-mspm0g3507" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Schematic of the photodiode light-sensor circuit on the LaunchPad and its jumper connections to the MSPM0G3507." data-fig-align="center">
+<div id="fig-light-sensors-connections-on-the-mspm0g3507" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Schematic of the photodiode light-sensor circuit on the LaunchPad and its jumper connections to the MSPM0G3507.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-light-sensors-connections-on-the-mspm0g3507-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image150.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:4.5in" alt="Schematic of the photodiode light-sensor circuit on the LaunchPad and its jumper connections to the MSPM0G3507.">
@@ -1693,7 +1769,7 @@ Figure&nbsp;21.13: Light Sensors circuit on the LP-MSPM0G3507 LaunchPad. Adapted
 </div>
 <p>The jumper connections between this circuit and the MSPM0 microcontroller are populated by default, which means the photodiode is connected to the circuit. If needed, these jumpers can be removed to take the photodiode out of the circuit, allowing the MSPM0 connections to be used for other evaluation purposes.</p>
 <p>This light sensor circuit is designed to work with the internal Operational Amplifier (OPA) of the MSPM0 in a transimpedance configuration. In this configuration, the OPA converts the photocurrent generated by the photodiode into a corresponding voltage signal. The OPA output is then connected to an ADC channel for sampling the light intensity. This process is illustrated in the figure below.</p>
-<div id="fig-illustration-of-transimpedance-configuration" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of the transimpedance configuration in which an operational amplifier converts the photodiode current into a voltage." data-fig-align="center">
+<div id="fig-illustration-of-transimpedance-configuration" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of the transimpedance configuration in which an operational amplifier converts the photodiode current into a voltage.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-illustration-of-transimpedance-configuration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image151.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Diagram of the transimpedance configuration in which an operational amplifier converts the photodiode current into a voltage.">
@@ -1744,8 +1820,11 @@ Table&nbsp;21.10: Pin IO Assignments for Photodiode Sensor
 </div>
 </figure>
 </div>
+</section>
+<section id="resetting-and-powering-the-opa" class="level3" data-number="21.8.2">
+<h3 data-number="21.8.2" class="anchored" data-anchor-id="resetting-and-powering-the-opa"><span class="header-section-number">21.8.2</span> Resetting and Powering the OPA</h3>
 <p>The first step is to reset and activate the OPA0 module at the start of our project. The reset should only be done once. The reset and activation of the OPA module is controlled by the RSTCTL register within the OPA0 module as shown below.</p>
-<div id="fig-opa-rstctl-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of RSTCTL in the OPA module: bits 31 to 24 hold the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT." data-fig-align="center">
+<div id="fig-opa-rstctl-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of RSTCTL in the OPA module: bits 31 to 24 hold the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-opa-rstctl-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image72.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of RSTCTL in the OPA module: bits 31 to 24 hold the unlock key, bit 1 is RESETSTKYCLR and bit 0 is RESETASSERT.">
@@ -1755,7 +1834,7 @@ Figure&nbsp;21.15: OPA RSTCTL Register
 </figcaption>
 </figure>
 </div>
-<p>For the reset operation, bits 31-24 of the RSTCLR are the unlock key and must be 0xB1. The RESETSTKYCLR bit (bit 1) clears the RESETSTKY bit in the STAT register, which lets us know if the OPA module has been reset. Setting bit 0 will perform the reset operation.</p>
+<p>For the reset operation, bits 31-24 of the RSTCTL are the unlock key and must be 0xB1. The RESETSTKYCLR bit (bit 1) clears the RESETSTKY bit in the STAT register, which lets us know if the OPA module has been reset. Setting bit 0 will perform the reset operation.</p>
 <div id="lst-reset-the-opa-module" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-reset-the-opa-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1781,13 +1860,13 @@ Important
 </div>
 </div>
 <p>The next step is to activate both ports, which is done using the PWREN register (shown below) within the ADC module.</p>
-<div id="fig-opa-pwen-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of PWREN in the OPA module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit." data-fig-align="center">
+<div id="fig-opa-pwen-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of PWREN in the OPA module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-opa-pwen-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image74.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Register diagram of PWREN in the OPA module: bits 31 to 24 hold the unlock key and bit 0 is the ENABLE bit.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-opa-pwen-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;21.16: OPA PWEN Register
+Figure&nbsp;21.16: OPA PWREN Register
 </figcaption>
 </figure>
 </div>
@@ -1799,12 +1878,15 @@ Listing&nbsp;21.10: Code Example to Activate the OPA Module
 </figcaption>
 <div aria-describedby="lst-activate-the-opa-module-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>OPA0<span class="op">-&gt;</span>GPRCM<span class="op">.</span>PWREN <span class="op">=</span> <span class="op">(</span>OA_PWREN_KEY_UNLOCK_W <span class="op">|</span> OA_PWREN_ENABLE_ENABLE<span class="op">);</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co">// time for OPA to power up</span></span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>clock_delay<span class="op">(</span><span class="dv">24</span><span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
+</section>
+<section id="configuring-the-opa-base-register-cfgbase" class="level3" data-number="21.8.3">
+<h3 data-number="21.8.3" class="anchored" data-anchor-id="configuring-the-opa-base-register-cfgbase"><span class="header-section-number">21.8.3</span> Configuring the OPA Base Register (CFGBASE)</h3>
 <p><mark>TODO: The OPA CFGBASE register description was omitted from TRM.</mark></p>
 <div id="lst-configure-cnfbase-register" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
@@ -1813,13 +1895,16 @@ Listing&nbsp;21.11: Code Example to Configure CNFBASE Register
 </figcaption>
 <div aria-describedby="lst-configure-cnfbase-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>OPA0<span class="op">-&gt;</span>CFGBASE <span class="op">&amp;=</span> <span class="op">~(</span>OA_CFGBASE_RRI_MASK<span class="op">);</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>OPA0<span class="op">-&gt;</span>CFGBASE <span class="op">|=</span> <span class="op">((</span><span class="dt">uint32_t</span><span class="op">)</span> OA_CFGBASE_GBW_HIGHGAIN<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
+</section>
+<section id="configuring-the-opa-cfg" class="level3" data-number="21.8.4">
+<h3 data-number="21.8.4" class="anchored" data-anchor-id="configuring-the-opa-cfg"><span class="header-section-number">21.8.4</span> Configuring the OPA (CFG)</h3>
 <p>As shown below, we are ready to start the OPA configuration using the CFG register.</p>
-<div id="fig-opa-cfg-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of the CFG register in the OPA module showing its configuration fields." data-fig-align="center">
+<div id="fig-opa-cfg-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of the CFG register in the OPA module showing its configuration fields.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-opa-cfg-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image155.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:6.708in" alt="Register diagram of the CFG register in the OPA module showing its configuration fields.">
@@ -1904,7 +1989,7 @@ Table&nbsp;21.11: OPA CFG Field Descriptions
 </figure>
 </div>
 <p>This register is used to configure the OPA (Operational Amplifier). The configuration fields listed above are reflected in the OPA block diagram below.</p>
-<div id="fig-opa-block-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Block diagram of the OPA (operational amplifier) showing how the CFG fields select its inputs, gain and output." data-fig-align="center">
+<div id="fig-opa-block-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Block diagram of the OPA (operational amplifier) showing how the CFG fields select its inputs, gain and output.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-opa-block-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image156.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Block diagram of the OPA (operational amplifier) showing how the CFG fields select its inputs, gain and output.">
@@ -1928,8 +2013,11 @@ Listing&nbsp;21.12: Code Example to Code to Configure OPA Module
 </div>
 </figure>
 </div>
+</section>
+<section id="enabling-the-opa" class="level3" data-number="21.8.5">
+<h3 data-number="21.8.5" class="anchored" data-anchor-id="enabling-the-opa"><span class="header-section-number">21.8.5</span> Enabling the OPA</h3>
 <p>At this point, the OPA is configured and ready to be enabled via the ENABLE field in the CTL register shown below.</p>
-<div id="fig-opa-ctl-register" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Register diagram of the CTL register in the OPA module, including the ENABLE field." data-fig-align="center">
+<div id="fig-opa-ctl-register" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Register diagram of the CTL register in the OPA module, including the ENABLE field.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-opa-ctl-register-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image158.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.167in" alt="Register diagram of the CTL register in the OPA module, including the ENABLE field.">
@@ -1950,19 +2038,19 @@ Listing&nbsp;21.13: Code Example to Initialize the OPA
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  OPA0<span class="op">-&gt;</span>GPRCM<span class="op">.</span>RSTCTL <span class="op">=</span> <span class="op">(</span>OA_RSTCTL_KEY_UNLOCK_W <span class="op">|</span> OA_RSTCTL_RESETSTKYCLR_CLR <span class="op">|</span></span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>                        OA_RSTCTL_RESETASSERT_ASSERT<span class="op">);</span></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  OPA0<span class="op">-&gt;</span>GPRCM<span class="op">.</span>PWREN <span class="op">=</span> <span class="op">(</span>OA_PWREN_KEY_UNLOCK_W <span class="op">|</span> OA_PWREN_ENABLE_ENABLE<span class="op">);</span></span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>  <span class="co">// time for OPA to power up</span></span>
 <span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>  clock_delay<span class="op">(</span><span class="dv">24</span><span class="op">);</span></span>
-<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>  OPA0<span class="op">-&gt;</span>CFGBASE <span class="op">&amp;=</span> <span class="op">~(</span>OA_CFGBASE_RRI_MASK<span class="op">);</span></span>
-<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>  OPA0<span class="op">-&gt;</span>CFGBASE <span class="op">|=</span> <span class="op">((</span><span class="dt">uint32_t</span><span class="op">)</span> OA_CFGBASE_GBW_HIGHGAIN<span class="op">);</span></span>
-<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>  OPA0<span class="op">-&gt;</span>CFG <span class="op">|=</span> <span class="op">(</span>OA_CFG_GAIN_MINIMUM <span class="op">|</span> OA_CFG_MSEL_NC <span class="op">|</span> OA_CFG_NSEL_EXTPIN0 <span class="op">|</span></span>
 <span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>                OA_CFG_PSEL_EXTPIN0 <span class="op">|</span> OA_CFG_OUTPIN_ENABLED <span class="op">|</span> OA_CFG_CHOP_OFF<span class="op">);</span></span>
-<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>  OPA0<span class="op">-&gt;</span>CTL <span class="op">|=</span> OA_CTL_ENABLE_ON<span class="op">;</span></span>
 <span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -1970,6 +2058,7 @@ Listing&nbsp;21.13: Code Example to Initialize the OPA
 </div>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
