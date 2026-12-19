@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-ba31d79d541d2e44cc5a6af1ca4ddb13.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-bc645584d561e5451fbd55570476f157.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -429,7 +429,7 @@ window.Quarto = {
   <li><a href="#single-threaded-systems" id="toc-single-threaded-systems" class="nav-link" data-scroll-target="#single-threaded-systems"><span class="header-section-number">20.8.3</span> Single-Threaded Systems</a></li>
   <li><a href="#multi-threaded-systems" id="toc-multi-threaded-systems" class="nav-link" data-scroll-target="#multi-threaded-systems"><span class="header-section-number">20.8.4</span> Multi-Threaded Systems</a></li>
   </ul></li>
-  <li><a href="#interrupt-on-gpio" id="toc-interrupt-on-gpio" class="nav-link" data-scroll-target="#interrupt-on-gpio"><span class="header-section-number">20.9</span> Interrupt on GPIO</a></li>
+  <li><a href="#interrupts-on-gpio" id="toc-interrupts-on-gpio" class="nav-link" data-scroll-target="#interrupts-on-gpio"><span class="header-section-number">20.9</span> Interrupts on GPIO</a></li>
   <li><a href="#gpio-sample-application-c-code" id="toc-gpio-sample-application-c-code" class="nav-link" data-scroll-target="#gpio-sample-application-c-code"><span class="header-section-number">20.10</span> GPIO Sample Application (C code)</a></li>
   <li><a href="#systick" id="toc-systick" class="nav-link" data-scroll-target="#systick"><span class="header-section-number">20.11</span> SysTick</a></li>
   <li><a href="#sample-application-c-code" id="toc-sample-application-c-code" class="nav-link" data-scroll-target="#sample-application-c-code"><span class="header-section-number">20.12</span> Sample Application (C code)</a>
@@ -574,7 +574,7 @@ window.Quarto = {
 <li><p>In hexadecimal notation, 60 is 0x3C. Therefore, the memory location (as a 32-bit value) for the SysTick_Handler ISR is 0x0000_003C.</p></li>
 </ul>
 <p>The Arm® Cortex® M0+ Nested Vectored Interrupt Controller (NVIC) efficiently manages multiple interrupt requests, supporting up to 32 external interrupts with nested priority levels for real-time applications. This allows for quick response times and low latency, enabling higher-priority interrupts to preempt lower-priority ones, which is crucial for managing complex systems. To support more than 32 interrupts, the MSPM0+ may utilize interrupt grouping modules, which allow interfacing of more than 32 module interrupts to the NVIC, as shown below.</p>
-<div id="fig-nvic-and-internet-grouping" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram showing how interrupt sources from peripheral modules are grouped and connected to the NVIC." data-fig-align="center">
+<div id="fig-nvic-and-internet-grouping" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram showing how interrupt sources from peripheral modules are grouped and connected to the NVIC.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-nvic-and-internet-grouping-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image118.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Diagram showing how interrupt sources from peripheral modules are grouped and connected to the NVIC.">
@@ -773,25 +773,21 @@ Listing&nbsp;20.1: Code Example for Typical ISR Structure
 <h2 data-number="20.7" class="anchored" data-anchor-id="understanding-the-interrupt-context-switch"><span class="header-section-number">20.7</span> Understanding the Interrupt Context Switch</h2>
 <p>Several conditions must be met for an interrupt to occur in the ARM Cortex-M0+ core. These conditions ensure that the interrupt is appropriately configured and enabled and that the system is prepared to handle it. The following are the five key requirements:</p>
 <ol type="1">
-<li><strong>Local modules must be configured and enabled:</strong></li>
-</ol>
+<li><p><strong>Local modules must be configured and enabled:</strong></p>
 <ul>
 <li><p>The module device, such as a timer, UART, or GPIO, must be configured to generate an interrupt. This involves setting up the module control registers to enable interrupt functionality.</p></li>
 <li><p>Additionally, the specific interrupt for the module must be unmasked, meaning the interrupt enable bit for that module is set.</p></li>
-</ul>
-<ol start="2" type="1">
-<li><strong>Nested Vectored Interrupt Controller (NVIC) must be enabled:</strong></li>
-</ol>
+</ul></li>
+<li><p><strong>Nested Vectored Interrupt Controller (NVIC) must be enabled:</strong></p>
 <ul>
 <li>The NVIC, which manages all the interrupts in the ARM Cortex-M0+ core, must be enabled. The NVIC allows the processor to prioritize and handle multiple interrupts efficiently.</li>
-</ul>
-<ol start="3" type="1">
-<li><strong>The Global interrupt for the processor must be enabled:</strong></li>
-</ol>
+</ul></li>
+<li><p><strong>The Global interrupt for the processor must be enabled:</strong></p>
 <ul>
 <li><p>The interrupt mask bit (PM) is bit 0 of the PRIMASK register, referred to as CTRL_PRI in the register view in CCS Theia. At reset, this bit is set to 1, meaning hardware interrupts are masked (ignored), and the MSPM0+ does not respond to interrupts. This global disable is done to ensure that no interrupts occur until the processor is properly configured. This bit can be cleared once the processor configuration is complete to allow interrupts.</p></li>
 <li><p>Writing to the PRIMASK register requires privileged access, and the CPS (Change Processor State) instruction can be used to change the PM bit value in the PRIMASK register. Therefore, you must ensure that this bit is cleared to 0 using the CPSIE I assembly instruction. You can embed the assembly instructions in your C code to enable interrupts, and a code snippet demonstrating this is shown below.</p></li>
-</ul>
+</ul></li>
+</ol>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Interrupt Enabled (sets PRIMASK.PM to 0)</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>asm<span class="op">(</span><span class="st">"CPSIE I"</span><span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
@@ -799,19 +795,21 @@ Listing&nbsp;20.1: Code Example for Typical ISR Structure
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Interrupt Disable (sets PRIMASK.PM to 1)</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>asm<span class="op">(</span><span class="st">"CPSID I"</span><span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>4) Interrupt priority must be set and higher than the current level of execution:</p>
+<ol start="4" type="1">
+<li><p><strong>Interrupt priority must be set and higher than the current level of execution:</strong></p>
 <ul>
 <li><p>Each interrupt has an associated priority level. For the interrupt to be handled, its priority must be higher (i.e., numerically lower) than the current priority level of the processor.</p></li>
 <li><p>The NVIC configures different interrupts’ priority levels, ensuring that higher-priority interrupts are processed first.</p></li>
-</ul>
-<p>5) The Module must have an event:</p>
+</ul></li>
+<li><p><strong>The Module must have an event:</strong></p>
 <ul>
 <li><p>The module device must detect an event that triggers the interrupt. For example, a timer reaching its count limit, a UART receiving a byte, or a GPIO pin changing state.</p></li>
 <li><p>This event sets the interrupt pending flag in the module, signaling to the processor and the NVIC that the interrupt needs to be serviced.</p></li>
-</ul>
+</ul></li>
+</ol>
 <p>All these conditions must be true for an interrupt to occur. When an interrupt occurs, the processor must pause its current task, save its state, and jump to the ISR. This process is known as a context switch and is similar to calling a function. However, as we stated earlier, an interrupt is a function call, but it is called in response to an event.</p>
 <p>When an interrupt request (IRQ) occurs, the processor must pause its current task by completing the current instruction. It then pushes the current state onto the stack, which consists of the Status registers, Program Counter (PC), Link Register (LR), and General-purpose registers, as illustrated in the figure below.</p>
-<div id="fig-context-saved-on-stack" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of the status registers, program counter, link register and general-purpose registers that are pushed onto the stack when an interrupt occurs." data-fig-align="center">
+<div id="fig-context-saved-on-stack" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of the status registers, program counter, link register and general-purpose registers that are pushed onto the stack when an interrupt occurs.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-context-saved-on-stack-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image122.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Diagram of the status registers, program counter, link register and general-purpose registers that are pushed onto the stack when an interrupt occurs.">
@@ -849,19 +847,23 @@ Figure&nbsp;20.2: Context Saved on Stack
 <p>In multi-threaded systems, multiple threads run concurrently, allowing different parts of the program parts to execute simultaneously. Each thread operates independently but often needs to communicate or synchronize with other threads to ensure tasks are completed correctly.</p>
 <p>This thread management improves efficiency and responsiveness, especially in complex systems that handle simultaneous operations, such as processing sensor input, updating a display, and logging data.</p>
 <p>This section is included for completeness, as we operate the MSPM0G3507 in a single-threaded manner in our course. However, understanding multi-threading is important for recognizing the potential benefits and complexities that arise in more advanced systems.</p>
-<p><strong>Interrupts as Thread-Like Events</strong></p>
+<section id="interrupts-as-thread-like-events" class="level4" data-number="20.8.4.1">
+<h4 data-number="20.8.4.1" class="anchored" data-anchor-id="interrupts-as-thread-like-events"><span class="header-section-number">20.8.4.1</span> Interrupts as Thread-Like Events</h4>
 <p>In embedded systems like the MSPM0G3507, interrupts act similarly to independent threads by creating new execution paths when triggered by hardware events. Each time an interrupt occurs, the processor suspends the main program, saves its current state, and jumps to the Interrupt Service Routine (ISR), which behaves like a lightweight thread. The ISR executes with its own set of local variables and registers.</p>
 <p>Once the ISR is complete, the processor restores the saved state and resumes the interrupted program as if nothing happened. This behavior mimics context switching in multi-threaded systems, where the processor switches between different execution paths to handle tasks efficiently.</p>
-<p><strong>Threads and Resource Management</strong></p>
+</section>
+<section id="threads-and-resource-management" class="level4" data-number="20.8.4.2">
+<h4 data-number="20.8.4.2" class="anchored" data-anchor-id="threads-and-resource-management"><span class="header-section-number">20.8.4.2</span> Threads and Resource Management</h4>
 <p>Using threads and interrupts to divide tasks into smaller, independent units can significantly enhance a system’s efficiency and responsiveness. It’s important to distinguish between the two: true threads are managed by software, typically within an operating system, while interrupts are managed by hardware, allowing immediate response to external events.</p>
 <p>While interrupts provide rapid reaction capabilities, they introduce complexity that requires careful management. In embedded systems, managing interrupt priorities is crucial to prevent conflicts. As thread priorities are essential in multi-threaded programming, interrupt priorities determine which tasks get addressed first.</p>
 </section>
 </section>
-<section id="interrupt-on-gpio" class="level2" data-number="20.9">
-<h2 data-number="20.9" class="anchored" data-anchor-id="interrupt-on-gpio"><span class="header-section-number">20.9</span> Interrupt on GPIO</h2>
+</section>
+<section id="interrupts-on-gpio" class="level2" data-number="20.9">
+<h2 data-number="20.9" class="anchored" data-anchor-id="interrupts-on-gpio"><span class="header-section-number">20.9</span> Interrupts on GPIO</h2>
 <p>Using GPIO inputs like pushbuttons and switches for interrupts can significantly improve the efficiency of your microcontroller programs. Instead of continuously polling the status of these inputs, which consumes processor time and power, interrupts allow the processor to react immediately to input changes. This section explains how to configure GPIO inputs for interrupts on the MSPM0G3507 microcontroller.</p>
-<p>The GPIOA and GPIO modules support interrupts on all pins. The configuration and control of these interrupts are managed through several registers. The figure below provides an overview of these registers:</p>
-<div id="fig-gpio-module-interrupt-registers" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of the GPIO module interrupt registers and how they work together to raise a CPU interrupt." data-fig-align="center">
+<p>The GPIOA and GPIOB modules support interrupts on all pins. The configuration and control of these interrupts are managed through several registers. The figure below provides an overview of these registers:</p>
+<div id="fig-gpio-module-interrupt-registers" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram of the GPIO module interrupt registers and how they work together to raise a CPU interrupt.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-gpio-module-interrupt-registers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image123.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:7.276in" alt="Diagram of the GPIO module interrupt registers and how they work together to raise a CPU interrupt.">
@@ -903,7 +905,7 @@ Figure&nbsp;20.3: GPIO Module Interrupt Registers
 <h2 data-number="20.10" class="anchored" data-anchor-id="gpio-sample-application-c-code"><span class="header-section-number">20.10</span> GPIO Sample Application (C code)</h2>
 <p>In this program example, we will configure the LP_MSPM0G3507 LaunchPad to generate an interrupt when either SW1 or SW2 is pressed. The program will display a message on the terminal indicating which button was pressed.</p>
 <p>Before we can start, we must identify the pin, port, and bit numbers for each switch in the schematic below.</p>
-<div id="fig-sw1-and-sw2-on-launchpad" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Schematic showing how switches SW1 and SW2 on the LaunchPad connect to microcontroller pins." data-fig-align="center">
+<div id="fig-sw1-and-sw2-on-launchpad" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Schematic showing how switches SW1 and SW2 on the LaunchPad connect to microcontroller pins.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-sw1-and-sw2-on-launchpad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../media/image86.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:2.167in" alt="Schematic showing how switches SW1 and SW2 on the LaunchPad connect to microcontroller pins.">

@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-ba31d79d541d2e44cc5a6af1ca4ddb13.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-bc645584d561e5451fbd55570476f157.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -380,13 +380,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview"><span class="header-section-number">16.1</span> Overview</a></li>
+  <li><a href="#overview-of-output-devices" id="toc-overview-of-output-devices" class="nav-link active" data-scroll-target="#overview-of-output-devices"><span class="header-section-number">16.1</span> Overview of Output Devices</a></li>
   <li><a href="#leds" id="toc-leds" class="nav-link" data-scroll-target="#leds"><span class="header-section-number">16.2</span> LEDs</a></li>
   <li><a href="#seven-segment-displays" id="toc-seven-segment-displays" class="nav-link" data-scroll-target="#seven-segment-displays"><span class="header-section-number">16.3</span> Seven-Segment Displays</a></li>
   <li><a href="#launchpad-mspm0g3507" id="toc-launchpad-mspm0g3507" class="nav-link" data-scroll-target="#launchpad-mspm0g3507"><span class="header-section-number">16.4</span> LaunchPad MSPM0G3507</a></li>
   <li><a href="#csc202-expansion-board" id="toc-csc202-expansion-board" class="nav-link" data-scroll-target="#csc202-expansion-board"><span class="header-section-number">16.5</span> CSC202 Expansion Board</a>
   <ul class="collapse">
-  <li><a href="#overview-1" id="toc-overview-1" class="nav-link" data-scroll-target="#overview-1"><span class="header-section-number">16.5.1</span> Overview</a></li>
+  <li><a href="#overview-of-csc202-expansion-board" id="toc-overview-of-csc202-expansion-board" class="nav-link" data-scroll-target="#overview-of-csc202-expansion-board"><span class="header-section-number">16.5.1</span> Overview of CSC202 Expansion Board</a></li>
   <li><a href="#led-bar-graph-connection" id="toc-led-bar-graph-connection" class="nav-link" data-scroll-target="#led-bar-graph-connection"><span class="header-section-number">16.5.2</span> LED Bar Graph Connection</a></li>
   <li><a href="#seven-segment-display-connection" id="toc-seven-segment-display-connection" class="nav-link" data-scroll-target="#seven-segment-display-connection"><span class="header-section-number">16.5.3</span> Seven-Segment Display Connection</a></li>
   </ul></li>
@@ -395,7 +395,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#exploring-the-ti-sdk" id="toc-exploring-the-ti-sdk" class="nav-link" data-scroll-target="#exploring-the-ti-sdk"><span class="header-section-number">16.8</span> Exploring the TI SDK</a></li>
   <li><a href="#exploring-the-csc202-sdk" id="toc-exploring-the-csc202-sdk" class="nav-link" data-scroll-target="#exploring-the-csc202-sdk"><span class="header-section-number">16.9</span> Exploring the CSC202 SDK</a>
   <ul class="collapse">
-  <li><a href="#overview-2" id="toc-overview-2" class="nav-link" data-scroll-target="#overview-2"><span class="header-section-number">16.9.1</span> Overview</a></li>
+  <li><a href="#overview-of-sdk" id="toc-overview-of-sdk" class="nav-link" data-scroll-target="#overview-of-sdk"><span class="header-section-number">16.9.1</span> Overview of SDK</a></li>
   <li><a href="#overview-of-key-functions" id="toc-overview-of-key-functions" class="nav-link" data-scroll-target="#overview-of-key-functions"><span class="header-section-number">16.9.2</span> Overview of Key Functions</a></li>
   </ul></li>
   <li><a href="#sample-application-c-code" id="toc-sample-application-c-code" class="nav-link" data-scroll-target="#sample-application-c-code"><span class="header-section-number">16.10</span> Sample Application (C code)</a></li>
@@ -424,8 +424,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="overview" class="level2" data-number="16.1">
-<h2 data-number="16.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">16.1</span> Overview</h2>
+<section id="overview-of-output-devices" class="level2" data-number="16.1">
+<h2 data-number="16.1" class="anchored" data-anchor-id="overview-of-output-devices"><span class="header-section-number">16.1</span> Overview of Output Devices</h2>
 <p>In embedded systems, output devices provide a means for the processor to communicate with the external world. These devices allow the system to convey status, data, or feedback to the user or other systems through visual, auditory, or mechanical signals. Among the most common and foundational output devices are LEDs and seven-segment displays, both of which convert electrical signals from the processor into visible light patterns.</p>
 <p>To control these devices, the processor must manipulate its General-Purpose Input/Output (GPIO) pins in output mode. Configuring GPIO pins for output allows the processor to drive external circuits by applying logic high or logic low voltages. By toggling these outputs in specific patterns, a wide variety of devices can be activated or controlled.</p>
 <p>This section will explore how to interface GPIO output pins with practical output devices. We will begin with the simplest output device, the LED, and gradually progress to more complex displays, such as the seven-segment display. Along the way, we will examine important circuit concepts such as current sourcing and sinking, current-limiting resistors, and multiplexing techniques, which are vital for safe and efficient hardware design.</p>
@@ -669,8 +669,8 @@ Table&nbsp;16.1: Pin I/O Assignments for LED1 and LED2
 </section>
 <section id="csc202-expansion-board" class="level2" data-number="16.5">
 <h2 data-number="16.5" class="anchored" data-anchor-id="csc202-expansion-board"><span class="header-section-number">16.5</span> CSC202 Expansion Board</h2>
-<section id="overview-1" class="level3" data-number="16.5.1">
-<h3 data-number="16.5.1" class="anchored" data-anchor-id="overview-1"><span class="header-section-number">16.5.1</span> Overview</h3>
+<section id="overview-of-csc202-expansion-board" class="level3" data-number="16.5.1">
+<h3 data-number="16.5.1" class="anchored" data-anchor-id="overview-of-csc202-expansion-board"><span class="header-section-number">16.5.1</span> Overview of CSC202 Expansion Board</h3>
 <p>The CSC202 Expansion Board, which connects to the MSPM0G3507 LaunchPad from TI, features an 8-LED bar graph and a 4-digit seven-segment display. This section provides an overview of how these components are connected to the microcontroller via shared GPIO pins, explaining the circuit design and control logic required to drive both components.</p>
 </section>
 <section id="led-bar-graph-connection" class="level3" data-number="16.5.2">
@@ -906,7 +906,7 @@ Table&nbsp;16.2: PINCM Bit Descriptions. Adapted from the MSPM0 Technical Refere
 <p>Each digital I/O on the device features a dedicated 32-bit PINCM register within the IOMUX peripheral register space. This register is used to configure the respective I/O ’s digital functions. The microcontroller uses an IOMUX and a separate Pin Control Management Register (PINCM) to control each I/O pin’s function. This register allows you to specify the desired function for each pin.</p>
 <p>Recall that we earlier stated the MSPM0G3507 microcontroller is designed to handle various tasks through its versatile pins. A pin’s primary function is to perform General-Purpose Input/Output (GPIO). However, each pin can also be configured to perform one or more alternate functions.</p>
 <p>See the table in Appendix A, which defines which function is connected to the MSPM0G3507 pins.</p>
-<p>Software designates which digital peripherals, defined by the mode in the table above, are assigned to the ‘PF’ field with the PINCMx Register. Simultaneously, the software must set the ‘PC’ bits in the corresponding PINCMx register to connect the peripheral to the targeted pin.</p>
+<p>Software designates which digital peripherals, defined by the mode in the table above, are assigned to the <code>PF</code> field with the PINCMx Register. Simultaneously, the software must set the <code>PC</code> bits in the corresponding <code>PINCMx</code> register to connect the peripheral to the targeted pin.</p>
 </section>
 <section id="introduction-to-the-gpio" class="level2" data-number="16.7">
 <h2 data-number="16.7" class="anchored" data-anchor-id="introduction-to-the-gpio"><span class="header-section-number">16.7</span> Introduction to the GPIO</h2>
@@ -1000,7 +1000,7 @@ Table&nbsp;16.3: Pin I/O Assignments for LED1 and LED2
 </div>
 </figure>
 </div>
-<p>Now we’re ready to begin coding to configure MSPM0. In CCS Theia, you can start with a new project folder or use the <strong>Duplicate</strong> and <strong>Rename</strong> menu options to create a project based on the ’default_project`. If duplicating, ensure that a unique project name is assigned. In your source code file, ensure you start with the following code.</p>
+<p>Now we’re ready to begin coding to configure MSPM0. In CCS Theia, you can start with a new project folder or use the <strong>Duplicate</strong> and <strong>Rename</strong> menu options to create a project based on the <code>default_project</code>. If duplicating, ensure that a unique project name is assigned. In your source code file, ensure you start with the following code.</p>
 <div id="lst-template-for-c-programming" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-template-for-c-programming-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1169,8 +1169,8 @@ Listing&nbsp;16.7: Code Example to Flash LED1 10 Times
 </section>
 <section id="exploring-the-csc202-sdk" class="level2" data-number="16.9">
 <h2 data-number="16.9" class="anchored" data-anchor-id="exploring-the-csc202-sdk"><span class="header-section-number">16.9</span> Exploring the CSC202 SDK</h2>
-<section id="overview-2" class="level3" data-number="16.9.1">
-<h3 data-number="16.9.1" class="anchored" data-anchor-id="overview-2"><span class="header-section-number">16.9.1</span> Overview</h3>
+<section id="overview-of-sdk" class="level3" data-number="16.9.1">
+<h3 data-number="16.9.1" class="anchored" data-anchor-id="overview-of-sdk"><span class="header-section-number">16.9.1</span> Overview of SDK</h3>
 <p>An SDK (Software Development Kit) has been provided to simplify working with the CSC202 Expansion Board and avoid manually managing each bit and register that controls the outputs. The SDK contains a set of routines that abstract the underlying hardware details between the MSPM0G3507 microcontroller and the CSC202 Expansion Board. These functions are available in the default project directory, making it easier to interact with various peripherals without dealing directly with low-level hardware registers.</p>
 <p>Below is a table of functions useful for working with output devices.</p>
 <div id="tbl-csc202-support-functions-for-leds-and-seg7" class="quarto-float quarto-figure quarto-figure-center anchored">

@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-ba31d79d541d2e44cc5a6af1ca4ddb13.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-bc645584d561e5451fbd55570476f157.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -380,7 +380,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview"><span class="header-section-number">18.1</span> Overview</a></li>
+  <li><a href="#overview-of-state-machines" id="toc-overview-of-state-machines" class="nav-link active" data-scroll-target="#overview-of-state-machines"><span class="header-section-number">18.1</span> Overview of State Machines</a></li>
   <li><a href="#understanding-states-and-transitions" id="toc-understanding-states-and-transitions" class="nav-link" data-scroll-target="#understanding-states-and-transitions"><span class="header-section-number">18.2</span> Understanding States and Transitions</a>
   <ul class="collapse">
   <li><a href="#what-is-a-state" id="toc-what-is-a-state" class="nav-link" data-scroll-target="#what-is-a-state"><span class="header-section-number">18.2.1</span> What Is a State?</a></li>
@@ -396,7 +396,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#enum-refresher" id="toc-enum-refresher" class="nav-link" data-scroll-target="#enum-refresher"><span class="header-section-number">18.4</span> Enum Refresher</a>
   <ul class="collapse">
-  <li><a href="#overview-1" id="toc-overview-1" class="nav-link" data-scroll-target="#overview-1"><span class="header-section-number">18.4.1</span> Overview</a></li>
+  <li><a href="#overview-of-enums" id="toc-overview-of-enums" class="nav-link" data-scroll-target="#overview-of-enums"><span class="header-section-number">18.4.1</span> Overview of Enums</a></li>
   <li><a href="#using-enums" id="toc-using-enums" class="nav-link" data-scroll-target="#using-enums"><span class="header-section-number">18.4.2</span> Using Enums</a></li>
   <li><a href="#enum-vs-define" id="toc-enum-vs-define" class="nav-link" data-scroll-target="#enum-vs-define"><span class="header-section-number">18.4.3</span> Enum vs #define</a></li>
   </ul></li>
@@ -427,8 +427,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="overview" class="level2" data-number="18.1">
-<h2 data-number="18.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">18.1</span> Overview</h2>
+<section id="overview-of-state-machines" class="level2" data-number="18.1">
+<h2 data-number="18.1" class="anchored" data-anchor-id="overview-of-state-machines"><span class="header-section-number">18.1</span> Overview of State Machines</h2>
 <p>Imagine you’re designing a traffic light controller for a busy intersection. The lights must cycle through red, green, and yellow, sometimes based on timing, sometimes in response to sensor input.</p>
 <p>You could write a long series of if-else statements, but as the logic grows, the code becomes tangled, hard to debug, and nearly impossible to expand cleanly. This is where state machines shine.</p>
 <p>A state machine is a programming model that defines a finite set of states and the rules for moving between them (called transitions). Each transition occurs in response to an event, such as a button press, timer expiration, or sensor signal.</p>
@@ -621,8 +621,8 @@ Table&nbsp;18.2: Comparison between Flowchart and State Diagram
 </section>
 <section id="enum-refresher" class="level2" data-number="18.4">
 <h2 data-number="18.4" class="anchored" data-anchor-id="enum-refresher"><span class="header-section-number">18.4</span> Enum Refresher</h2>
-<section id="overview-1" class="level3" data-number="18.4.1">
-<h3 data-number="18.4.1" class="anchored" data-anchor-id="overview-1"><span class="header-section-number">18.4.1</span> Overview</h3>
+<section id="overview-of-enums" class="level3" data-number="18.4.1">
+<h3 data-number="18.4.1" class="anchored" data-anchor-id="overview-of-enums"><span class="header-section-number">18.4.1</span> Overview of Enums</h3>
 <p>Before we dive deeper into coding our state machine, let’s take a moment to revisit a handy C feature: the enum, short for enumeration.</p>
 <p>An enum lets you define a set of named constants. Instead of using raw numbers or #define macros, you give meaningful names to values. This makes your code easier to read, write, and debug.</p>
 <p>We know the system can be in one of three states:</p>
@@ -679,8 +679,10 @@ Table&nbsp;18.2: Comparison between Flowchart and State Diagram
 <h2 data-number="18.5" class="anchored" data-anchor-id="flashing-led-application-c-code"><span class="header-section-number">18.5</span> Flashing LED Application (C code)</h2>
 <p>Now that we’ve explored what a state machine is and how to describe it conceptually, it’s time to see one in action. In this example, we’ll implement the LED controller we’ve been building toward throughout the chapter.</p>
 <p>The program runs on the <strong>MSP LaunchPad</strong> board and controls a single LED (LD0). Two pushbuttons are used:</p>
-<p><strong>PB2</strong> cycles the LED through its modes: <strong>OFF → ON → FLASHING → OFF</strong> (and repeat)</p>
-<p><strong>PB1</strong> stops the program and exits.</p>
+<ul>
+<li><p><strong>PB2:</strong> cycles the LED through its modes: <strong>OFF → ON → FLASHING → OFF</strong> (and repeat)</p></li>
+<li><p><strong>PB1:</strong> stops the program and exits.</p></li>
+</ul>
 <p>The first step in creating the program is to define the state machine’s states. In this simple traffic light simulation, the states are named GREEN, YELLOW, and RED, corresponding to the lights in the traffic light system.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Define the states of the traffic light</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">typedef</span> <span class="kw">enum</span></span>
@@ -689,7 +691,7 @@ Table&nbsp;18.2: Comparison between Flowchart and State Diagram
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    YELLOW<span class="op">,</span></span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    RED</span>
 <span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> traffic_light_state_t<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The run_LED_fsm() function is the core of our state machine. It continuously monitors inputs, decides when to change states, and performs the actions associated with the current state.</p>
+<p>The <code>run_LED_fsm()</code> function is the core of our state machine. It continuously monitors inputs, decides when to change states, and performs the actions associated with the current state.</p>
 <div id="lst-the-run-led-fsm-function" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-the-run-led-fsm-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

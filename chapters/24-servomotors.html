@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-cf7a3699e8e54b90706b717b108e1444.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-ba31d79d541d2e44cc5a6af1ca4ddb13.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-bc645584d561e5451fbd55570476f157.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -416,8 +416,19 @@ window.Quarto = {
   <li><a href="#servomotor-pwm" id="toc-servomotor-pwm" class="nav-link" data-scroll-target="#servomotor-pwm"><span class="header-section-number">24.2.2</span> Servomotor PWM</a></li>
   <li><a href="#why-this-matters" id="toc-why-this-matters" class="nav-link" data-scroll-target="#why-this-matters"><span class="header-section-number">24.2.3</span> Why This Matters</a></li>
   </ul></li>
-  <li><a href="#understanding-pulse-width-and-position" id="toc-understanding-pulse-width-and-position" class="nav-link" data-scroll-target="#understanding-pulse-width-and-position"><span class="header-section-number">24.3</span> Understanding Pulse Width and Position</a></li>
-  <li><a href="#why-servos-require-a-fixed-pwm-period" id="toc-why-servos-require-a-fixed-pwm-period" class="nav-link" data-scroll-target="#why-servos-require-a-fixed-pwm-period"><span class="header-section-number">24.4</span> Why Servos Require a Fixed PWM Period</a></li>
+  <li><a href="#understanding-pulse-width-and-position" id="toc-understanding-pulse-width-and-position" class="nav-link" data-scroll-target="#understanding-pulse-width-and-position"><span class="header-section-number">24.3</span> Understanding Pulse Width and Position</a>
+  <ul class="collapse">
+  <li><a href="#pulse-width-and-servo-position" id="toc-pulse-width-and-servo-position" class="nav-link" data-scroll-target="#pulse-width-and-servo-position"><span class="header-section-number">24.3.1</span> Pulse Width and Servo Position</a></li>
+  <li><a href="#what-the-servo-is-doing-internally" id="toc-what-the-servo-is-doing-internally" class="nav-link" data-scroll-target="#what-the-servo-is-doing-internally"><span class="header-section-number">24.3.2</span> What the Servo Is Doing Internally</a></li>
+  </ul></li>
+  <li><a href="#why-servos-require-a-fixed-pwm-period" id="toc-why-servos-require-a-fixed-pwm-period" class="nav-link" data-scroll-target="#why-servos-require-a-fixed-pwm-period"><span class="header-section-number">24.4</span> Why Servos Require a Fixed PWM Period</a>
+  <ul class="collapse">
+  <li><a href="#what-the-servo-expects" id="toc-what-the-servo-expects" class="nav-link" data-scroll-target="#what-the-servo-expects"><span class="header-section-number">24.4.1</span> What the Servo Expects</a></li>
+  <li><a href="#what-happens-when-timing-is-incorrect" id="toc-what-happens-when-timing-is-incorrect" class="nav-link" data-scroll-target="#what-happens-when-timing-is-incorrect"><span class="header-section-number">24.4.2</span> What Happens When Timing Is Incorrect</a></li>
+  <li><a href="#why-consistent-timing-matters" id="toc-why-consistent-timing-matters" class="nav-link" data-scroll-target="#why-consistent-timing-matters"><span class="header-section-number">24.4.3</span> Why Consistent Timing Matters</a></li>
+  <li><a href="#hardware-pwm-vs.-software-pwm" id="toc-hardware-pwm-vs.-software-pwm" class="nav-link" data-scroll-target="#hardware-pwm-vs.-software-pwm"><span class="header-section-number">24.4.4</span> Hardware PWM vs.&nbsp;Software PWM</a></li>
+  <li><a href="#holding-position-and-continuous-control" id="toc-holding-position-and-continuous-control" class="nav-link" data-scroll-target="#holding-position-and-continuous-control"><span class="header-section-number">24.4.5</span> Holding Position and Continuous Control</a></li>
+  </ul></li>
   <li><a href="#power-and-signals-considerations" id="toc-power-and-signals-considerations" class="nav-link" data-scroll-target="#power-and-signals-considerations"><span class="header-section-number">24.5</span> Power and Signals Considerations</a>
   <ul class="collapse">
   <li><a href="#power-requirements" id="toc-power-requirements" class="nav-link" data-scroll-target="#power-requirements"><span class="header-section-number">24.5.1</span> Power Requirements</a></li>
@@ -426,7 +437,7 @@ window.Quarto = {
   </ul></li>
   <li><a href="#servomotor-application-c-code" id="toc-servomotor-application-c-code" class="nav-link" data-scroll-target="#servomotor-application-c-code"><span class="header-section-number">24.6</span> Servomotor Application (C code)</a>
   <ul class="collapse">
-  <li><a href="#overview-1" id="toc-overview-1" class="nav-link" data-scroll-target="#overview-1"><span class="header-section-number">24.6.1</span> Overview</a></li>
+  <li><a href="#sevomotor-application-overview" id="toc-sevomotor-application-overview" class="nav-link" data-scroll-target="#sevomotor-application-overview"><span class="header-section-number">24.6.1</span> Sevomotor Application Overview</a></li>
   <li><a href="#understanding-the-defines" id="toc-understanding-the-defines" class="nav-link" data-scroll-target="#understanding-the-defines"><span class="header-section-number">24.6.2</span> Understanding the #defines</a></li>
   <li><a href="#servo-demo-code" id="toc-servo-demo-code" class="nav-link" data-scroll-target="#servo-demo-code"><span class="header-section-number">24.6.3</span> Servo Demo Code</a></li>
   </ul></li>
@@ -513,7 +524,8 @@ Figure&nbsp;24.1: Pulse Width Modulation Signal for Servo
 </figure>
 </div>
 <p>Each cycle of this signal consists of a brief HIGH pulse followed by a longer LOW time. What matters to the servo is not how often the signal switches, but how long the signal stays HIGH during each cycle. This duration is called the pulse width, and it directly determines the position of the servo’s output shaft. Each cycle of this signal consists of a brief HIGH pulse followed by a longer LOW time.</p>
-<p><strong><u>Pulse Width and Servo Position</u></strong></p>
+<section id="pulse-width-and-servo-position" class="level3" data-number="24.3.1">
+<h3 data-number="24.3.1" class="anchored" data-anchor-id="pulse-width-and-servo-position"><span class="header-section-number">24.3.1</span> Pulse Width and Servo Position</h3>
 <p>In most hobby servos:</p>
 <ul>
 <li><p>A pulse width of approximately 1.0 ms commands the servo to move to one end of its rotation (often near 0°)</p></li>
@@ -532,7 +544,9 @@ Figure&nbsp;24.2: Illustration Pulse Width Modulation Signal and Rotations
 </figure>
 </div>
 <p>Some servos, including the popular SG90, may respond to a slightly wider pulse-width range (e.g., 0.5 ms to 2.5 ms). However, this range varies depending on model and manufacturer. Applying pulse widths outside the recommended range may cause the servo to behave unpredictably or strain the internal mechanism.</p>
-<p><strong><u>What the Servo Is Doing Internally</u></strong></p>
+</section>
+<section id="what-the-servo-is-doing-internally" class="level3" data-number="24.3.2">
+<h3 data-number="24.3.2" class="anchored" data-anchor-id="what-the-servo-is-doing-internally"><span class="header-section-number">24.3.2</span> What the Servo Is Doing Internally</h3>
 <p>Inside the servo, a small control circuit measures the width of each incoming pulse and interprets it as a desired position. This desired position is continuously compared to the servo’s current position using a feedback mechanism, typically a potentiometer attached to the output shaft.</p>
 <p>If the current position does not match the commanded position:</p>
 <ul>
@@ -544,11 +558,13 @@ Figure&nbsp;24.2: Illustration Pulse Width Modulation Signal and Rotations
 <p>This closed-loop process allows the servo to move accurately to a specific angle and actively maintain that position, even if external forces attempt to move the shaft.</p>
 <p>The key idea to remember for servomotors is that the pulse width equals position. The servo does not care about duty cycle or average voltage. It only cares about how long the signal stays HIGH during each cycle.</p>
 </section>
+</section>
 <section id="why-servos-require-a-fixed-pwm-period" class="level2" data-number="24.4">
 <h2 data-number="24.4" class="anchored" data-anchor-id="why-servos-require-a-fixed-pwm-period"><span class="header-section-number">24.4</span> Why Servos Require a Fixed PWM Period</h2>
 <p>Unlike DC motors, servomotors expect their position command to arrive at regular, predictable intervals. A typical hobby servo is designed to assume that a control pulse arrives approximately every 20 milliseconds.</p>
 <p>The servo’s internal control circuit uses this fixed timing to interpret the command signal. Each pulse tells the servo where to move, and the regular repetition of those pulses tells the servo that the command is still valid.</p>
-<p><strong><u>What the Servo Expects</u></strong></p>
+<section id="what-the-servo-expects" class="level3" data-number="24.4.1">
+<h3 data-number="24.4.1" class="anchored" data-anchor-id="what-the-servo-expects"><span class="header-section-number">24.4.1</span> What the Servo Expects</h3>
 <p>Inside the servo, the control circuit operates on a repeating cycle:</p>
 <ul>
 <li><p>It waits for a pulse to arrive</p></li>
@@ -558,7 +574,9 @@ Figure&nbsp;24.2: Illustration Pulse Width Modulation Signal and Rotations
 <li><p>It then waits for the next pulse</p></li>
 </ul>
 <p>This process assumes that the next pulse will arrive after roughly the same amount of time as the previous one. For most servos, that time is about 20 ms.</p>
-<p><strong><u>What Happens When Timing Is Incorrect</u></strong></p>
+</section>
+<section id="what-happens-when-timing-is-incorrect" class="level3" data-number="24.4.2">
+<h3 data-number="24.4.2" class="anchored" data-anchor-id="what-happens-when-timing-is-incorrect"><span class="header-section-number">24.4.2</span> What Happens When Timing Is Incorrect</h3>
 <p>If the pulses arrive too quickly (higher-than-expected frequency), too slowly (lower-than-expected frequency), or at irregular intervals, then the servo’s internal timing assumptions are violated.</p>
 <p>As a result, the servo may:</p>
 <ul>
@@ -568,10 +586,14 @@ Figure&nbsp;24.2: Illustration Pulse Width Modulation Signal and Rotations
 <li><p>or behave unpredictably</p></li>
 </ul>
 <p>In extreme cases, improper timing can cause excessive current draw or mechanical stress.</p>
-<p><strong><u>Why Consistent Timing Matters</u></strong></p>
+</section>
+<section id="why-consistent-timing-matters" class="level3" data-number="24.4.3">
+<h3 data-number="24.4.3" class="anchored" data-anchor-id="why-consistent-timing-matters"><span class="header-section-number">24.4.3</span> Why Consistent Timing Matters</h3>
 <p>The key point is that the servo not only measures pulse width but also relies on consistent timing between pulses. The fixed period allows the servo’s control circuit to reliably decode the position command and apply corrective motion smoothly.</p>
 <p>This is why servos are an excellent example of a device that depends on precise and consistent timing, not just correct signal levels.</p>
-<p><strong><u>Hardware PWM vs.&nbsp;Software PWM</u></strong></p>
+</section>
+<section id="hardware-pwm-vs.-software-pwm" class="level3" data-number="24.4.4">
+<h3 data-number="24.4.4" class="anchored" data-anchor-id="hardware-pwm-vs.-software-pwm"><span class="header-section-number">24.4.4</span> Hardware PWM vs.&nbsp;Software PWM</h3>
 <p>Because timing consistency is so important, servos are best controlled using hardware-based PWM, which is generated by a microcontroller’s timer module. Hardware PWM provides:</p>
 <ul>
 <li><p>stable frequency,</p></li>
@@ -580,12 +602,15 @@ Figure&nbsp;24.2: Illustration Pulse Width Modulation Signal and Rotations
 </ul>
 <p>Software-based PWM, which relies on code execution and delays, can introduce small timing variations due to interruptions or other tasks. While these variations may be acceptable for LED dimming or DC motor control, they can cause visible problems when controlling servomotors.</p>
 <p>The important thing to take away is that for reliable servo operation, pulse width and period must be correct and consistent for proper behavior. Small variables can cause noticeable jitters.</p>
-<p><strong><u>Holding Position and Continuous Control</u></strong></p>
+</section>
+<section id="holding-position-and-continuous-control" class="level3" data-number="24.4.5">
+<h3 data-number="24.4.5" class="anchored" data-anchor-id="holding-position-and-continuous-control"><span class="header-section-number">24.4.5</span> Holding Position and Continuous Control</h3>
 <p>Another important concept for beginners is that a servomotor does not move to a position once and then stops listening for commands. Instead, a servo requires a continuous stream of valid PWM pulses to maintain its position.</p>
 <p>Each incoming pulse tells the servo both where it should be and that the command is still active. If these pulses continue at the expected interval, the servo actively holds its position and the servo applies torque as needed to resist external forces.</p>
 <p>If the PWM signal stops or becomes invalid, the servo no longer receives position information, the control circuit stops driving the motor, and the output shaft can be moved by external forces.</p>
 <p>This behavior is fundamentally different from many other motor types. A DC motor, for example, simply stops when power is removed. A servo, on the other hand, must be continually commanded to maintain a specific position.</p>
 <p>This continuous control is what makes servomotors especially useful in applications where precise position holding is critical, such as robotic joints, steering mechanisms, and control surfaces.</p>
+</section>
 </section>
 <section id="power-and-signals-considerations" class="level2" data-number="24.5">
 <h2 data-number="24.5" class="anchored" data-anchor-id="power-and-signals-considerations"><span class="header-section-number">24.5</span> Power and Signals Considerations</h2>
@@ -622,11 +647,12 @@ Figure&nbsp;24.3: SG90 Servomotor and Signal Assignment
 </section>
 <section id="servomotor-application-c-code" class="level2" data-number="24.6">
 <h2 data-number="24.6" class="anchored" data-anchor-id="servomotor-application-c-code"><span class="header-section-number">24.6</span> Servomotor Application (C code)</h2>
-<section id="overview-1" class="level3" data-number="24.6.1">
-<h3 data-number="24.6.1" class="anchored" data-anchor-id="overview-1"><span class="header-section-number">24.6.1</span> Overview</h3>
+<section id="sevomotor-application-overview" class="level3" data-number="24.6.1">
+<h3 data-number="24.6.1" class="anchored" data-anchor-id="sevomotor-application-overview"><span class="header-section-number">24.6.1</span> Sevomotor Application Overview</h3>
 <p>In this example, we will demonstrate how to control an SG90 micro servo motor using the LP_MSPM0G3507 LaunchPad and the CSC202 Expansion board. The demonstration uses a 4×4 keypad to select a target servo position and a 1602 LCD module to display the results. Beyond the servomotor, this example ties together several concepts we’ve learned: input handling, mapping numeric ranges, and updating the LCD module.</p>
 <p>The program leverages the Expansion board setup. However, it leverages LED_BAR_LD0 as the PWM-capable control signal. The CSC202 Support library functions motor0_init(), motor0_pwm_init(), and related functions are used.</p>
-<p>What the Program Does</p>
+<section id="what-the-program-does" class="level4" data-number="24.6.1.1">
+<h4 data-number="24.6.1.1" class="anchored" data-anchor-id="what-the-program-does"><span class="header-section-number">24.6.1.1</span> What the Program Does</h4>
 <p>The goal of this program is to let you select a servo position using a keypad key in the range 0–15. Each key is mapped to a specific servo angle between −90° and +90°. When a key is pressed:</p>
 <ol type="1">
 <li><p>The keypad value is converted to a PWM count, which represents the pulse width for the servo.</p></li>
@@ -635,10 +661,11 @@ Figure&nbsp;24.3: SG90 Servomotor and Signal Assignment
 </ol>
 <p>The program continues to run in a loop, reading keypad presses and updating the servo, until PB1 is pressed, which stops the demo and disables PWM.</p>
 </section>
+</section>
 <section id="understanding-the-defines" class="level3" data-number="24.6.2">
 <h3 data-number="24.6.2" class="anchored" data-anchor-id="understanding-the-defines"><span class="header-section-number">24.6.2</span> Understanding the #defines</h3>
 <p>Before the function runs, several constants are defined to make the code easier to read and maintain. Understanding where each number comes from is critical.</p>
-<p>The first two #defines are for the software <strong>debounce and LCD</strong> as shown below.</p>
+<p>The first two #defines are for the software debounce and LCD as shown below.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#define DEBOUNCE_DELAY </span><span class="op">(</span><span class="dv">10</span><span class="op">)</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#define LCD_DEGREE_SYMBOL </span><span class="op">(</span><span class="bn">0xDF</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The DEBOUNCE_DELAY ensures that keypad presses are stable before processing. The LCD_DEGREE_SYMBOL is the character code for displaying the ° symbol.</p>
